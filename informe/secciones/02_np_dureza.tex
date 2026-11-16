@@ -3,23 +3,48 @@
 % ============================================================
 \section{NP-dureza de la selección de participantes}\label{sec:np}
 
-\paragraph{Plan.} (1) Se fija el problema de origen, Cobertura Máxima, y se justifica que es NP-completo. (2) Se define la versión de decisión de nuestra Parte 2 (\textsc{Sel-Dec}) y se prueba que está en NP. (3) Se construye una transformación polinomial $\varphi$ de instancias de Cobertura Máxima a instancias de \textsc{Sel-Dec} y se calcula su costo. (4) Se prueba la equivalencia de respuestas en \emph{ambos} sentidos. (5) Se trabaja un ejemplo a mano. (6) Se refuerza el resultado para la subfamilia que realmente aparece en el JSON. (7) Se concluye qué componente es NP-difícil.
+\paragraph{Plan.} (1) Se fija el problema de origen, Cobertura Máxima, con su dominio exacto (incluidos los valores degenerados), y se justifica que es NP-completo. (2) Se define la versión de decisión de nuestra Parte 2 (\textsc{Sel-Dec}) y se prueba que está en NP. (3) Se construye una transformación polinomial $\varphi$, \emph{definida para toda instancia} de Cobertura Máxima, y se calcula su costo. (4) Se prueba que $\varphi$ siempre entrega una instancia válida de \textsc{Sel-Dec} y que las respuestas coinciden en \emph{ambos} sentidos. (5) Se trabaja un ejemplo a mano. (6) Se refuerza el resultado para la subfamilia que realmente aparece en el JSON. (7) Se concluye qué componente es NP-difícil.
 
 \subsection{Problema de origen: Cobertura Máxima}
 
-\begin{definicion}[\textsc{CobMax-Dec}]
-\textbf{Instancia:} un universo finito $U=[m]$, una colección $S_1,\dots,S_n$ de subconjuntos de $U$ y enteros $k,t\ge 0$. \textbf{Pregunta:} ¿existe $I\subseteq[n]$ con $|I|\le k$ y $\bigl|\bigcup_{i\in I}S_i\bigr|\ge t$?
+\begin{definicion}[\textsc{CobMax-Dec}]\label{def:cobmax}
+\textbf{Instancia:} enteros $n\ge 0$ y $m\ge 0$; el universo $U=[m]$ (si $m=0$, $U=\emptyset$); una colección $S_1,\dots,S_n$ de subconjuntos de $U$; un entero $k\ge 0$ (cupo) y un entero $t$ (umbral, de cualquier signo). \textbf{Pregunta:} ¿existe $I\subseteq[n]$ con $|I|\le k$ y $\bigl|\bigcup_{i\in I}S_i\bigr|\ge t$?
+\end{definicion}
+Se abrevia $\mathrm{cob}(I):=\bigl|\bigcup_{i\in I}S_i\bigr|$ (la \emph{cobertura} de $I$). La unión vacía es $\emptyset$, luego $\mathrm{cob}(\emptyset)=0$.
+
+\paragraph{Codificación y longitud de la instancia.} El universo se entrega \emph{explícitamente} (la lista de sus $m$ elementos), cada $S_i$ como lista de elementos de $[m]$ sin repeticiones (posiblemente vacía), y $k$ y $t$ en binario. Por tanto la longitud $|X|$ de una instancia $X$ cumple $|X|\ge n+m$: cada elemento del universo y cada lista, aun vacía, ocupan al menos un símbolo. Esta convención importa: si el universo se diera solo por el número $m$ escrito en binario, una tabla de $n\times m$ entradas podría ser exponencial en la longitud de la entrada; con el universo explícito, todo costo polinomial en $n$ y $m$ es polinomial en $|X|$.
+
+\paragraph{Por qué se admiten los valores degenerados.} Una reducción debe estar definida para \emph{todas} las instancias del problema de origen. En lugar de excluir de la definición los valores $n=0$, $m=0$, $k=0$, $t\le 0$, $k\ge n$ o $t>m$ (lo que obligaría a justificar de nuevo la dureza del problema recortado), se admiten y la transformación los resuelve uno por uno (Tabla~\ref{tab:casosphi}).
+
+\begin{observacion}[dos hechos sobre la cobertura]\label{obs:cobhechos}
+En toda instancia de \textsc{CobMax-Dec} y para todo $I\subseteq J\subseteq[n]$:
+\textbf{(C1)} $\mathrm{cob}(I)\le\mathrm{cob}(J)$, porque $\bigcup_{i\in I}S_i\subseteq\bigcup_{i\in J}S_i$ (unir más conjuntos no quita elementos); en particular $\mathrm{cob}(I)\le\mathrm{cob}([n])$.
+\textbf{(C2)} $0\le\mathrm{cob}(I)\le m$, porque toda unión está contenida en $U$ y $|U|=m$.
+\end{observacion}
+
+\begin{observacion}[``$k$ subconjuntos'': exactamente $k$ o a lo sumo $k$]\label{obs:lecturask}
+La Proposición 3.3.1 del enunciado \cite{enunciado} pregunta si existen ``$k$ subconjuntos'' cuya unión tenga al menos $t$ elementos; aquí se usa $|I|\le k$. Las dos lecturas dan la misma respuesta siempre que $k\le n$:
+\begin{enumerate}[label=(\alph*)]
+\item si existe $I$ con $|I|=k$ y $\mathrm{cob}(I)\ge t$, ese mismo $I$ cumple $|I|\le k$;
+\item si existe $I$ con $|I|<k\le n$ y $\mathrm{cob}(I)\ge t$, en $[n]\setminus I$ hay $n-|I|\ge k-|I|$ índices; agregando $k-|I|$ de ellos se obtiene $I'\supseteq I$ con $|I'|=k$ y, por (C1), $\mathrm{cob}(I')\ge\mathrm{cob}(I)\ge t$.
+\end{enumerate}
+Solo difieren cuando $k>n$: no existen $k$ subconjuntos distintos, así que la lectura ``exactamente $k$'' responde \emph{no}, mientras que ``a lo sumo $k$'' equivale a tomar $k:=n$ (ningún $I\subseteq[n]$ tiene más de $n$ índices). Se adopta ``a lo sumo $k$'' porque es la forma que se conecta directamente con Cobertura de Conjuntos (Lema~\ref{lem:cobmax}); la Observación~\ref{obs:exactared} muestra que toda la reducción vale igual con la otra lectura.
+\end{observacion}
+
+\begin{definicion}[\textsc{CobConj-Dec}, Cobertura de Conjuntos]\label{def:cobconj}
+\textbf{Instancia:} $U=[m]$, $S_1,\dots,S_n\subseteq U$ y un entero $k\ge 0$, con la misma codificación que \textsc{CobMax-Dec}. \textbf{Pregunta:} ¿existe $I\subseteq[n]$, $|I|\le k$, con $\bigcup_{i\in I}S_i=U$?
 \end{definicion}
 
-\begin{definicion}[\textsc{CobConj-Dec}, Cobertura de Conjuntos]
-\textbf{Instancia:} $U=[m]$, $S_1,\dots,S_n\subseteq U$, entero $k$. \textbf{Pregunta:} ¿existe $I\subseteq[n]$, $|I|\le k$, con $\bigcup_{i\in I}S_i=U$?
-\end{definicion}
-
-\begin{lema}[\textsc{CobMax-Dec} es NP-completo]\label{lem:cobmax}
+\begin{lema}[\textsc{CobMax-Dec} es NP-completo; dureza citada, reducción demostrada por nosotros]\label{lem:cobmax}
+\textsc{CobMax-Dec} (Definición~\ref{def:cobmax}) pertenece a NP y es NP-difícil.
 \end{lema}
 \begin{proof}
-(1) \emph{Pertenece a NP}: el certificado es $I$; se verifica $|I|\le k$ y se calcula la unión con un arreglo de $m$ banderas en $O(m+\sum_{i\in I}|S_i|)\subseteq O(nm)$.
-(2) \emph{Es NP-difícil}: \textsc{CobConj-Dec} es NP-completo; es uno de los 21 problemas de Karp \cite{karp1972} (\emph{Set Covering}) y el enunciado del curso lo usa como conocido (Proposición 4.3.1 de \cite{enunciado}). Dada una instancia $(U,\{S_i\},k)$ de \textsc{CobConj-Dec}, se produce $(U,\{S_i\},k,t=m)$ de \textsc{CobMax-Dec} en tiempo lineal en el tamaño de la entrada. Como toda unión está contenida en $U$, $|\bigcup_{i\in I}S_i|\ge m \iff \bigcup_{i\in I}S_i=U$; por tanto las respuestas coinciden para cada $I$ y, en particular, una instancia es positiva si y solo si la otra lo es.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Pertenece a NP.} El certificado es $I\subseteq[n]$: a lo sumo $n$ índices, es decir $O(n\log n)$ bits, sea cual sea el valor de $k$. El verificador comprueba $|I|\le k$, calcula la unión con un arreglo de $m$ banderas en $O(m+\sum_{i\in I}|S_i|)\subseteq O(m+nm)$ pasos y compara su cardinal con $t$. Es polinomial en $|X|$ porque $n,m\le|X|$ (universo explícito).
+\item \emph{Es NP-difícil (dato citado).} \textsc{CobConj-Dec} es NP-completo: es uno de los 21 problemas de Karp \cite{karp1972} (\emph{Set Covering}) y el enunciado del curso lo usa como conocido (Proposición 4.3.1 de \cite{enunciado}). No se cotejó con el artículo original la forma exacta en que Karp lo enuncia (cupo ``a lo sumo $k$'' y universo igual a la unión de la familia): \VER. Si su universo es la unión de la familia, se trata del caso particular $U=\bigcup_iS_i$ de la Definición~\ref{def:cobconj}, y la dureza de un caso particular implica la del caso general.
+\item \emph{Reducción (demostrada por nosotros).} Dada una instancia $(U,\{S_i\},k)$ de \textsc{CobConj-Dec}, se produce $(U,\{S_i\},k,t:=m)$, que es una instancia de \textsc{CobMax-Dec} ($k\ge0$ y $t=m$ es un entero), en tiempo lineal en el tamaño de la entrada (se copia y se escribe $m$).
+\item \emph{Equivalencia.} Para cada $I$, la unión está contenida en $U$ y $|U|=m$ es finito; luego $\mathrm{cob}(I)\ge m\iff\bigcup_{i\in I}S_i=U$. Así, cada $I$ es testigo en un problema si y solo si lo es en el otro; en particular, una instancia es positiva si y solo si la otra lo es.
+\end{enumerate}
 \end{proof}
 
 \subsection{Versión de decisión de la Parte 2 y pertenencia a NP}
@@ -27,24 +52,58 @@
 \begin{definicion}[\textsc{Sel-Dec}]\label{def:seldec}
 \textbf{Instancia:} enteros $N\ge 2$, $M\ge1$; pesos racionales $a_j\ge0$ ($j\in[M]$); matriz racional $W\in([0,1]\cap\Q)^{N\times M}$; enteros $k$ con $1\le k<N$; umbral racional $t$. \textbf{Pregunta:} ¿existe $A\subseteq[N]$ con $|A|\le k$ y $f(A)\ge t$, donde $f(A)=\sum_{j}a_j[1-\prod_{i\in A}(1-w_{ij})]$?
 \end{definicion}
-Esta es la versión de decisión del modo \texttt{k} de la Definición~\ref{def:seleccion}. Se usan datos racionales para que la entrada tenga longitud finita en bits; el JSON trae decimales finitos, que son racionales.
+Esta es la versión de decisión del modo \texttt{k} de la Definición~\ref{def:seleccion}. La condición $N\ge2$ no es una hipótesis adicional: se sigue de $1\le k<N$. Se usan datos racionales para que la entrada tenga longitud finita en bits; el JSON trae decimales finitos, que son racionales. Cada racional se codifica como una fracción de dos enteros en binario, con denominador positivo.
 
 \begin{proposicion}[\textsc{Sel-Dec} $\in$ NP; demostrado por nosotros]\label{prop:np}
+\textsc{Sel-Dec} pertenece a NP.
 \end{proposicion}
 \begin{proof}
-(1) \emph{Certificado}: el conjunto $A$, de tamaño $\le k<N$, codificado con $O(N\log N)$ bits.
-(2) \emph{Verificador}: comprueba $|A|\le k$ en $O(N)$ y calcula $f(A)$ con aritmética racional exacta: para cada $j$, el producto de $|A|$ factores $(1-w_{ij})$; en total $O(|A|\cdot M)\subseteq O(NM)$ operaciones aritméticas; luego compara con $t$.
-(3) \emph{Polinomialidad en bits}: el producto de $|A|$ racionales tiene numerador y denominador con a lo sumo la suma de las longitudes de los factores, es decir, $O(|A|\cdot\ell)$ bits si cada $w_{ij}$ ocupa $\ell$ bits; cada suma y producto de racionales de esa longitud cuesta tiempo polinomial en ella. Por tanto el verificador es polinomial en la longitud de la instancia.
-(4) $A$ es aceptado si y solo si es testigo de una respuesta positiva, así que \textsc{Sel-Dec} $\in$ NP.
+Sea $L$ la longitud en bits de la instancia.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Certificado}: el conjunto $A\subseteq[N]$, de tamaño $r:=|A|\le k<N$, codificado con $O(N\log N)$ bits.
+\item \emph{Verificador}: comprueba $|A|\le k$ en $O(N)$ y calcula $f(A)$ con aritmética racional exacta: para cada $j$, el producto de los $r$ factores $(1-w_{ij})$, luego el término $a_j(1-\text{producto})$, y al final la suma de los $M$ términos; en total $O(r\cdot M+M)\subseteq O(NM)$ operaciones aritméticas. Por último compara $f(A)$ con $t$.
+\item \emph{Longitud de los números intermedios.} Si $A=\emptyset$, $f(A)=0$ y no hay nada que calcular; sea entonces $r\ge1$. Sea $\ell\ge1$ la mayor longitud en bits entre todos los numeradores y denominadores de los datos ($a_j$, $w_{ij}$, $t$). Las fracciones se dejan sin simplificar (simplificar solo acorta).
+  \begin{enumerate}[label=(3\alph*)]
+  \item \emph{Un factor.} Si $w_{ij}=p/q$ con $0\le p\le q<2^{\ell}$ (porque $w_{ij}\in[0,1]$), entonces $1-w_{ij}=(q-p)/q$, con numerador y denominador en $[0,2^{\ell})$.
+  \item \emph{El producto de $r$ factores.} $P_j:=\prod_{i\in A}(1-w_{ij})$ tiene denominador $Q_j$ igual al producto de $r$ denominadores, $Q_j<2^{r\ell}$, y numerador en $[0,Q_j]$ (porque $0\le P_j\le1$). Lo mismo vale para $1-P_j$.
+  \item \emph{Un término.} Si $a_j=\alpha/\beta$ con $0\le\alpha<2^{\ell}$ y $1\le\beta<2^{\ell}$, el término $a_j(1-P_j)$ tiene denominador $D_j:=\beta Q_j<2^{(r+1)\ell}$ y numerador $\nu_j<2^{(r+1)\ell}$ (es $\alpha$ por un entero de $[0,Q_j]$).
+  \item \emph{La suma de los $M$ términos.} Al sumar fracciones con denominadores distintos, el denominador común es el producto $D:=\prod_{j=1}^{M}D_j<2^{M(r+1)\ell}$, y el numerador es $\sum_{j=1}^{M}\nu_j\prod_{j'\ne j}D_{j'}<M\cdot2^{M(r+1)\ell}$ (cada sumando es un producto de $M$ números menores que $2^{(r+1)\ell}$). Luego el denominador de $f(A)$ ocupa a lo sumo $M(r+1)\ell$ bits y el numerador a lo sumo $M(r+1)\ell+\lceil\log_2M\rceil$ bits. Las mismas cotas valen para cada suma parcial (tiene menos términos). \emph{Este es el punto delicado}: la longitud crece con $M$ y no solo con $|A|$, pero crece como una \emph{suma} de longitudes (lineal en $M$), no de forma exponencial.
+  \item \emph{En función de $L$.} La instancia contiene los $N\cdot M$ elementos de $W$ (al menos un bit cada uno) y, por la definición de $\ell$, un número de $\ell$ bits; luego $NM\le L$ y $\ell\le L$. Como $r+1\le N$, se tiene $M(r+1)\ell\le NM\ell\le L^{2}$: todo número intermedio ocupa $O(L^{2})$ bits.
+  \end{enumerate}
+\item \emph{Tiempo.} Son $O(NM)\subseteq O(L)$ operaciones (sumas, restas, productos) sobre enteros de $O(L^{2})$ bits; cada una cuesta tiempo polinomial en esa longitud (la multiplicación escolar es cuadrática). La comparación final con $t=\tau/\rho$ ($\rho>0$) se hace sin dividir: $f(A)\ge t$ si y solo si $(\text{numerador de }f(A))\cdot\rho\ge\tau\cdot D$. Por tanto el verificador es polinomial en $L$.
+\item \emph{Conclusión.} El verificador acepta $A$ si y solo si $|A|\le k$ y $f(A)\ge t$, es decir, si y solo si $A$ es testigo de una respuesta positiva. Una instancia es positiva si y solo si tiene un certificado de longitud polinomial que el verificador acepta: \textsc{Sel-Dec} $\in$ NP.
+\end{enumerate}
 \end{proof}
 
 \subsection{La transformación $\varphi$ y su costo}
 
-Sea $(U=[m],S_1,\dots,S_n,k,t)$ una instancia de \textsc{CobMax-Dec}, con cada $S_i$ dado como lista de elementos de $[m]$.
+Sea $X=(U=[m],S_1,\dots,S_n,k,t)$ una instancia cualquiera de \textsc{CobMax-Dec} (Definición~\ref{def:cobmax}), con cada $S_i$ dado como lista de elementos de $[m]$.
 
-\paragraph{Caso borde ($k\ge n$).} \textsc{Sel-Dec} exige $k<N$ (Definición 3.3.1 del enunciado: $k<N$). Si $k\ge n$, la instancia de origen se decide directamente: es positiva si y solo si $|\bigcup_{i=1}^{n}S_i|\ge t$ (tomar todos los conjuntos es lo mejor, porque la unión es monótona), lo cual se calcula en $O(nm)$. Según la respuesta, $\varphi$ devuelve una instancia fija de \textsc{Sel-Dec}: positiva $Y_0$ ($N=2$, $M=1$, $a_1=1$, $w_{11}=w_{21}=0$, $k=1$, $t=0$; la respuesta es sí con $A=\emptyset$, pues $f(\emptyset)=0\ge 0$) o negativa $N_0$ (los mismos datos con $t=1$; como todos los $w$ son $0$, $f\equiv 0<1$).
+\paragraph{Por qué hay casos triviales.} \textsc{Sel-Dec} exige $N\ge2$, $M\ge1$ y $1\le k<N$ (Definición 3.3.1 del enunciado \cite{enunciado}: $k<N$), mientras que \textsc{CobMax-Dec} admite $k=0$, $k\ge n$, universo vacío y umbrales fuera del rango $1..m$. Copiar $k$ y $m$ tal cual en esos casos daría algo que \emph{no} es una instancia de \textsc{Sel-Dec}. Por eso $\varphi$ primero decide directamente, en tiempo polinomial, las instancias que no encajan y devuelve una de dos instancias fijas de \textsc{Sel-Dec}:
+\begin{itemize}[leftmargin=*]
+\item $Y_0$ (\textbf{positiva}): $N=2$, $M=1$, $a_1=1$, $w_{11}=w_{21}=0$, $k=1$, $t=0$. La respuesta es sí con $A=\emptyset$, pues $f(\emptyset)=0\ge 0$.
+\item $N_0$ (\textbf{negativa}): los mismos datos con $t=1$. Como todos los $w$ son $0$, para todo $A$ se tiene $f(A)=1\cdot[1-\prod_{i\in A}(1-0)]=0<1$.
+\end{itemize}
+Ambas son instancias válidas: $N=2\ge2$, $M=1\ge1$ y $1\le k=1<2$. Esto es legítimo: una reducción es \emph{cualquier} función calculable en tiempo polinomial que conserve la respuesta, y los casos que se deciden aquí son los fáciles (comparaciones y una unión); el caso difícil no se decide, se transforma.
 
-\paragraph{Caso general ($k<n$).} $\varphi$ produce:
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Caso & Condición & $X$ es & $\varphi(X)$ & Justificación\\
+\midrule
+T1 & $t\le 0$ & positiva & $Y_0$ & $I=\emptyset$ sirve: $|I|=0\le k$ y $\mathrm{cob}(\emptyset)=0\ge t$.\\
+T2 & $k=0$ (y $t\ge1$) & negativa & $N_0$ & El único $I$ con $|I|\le0$ es $\emptyset$, y $\mathrm{cob}(\emptyset)=0<1\le t$.\\
+T3 & $t>m$ (y $t\ge1$, $k\ge1$) & negativa & $N_0$ & Por (C2), $\mathrm{cob}(I)\le m<t$ para todo $I$. Incluye el universo vacío: $m=0<1\le t$.\\
+T4 & $k\ge n$ (y $1\le t\le m$, $k\ge1$) & positiva $\iff$ $\mathrm{cob}([n])\ge t$ & $Y_0$ o $N_0$ & $I=[n]$ es admisible ($n\le k$) y, por (C1), tiene la mayor cobertura. Incluye $n=0$.\\
+G & ninguna de las anteriores & se transforma & instancia nueva & Queda $1\le k<n$ y $1\le t\le m$; luego $n\ge2$ y $m\ge1$.\\
+\bottomrule
+\end{tabular}
+\caption{Casos de $\varphi$. Se evalúan \emph{en este orden} y se aplica el primero cuya condición se cumple; entre paréntesis, lo que ya se sabe por haber fallado los casos anteriores.}\label{tab:casosphi}
+\end{table}
+
+\paragraph{Caso general (G: $1\le k<n$ y $1\le t\le m$).} $\varphi$ produce:
 \begin{itemize}[leftmargin=*]
 \item \textbf{candidatos}: un nodo $i$ por conjunto $S_i$, $N:=n$;
 \item \textbf{objetivos}: uno por elemento del universo, $M:=m$, con $a_j:=1$;
@@ -52,13 +111,33 @@ Sea $(U=[m],S_1,\dots,S_n,k,t)$ una instancia de \textsc{CobMax-Dec}, con cada $
 \item \textbf{mismo cupo y mismo umbral}: $k$ y $t$; sin costos (modo \texttt{k}).
 \end{itemize}
 
-\begin{algorithm}[h]
-\caption{Transformación $\varphi$ (caso $k<n$)}\label{alg:phi}
-\textbf{Forma/Tipo/Nombre:} E: entero $n$, entero $m$, listas $S_1..S_n$ de enteros en $[m]$, enteros $k,t$; S: entero $N$, entero $M$, arreglo real $a[1..M]$, matriz real $w[1..N][1..M]$, enteros $k,t$.
+\begin{algorithm}[ht]
+\caption{Transformación $\varphi$, definida para toda instancia (casos T1--T4 y caso general G)}\label{alg:phi}
+\textbf{Forma/Tipo/Nombre:} E: enteros $n$, $m$; listas $S_1..S_n$ de enteros en $[m]$; enteros $k$, $t$. S: una instancia de \textsc{Sel-Dec}, $(N,M,a[1..M],w[1..N][1..M],k',t')$. Locales: arreglo de banderas $\mathit{visto}[1..m]$, entero $u$.
 \begin{algorithmic}[1]
-\Require $k<n$, cada $S_i\subseteq[m]$.
-\Ensure $(N,M,a,w,k,t)$ es la instancia de \textsc{Sel-Dec} descrita arriba.
-\For{$i=1$ \textbf{hasta} $n$}
+\Require $n,m,k\ge 0$; $t$ entero; cada $S_i\subseteq[m]$, sin elementos repetidos.
+\Ensure se devuelve una instancia válida de \textsc{Sel-Dec}, positiva si y solo si la de entrada lo es (Teorema~\ref{teo:equiv}).
+\If{$t\le 0$} \Comment{T1}
+  \State \Return $Y_0$
+\EndIf
+\If{$k=0$ \textbf{o} $t>m$} \Comment{T2, T3}
+  \State \Return $N_0$
+\EndIf
+\If{$k\ge n$} \Comment{T4: decide con la unión de todos}
+  \For{$j=1$ \textbf{hasta} $m$}
+    \State $\mathit{visto}[j]\gets 0$
+  \EndFor
+  \State $u\gets 0$
+  \For{$i=1$ \textbf{hasta} $n$}
+    \For{\textbf{cada} $e\in S_i$}
+      \If{$\mathit{visto}[e]=0$}
+        \State $\mathit{visto}[e]\gets 1$;\ $u\gets u+1$
+      \EndIf
+    \EndFor
+  \EndFor
+  \State \textbf{si} $u\ge t$ \textbf{entonces devolver} $Y_0$; \textbf{si no devolver} $N_0$
+\EndIf
+\For{$i=1$ \textbf{hasta} $n$} \Comment{G: aquí $1\le k<n$, $1\le t\le m$}
   \For{$j=1$ \textbf{hasta} $m$}
     \State $w[i][j]\gets 0$
   \EndFor
@@ -73,30 +152,65 @@ Sea $(U=[m],S_1,\dots,S_n,k,t)$ una instancia de \textsc{CobMax-Dec}, con cada $
 \end{algorithmic}
 \end{algorithm}
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
+\small
 \begin{tabular}{@{}clcc@{}}
 \toprule
 Línea & Instrucción & Ejecuciones & Subtotal\\
 \midrule
-1 & \texttt{para} $i$ (cabeza) & $n+1$ & $c_1(n+1)$\\
-2 & \texttt{para} $j$ (cabeza) & $n(m+1)$ & $c_2\,n(m+1)$\\
-3 & $w[i][j]\gets0$ & $nm$ & $c_3\,nm$\\
-4 & \texttt{para cada} $e\in S_i$ (cabeza) & $\sum_i(|S_i|+1)\le n(m+1)$ & $\le c_4\,n(m+1)$\\
-5 & $w[i][e]\gets 1$ & $\sum_i|S_i|\le nm$ & $\le c_5\,nm$\\
+\multicolumn{4}{@{}l}{\emph{Filtro (toda entrada)}}\\
+1 & \texttt{si} $t\le0$ & $1$ & $c_1$\\
+2 & devolver $Y_0$ & $\le1$ & $\le c_2$\\
+3 & \texttt{si} $k=0$ o $t>m$ & $\le1$ & $\le c_3$\\
+4 & devolver $N_0$ & $\le1$ & $\le c_4$\\
+5 & \texttt{si} $k\ge n$ & $\le1$ & $\le c_5$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Rama T4 (solo si $k\ge n$)}}\\
 6 & \texttt{para} $j$ (cabeza) & $m+1$ & $c_6(m+1)$\\
-7 & $a[j]\gets 1$ & $m$ & $c_7\,m$\\
-8 & devolver & 1 & $c_8$\\
+7 & $\mathit{visto}[j]\gets0$ & $m$ & $c_7\,m$\\
+8 & $u\gets0$ & $1$ & $c_8$\\
+9 & \texttt{para} $i$ (cabeza) & $n+1$ & $c_9(n+1)$\\
+10 & \texttt{para cada} $e\in S_i$ (cabeza) & $\sum_i(|S_i|+1)=\sigma+n$ & $c_{10}(\sigma+n)$\\
+11 & \texttt{si} $\mathit{visto}[e]=0$ & $\sigma$ & $c_{11}\,\sigma$\\
+12 & marcar y contar & $\mathrm{cob}([n])\le\sigma$ & $\le c_{12}\,\sigma$\\
+13 & comparar $u$ con $t$ y devolver & $1$ & $c_{13}$\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Caso general G (solo si no se devolvió antes)}}\\
+14 & \texttt{para} $i$ (cabeza) & $n+1$ & $c_{14}(n+1)$\\
+15 & \texttt{para} $j$ (cabeza) & $n(m+1)$ & $c_{15}\,n(m+1)$\\
+16 & $w[i][j]\gets0$ & $nm$ & $c_{16}\,nm$\\
+17 & \texttt{para cada} $e\in S_i$ (cabeza) & $\sum_i(|S_i|+1)=\sigma+n$ & $c_{17}(\sigma+n)$\\
+18 & $w[i][e]\gets 1$ & $\sigma$ & $c_{18}\,\sigma$\\
+19 & \texttt{para} $j$ (cabeza) & $m+1$ & $c_{19}(m+1)$\\
+20 & $a[j]\gets 1$ & $m$ & $c_{20}\,m$\\
+21 & devolver & $1$ & $c_{21}$\\
 \bottomrule
 \end{tabular}
-\caption{Costeo de $\varphi$ (cabeza de ciclo = cuerpo $+1$). Se usó $\sum_i|S_i|\le nm$ porque cada $S_i\subseteq[m]$.}\label{tab:costophi}
+\caption{Costeo de $\varphi$ (cabeza de ciclo = cuerpo $+1$), con $\sigma:=\sum_{i=1}^{n}|S_i|$. Se cumple $0\le\sigma\le nm$ porque cada $S_i\subseteq[m]$ no tiene repetidos. La línea 12 se ejecuta una vez por cada elemento distinto de la unión. Las comparaciones entre $k$, $t$, $n$ y $m$ se cuentan con costo unitario (en bits, cuestan tiempo lineal en su longitud).}\label{tab:costophi}
 \end{table}
-Sumando de adentro hacia afuera: $T_\varphi(n,m)\le \alpha\,nm+\beta\,n+\gamma\,m+\delta$ para constantes $\alpha,\beta,\gamma,\delta>0$, y como la línea 3 se ejecuta exactamente $nm$ veces, $T_\varphi(n,m)\in\Theta(n\cdot m)=\Theta(N\cdot|U|)$. Con el caso borde ($O(nm)$) el costo total sigue en $O(N\cdot|U|)$: \textbf{la transformación es polinomial}. Además la instancia producida tiene tamaño $\Theta(nm)$ números de un bit más $k$ y $t$, polinomial en el tamaño de la de origen.
+
+\paragraph{Suma (de adentro hacia afuera), por rama.}
+\begin{itemize}[leftmargin=*]
+\item \emph{Salida por T1, T2 o T3} (líneas 1--4): $T_\varphi\le c_1+c_2+c_3+c_4\in\Theta(1)$.
+\item \emph{Rama T4.} Ciclo interno (líneas 10--12) para un $i$ fijo: $c_{10}(|S_i|+1)+c_{11}|S_i|$ más $c_{12}$ por cada elemento nuevo. Sumando sobre $i=1,\dots,n$: $c_{10}(\sigma+n)+c_{11}\sigma+c_{12}\,\mathrm{cob}([n])$. Con las líneas 1, 3, 5--9 y 13, y usando $\mathrm{cob}([n])\le\sigma$:
+\[
+T_{\mathrm{T4}}(n,m)\le(c_{10}+c_{11}+c_{12})\,\sigma+(c_9+c_{10})\,n+(c_6+c_7)\,m+\delta_1,
+\]
+con $\delta_1=c_1+c_3+c_5+c_6+c_8+c_9+c_{13}$; y como $\sigma\le nm$, $T_{\mathrm{T4}}(n,m)\in O(nm+n+m+1)$.
+\item \emph{Caso general G.} Para un $i$ fijo, las líneas 15--16 cuestan $c_{15}(m+1)+c_{16}m$ y las líneas 17--18 cuestan $c_{17}(|S_i|+1)+c_{18}|S_i|$. Sumando sobre $i=1,\dots,n$ y agregando las líneas 1, 3, 5, 14 y 19--21:
+\begin{multline*}
+T_{\mathrm{G}}(n,m)=(c_{15}+c_{16})\,nm+(c_{17}+c_{18})\,\sigma+(c_{14}+c_{15}+c_{17})\,n\\
++(c_{19}+c_{20})\,m+(c_1+c_3+c_5+c_{14}+c_{19}+c_{21}).
+\end{multline*}
+Con $0\le\sigma\le nm$: $(c_{15}+c_{16})\,nm\le T_{\mathrm{G}}(n,m)\le\alpha\,nm+\beta\,n+\gamma\,m+\delta$, donde $\alpha=c_{15}+c_{16}+c_{17}+c_{18}$, $\beta=c_{14}+c_{15}+c_{17}$, $\gamma=c_{19}+c_{20}$ y $\delta=c_1+c_3+c_5+c_{14}+c_{19}+c_{21}$. En el caso G se tiene $n\ge2$ y $m\ge1$, luego $n\le nm$, $m\le nm$ y $1\le nm$; por tanto $T_{\mathrm{G}}(n,m)\in\Theta(n\cdot m)=\Theta(N\cdot|U|)$.
+\end{itemize}
+En cualquier rama, $T_\varphi(n,m)\in O(nm+n+m+1)=O\bigl((n+1)(m+1)\bigr)$, y como $n,m\le|X|$ (universo explícito), $T_\varphi\in O\bigl((|X|+1)^2\bigr)$: \textbf{la transformación es polinomial}. Además la instancia producida es de tamaño polinomial: en el caso G son $nm+m$ números de un bit más $k$ y $t$ (copiados); en los casos triviales es de tamaño constante. Espacio: $S_\varphi(n,m)\in\Theta(nm)$ en el caso G (la matriz $w$) y $O(m)$ en la rama T4 (el arreglo $\mathit{visto}$).
 
 \subsection{Equivalencia de respuestas}
 
 \begin{lema}[la utilidad construida es la cobertura; demostrado por nosotros]\label{lem:cobertura}
-En la instancia $\varphi(U,\{S_i\},k,t)$ con $k<n$, para todo $A\subseteq[n]$: $f(A)=\bigl|\bigcup_{i\in A}S_i\bigr|$.
+En la instancia $\varphi(X)$ del caso general G, para todo $A\subseteq[n]$ (de cualquier tamaño): $f(A)=\bigl|\bigcup_{i\in A}S_i\bigr|=\mathrm{cob}(A)$.
 \end{lema}
 \begin{proof}
 (1) Fijo $j\in[m]$. Cada factor $1-w_{ij}$ vale $0$ si $j\in S_i$ y $1$ si $j\notin S_i$ (definición de $w$).
@@ -106,12 +220,32 @@ En la instancia $\varphi(U,\{S_i\},k,t)$ con $k<n$, para todo $A\subseteq[n]$: $
 \end{proof}
 
 \begin{teorema}[equivalencia; demostrado por nosotros]\label{teo:equiv}
-Para toda instancia $X=(U,\{S_i\}_{i=1}^n,k,t)$ de \textsc{CobMax-Dec}: $X$ es positiva $\iff$ $\varphi(X)$ es positiva para \textsc{Sel-Dec}.
+Para \emph{toda} instancia $X=(U=[m],\{S_i\}_{i=1}^n,k,t)$ de \textsc{CobMax-Dec} (Definición~\ref{def:cobmax}, incluidos los valores degenerados):
+(i) $\varphi(X)$ es una instancia válida de \textsc{Sel-Dec} (Definición~\ref{def:seldec});
+(ii) $X$ es positiva $\iff$ $\varphi(X)$ es positiva para \textsc{Sel-Dec}.
 \end{teorema}
 \begin{proof}
-\emph{Caso $k\ge n$.} Por construcción, $\varphi(X)=Y_0$ (positiva) exactamente cuando $|\bigcup_{i=1}^nS_i|\ge t$, que es exactamente cuando $X$ es positiva (tomar $I=[n]$, $|I|=n\le k$, maximiza la unión). En otro caso $\varphi(X)=N_0$ (negativa) y $X$ es negativa.
+El Algoritmo~\ref{alg:phi} termina por exactamente una de cuatro salidas: la línea 2 (caso T1), la línea 4 (casos T2 y T3), la línea 13 (caso T4) o la línea 21 (caso G). Se prueba (i) y (ii) en cada una. En los casos triviales, (i) ya está comprobado: $Y_0$ y $N_0$ son instancias válidas, $Y_0$ positiva y $N_0$ negativa (se verificó al definirlas). Falta ver que la respuesta de $X$ es la que se devuelve.
 
-\emph{Caso $k<n$.} Se identifica el candidato $i$ con el conjunto $S_i$.
+\emph{Caso T1 ($t\le0$; se devuelve $Y_0$).} $X$ es positiva: $I=\emptyset$ cumple $|I|=0\le k$ (porque $k\ge0$ en la Definición~\ref{def:cobmax}) y $\mathrm{cob}(\emptyset)=0\ge t$.
+
+\emph{Caso T2 ($t\ge1$ y $k=0$; se devuelve $N_0$).} $X$ es negativa: $|I|\le0$ obliga a $I=\emptyset$, y $\mathrm{cob}(\emptyset)=0<1\le t$.
+
+\emph{Caso T3 ($t\ge1$, $k\ge1$ y $t>m$; se devuelve $N_0$).} $X$ es negativa: por (C2) de la Observación~\ref{obs:cobhechos}, $\mathrm{cob}(I)\le m<t$ para todo $I$. Este caso incluye el universo vacío, porque con $m=0$ y $t\ge1$ se tiene $t>m$.
+
+\emph{Caso T4 ($1\le t\le m$, $k\ge1$ y $k\ge n$).}
+\begin{enumerate}[label=(\arabic*)]
+\item $I=[n]$ es admisible: $|[n]|=n\le k$.
+\item Por (C1), $\mathrm{cob}(I)\le\mathrm{cob}([n])$ para todo $I\subseteq[n]$.
+\item Por (1) y (2), $X$ es positiva $\iff\mathrm{cob}([n])\ge t$.
+\item Las líneas 6--12 calculan $u=\mathrm{cob}([n])$. Invariante del ciclo de la línea 9: \emph{al terminar la iteración $i$, $\mathit{visto}[e]=1$ exactamente para los $e\in S_1\cup\dots\cup S_i$, y $u=|S_1\cup\dots\cup S_i|$}. Inicialización ($i=0$): todas las banderas valen 0 y $u=0=|\emptyset|$ (líneas 6--8). Mantenimiento: la iteración $i$ marca cada $e\in S_i$ aún no marcado y suma 1 por cada uno, es decir, suma $|S_i\setminus(S_1\cup\dots\cup S_{i-1})|$. Terminación ($i=n$): $u=\mathrm{cob}([n])$.
+\item La línea 13 devuelve $Y_0$ (positiva) exactamente cuando $u\ge t$, es decir, por (3), exactamente cuando $X$ es positiva; en otro caso devuelve $N_0$ (negativa) y $X$ es negativa. Si $n=0$, $u=0<t$ y se devuelve $N_0$, que es lo correcto: sin conjuntos no se cubre nada.
+\end{enumerate}
+
+\emph{Caso G, parte (i).} Se llega a la línea 14 solo si fallaron las cuatro condiciones, es decir, si $t\ge1$, $k\ge1$, $t\le m$ y $k<n$. Entonces:
+$N=n\ge k+1\ge2$; $M=m\ge t\ge1$; $1\le k<N$; $a_j=1\ge0$ es racional; $w_{ij}\in\{0,1\}\subseteq[0,1]\cap\Q$; y $t$ es entero, luego racional. Se cumplen todas las condiciones de la Definición~\ref{def:seldec}.
+
+\emph{Caso G, parte (ii).} Se identifica el candidato $i$ con el conjunto $S_i$.
 
 ($\Rightarrow$) Supongamos $X$ positiva: existe $I\subseteq[n]$ con $|I|\le k$ y $|\bigcup_{i\in I}S_i|\ge t$.
 \begin{enumerate}[label=(\arabic*)]
@@ -126,19 +260,49 @@ Para toda instancia $X=(U,\{S_i\}_{i=1}^n,k,t)$ de \textsc{CobMax-Dec}: $X$ es p
 \item Por el Lema~\ref{lem:cobertura}, $|\bigcup_{i\in I}S_i|=f(A)\ge t$.
 \item Luego $I$ es testigo de que $X$ es positiva.
 \end{enumerate}
-Los dos sentidos usan la misma correspondencia $I\leftrightarrow A$ y el mismo Lema~\ref{lem:cobertura}; no hay saltos: el valor de la función objetivo es \emph{idéntico} en ambos lados para cada subconjunto.
+Los dos sentidos usan la misma correspondencia $I\leftrightarrow A$ y el mismo Lema~\ref{lem:cobertura}; no hay saltos: el valor de la función objetivo es \emph{idéntico} en ambos lados para cada subconjunto, y el cupo $k$ y el umbral $t$ son los mismos.
 \end{proof}
+
+\begin{observacion}[dónde se usa cada hipótesis y qué pasa si falta]\label{obs:hipotesisphi}
+\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{$k\ge0$ en la definición del origen}: se usa en T1, para que $I=\emptyset$ sea admisible.
+\item \textbf{El orden T1 antes de T2}: con $k=0$ y $t\le0$ la instancia es positiva ($I=\emptyset$); si se evaluara primero T2, se devolvería $N_0$ y la respuesta cambiaría.
+\item \textbf{T2 garantiza $k\ge1$ en el caso G.} Sin T2, la instancia $n=1$, $m=1$, $S_1=\{1\}$, $k=0$, $t=1$ pasaría al caso ``$k<n$'' y produciría $N=1$, $k=0$, que no es una instancia de \textsc{Sel-Dec} (fallan $N\ge2$ y $k\ge1$).
+\item \textbf{T3 garantiza $M=m\ge1$ y $t\le m$ en el caso G.} Sin T3, la instancia $m=0$, $n=2$, $S_1=S_2=\emptyset$, $k=1$, $t=1$ produciría $M=0$ (ningún objetivo), que tampoco es una instancia válida. Además, la cota $t\le m$ es la que se usa en la dureza en sentido fuerte (Corolario~\ref{cor:opt}(c)).
+\item \textbf{T4 garantiza $k<N$}, la restricción del enunciado.
+\item \textbf{$a_j=1$ y $w_{ij}\in\{0,1\}$}: se usan en el Lema~\ref{lem:cobertura} (pasos (1) y (4)); con pesos fraccionarios $f$ dejaría de contar elementos.
+\item \textbf{Universo explícito}: se usa para que el costo $O((n+1)(m+1))$ sea polinomial en la longitud de la entrada.
+\item \textbf{$t$ entero}: el Teorema~\ref{teo:equiv} no lo necesita (solo que sea racional); sí se usa en el refuerzo (Proposición~\ref{prop:refuerzo}, paso (5)).
+\end{itemize}
+\end{observacion}
+
+\begin{observacion}[la reducción con la lectura ``exactamente $k$'']\label{obs:exactared}
+Si se prefiere leer ``$k$ subconjuntos'' y ``$k$ nodos'' como \emph{exactamente} $k$ en los dos problemas, basta anteponer un caso T0: si $k>n$, devolver $N_0$ (no existen $k$ subconjuntos distintos, luego $X$ es negativa). Después de T0 se tiene $k\le n$, y entonces:
+\begin{enumerate}[label=(\alph*)]
+\item en el origen las dos lecturas coinciden (Observación~\ref{obs:lecturask}), así que la Tabla~\ref{tab:casosphi} sigue siendo correcta;
+\item en el destino también coinciden: en $Y_0$ cualquier $A$ con $|A|=1$ da $f(A)=0\ge0$; en $N_0$, $f(A)=0<1$ para todo $A$; y en el caso G, $1\le k<N$ y $f=\mathrm{cob}$ (Lema~\ref{lem:cobertura}) es monótona por (C1), de modo que un testigo con $|A|<k$ se completa hasta tamaño $k$ sin bajar $f$ (es el argumento de la Observación~\ref{obs:exactok}).
+\end{enumerate}
+Por tanto el Teorema~\ref{teo:equiv} y el Corolario~\ref{cor:npc} valen con cualquiera de las dos lecturas. El Lema~\ref{lem:cobmax} también: con ``a lo sumo $k$'', una instancia con $k>n$ equivale a la misma con $k:=n$, y para $k\le n$ las lecturas coinciden; luego $X\mapsto(U,\{S_i\},\min(k,n),t)$ reduce la lectura ``a lo sumo'' a la lectura ``exactamente''.
+\end{observacion}
 
 \begin{corolario}[demostrado por nosotros a partir del Lema~\ref{lem:cobmax}]\label{cor:npc}
 \textsc{Sel-Dec} es NP-completo; en particular, es NP-difícil.
 \end{corolario}
 \begin{proof}
-Por el Lema~\ref{lem:cobmax}, \textsc{CobMax-Dec} es NP-difícil. $\varphi$ es computable en tiempo $O(N\cdot|U|)$ (Tabla~\ref{tab:costophi}) y preserva respuestas (Teorema~\ref{teo:equiv}): \textsc{CobMax-Dec} $\le_p$ \textsc{Sel-Dec}. Una reducción polinomial desde un problema NP-difícil hace NP-difícil al destino. Con la Proposición~\ref{prop:np}, \textsc{Sel-Dec} es NP-completo.
+(1) Por el Lema~\ref{lem:cobmax}, \textsc{CobMax-Dec} es NP-difícil.
+(2) $\varphi$ está definida para toda instancia de \textsc{CobMax-Dec}, se calcula en tiempo $O((n+1)(m+1))$, polinomial en la longitud de la entrada (Tabla~\ref{tab:costophi}), entrega siempre una instancia válida de \textsc{Sel-Dec} y conserva la respuesta (Teorema~\ref{teo:equiv}): \textsc{CobMax-Dec} $\le_p$ \textsc{Sel-Dec}.
+(3) Una reducción polinomial desde un problema NP-difícil hace NP-difícil al destino: componiendo con $\varphi$ la reducción de cualquier problema de NP a \textsc{CobMax-Dec} se obtiene una reducción polinomial de ese problema a \textsc{Sel-Dec}.
+(4) Con la Proposición~\ref{prop:np}, \textsc{Sel-Dec} es NP-completo.
 \end{proof}
+
+\begin{observacion}[relación con la Proposición 3.3.1 del enunciado]
+El enunciado \cite{enunciado} construye ``un nodo por subconjunto'' y toma directamente $f(A)=|\bigcup_{i\in A}S_i|$, que es monótona y submodular. Aquí se usa la misma correspondencia y se completan cuatro puntos: (1) la cobertura no se toma como una $f$ abstracta, sino que se obtiene como miembro de la familia concreta de utilidades que implementamos (Lema~\ref{lem:cobertura}), de modo que la dureza vale para \emph{nuestra} $f$; (2) $\varphi$ queda definida para toda instancia, incluidas las que chocan con la restricción $k<N$ (Tabla~\ref{tab:casosphi}); (3) se calcula el costo de $\varphi$ (Tabla~\ref{tab:costophi}); (4) se prueba la pertenencia a NP con datos racionales (Proposición~\ref{prop:np}).
+\end{observacion}
 
 \subsection{Ejemplo trabajado a mano}\label{sec:ejemplo}
 \begin{ejemplo}\label{ej:reduccion}
-$U=\{1,2,3,4,5\}$, $S_1=\{1,2,3\}$, $S_2=\{3,4\}$, $S_3=\{4,5\}$, $S_4=\{1,5\}$, $k=2$, $t=5$. Como $k=2<n=4$, se aplica el caso general: $N=4$, $M=5$, $a=(1,1,1,1,1)$ y
+$U=\{1,2,3,4,5\}$, $S_1=\{1,2,3\}$, $S_2=\{3,4\}$, $S_3=\{4,5\}$, $S_4=\{1,5\}$, $k=2$, $t=5$; es decir, $n=4$ y $m=5$. Se recorre la Tabla~\ref{tab:casosphi}: $t=5>0$ (no es T1); $k=2\ne0$ (no es T2); $t=5\le m=5$ (no es T3); $k=2<n=4$ (no es T4). Se aplica el caso general: $N=4$, $M=5$, $a=(1,1,1,1,1)$ y
 \[
 W=\begin{pmatrix}
 1&1&1&0&0\\
@@ -164,9 +328,25 @@ $\{3,4\}$ & $\{1,4,5\}$ & 3 & 3\\
 \bottomrule
 \end{tabular}
 \end{center}
-($\Rightarrow$) $I=\{1,3\}$ cubre $U$ ($|\bigcup|=5\ge5$) y $A=\{1,3\}$ da $f(A)=5\ge 5$. ($\Leftarrow$) El único $A$ con $|A|\le2$ y $f(A)\ge 5$ es $\{1,3\}$ (los de tamaño 1 valen $|S_i|\le 3$), y corresponde a $I=\{1,3\}$. Ambas instancias son positivas.
+($\Rightarrow$) $I=\{1,3\}$ cubre $U$ ($|\bigcup|=5\ge5$) y $A=\{1,3\}$ da $f(A)=5\ge 5$. ($\Leftarrow$) El único $A$ con $|A|\le2$ y $f(A)\ge 5$ es $\{1,3\}$ (los de tamaño 1 valen $|S_i|\le 3$ y $f(\emptyset)=0$), y corresponde a $I=\{1,3\}$. Ambas instancias son positivas.
 
-\textbf{Instancia negativa:} mismos conjuntos, $k=1$, $t=4$. Ningún conjunto tiene 4 elementos ($|S_i|\le3$) y, en $\varphi$, $f(\{i\})=|S_i|\le 3<4$. Ambas son negativas.
+\textbf{Instancia negativa:} mismos conjuntos, $k=1$, $t=4$. Tampoco aplica ningún caso trivial ($t=4>0$, $k=1\ne0$, $t=4\le5$, $k=1<4$). Ningún conjunto tiene 4 elementos ($|S_i|\le3$) y, en $\varphi$, $f(\{i\})=|S_i|\le 3<4$. Ambas son negativas.
+
+\textbf{Casos triviales con los mismos conjuntos} ($n=4$, $m=5$, $\mathrm{cob}([4])=|\{1,2,3,4,5\}|=5$):
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$(k,t)$ & Caso & $\varphi(X)$ & Por qué\\
+\midrule
+$(2,0)$ & T1 & $Y_0$ & $I=\emptyset$ ya cubre $0\ge0$ elementos\\
+$(0,1)$ & T2 & $N_0$ & sin conjuntos se cubren $0<1$ elementos\\
+$(2,6)$ & T3 & $N_0$ & el universo solo tiene $5<6$ elementos\\
+$(4,5)$ & T4 & $Y_0$ & con todos los conjuntos se cubren $5\ge5$\\
+$(9,5)$ & T4 & $Y_0$ & igual que el anterior: $k=9\ge n=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Un caso T4 negativo: con solo $S_1$ y $S_2$ ($n=2$, $m=5$), $k=2$ y $t=5$, se tiene $\mathrm{cob}([2])=|\{1,2,3,4\}|=4<5$ y se devuelve $N_0$.
 \end{ejemplo}
 
 \subsection{Refuerzo: la dureza se mantiene en la subfamilia del JSON}\label{sec:refuerzo}
@@ -176,16 +356,28 @@ La instancia de la profesora tiene una estructura particular: candidatos y objet
 \textsc{Sel-Dec} sigue siendo NP-completo restringido a instancias con $M=N$, $W$ simétrica con $w_{ij}\in\{0,1\}$, $w_{ii}=1$ y $a_j>0$.
 \end{proposicion}
 \begin{proof}
-Sea $X=(U,\{S_i\}_{i=1}^n,k,t)$ de \textsc{CobMax-Dec} con $k<n$ (el caso $k\ge n$ se trata como antes, con instancias fijas que también cumplen la restricción: p.\ ej.\ $N=2$, $W=I_2$, $a=(1,1)$, $k=1$, $t=0$ o $t=3$).
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{Limpieza.} Sea $U'=\bigcup_{i=1}^nS_i$, $m'=|U'|$. Los elementos de $U\setminus U'$ no los cubre ningún conjunto, así que $|\bigcup_{i\in I}S_i|$ no cambia al quitarlos: $X$ y $X'=(U',\{S_i\},k,t)$ tienen la misma respuesta. Costo $O(nm)$.
-\item \emph{Construcción.} Grafo bipartito con vértices $s_1,\dots,s_n$ (conjuntos) y $e_1,\dots,e_{m'}$ (elementos); $N=M=n+m'$. $w=1$ en la diagonal; $w_{s_i e_j}=w_{e_j s_i}=1$ si $j\in S_i$; $0$ en otro caso. $W$ es simétrica con diagonal 1. Pesos $a(e_j)=1$ y $a(s_i)=\varepsilon:=1/(n+1)>0$. Mismos $k$ y $t$; $k<n<N$. Costo $O((n+m)^2)$, polinomial.
-\item \emph{Descomposición de $f$.} Para $A\subseteq$ vértices, un vértice $v$ queda cubierto ($1-\prod_{u\in A}(1-w_{uv})=1$) si y solo si $v\in A$ o algún vecino de $v$ está en $A$ (mismo argumento del Lema~\ref{lem:cobertura}). Sean $C(A)$ el número de $e_j$ cubiertos y $D(A)$ el de $s_i$ cubiertos. Entonces $f(A)=C(A)+\varepsilon D(A)$ con $0\le\varepsilon D(A)\le n/(n+1)<1$.
-\item ($\Rightarrow$) Si $I$, $|I|\le k$, cumple $|\bigcup_{i\in I}S_i|\ge t$, sea $A=\{s_i:i\in I\}$. Cada $e_j$ con $j\in\bigcup_{i\in I}S_i$ es vecino de algún $s_i\in A$, luego $C(A)\ge t$ y $f(A)\ge C(A)\ge t$.
-\item ($\Leftarrow$) Si $|A|\le k$ y $f(A)\ge t$: por (3), $C(A)> t-1$, y como $C(A)$ y $t$ son enteros, $C(A)\ge t$. Se construye $I$: por cada $s_i\in A$ se agrega $i$; por cada $e_j\in A$ se agrega un índice $i(j)$ con $j\in S_{i(j)}$ (existe por la limpieza (1)). Así $|I|\le|A|\le k$. Todo $e_j$ cubierto por $A$ está en $\bigcup_{i\in I}S_i$: o bien es vecino de un $s_i\in A$ (y $j\in S_i$, $i\in I$), o bien $e_j\in A$ (y $j\in S_{i(j)}$, $i(j)\in I$). Luego $|\bigcup_{i\in I}S_i|\ge C(A)\ge t$.
-\item La pertenencia a NP es la Proposición~\ref{prop:np}. Por (4)–(5) y el Lema~\ref{lem:cobmax}, la subfamilia es NP-completa.
+Se define una transformación $\psi$ de \textsc{CobMax-Dec} a la subfamilia. Sea $X=(U=[m],\{S_i\}_{i=1}^n,k,t)$ una instancia cualquiera de \textsc{CobMax-Dec}.
+\begin{enumerate}[label=(\arabic*),start=0]
+\item \emph{Casos triviales.} Se aplican, en el mismo orden, los casos T1--T4 de la Tabla~\ref{tab:casosphi}; su justificación solo habla de $X$, así que vale sin cambios. La única diferencia es que se devuelven instancias fijas \emph{de la subfamilia}: $Y_0'$ ($N=M=2$, $W=I_2$ la matriz identidad, $a=(1,1)$, $k=1$, $t=0$) y $N_0'$ (los mismos datos con $t=3$). Comprobación: $W=I_2$ es simétrica, 0/1 y con diagonal 1; $a>0$; $1\le k=1<2$; y $f(\emptyset)=0$, $f(\{1\})=f(\{2\})=1$, $f(\{1,2\})=2$. Luego $Y_0'$ es positiva ($f(\emptyset)=0\ge0$) y $N_0'$ es negativa ($f\le2<3$). Si ningún caso trivial aplica, queda $1\le k<n$ (luego $n\ge2$) y $1\le t\le m$.
+\item \emph{Limpieza.} Sea $U'=\bigcup_{i=1}^nS_i$ y $m'=|U'|=\mathrm{cob}([n])\le m$. Los elementos de $U\setminus U'$ no pertenecen a ningún conjunto, así que $\mathrm{cob}(I)$ no cambia al quitarlos: para cada $I$, $X$ y $X'=(U',\{S_i\},k,t)$ tienen la misma respuesta. Si $t>m'$, la instancia es negativa (por (C1), $\mathrm{cob}(I)\le\mathrm{cob}([n])=m'<t$ para todo $I$) y se devuelve $N_0'$; esto incluye $m'=0$ (todos los $S_i$ vacíos), porque $t\ge1$. En otro caso $1\le t\le m'$, luego $m'\ge1$, y se renombran los elementos de $U'$ como $1,\dots,m'$. Costo $O(nm)$.
+\item \emph{Construcción.} Grafo bipartito con vértices $s_1,\dots,s_n$ (conjuntos) y $e_1,\dots,e_{m'}$ (elementos); $N=M=n+m'$. $w=1$ en la diagonal; $w_{s_i e_j}=w_{e_j s_i}=1$ si $j\in S_i$; $0$ en otro caso (en particular, entre dos $s$ distintos y entre dos $e$ distintos). $W$ es simétrica, 0/1 y con diagonal 1. Pesos $a(e_j)=1$ y $a(s_i)=\varepsilon:=1/(n+1)>0$. Mismos $k$ y $t$. Es una instancia válida de la subfamilia: $N=M=n+m'\ge3$, $1\le k<n<N$, $a>0$ racional. Costo $O((n+m)^2)$, polinomial.
+\item \emph{Descomposición de $f$.} Para $A\subseteq$ vértices, un vértice $v$ queda cubierto ($1-\prod_{u\in A}(1-w_{uv})=1$) si y solo si $v\in A$ o algún vecino de $v$ está en $A$ (mismo argumento del Lema~\ref{lem:cobertura}, con $w_{vv}=1$). Sean $C(A)$ el número de $e_j$ cubiertos y $D(A)$ el de $s_i$ cubiertos. Entonces $f(A)=C(A)+\varepsilon D(A)$ con $0\le\varepsilon D(A)\le n/(n+1)<1$.
+\item ($\Rightarrow$) Si $I$, $|I|\le k$, cumple $|\bigcup_{i\in I}S_i|\ge t$, sea $A=\{s_i:i\in I\}$, con $|A|=|I|\le k$. Cada $e_j$ con $j\in\bigcup_{i\in I}S_i$ es vecino de algún $s_i\in A$, luego $C(A)\ge t$ y $f(A)\ge C(A)\ge t$ (porque $\varepsilon D(A)\ge0$).
+\item ($\Leftarrow$) Si $|A|\le k$ y $f(A)\ge t$: por (3), $C(A)=f(A)-\varepsilon D(A)> t-1$, y como $C(A)$ y $t$ son enteros, $C(A)\ge t$. Se construye $I$: por cada $s_i\in A$ se agrega $i$; por cada $e_j\in A$ se agrega un índice $i(j)$ con $j\in S_{i(j)}$ (existe por la limpieza (1): $j\in U'=\bigcup_iS_i$). Así $|I|\le|A|\le k$. Todo $e_j$ cubierto por $A$ está en $\bigcup_{i\in I}S_i$: o bien $e_j\in A$ (y $j\in S_{i(j)}$, $i(j)\in I$), o bien tiene un vecino en $A$, que por ser el grafo bipartito es algún $s_i$ con $j\in S_i$ (e $i\in I$). Luego $|\bigcup_{i\in I}S_i|\ge C(A)\ge t$: $X'$ es positiva y, por (1), $X$ también.
+\item \emph{Conclusión.} $\psi$ se calcula en tiempo polinomial ((0)--(2)), entrega siempre una instancia de la subfamilia y conserva la respuesta ((0), (1), (4) y (5)); con el Lema~\ref{lem:cobmax}, la subfamilia es NP-difícil. Pertenece a NP porque es una restricción de \textsc{Sel-Dec} y sirve el mismo verificador (Proposición~\ref{prop:np}). Luego es NP-completa.
 \end{enumerate}
 \end{proof}
+\begin{observacion}[para qué sirve cada pieza del refuerzo]\label{obs:piezasrefuerzo}
+\leavevmode
+\begin{itemize}[leftmargin=*]
+\item \textbf{$\varepsilon=1/(n+1)$}: la subfamilia exige $a_j>0$, así que los vértices $s_i$ no pueden pesar $0$; con $\varepsilon<1/n$ su aporte total queda por debajo de 1 y no alcanza para subir el umbral entero $t$ (paso (5)). Aquí se usa que $t$ es entero.
+\item \textbf{La limpieza} es necesaria. Sin ella, con $U=\{1,2\}$, $S_1=S_2=S_3=\{1\}$, $k=2$ y $t=2$, la instancia de origen es negativa (toda unión es $\{1\}$), pero en el grafo $A=\{s_1,e_2\}$ cubriría $e_1$ y $e_2$ (el vértice aislado $e_2$ se cubre a sí mismo por $w_{e_2e_2}=1$) y daría $f(A)\ge2$: respuesta positiva. Con la limpieza, $m'=1<t$ y se devuelve $N_0'$.
+\item \textbf{La diagonal $w_{vv}=1$} permite elegir un vértice-elemento $e_j$; el paso (5) lo cambia por un conjunto que contiene a $j$, sin aumentar $|I|$.
+\item La comprobación $t>m'$ del paso (1) no es indispensable para la equivalencia (los pasos (4) y (5) no la usan); se incluye para que $m'\ge1$ y para que el umbral quede acotado por el tamaño del universo.
+\item \textbf{Lectura ``exactamente $k$''}: también vale aquí. Como $k<n$, por la Observación~\ref{obs:lecturask} se puede tomar $|I|=k$ en (4), y entonces $|A|=k$; en (5), de $|A|=k$ sale $|I|\le k$, que se completa hasta $k$ por la misma observación.
+\item \textbf{Pesos enteros}: si se quieren evitar las fracciones, se multiplican todos los pesos y el umbral por $n+1$ ($a(e_j)=n+1$, $a(s_i)=1$, umbral $(n+1)t$). Como $f$ es lineal en $a$, queda multiplicada por $n+1$ y la respuesta no cambia.
+\end{itemize}
+\end{observacion}
 \begin{observacion}
 En la subfamilia los pesos de $W$ son 0/1, mientras que el JSON trae pesos en el intervalo $(0,1)$ y un grafo completo. La Proposición~\ref{prop:refuerzo} prueba la dureza para el \emph{esquema} (que admite cualquier grafo y cualquier peso en $[0,1]$), no para la instancia concreta de 15 nodos, que es finita y se resuelve exactamente por fuerza bruta.
 \end{observacion}
@@ -193,9 +385,9 @@ En la subfamilia los pesos de $W$ son 0/1, mientras que el JSON trae pesos en el
 \subsection{Consecuencias y conclusión}
 
 \begin{corolario}[demostrado por nosotros]\label{cor:opt}
-(a) La versión de optimización de la Parte 2 (modo \texttt{k}) es NP-difícil: si se resolviera en tiempo polinomial, \textsc{Sel-Dec} se decidiría comparando $f(S^\ast)$ con $t$, y entonces P$=$NP.
-(b) Los modos \texttt{costo} y \texttt{ambos} también son NP-difíciles: toda instancia del modo \texttt{k} es una instancia del modo \texttt{costo} con $c_i=1$ y $L=k$ (pues $\sum_{i\in S}1\le k\iff|S|\le k$) y del modo \texttt{ambos} con $c_i=0$, $L=0$.
-(c) \textsc{Sel-Dec} es NP-difícil \emph{en sentido fuerte}: en las instancias producidas por $\varphi$ todos los números ($a_j$, $w_{ij}$, $k$, $t$) están acotados por $\max(n,m)$, polinomial en la longitud. Por tanto no existe un algoritmo pseudo-polinomial para la Parte 2 salvo que P$=$NP (definición de dureza fuerte según Garey y Johnson \cite{gj1979} \VER{} para la página exacta).
+(a) La versión de optimización de la Parte 2 (modo \texttt{k}, con datos racionales) es NP-difícil: si un algoritmo polinomial entregara un óptimo $S^\ast$, \textsc{Sel-Dec} se decidiría en tiempo polinomial calculando $f(S^\ast)$ de forma exacta (como en la Proposición~\ref{prop:np}) y comparándolo con $t$, pues la instancia es positiva si y solo si $f(S^\ast)\ge t$; por el Corolario~\ref{cor:npc}, entonces P$=$NP.
+(b) Los modos \texttt{costo} y \texttt{ambos} también son NP-difíciles: toda instancia del modo \texttt{k} es una instancia del modo \texttt{costo} con $c_i=1$ y $L=k$ (pues $\sum_{i\in S}1\le k\iff|S|\le k$) y del modo \texttt{ambos} con $c_i=0$, $L=0$ (la restricción de costo $0\le0$ se cumple siempre).
+(c) \textsc{Sel-Dec} es NP-difícil \emph{en sentido fuerte}. En las instancias producidas por $\varphi$ todos los números son pequeños: en el caso G, $a_j=1$, $w_{ij}\in\{0,1\}$, $1\le k<n$ y $1\le t\le m$ (esta última cota la garantiza el caso T3; sin él, $t$ no estaría acotado); en los casos triviales, $Y_0$ y $N_0$ solo contienen números en $\{0,1,2\}$. Luego el mayor número de $\varphi(X)$ es a lo sumo $\max(n,m,2)\le|X|+2$, polinomial en la longitud de $X$. Si existiera un algoritmo para \textsc{Sel-Dec} de tiempo polinomial en la longitud de la instancia y en el valor de su mayor número (pseudo-polinomial), aplicarlo a $\varphi(X)$ decidiría \textsc{CobMax-Dec} en tiempo polinomial en $|X|$, y entonces P$=$NP. Por tanto no existe un algoritmo pseudo-polinomial para la Parte 2 (ni de decisión ni, por (a), de optimización) salvo que P$=$NP. El argumento anterior es nuestro; el nombre y la definición de dureza fuerte son de Garey y Johnson \cite{gj1979} (\VER{} para la página exacta).
 \end{corolario}
 
 \paragraph{Conclusión.}

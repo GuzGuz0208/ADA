@@ -2,8 +2,8 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-11-16 20:24 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0019 (pruebas independientes R-V e interfaz R7, D-43)
-**Testigo:** Claude Code. C-0019 se commitea por el scribe; su hash lo reporta el scribe al orquestador y se anota en la siguiente entrada. En curso: R1, R2, R3 (dos `theorist` editando `informe/secciones/`); se registrarán en C-0020.
+**Última actualización:** 2026-11-16 20:38 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0020 (R1, R2 = T10 y R3, teoría del informe)
+**Testigo:** Claude Code. C-0020 se commitea por el scribe; su hash lo reporta el scribe al orquestador y se anota en la siguiente entrada. El verifier puede estar creando un archivo nuevo en `tests/` (irá en C-0021, no commiteado aún).
 Hora: comprobar con el comando de abajo (en Git Bash, `TZ=... date` devuelve UTC).
 
 ## Qué es
@@ -14,21 +14,21 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
-| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ primera entrega (C-0016). 🔄 correcciones R1–R3 en curso (H1/H8 reducción, H2 fuerza bruta, H4/H6/H7); dos `theorist` editando; se registra en C-0020 | `informe/main.tex`, `informe/informe.pdf`, `informe/secciones/01…04`, `informe/INFORME.md` |
-| Análisis por casos (mejor, peor, promedio) | ✅ teórico (C-0014) y PDF (C-0016); R2 lo revisa | `informe/secciones/03_optimalidad_y_cota.tex` (`sec:casos`), `tests/test_casos_complejidad.py` |
-| Código base y pruebas | ✅ `pytest` 326 passed, 1 xfailed (orquestador, 2026-11-16; H5). `src/ada_g2/` sin cambios | `src/ada_g2/`, `tests/`, `README.md` |
-| Pruebas independientes (R-V) | ✅ verifier (C-0019). Afirmaciones 1–6 se sostienen; H5 falla (pendiente, paso 8) | `tests/test_reduccion_total.py`, `test_fuerza_bruta_conteo.py`, `test_certificados_adversarial.py`, `test_parada_temprana.py`, `test_conteos_pendientes.py`, `test_cli_codigo3.py`, `test_h5_razon.py` |
+| Informe (formalización, NP-dureza, optimalidad, caso) | 🔄 correcciones R1–R3 escritas (C-0020: H1/H8 reducción, H2 fuerza bruta, H3/H4/H6/H7). **PDF DESACTUALIZADO**: hay que recompilar en letX. Revisión adversarial R9 pendiente | `informe/main.tex`, `informe/informe.pdf` (viejo), `informe/secciones/01…04`, `informe/INFORME.md` (espejo, desactualizado) |
+| Análisis por casos (mejor, peor, promedio) | ✅ teórico (C-0014) y PDF (C-0016); revisado de nuevo con R2 (C-0020) | `informe/secciones/03_optimalidad_y_cota.tex` (`sec:casos`), `tests/test_casos_complejidad.py` |
+| Código base y pruebas | ✅ `pytest` 326 passed, 1 xfailed (C-0019; H5). `src/ada_g2/` sin cambios en C-0020 | `src/ada_g2/`, `tests/`, `README.md` |
+| Pruebas independientes (R-V) | ✅ verifier (C-0019). Afirmaciones 1–6 se sostienen; H5 falla (pendiente, paso 8). Segunda ronda en curso (C-0021) | `tests/test_reduccion_total.py`, `test_fuerza_bruta_conteo.py`, `test_certificados_adversarial.py`, `test_parada_temprana.py`, `test_conteos_pendientes.py`, `test_cli_codigo3.py`, `test_h5_razon.py` |
 | Interfaz (D-43) | ✅ R7 (C-0019): Streamlit en `ui/`, revisada en navegador. Sin verificar: doble clic en `.bat` y carga por uploader | `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat`, `.streamlit/config.toml` |
-| Caso de la profesora | ✅ exit 0, TODO CUMPLE (modos `ambos` y `k`; `resultado.json` idéntico al versionado). Cifras de la guía §5 aún PRELIMINARES (R-06) | `results/caso_entrada_G2_red_15_nodos/` |
-| Manual técnico | ✅ PDF de primera entrega (C-0016). Pendiente de revisión tras R1–R3 | `manual/manual_tecnico.tex`, `manual/manual_tecnico.pdf`, `manual/MANUAL_TECNICO.md` |
+| Caso de la profesora | ✅ exit 0, TODO CUMPLE (modos `ambos` y `k`; `resultado.json` idéntico al versionado). Cifras de la guía §5 aún PRELIMINARES (R-06). Certificados redactados como cota inferior (C-0020) | `results/caso_entrada_G2_red_15_nodos/` |
+| Manual técnico | ✅ PDF de primera entrega (C-0016). Pendiente de revisión tras R1–R3 (números escritos a mano pueden cambiar) | `manual/manual_tecnico.tex`, `manual/manual_tecnico.pdf`, `manual/MANUAL_TECNICO.md` |
 | Experimentos | ⬜ R5 = T13 (no existe `results/experimentos/`); razón mínima medida en T12 | `results/` |
 | Guía de estudio (sustentación 45 %) | ⬜ R4 = T14: tabla de casos, §8 con rutas reales, quitar PRELIMINAR | Claude Doc (D-16) |
 | Variantes | ⬜ R6 = T20–T22 (P2) | — |
 | Memoria compartida, hooks y modelos | ✅ T00; D-42 (modelos por rol) en `.claude/agents/` y `agent/ROLES.md` | `agent/`, `.claude/`, `agent/hooks/` |
 
-## Entorno (comprobado en T00 y C-0006 a C-0019)
+## Entorno (comprobado en T00 y C-0006 a C-0020)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
-- Pruebas: `.venv/Scripts/python.exe -m pytest -q` → `326 passed, 1 xfailed` (25.52 s). **Con `py` del sistema la recolección falla** (ModuleNotFoundError: ada_g2): usar el venv.
+- Pruebas: `.venv/Scripts/python.exe -m pytest -q` → `326 passed, 1 xfailed` (25.52 s; último resultado en C-0019). **Con `py` del sistema la recolección falla** (ModuleNotFoundError: ada_g2): usar el venv.
 - Interfaz (opcional, Streamlit 1.67.0 en `.venv`): doble clic en `Iniciar_interfaz.bat`, o desde la raíz `.venv/Scripts/python.exe -m streamlit run ui/app.py`.
 - Lectura de documentos: `python tools/leer_docs.py <archivo.pdf|.docx> --out <carpeta>` (D-31).
 - `core.hooksPath = agent/hooks`; `agent/hooks/pre-commit` exige CHANGELOG si el commit toca fuera de `agent/` y `.claude/`; CHANGELOG solo-añadir.
@@ -39,14 +39,17 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 
 ## Hecho hasta ahora (resumen; detalle en CHANGELOG)
 - Modelo y supuestos: D-01 u_i = a_i·ln(1+x); D-02 f cobertura probabilística; D-03 cupo k=5 y costo ≤ 24 a la vez; D-14 certificados; D-15/D-32 instancia ajustada; D-20 PDF en letX; D-33 manual en LaTeX; D-36 caso promedio bajo el modelo del generador; D-37 voraz de selección en modo `costo` cuesta Θ(min(N,L+1)·N·M); D-38/D-39 macro `\cod` verificada en letX; D-42 modelos por rol; D-43 interfaz Streamlit.
-- Caso de la profesora: R1=R2 S={N09,N11,N13,N14,N15} f=145.5795, costo 23; Σf=436.7386, Σu=262.7387; razón certificada 0.9578.
+- Reducción (C-0020): φ total con cuatro casos triviales y caso general G; universo explícito; costo O((n+1)(m+1)).
+- Fuerza bruta (C-0020): T_fb ∈ Θ(M·V), V = Σ C(m,r) visitas; exponencial en k.
+- Caso de la profesora: R1=R2 S={N09,N11,N13,N14,N15} f=145.5795, costo 23; Σf=436.7386, Σu=262.7387; razón certificada 0.9578 (cota inferior, depende de la tolerancia del solver).
 - Instancia ajustada (`python -m ada_g2 ajustada`): k=2,3,5 → 3/4, 19/27, 2101/3125 (cota alcanzada exactamente).
 - Razón mínima medida (C-0008, sin garantía en costo/ambos, R-01): modo k 0.8885; costo 0.8864; ambos 0.8148 (reproducidas 2026-11-16).
 - Análisis por casos (C-0013/C-0014): reparto mejor Θ(N), peor Θ(N+B(1+log N)), espacio Θ(N+J). Voraz de selección: modos k/ambos Θ(kNM) en el peor caso; modo costo Θ(min(N,L+1)·N·M) (D-37); mejor caso del código Θ(NM). Caso promedio bajo el modelo del generador (D-36).
-- Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019: commit pendiente (hash en la respuesta del scribe).
+- Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020: commit pendiente (hash en el reporte del scribe).
 
 ## Siguiente paso inmediato
-**Una acción (orquestador):** cuando terminen los `theorist` (R1, R2, R3), revisar el texto de `informe/secciones/` contra el código, hacer el chequeo estático de LaTeX y registrar C-0020 (solo `informe/` y lo que cambie allí). Después, el usuario recompila `informe/main.tex` en letX (pdfLaTeX, 2 pasadas).
+**Una acción (usuario):** abrir `informe/main.tex` en letX, compilar con pdfLaTeX en 2 pasadas y avisar si hay errores o desbordes (`informe/informe.pdf` queda desactualizado hasta entonces).
+**Después (orquestador):** registrar C-0021 con las pruebas de la segunda ronda del verifier (ejemplos numéricos del texto nuevo), cuando el verifier entregue.
 **Pendiente del usuario en paralelo:** probar el doble clic de `Iniciar_interfaz.bat` (no verificado).
 
 Orden del plan después de eso (`agent/PLAN_REVISION.md` §5):
@@ -54,12 +57,12 @@ Orden del plan después de eso (`agent/PLAN_REVISION.md` §5):
 2. R5 (experimenter, Sonnet): T13, E1–E3 y E5, ≥5 tamaños de n, semillas fijas, CSV + PNG en `results/experimentos/`.
 3. R8 (theorist, Fable): T11, water-filling y H5 (quitar xfail y el test `test_comportamiento_actual_documentado_razon_para_con_f_9` al corregir).
 4. R6 (variantes T20–T22, P2) según tiempo.
-5. R9 (verifier) revisión adversarial final; R10 cierre: H9, espejo `informe/INFORME.md`, PDF en letX, etiqueta nueva según D-41.
+5. R9 (verifier) revisión adversarial final; R10 cierre: H9, espejo `informe/INFORME.md` (revisar numeración de teoremas de 2 y 3), PDF en letX, etiqueta nueva según D-41.
 
 Cada bloque de cambios: `scribe` registra antes de cerrar el turno (Regla 0).
 
 ## Pendiente del usuario
-- **(a)** Recompilar `informe/main.tex` en letX cuando C-0020 esté commiteado (pdfLaTeX, 2 pasadas) y subir el PDF; el orquestador mide desbordes con pdfplumber.
+- **(a)** Recompilar `informe/main.tex` en letX (pdfLaTeX, 2 pasadas) y subir el PDF; el orquestador mide desbordes con pdfplumber. Incluye `tab:casosphi` (≈15,4 cm estimado) y fórmulas en display.
 - **(b)** Q-02: ¿la profesora acepta trabajo individual y sustentación sin pareja?
 - **(c)** Q-01: confirmar con la profesora qué se entrega exactamente.
 - **(d)** Q-07: fecha exacta de la entrega final y de la sustentación (default: alrededor del 2026-12-16).
@@ -67,8 +70,8 @@ Cada bloque de cambios: `scribe` registra antes de cerrar el turno (Regla 0).
 - **(f)** Probar el doble clic de `Iniciar_interfaz.bat` y la carga de archivo por el uploader.
 
 ## Bloqueos
-- Ninguno duro. R1–R3 en curso (`informe/secciones/`, C-0020 pendiente).
-- **Sin verificar / no probado:** exit 3 de `ajustada` y de la CLI `run` (salvo lo cubierto por `test_cli_codigo3.py`); instancias aleatorias N>9; tiempos y T(n) (R5); caso promedio frente a experimentos (R5); doble clic de `Iniciar_interfaz.bat`; carga por uploader; cambios de R1–R3 (R-V confirmó 1–6, no el texto final).
+- Ninguno duro. Revisión R9 pendiente sobre C-0020.
+- **Sin verificar / no probado:** compilación de C-0020 en letX (sin TeX local, D-20); paso 4 de `sec:fb` (tabla de costeo) y demostraciones de `prop:visitas`, no leídos línea a línea por el orquestador; formulación exacta de Karp 1972 (`\VER`); valor de la tolerancia HiGHS (`\VER` en `obs:cert-limites`); exit 3 de `ajustada` y de la CLI `run` (salvo lo cubierto por `test_cli_codigo3.py`); instancias aleatorias N>9; tiempos y T(n) (R5); caso promedio frente a experimentos (R5); doble clic de `Iniciar_interfaz.bat`; carga por uploader.
 - **H5 pendiente:** voraz por razón con costos 0 devuelve f = 9 frente a 12 (`src/ada_g2/select.py`). Confirmado por `tests/test_h5_razon.py` (xfail strict). Código no tocado.
 - No bloqueante: `io.py` — un id de nodo repetido genera cascada de "arista a nodo inexistente", y ese error enmascara el de peso. Sin asignar.
 - Tolerancias del PL en instancias grandes, reducción solo por fuerza bruta en tamaños pequeños, longitud de codificación en bits, certificados con N > 9 y q > 0: no probados (R-V).
@@ -88,4 +91,4 @@ Cada bloque de cambios: `scribe` registra antes de cerrar el turno (Regla 0).
 - No inventar citas ni números; no hardcodear el caso de la profesora; no reescribir entradas del CHANGELOG.
 - No afirmar garantía teórica para cupo + costo a la vez (R-01).
 - No presentar cifras de caso promedio fuera del modelo de D-36.
-- No incluir en commits `informe/` ni archivos de R1–R3 antes de su registro en C-0020 (`git add` por nombre, nunca `-A`).
+- No hacer `git add -A` ni `git add .`: añadir por nombre (sobre todo no incluir archivos nuevos de `tests/` que aún no tengan entrada en CHANGELOG).
