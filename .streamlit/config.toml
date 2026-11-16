@@ -1,0 +1,3 @@
+[client]
+# Oculta Deploy y el menú de desarrollador (útil para quien solo usa la herramienta).
+toolbarMode = "viewer"

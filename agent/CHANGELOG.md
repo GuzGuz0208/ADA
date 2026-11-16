@@ -355,3 +355,31 @@
   - Sin verificar: los cambios de R1–R3, R-V y R7 que siguen en curso (registro en C-0019).
 - **Commit:** pendiente (hash en la siguiente entrada). Commit anterior: `a3ac204` (registro de C-0017 y D-41, según git log).
 - **Siguiente paso:** cuando terminen R1, R2, R3, R-V y R7, el orquestador revisa sus reportes, corre la suite completa y `scribe` registra C-0019; después el usuario recompila `informe/main.tex` en letX.
+
+### C-0019 · 2026-11-16 20:24 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-fable-5-2) · tareas R-V (pruebas independientes, verifier claude-sonnet-5.5) y R7 (interfaz Streamlit, implementer claude-sonnet-5.5), decisión D-43
+- **Tipo:** test
+- **Archivos:**
+  - A `tests/test_reduccion_total.py` — reducción total desde Cobertura Máxima (anexo A de `agent/PLAN_REVISION.md`): 19 340 instancias exhaustivas (n, m ≤ 3, k de 0 a n+1, t de −1 a m+1) más aleatorias; salida válida de Sel-Dec; respuestas iguales a fuerza bruta; números acotados por max(n, m); documenta el defecto de la versión anterior (k = 0, m = 0, t > m); subfamilia simétrica
+  - A `tests/test_fuerza_bruta_conteo.py` — `visitados` = V(n,k) por recurrencia = Σ C(n,r) para n ≤ 12; con poda por costo, igual al conteo con itertools (300 instancias)
+  - A `tests/test_certificados_adversarial.py` — dualidad débil para ~9 500 valores de λ frente a la DP; `_max_entero` frente a enumeración; ganancias del reparto no crecientes; cota a posteriori para S arbitrario en los tres modos
+  - A `tests/test_parada_temprana.py` — en modo `k`, si el voraz para antes de k, su f es el óptimo
+  - A `tests/test_conteos_pendientes.py` — heapreplace = B y heappop = 0 con r_i > B; min(N, L+1) llamadas en modo `costo` con c ≡ 1; p ≤ I ≤ min(kmax, p+1)
+  - A `tests/test_cli_codigo3.py` — código de salida 3 del CLI (forzado con monkeypatch), nunca probado antes
+  - A `tests/test_h5_razon.py` — hallazgo H5 confirmado como fallo real de `select.py` (voraz por razón con costos 0 devuelve f = 9 frente a 12); prueba del comportamiento deseado con `xfail(strict=True)`; `src/` no se tocó
+  - A `tests/test_ui.py` — 5 pruebas (se saltan si no hay Streamlit): envoltura = CLI en el caso de la profesora; JSON inválido → código 2; prueba de humo de la app
+  - A `ui/envoltura.py` — sin Streamlit: guarda el JSON en carpeta temporal, llama en el mismo proceso a `ada_g2.cli.main(["run", ...])`, captura salida y código, lee los cuatro archivos
+  - A `ui/app.py` — solo dibuja: Resumen, Por ronda (Selección, Reparto, Verificación), Traza completa, Tiempos, Descargas
+  - A `ui/__init__.py`, `ui/README.md` — paquete y guía de uso de la interfaz
+  - A `requirements-ui.txt` — `streamlit>=1.40` (instalada 1.67.0 en `.venv`, con pandas 3.1.1); `requirements.txt` no se tocó
+  - A `.streamlit/config.toml` — `client.toolbarMode = "viewer"`
+  - A `Iniciar_interfaz.bat` — lanzador de doble clic
+  - M `agent/log/auto_changes.log` (traza automática), `agent/CHANGELOG.md` (esta entrada), `agent/CONTEXT.md` (reescrito), `agent/TASKS.md` (R-V y R7 a ✅; nota de H5 en R8)
+  - No incluido en este commit: `informe/secciones/` (los `theorist` R1–R3 siguen editando; irán en C-0020) y cualquier otro archivo de `informe/`
+- **Qué y por qué:** R-V cierra la verificación independiente de R1–R3 sobre las afirmaciones 1–6 (el verifier no vio el trabajo previo). H5 queda como fallo real confirmado y pendiente (paso 8 del plan): al corregirlo hay que quitar el xfail y `test_comportamiento_actual_documentado_razon_para_con_f_9`. R7 añade la interfaz de D-43 sobre el CLI existente, sin tocar `src/ada_g2/`. Limitaciones conocidas de R7: los valores por defecto de q y de repeticiones están copiados como constantes en `ui/envoltura.py` (en `cli.py` solo existen como literales); cada ejecución corre el CLI completo, así que con N grande tarda.
+- **Verificación:**
+  - orquestador (ejecutado el 2026-11-16; no re-ejecutado por el scribe): `.venv/Scripts/python.exe -m pytest -q` → `326 passed, 1 xfailed in 25.52s` (el xfail es el de H5)
+  - orquestador: interfaz revisada en un navegador real (Playwright) dos veces: levanta; el botón del caso de ejemplo muestra TODO CUMPLE; las pestañas funcionan; tras los retoques, tildes correctas y sin el botón Deploy
+  - scribe: `git status --short` confirma que `src/` e `informe/` no tienen cambios en ese momento (salvo `informe/secciones/` de los `theorist` en curso, excluidos del commit); `ui/__pycache__/` está ignorado por `.gitignore`
+  - Sin verificar: doble clic real sobre `Iniciar_interfaz.bat` y su rama que crea `.venv` desde cero; carga de archivo por el uploader (AppTest no la simula; usa la misma función que el botón de ejemplo); aspecto en pantallas pequeñas
+- **Commit:** pendiente (hash en la respuesta del scribe). Commit anterior: `0c24517` (C-0018).
+- **Siguiente paso:** al terminar los `theorist` (R1–R3), el orquestador revisa el texto de `informe/secciones/` contra el código, hace el chequeo estático de LaTeX y registra C-0020; después el usuario recompila `informe/main.tex` en letX.
