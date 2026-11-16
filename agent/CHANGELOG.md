@@ -338,3 +338,20 @@
   - Sin verificar: ninguna compilación de PDF (sin cambios en informe ni manual).
 - **Commit:** pendiente (el hash lo reporta el scribe al orquestador). Commit de C-0016: `5beb850`; commit de C-0015: `fec0826`. Este commit queda por delante de la etiqueta; solo toca `agent/`.
 - **Siguiente paso:** T14: ejecutar `.venv/Scripts/python.exe -m ada_g2 run --input project-docs/entrada_G2_red_15_nodos.json --out results/` y contrastar con `results/caso_entrada_G2_red_15_nodos/resultado.json` las cifras PRELIMINARES de la guía §5 (R-06); después T13.
+
+### C-0018 · 2026-11-16 15:14 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-fable-5-2) · tarea R0 (fijar modelos) y revisión de punta a punta (plan `agent/PLAN_REVISION.md`), decisiones D-42 y D-43
+- **Tipo:** docs
+- **Archivos:**
+  - A `agent/PLAN_REVISION.md` — auditoría de punta a punta y plan de corrección aprobado por el usuario el 2026-11-16: hallazgos H1–H9, lo que falta frente al enunciado, decisión de interfaz (D-43), plan en 10 pasos con modelo, subagente y esfuerzo, anexo matemático de las correcciones (§6) y reglas vigentes (§7)
+  - M `.claude/agents/theorist.md` — `model: opus` → `model: fable`
+  - M `.claude/agents/implementer.md` — `model: sonnet` → `model: opus`
+  - M `agent/ROLES.md` — nueva sección "Asignación vigente desde el 2026-11-16 (D-42)"
+  - M `agent/CHANGELOG.md` (esta entrada), `agent/CONTEXT.md` (reescrito), `agent/TASKS.md` (fase 4 añadida), `agent/DECISIONS.md` (D-42, D-43 y Q-07), `agent/log/auto_changes.log` (traza automática)
+  - No incluidos en este commit (se registran en C-0019 cuando terminen): `informe/secciones/`, `tests/`, `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat`, y cualquier otro archivo que los subagentes editen en paralelo.
+- **Qué y por qué:** el usuario pidió una revisión completa del proyecto y un plan de corrección, y lo aprobó el 2026-11-16. No hay afán: la presentación final es en aproximadamente un mes (alrededor del 2026-12-16; la fecha exacta no está en `project-docs/`, Q-07). Metas: pulir la solución, poder sustentarla y que todo sea válido matemáticamente y fundamentado en los documentos. Este bloque no cambia código (`src/ada_g2/`) ni pruebas. Asignación de modelos (D-42): Fable 5.2 para demostraciones y revisión (`theorist`, orquestador); Opus 5.5 para implementar (`implementer`); Sonnet 5.5 para interfaz, pruebas, experimentos y redacción (`verifier`, `experimenter`, `report-writer`, y `implementer` cuando hace la interfaz); Haiku 5.5 para `scribe`. Interfaz (D-43): Streamlit en `ui/`, que llama en el mismo proceso a `ada_g2.cli.main(["run", ...])`; no toca `src/ada_g2/`; dependencia opcional en `requirements-ui.txt`; plan B: informe HTML estático (W4).
+- **Verificación:**
+  - orquestador (ejecutado el 2026-11-16, antes de cualquier cambio; no re-ejecutado por el scribe): `.venv/Scripts/python.exe -m pytest -q` → 273 passed in 20.45s; caso de la profesora en modos `ambos` y `k` → exit 0, TODO CUMPLE, `resultado.json` idéntico al versionado; `python -m ada_g2 ajustada` → 3/4, 19/27, 2101/3125; razones mínimas 0.8885/0.8864/0.8148 reproducidas con `pytest -s`. Las demostraciones solo se leyeron.
+  - scribe: `git status --short` y `git diff --stat` confirman los 3 archivos de configuración y memoria del bloque (`.claude/agents/theorist.md`, `.claude/agents/implementer.md`, `agent/ROLES.md`) y el `PLAN_REVISION.md` nuevo.
+  - Sin verificar: los cambios de R1–R3, R-V y R7 que siguen en curso (registro en C-0019).
+- **Commit:** pendiente (hash en la siguiente entrada). Commit anterior: `a3ac204` (registro de C-0017 y D-41, según git log).
+- **Siguiente paso:** cuando terminen R1, R2, R3, R-V y R7, el orquestador revisa sus reportes, corre la suite completa y `scribe` registra C-0019; después el usuario recompila `informe/main.tex` en letX.

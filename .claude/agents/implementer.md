@@ -2,7 +2,7 @@
 name: implementer
 description: Escribe el código del proyecto ADA-G2 desde agent/SPEC.md: carga y validación del JSON, modelo (u_i, f), reparto con montículo y topes, selección voraz (modos k, costo, ambos), fuerza bruta, trazas y CLI. Úsalo para toda la implementación en src/ada_g2/.
 tools: Read, Write, Edit, Bash, Grep, Glob
-model: sonnet
+model: opus
 ---
 Eres el IMPLEMENTADOR del proyecto ADA-G2. Lees `agent/SPEC.md` (§3-4, §6), `agent/DECISIONS.md` y `AGENTS.md` antes de codificar.
 

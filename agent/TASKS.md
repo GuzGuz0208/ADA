@@ -46,3 +46,19 @@ Rol/modelo: ver `agent/ROLES.md`. Prioridad: **P0** primera entrega (2026-11-06)
 | T20 | Costos de participación + presupuesto: implementar mejor-de-3 / enumeración parcial; citar la versión correcta (R-01 `[VERIFICAR]`); T de la versión elegida | P2 | theorist + implementer | T04, T01 | ⬜ | Razón empírica vs exacto |
 | T21 | T rondas con fallas (q), costo O(T·(N·k·τ+N+B log N)), políticas uniforme vs concentrada (≥100 semillas) | P2 | implementer + experimenter | T04 | ⬜ | Gráfica de utilidad total por política y q |
 | T22 | Nodos relacionados: caso aditivo (demostrar separabilidad/concavidad) y caso competencia (contraejemplo + heurística con su T) | P2 | theorist + implementer | T04 | ⬜ | Contraejemplo verificado por fuerza bruta |
+
+## Fase 4 — Revisión y entrega final (plan en `agent/PLAN_REVISION.md`)
+| ID | Tarea | Pri | Rol | Depende | Estado | Criterio de aceptación / Notas |
+|---|---|---|---|---|---|---|
+| R0 | Fijar modelos por rol (D-42): Fable 5.2 para demostraciones y revisión; Opus 5.5 para implementar; Sonnet 5.5 para interfaz, pruebas, experimentos y redacción; Haiku 5.5 para `scribe` | P0 | orquestador | — | ✅ | 2026-11-16 orquestador (C-0018): `.claude/agents/theorist.md` → `fable`, `implementer.md` → `opus`; `agent/ROLES.md` con la asignación vigente |
+| R1 | Corregir la reducción (H1/H8): demostración de NP-dureza y reducción desde Cobertura Máxima alineadas con el código | P0 | theorist | R0 | 🔄 | 2026-11-16 (C-0018): en curso en paralelo; se registra en C-0019. Ver `agent/PLAN_REVISION.md` §2 y §6 |
+| R2 | = T10: costeo formal de la fuerza bruta (H2) y de T(n) de los demás algoritmos | P0 | theorist | R0 | 🔄 | 2026-11-16 (C-0018): en curso en paralelo; se registra en C-0019 |
+| R3 | Proposiciones de los certificados y H4/H6/H7 | P0 | theorist | R0 | 🔄 | 2026-11-16 (C-0018): en curso en paralelo; se registra en C-0019 |
+| R-V | Pruebas independientes de R1–R3 (verificación sin haber visto el trabajo) | P0 | verifier | R1, R2, R3 | 🔄 | 2026-11-16 (C-0018): en curso en paralelo; se registra en C-0019 |
+| R7 | Interfaz Streamlit en `ui/` (D-43), sin tocar `src/ada_g2/` | P1 | implementer (Sonnet) | R0 | 🔄 | 2026-11-16 (C-0018): en curso en paralelo; `requirements-ui.txt` y `Iniciar_interfaz.bat` en la raíz; se registra en C-0019 |
+| R4 | = T14: guía de estudio para la sustentación (cifras PRELIMINARES reemplazadas, §8 con rutas reales) | P1 | report-writer | R1–R3, R7 | ⬜ | Ver T14 |
+| R5 | = T13: experimentos E1–E3 y E5, ≥5 tamaños de n, CSV + PNG en `results/experimentos/` | P1 | experimenter | R2 | ⬜ | Ver T13 |
+| R6 | Variantes T20–T22 | P2 | theorist + implementer | R1–R3 | ⬜ | Ver T20, T21, T22 |
+| R8 | = T11: water-filling y H5 (demostración de optimalidad con topes) | P1 | theorist | R3 | ⬜ | Ver T11 |
+| R9 | Revisión adversarial final del conjunto (informe, código, guía) | P0 | verifier | R1–R8 | ⬜ | Sin ver el trabajo previo; registra hallazgos en `agent/PLAN_REVISION.md` |
+| R10 | Cierre: H9, espejo `informe/INFORME.md`, PDF en letX, etiqueta de la versión final | P0 | orquestador + report-writer | R9 | ⬜ | Recompilación en letX por el usuario (D-20); etiqueta nueva según D-41 |

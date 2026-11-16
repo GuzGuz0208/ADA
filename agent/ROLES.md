@@ -14,6 +14,21 @@ Principio (guía oficial de Anthropic sobre modelo/esfuerzo en Claude Code): mod
 
 Sesiones: abrir una sesión por rol/tarea larga; no mezclar modelos dentro de una misma sesión (re-procesa el historial). El traspaso entre sesiones es SIEMPRE por `agent/CONTEXT.md`.
 
+## Asignación vigente desde el 2026-11-16 (D-42; reemplaza las columnas "Modelo" y "Esfuerzo" de la tabla de arriba)
+Pedido del usuario: Fable 5.2 solo para lo que exige más razonamiento; Opus 5.5 para implementar; Sonnet 5.5 para interfaz y código rutinario; Haiku 5.5 para el registro. El detalle por tarea está en `agent/PLAN_REVISION.md` §5.
+
+| Rol | Modelo | Esfuerzo | Nota |
+|---|---|---|---|
+| orquestador (hilo principal) | Fable 5.2 | por defecto | Planifica, revisa y delega |
+| theorist | Fable 5.2 (`model: fable`) | alto; muy alto solo en la revisión adversarial final | Demostraciones y revisión |
+| implementer | Opus 5.5 (`model: opus`) | medio | Para la interfaz se invoca con `model: sonnet` |
+| verifier | Sonnet 5.5 | alto | Reporta, no arregla |
+| experimenter | Sonnet 5.5 | medio | |
+| report-writer | Sonnet 5.5 | medio | |
+| scribe | Haiku 5.5 | bajo | |
+
+El frontmatter de `.claude/agents/` se lee al iniciar la sesión: si se cambia a mitad de sesión, pasar el modelo como parámetro al invocar el subagente.
+
 ## Con Codex / GPT
 Codex lee `AGENTS.md` solo. Mismos roles, hechos por una sola sesión: teoría con el modelo más fuerte disponible; código y experimentos con uno más barato. Mismas reglas de registro (Regla 0) con el mismo formato de CHANGELOG. Prompt de arranque: `prompts/PROMPT_CODEX.md`.
 
