@@ -404,3 +404,21 @@
   - Desactualizados por este cambio: `informe/informe.pdf` (recompilar), `informe/INFORME.md` (espejo) y numeración de teoremas/observaciones de las secciones 2 y 3 (revisar números escritos a mano en `INFORME.md`, el manual y la guía de estudio).
 - **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0019: `01148b6`.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` en letX (pdfLaTeX, 2 pasadas) y avisa de errores o desbordes; luego el orquestador registra C-0021 con las pruebas de la segunda ronda del verifier.
+
+### C-0021 · 2026-11-16 20:52 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-fable-5-2) · tarea R-V (segunda ronda, verifier claude-sonnet-5.5, esfuerzo alto) y corrección del orquestador
+- **Tipo:** test + fix (texto del informe)
+- **Archivos:**
+  - A `tests/test_ejemplos_informe.py` — pruebas que respaldan por código cada ejemplo numérico y afirmación contable de las secciones 2 y 3 reescritas en C-0020; cada prueba cita la etiqueta LaTeX que comprueba. Cubre: `ej:reduccion` (matriz, tabla de f(A), casos triviales); `alg:phi` literal igual a la φ de `test_reduccion_total.py` en las 19 340 instancias; contraejemplos de `obs:hipotesisphi`; lectura "exactamente k" frente a "a lo sumo k" (`obs:lecturask`, `obs:exactared`); contraejemplo de la limpieza y variante de pesos enteros (`obs:piezasrefuerzo`); cotas de bits de `prop:np` con `Fraction`; ejecuciones por línea de `tab:costophi`; orden de visita de `ej:fb` (capturado del código real); `prop:visitas`(c); `obs:fb-exp` (V(15,5) = 4 944; cotas con binomiales hasta N = 30); `lem:hockey`; ejemplo sin concavidad de `obs:dualidad-uso`; cota por multiplicadores de `obs:cert-limites`; tablas de costeo de `alg:explorar`, `alg:reparto` y `alg:voraz`; `eq:tfb`; y que 63 números de línea de `src/ada_g2/` citados en el informe contienen lo que el texto dice.
+  - M `informe/secciones/03_optimalidad_y_cota.tex` (línea 529, `prop:casos-voraz`(c)) — corrige una discrepancia hallada por el verifier en texto de C-0014. En modo `ambos` decía I ≥ max(1, ⌊L/7⌋), falso cuando ⌊L/7⌋ > k, porque I ≤ k (contraejemplo: `generar(15, k=2, seed=1, L=100)` da I = 2, no 14). Pasa a I ≥ max(1, min(k, ⌊L/7⌋)), que con L = round(3.6k) es Θ(k). En modo `costo` la cota pasa a min(N, ⌊L/7⌋) ≤ p ≤ min(N, ⌊L/2⌋). No afecta a la clase Θ(kNM).
+  - M `agent/CHANGELOG.md` (esta entrada), `agent/CONTEXT.md` (reescrito), `agent/TASKS.md` (R-V con nota de segunda ronda; R5 en 🔄), `agent/log/auto_changes.log` (traza automática).
+  - No incluido en este commit: `experimentos/`, `results/experimentos/` y `tests/test_experimentos.py` (experimenter, en curso; irán en C-0022).
+- **Qué y por qué:** el verifier comprobó los ejemplos y conteos del texto de C-0020 contra el código. La prueba que mostraba la discrepancia pasó de xfail estricto a prueba normal de la cota corregida, que conserva el contraejemplo. Se añadió una prueba del caso L por defecto.
+- **Verificación:**
+  - Orquestador (ejecutado el 2026-11-16; no re-ejecutado por el scribe, por carga de CPU de los experimentos): `.venv/Scripts/python.exe -m pytest -q` → `422 passed, 1 xfailed in 28.62s` (el xfail es H5, `tests/test_h5_razon.py`).
+  - Orquestador: chequeo estático de LaTeX de `03_optimalidad_y_cota.tex` tras la corrección: entornos, `$` y llaves balanceados; sin referencias rotas.
+  - Veredicto del verifier: todos los ejemplos y conteos comprobados se sostienen; única discrepancia (`prop:casos-voraz`(c)), ya corregida.
+  - No comprobado (no es comprobable por código, o solo en tamaños pequeños): demostraciones en sí; asintótica (se probaron conteos exactos, no tiempos); tolerancia de HiGHS en instancias grandes; cotas de bits de `prop:np` solo con N, M ≤ 5; citas `\VER`.
+  - Scribe: solo `git status` y `git diff --stat`; no se ejecutó pytest ni LaTeX.
+  - **Sin verificar:** compilación en letX.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0020: `f4b2c60`.
+- **Siguiente paso:** el usuario recompila `informe/main.tex` en letX (pdfLaTeX, 2 pasadas); en paralelo, el experimenter termina R5 (T13) y el orquestador registra C-0022.
