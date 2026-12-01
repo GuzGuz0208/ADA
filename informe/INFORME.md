@@ -1,8 +1,8 @@
 # Informe técnico — ADA 2026-B — Subproyecto 2 (espejo Markdown de `informe/main.tex`)
 
-> Espejo de lectura del LaTeX (`main.tex` + `secciones/01…04` + `referencias.tex`). **Si difieren, manda el LaTeX.** Este espejo resume: las demostraciones completas (todos los pasos) están en el PDF (`informe/informe.pdf`, que se recompila en letX a partir de `main.tex`). Aquí los resultados se citan **por nombre** y no por número, porque la numeración la asigna LaTeX al compilar y cambió con la reescritura de las secciones 2 y 3.
+> Espejo de lectura del LaTeX (`main.tex` + `secciones/01…08` + `referencias.tex`; `main.tex` incluirá las secciones 6 a 8 al aceptarlas). **Si difieren, manda el LaTeX.** Este espejo resume: las demostraciones completas (todos los pasos) están en el PDF (`informe/informe.pdf`, que se recompila en letX a partir de `main.tex`). Aquí los resultados se citan **por nombre** y no por número, porque la numeración la asigna LaTeX al compilar y cambió con la reescritura de las secciones 2 y 3.
 > Universidad de Caldas · Análisis y Diseño de Algoritmos 2026-B · Profesora Luz Enith Guerrero · Subproyecto 2 — Reparto de presupuesto y selección de participantes · Integrante: Juan Esteban Guzmán Henao · Repositorio: https://github.com/GuzGuz0208/ADA · primera entrega: etiqueta `v0.1-primera-entrega` (6 de noviembre de 2026).
-> Estado de este espejo: sincronizado con `secciones/01` a `05` (la Sección 5 es la validación experimental). Las variantes del enunciado están en desarrollo y **no** forman parte de este espejo todavía.
+> Estado de este espejo: sincronizado con `secciones/01` a `08` (la Sección 5 es la validación experimental; las Secciones 6, 7 y 8 son las variantes del enunciado, resumidas aquí). Las secciones 6 a 8 están **sin compilar** en LaTeX y con partes sin revisión adversarial (ver cada una). El experimento de políticas de la variante (b) (E6) está resumido en la Sección 7 y sus datos en `results/experimentos/`.
 
 **Convenciones.** "Demostrado por nosotros" = prueba completa en el informe; "citado" = tomado de la bibliografía. **[VERIFICAR]** = cita no confirmada con la fuente original. Las cifras del caso de la profesora vienen de `results/caso_entrada_G2_red_15_nodos/` (semilla 20261105) y la Sección 4 cita el archivo de origen de cada una; ninguna se escribió a mano. D-xx = decisiones de `agent/DECISIONS.md`. $\mathbb N=\{0,1,\dots\}$, $[n]=\{1,\dots,n\}$, $\ln$ natural, $\log$ en base 2 en los costos. El símbolo ■ marca el fin de una demostración.
 
@@ -68,7 +68,7 @@ $$\Delta(i\mid S)=f(S\cup\{i\})-f(S)=\sum_j a_j\,w_{ij}\,R_j(S).\tag{1}$$
 **$\tau$.** Manteniendo $R_j$ (inicio 1; tras elegir $i$: $R_j\leftarrow R_j(1-w_{ij})$, $O(M)$), (1) da $\tau=\Theta(M)$ y el voraz cuesta $\Theta(kNM)$ = $\Theta(kN^2)$ con $M=N$. Evaluar $f$ desde cero ($O(|S|M)$) daría $O(Nk^2M)$.
 
 **Supuestos:** grafo no dirigido (D-10, Q-04); influencias independientes (D-02); $q=0$ en el caso de la profesora (D-07); desempate por menor índice (D-12). **Candidatos de la ronda (D-21):** en la ronda $t$ son los nodos que cumplen dos condiciones: les queda presupuesto al empezar la ronda ($r_i>0$; un nodo agotado no puede recibir más, así que no se selecciona) y no fallaron en esa ronda. Con $q=0$ nadie falla y los candidatos son exactamente los nodos no agotados (`rounds.py`, l. 154); solo si además ninguno está agotado son todos. Si quedan $k$ candidatos o menos, la definición se aplica con el conjunto de candidatos y sin exigir $k<N$; el voraz sigue funcionando y, en el modo `k`, conserva su garantía (observación de parada temprana, en 3.5).
-**Alcance:** NP-difícil (Sección 2); voraz con garantía $1-1/e$ **solo en el modo `k`** (Sección 3.5); fuerza bruta en instancias pequeñas. Modo `ambos`: mejor de tres voraces factibles (por ganancia, por razón ganancia/costo, mejor nodo individual), **sin garantía teórica afirmada** (R-01); razón contra el exacto (con $N=15$, $k=5$: a lo sumo $\sum_{r=1}^{5}\binom{15}{r}=4\,943$ subconjuntos no vacíos): en el caso de la profesora, $f(S)/f(S^\ast)=1.0000$ en el modo `ambos`, con 3 893 subconjuntos factibles evaluados (origen: `resultado.json`, `comparacion_exacto`; Sección 4).
+**Alcance:** NP-difícil (Sección 2); voraz con garantía $1-1/e$ **solo en el modo `k`** (Sección 3.5); fuerza bruta en instancias pequeñas. Modos `costo` y `ambos`: mejor de tres voraces factibles (por ganancia, por razón ganancia/costo, mejor nodo individual). Garantía: `costo`, ½(1−1/e) (Sección 6); `ambos`, **demostrado que no hay garantía constante** (Sección 6, R-01); razón contra el exacto (con $N=15$, $k=5$: a lo sumo $\sum_{r=1}^{5}\binom{15}{r}=4\,943$ subconjuntos no vacíos): en el caso de la profesora, $f(S)/f(S^\ast)=1.0000$ en el modo `ambos`, con 3 893 subconjuntos factibles evaluados (origen: `resultado.json`, `comparacion_exacto`; Sección 4).
 
 ### 1.5 Supuestos de modelado (tabla)
 No se listan las decisiones que solo fijan formato, herramientas, verificación, análisis de costo o entrega (D-09, D-14 a D-20, D-24, D-25, D-30 a D-35 y D-38 en adelante); la validez de los certificados de D-14 se demuestra en 3.6.
@@ -97,7 +97,7 @@ No se listan las decisiones que solo fijan formato, herramientas, verificación,
 | D-36 | Caso promedio bajo un modelo declarado: la distribución del generador (pesos en $[0.1,0.9]$, $a_i\ge5$); toda cifra promedio se etiqueta con ese modelo | 3.4 |
 | D-37 | Voraz en modo `costo`: $k_{\max}=\lvert\text{candidatos}\rvert$, luego cuesta $\Theta(\min(N,L+1)NM)$ si todo $c_i\ge1$ | 3.4 |
 
-**Cubre esta primera entrega:** formalización, NP-dureza de la Parte 2, optimalidad del voraz de la Parte 1, cota $1-1/e$ aplicada a nuestra $f$, ejecución de la base sobre el caso de la profesora (Sección 4). **Validación experimental:** Sección 5. **En desarrollo:** variantes (Khuller et al. 1999, $T$ rondas con fallas, nodos relacionados), que no se describen aquí.
+**Cubre este informe:** formalización, NP-dureza de la Parte 2, optimalidad del voraz de la Parte 1, cota $1-1/e$ aplicada a nuestra $f$, ejecución de la base sobre el caso de la profesora (Sección 4). **Validación experimental:** Sección 5. **Variantes** (costos de participación con Khuller et al. 1999, $T$ rondas con fallas, nodos relacionados): Secciones 6, 7 y 8. Los supuestos propios de la variante (c), VC-1 a VC-6, están en la Sección 8; deben registrarse en `agent/DECISIONS.md`.
 
 ---
 
@@ -443,9 +443,9 @@ Convenciones: $\log=\log_2$; se escribe $1+\log$ para cubrir $N=1$. El producto 
 3. La mayor ganancia es $\le0$ con $|S_t|=t<k$: los pasos (1) y (2) del teorema (que no usan la elección voraz) dan $\OPT_C\le f(S_t)+\sum_{o\in O\setminus S_t}\Delta(o\mid S_t)\le f(S_t)$; luego $f(S_t)=\OPT_C$: el voraz se detiene porque **ya es óptimo**.
 En (2) y (3) la razón es 1; solo en (1) hace falta el teorema. La garantía es respecto a $\OPT_C$, el óptimo sobre los candidatos de la ronda (D-21); no se afirma nada respecto al óptimo sobre todo $V$ cuando hay nodos no disponibles. En aritmética exacta las ganancias son $\ge0$, así que "$\le0$" significa "$=0$"; el código compara en `float64`. (Verifier: en `tests/test_parada_temprana.py`, cuando el voraz para antes de $k$ pasos su valor coincide con el óptimo de la fuerza bruta; acompaña a la demostración, no la reemplaza.)
 
-**Verificación empírica de la cota (medida por el verifier; origen: `tests/test_seleccion.py`, T12).** Sobre 3 familias sintéticas de 250 instancias ($3\times250$), modo `k`: razón mínima voraz/exacto $0.8885$ (familia rala; cifra registrada en `agent/CHANGELOG.md`, C-0008), ninguna por debajo de $1-(1-1/k)^k$ (`test_restricciones_razon_y_certificado`). Instancia ajustada D-15 (`instancia_ajustada` en `src/ada_g2/generator.py`; `python -m ada_g2 ajustada`; `test_instancia_ajustada_razon_exacta`): razones exactas $3/4$, $19/27$, $2101/3125$ para $k=2,3,5$ = $1-(1-1/k)^k$: la cota es ajustada para este voraz. Modos `costo` y `ambos`: razones mínimas medidas $0.8864$ y $0.8148$ (misma fuente), **solo medición, sin garantía** (R-01).
+**Verificación empírica de la cota (medida por el verifier; origen: `tests/test_seleccion.py`, T12).** Sobre 3 familias sintéticas de 250 instancias ($3\times250$), modo `k`: razón mínima voraz/exacto $0.8885$ (familia rala; cifra registrada en `agent/CHANGELOG.md`, C-0008), ninguna por debajo de $1-(1-1/k)^k$ (`test_restricciones_razon_y_certificado`). Instancia ajustada D-15 (`instancia_ajustada` en `src/ada_g2/generator.py`; `python -m ada_g2 ajustada`; `test_instancia_ajustada_razon_exacta`): razones exactas $3/4$, $19/27$, $2101/3125$ para $k=2,3,5$ = $1-(1-1/k)^k$: la cota es ajustada para este voraz. Modos `costo` y `ambos`: razones mínimas medidas $0.8864$ y $0.8148$ (misma fuente), **solo medición**; la garantía demostrada de cada modo (½(1−1/e) en `costo`; ninguna constante en `ambos`) está en la Sección 6. Se midieron antes de corregir H5; la Sección 6 dice que la de `ambos` se repitió después con el mismo resultado, sin archivo en `results/` que lo respalde.
 
-**Si falla una hipótesis (observación).** (H1): si $f(\emptyset)=c>0$ la cota vale para $f-c$. (H3): $V=\{1,2,3\}$, $f(S)=10\cdot\mathbf 1[\{1,2\}\subseteq S]+\mathbf 1[3\in S]$, $k=2$: voraz elige 3 y luego 1 → $f=1$; $\mathrm{OPT}=10$; razón $0.1$. (H4): costos, $f(\{1\})=2$, $c_1=1$; $f(\{2\})=L$, $c_2=L\ge3$; voraz por razón toma 1 y ya no cabe 2: $2$ frente a $L$, razón $2/L\to0$ ⇒ por eso Khuller et al. 1999 toma el mejor con el mejor nodo individual; **para `ambos` no se afirma garantía** (R-01).
+**Si falla una hipótesis (observación).** (H1): si $f(\emptyset)=c>0$ la cota vale para $f-c$. (H3): $V=\{1,2,3\}$, $f(S)=10\cdot\mathbf 1[\{1,2\}\subseteq S]+\mathbf 1[3\in S]$, $k=2$: voraz elige 3 y luego 1 → $f=1$; $\mathrm{OPT}=10$; razón $0.1$. (H4): costos, $f(\{1\})=2$, $c_1=1$; $f(\{2\})=L$, $c_2=L\ge3$; voraz por razón toma 1 y ya no cabe 2: $2$ frente a $L$, razón $2/L\to0$ ⇒ por eso Khuller et al. 1999 toma el mejor con el mejor nodo individual; para `ambos` no hay garantía constante (demostrado en la Sección 6, R-01).
 **Contraejemplo (el voraz de la Parte 2 no es óptimo).** $U=\{1..6\}$, $S_1=\{1,2,3,4\}$, $S_2=\{1,2,5\}$, $S_3=\{3,4,6\}$, $k=2$: voraz $S_1$ (4), luego empate 1–1 → $S_2$: $f=5$. Óptimo $S_2\cup S_3$: 6. Razón $5/6\ge1-(1/2)^2=0.75$.
 **No se puede mejorar en general.** Feige 1998: para Cobertura Máxima ninguna razón $1-1/e+\varepsilon$ en tiempo polinomial salvo P=NP (verificado a nivel de resumen). Como Cobertura Máxima es caso particular (lema de cobertura), la cota es la mejor posible en general.
 
@@ -554,28 +554,111 @@ Grafo completo con pesos $\ge0.2$: $f$ se satura. $f(V)=\sum a_j=147.8$ (JSON de
 
 ## 5. Validación experimental
 
-Resumen de `informe/secciones/05_validacion_experimental.tex` (las tablas completas y las figuras están allí). Fuente: `results/experimentos/` (`RESUMEN.md`, CSV, metadatos). **[M]** = medido; **[H]** = hipótesis no comprobada. Se valida la **clase** de crecimiento, no las constantes (CPython, una máquina).
+Resumen de `informe/secciones/05_validacion_experimental.tex` (las tablas completas y las figuras están allí). Fuente: `results/experimentos/` (`RESUMEN.md`, CSV, metadatos). **[M]** = medido; **[H]** = hipótesis no comprobada. Se valida la **clase** de crecimiento, no las constantes (CPython, una máquina). Dos clases de evidencia que no se mezclan: **conteos deterministas** de operaciones (E1d, `visitados`, llamadas a `ganancias_todas`), que no dependen de la máquina, y **tiempos** de CPython, que dependen de la caché y del intérprete.
 
-**Protocolo.** Semilla 20261105, versión 0.1.0; `time.perf_counter`, un calentamiento, mediana de ≥5 repeticiones (7 en E1 y E2, 5 en E3); solo se cronometra la llamada al algoritmo; `gc.collect()` fuera del cronómetro; 1 hilo de BLAS (con varios, el producto matriz-vector, limitado por memoria, depende de la carga del sistema). Entorno: Python 3.12.10, NumPy 2.5.4, SciPy 1.18.1, Windows-11-10.0.26300-SP0, 8 CPU lógicas. Reproducir: `.venv/Scripts/python.exe -m experimentos` (unos dos minutos).
+**Protocolo.** Semilla 20261105, versión 0.1.0; `time.perf_counter`, un calentamiento, mediana de ≥5 repeticiones (7 en E1, E2, E2c y E2d; 5 en E3, E3b y E3c; E1d no mide tiempo); solo se cronometra la llamada al algoritmo; `gc.collect()` fuera del cronómetro; 1 hilo de BLAS (con varios, el producto matriz-vector, limitado por memoria, depende de la carga del sistema; los hilos reales no se consultaron, solo las variables de entorno). Entorno (`metadatos_seed20261105_v0.1.0.json`): Python 3.12.10, NumPy 2.5.4, SciPy 1.18.1, Windows-11-10.0.26300-SP0, 8 CPU lógicas. Reproducir: `.venv/Scripts/python.exe -m experimentos`; `--exp E1d` (o una lista de experimentos) repite solo esos; `--solo-resumen` regenera `RESUMEN.md`.
 
 | Exp. | T(n) contrastado | Pend. medida (todos; mitad sup.) | Pend. modelo (todos; mitad sup.) | R² | Error rel. máx. |
 |---|---|---|---|---|---|
 | E1a | $c_1N+c_2B(1+\log_2N)$, B=2000 | 0.511; 0.812 | 0.289; 0.451 | 0.98826 | 25.82 % |
 | E1c | ídem, B=20000 | 0.276; 0.424 | 0.147; 0.162 | 0.98942 | 14.08 % |
 | E1b | ídem, N=1000, B creciente | 0.977; 0.976 | 0.987; 0.998 | 0.99852 | 9.53 % |
-| E2a | $c\,kNM$, k=10 | 1.401; 1.710 | 2.000; 2.000 | 0.90654 | 90.01 % |
-| E2b | $c\,kNM$, N=800, k creciente | 0.979; 0.963 | 1.000; 1.000 | 0.99697 | 9.81 % |
-| E3 | $c\,MV$, $V=\sum_{r\le k}inom Nr$ | 9.375; 13.039 | 10.314; 13.868 | 0.88813 | 49.72 % |
+| E2a | $c\,kNM$, M=N, k=10 | 1.401; 1.710 | 2.000; 2.000 | 0.90654 | 90.01 % |
+| E2b | $c\,kNM$, N=M=800, k creciente | 0.979; 0.963 | 1.000; 1.000 | 0.99697 | 9.81 % |
+| E2c | $c\,kNM$, N=50, k=10, M creciente (500×) | 1.010; 1.092 | 1.000; 1.000 | 0.95688 | 39.95 % |
+| E2d | $c\,kNM$, M=50 000, k=10, N creciente (160×) | 0.960; 1.003 | 1.000; 1.000 | 0.99772 | 18.41 % |
+| E3 | $c\,MV$, $V=\sum_{r\le k}\binom Nr$ | 9.375; 13.039 | 10.314; 13.868 | 0.88813 | 49.72 % |
+| E3b | $c\,MV$, N=12, k=4, V=794, M creciente (3000×) | 0.790; 1.506 | 1.000; 1.000 | 0.40539 | 94.39 % |
+| E3c | $c\,MV$, M=5000, V creciente | 6.707; 10.816 | 6.943; 10.713 | 0.99881 | 23.67 % |
 
-Origen: `RESUMEN.md`, "Barridos de tiempo".
+Origen: `results/experimentos/RESUMEN.md`, "Barridos de tiempo" (CSV `ajustes_seed20261105_v0.1.0.csv`). E1d no mide tiempo y no aparece aquí.
 
-- **E1 (reparto; Prop. de casos del reparto).** [M] Lineal en B (E1b). En N (E1a, E1c) el tiempo crece algo más que el modelo de dos constantes: con B=0 el costo es 599–892 ns por nodo (plano); el ciclo pasa de 1129 a 3913 ns/iteración entre N=100 y 102 400 (×3.5) mientras 1+log₂N crece ×2.3. [H] Causa: jerarquía de memoria (no comprobada con contadores). Recolector de basura: inconcluso.
-- **E2 (voraz, modo `k`; Prop. de casos del voraz).** [M] Lineal en k (E2b). En N (E2a) el cociente tiempo/modelo se aplana desde N=1600 (0.88, 0.83, 0.79), pero la pendiente medida (1.710) no llega a 2; con N=100–400 construir la lista `evaluados` cuesta 1.7–1.9× el producto matriz-vector (sobrecosto Θ(kN) de Python, medido). [H] Con N=6400 el producto estaría limitado por ancho de banda de memoria.
-- **E3 (fuerza bruta; teorema de $T_{fb}$).** [M] `visitados` = Σ C(N,r) en los 6 tamaños (N=9…24; p. ej. 4 944 con N=15, 1 271 626 con N=24). Tiempo ~10⁴× de N=9 a N=24; cociente tiempo/(M·V) baja de 0.44 a 0.17 µs (no se estabiliza; máx/mín 2.58). [H] Hay un costo de recursión de Python por visita; lo comprobado es la forma exponencial de V, no la proporcionalidad a M.
+- **E1 (reparto).** [M] Lineal en B (E1b: pendiente 0.977 frente a 0.987). En N, el tiempo crece más que el modelo de dos constantes (E1a y E1c, mitad superior 0.812 y 0.424 frente a 0.451 y 0.162). **E1d (conteo, sin tiempos):** las comparaciones del montículo siguen $\Theta(N+B(1+\log N))$ en los 20 puntos: C y Python puro hacen exactamente las mismas, el reparto instrumentado es idéntico al original y 0 operaciones superan la cota $2\lfloor\log_2 h\rfloor$ del lema de `heapq`; contra $B(1+\log_2N)$ la pendiente es 0.9999 con B creciente (E1d_B) y 1.0951 con N creciente (E1d_N), por el "+1" del modelo, que no es una comparación; `heapify` cuesta entre 1.590 N y 1.657 N comparaciones (`E1d_resumen_seed20261105_v0.1.0.csv`). **T(n) en operaciones: confirmado.** El **tiempo** por iteración crece ×3.5 entre N=100 y N=102 400 (1129 a 3913 ns) y las comparaciones ×2.5 (6.81 a 16.98): el conteo explica ×2.5 de ×3.5; el factor restante (≈1.4 por comparación) **queda sin explicar**. [H] jerarquía de memoria, no comprobada con contadores.
+- **E2 (voraz, modo `k`).** [M] Lineal en k (E2b, 0.979). **E2d (N con M=50 000 fijo): coincide** (pendiente 1.003 en la mitad superior; R² 0.99772); **E2c (M con N=50 fijo): parcial** (pendiente 1.010 y 1.092, pero el cociente va de 0.79 a 1.30; R² 0.95688). En ambos, las llamadas a `ganancias_todas` son exactamente k=10 (`conteo_ok=1` en los 17 tamaños). Con M=N (E2a) la pendiente de la mitad superior es 1.710 (no 2). **Rediagnóstico** (31 rondas intercaladas, `DIAG_seed20261105_v0.1.0.csv`): la lista `evaluados` cuesta 5.33, 4.76, 4.17 y 1.72 veces el producto con N=100, 200, 400 y 800, y 0.42 y 0.20 con N=1600 y 3200; **el producto domina desde N=1600** (producto/t_{k=1} = 0.64 y 0.78), y con N ≤ 800 pesa el sobrecosto Θ(kN) de Python. [H] ancho de banda de memoria con matrices grandes. **Sin explicar:** el costo por unidad de E2c (≈0.47 ns) es ≈25 % mayor que el de E2d (≈0.35 ns).
+- **E3 (fuerza bruta).** [M] `visitados` = Σ C(N,r) en los 22 tamaños de E3, E3b y E3c (p. ej. 4 944 con N=15; 1 271 626 con N=24). **E3c (V creciente con M=5000): confirma el factor V** (pendiente 0.971; cociente máx/mín 1.41). **E3b (M creciente con V=794): parcial**: proporcional por tramos, con un salto ≈4× en el costo por elemento entre arreglos de ≈234 KB y ≈781 KB, localizado en las operaciones de NumPy por medición aislada; la causa **no está comprobada** y **el salto no se explica**. En E3 (M≤24) el cociente tiempo/(M·V) no se estabiliza: lo comprobado es la forma exponencial de V, no la proporcionalidad a M.
 - **E4 (cota).** [M] 0 de 600 instancias bajo 1−(1−1/k)^k ni bajo 1−1/e; mínimo 0.847458, mediana 1.0. Instancia ajustada: razón = cota (k=2,3,4,5) hasta 1.1·10⁻¹⁶. Solo modo `k`.
 - **E5 (reparto vs DP).** [M] 500 instancias; diferencia máxima 1.421·10⁻¹⁴; ninguna factibilidad violada.
 
-**Qué se confirmó y qué no.** Confirmado: lineal en B (E1b), lineal en k (E2b), visitas = Σ C(N,r) (E3), óptimo del reparto (E5), cota en modo `k` (E4). Parcial: reparto en N (E1a, E1c), voraz en N (E2a), proporcionalidad a M de la fuerza bruta (E3). No evaluado: modos `costo` y `ambos`, E[V] con poda. Figuras: `informe/figuras/` (copias de `results/experimentos/*.png`).
+**Qué se confirmó y qué no.** Confirmado: lineal en B (E1b), T(n) del reparto en operaciones (E1d), lineal en k (E2b), factor N del voraz (E2d), visitas = Σ C(N,r) (E3, E3b, E3c), factor V de la fuerza bruta (E3c), óptimo del reparto (E5), cota en modo `k` (E4). Parcial: reparto en N en tiempo (E1a, E1c: el conteo explica ×2.5 de ×3.5), factor M del voraz (E2c), voraz con M=N (E2a), factor M de la fuerza bruta (E3b). No evaluado en estos barridos: modos `costo` y `ambos`, E[V] con poda, políticas de gasto. El experimento de políticas de la variante (b) (E6): ver la Sección 7 y `results/experimentos/`. Figuras: `informe/figuras/` (copias de `results/experimentos/*.png`).
+
+---
+
+## 6. Variante (a): costos de participación distintos (modo `costo`)
+
+Resumen de `informe/secciones/06_variante_costos.tex`. **Sin compilar; solo tres resultados revisados línea a línea por el orquestador** (`lem:va-prefijo`, `lem:va-paso`, `teo:va-garantia`); el resto sin revisión adversarial.
+
+**Qué pide el enunciado.** Cobertura máxima con presupuesto: cada nodo tiene costo $c_i$, hay un presupuesto $L$ y no hay cupo. El enunciado exige implementar y citar una de dos versiones de Khuller, Moss y Naor 1999: (i) el mejor entre el voraz por razón utilidad/costo y el mejor nodo individual, con garantía $\frac12(1-\frac1e)$; (ii) la versión con enumeración parcial, con garantía $1-\frac1e$. Se elige la (i). En el código es el modo `costo`.
+
+**Qué se cita y qué se demuestra.** Khuller–Moss–Naor 1999 prueban sus garantías para cobertura con pesos aditivos; no se consultó el texto original (**[VERIFICAR]**, confirmado solo en una fuente secundaria). Nuestra $f$ es cobertura *probabilística*, así que **demostramos** la garantía para toda $f$ monótona, submodular y con $f(\emptyset)=0$ (que incluye la nuestra) con el método de Khuller et al. El método es de ellos; el enunciado para nuestra $f$ y la prueba son nuestros.
+
+**Voraz por razón corregido (H5).** Regla (`def:va-regla`, `alg:va-razon`): solo compiten los candidatos factibles con ganancia $>0$; primero los de costo 0, por mayor ganancia; si no hay, el de mayor ganancia/costo; empate por menor índice. La regla anterior daba puntaje infinito a todo costo 0 y podía cortar con candidatos útiles disponibles (el contraejemplo `ce:va-h5` con $N=15$, $L=12$ da $f=4$ frente a $\mathrm{OPT}=14$ con la regla anterior). Demostrado por nosotros: correctitud con invariante de lazo (`prop:va-correcto`).
+
+**Resultados.**
+
+| Resultado | Estado | Etiqueta |
+|---|---|---|
+| mejor de {razón corregido, nodo individual} $\ge\frac12(1-\frac1e)\,\mathrm{OPT}\approx0.316\,\mathrm{OPT}$, para $f$ monótona, submodular, $f(\emptyset)=0$ | demostrado por nosotros | `teo:va-garantia` |
+| mejor de {ganancia, razón} y mejor de tres: la misma cota | demostrado por nosotros | `cor:va-dos` |
+| $T_{\text{peor}}=\Theta(\min(N,L+1)\,N\,M)$ si todo $c_i\ge1$; $T_{\text{mejor}}=\Theta(NM)$ | demostrado por nosotros | `prop:va-costo` |
+| enumeración parcial: $\Theta(N^5M)$ en el peor caso; **no implementada** | costo demostrado por nosotros; garantía $1-\frac1e$ citada (Sviridenko 2004, **[VERIFICAR]**) | `prop:va-enum` |
+| los voraces por razón y por ganancia, por separado, pueden ser arbitrariamente malos | contraejemplos nuestros | `ce:va-razon`, `ce:va-ganancia` |
+| **modo `ambos`: no hay garantía constante** (familia con razón $\frac{4k+1}{4k^2}\to0$); solo $f\ge\mathrm{OPT}/k$ | demostrado por nosotros | `ce:va-ambos`, `prop:va-unok` |
+
+En `ambos` la garantía a priori no existe, pero cada ejecución reporta la razón certificada a posteriori (`prop:posteriori`, cota inferior de la razón real). La razón medida contra la fuerza bruta (mínimo 0.8148 en `ambos`) es una medición. Evidencia por código: `tests/test_variante_a.py`. No hay carpeta de resultados propia en `results/variantes/` para (a).
+
+---
+
+## 7. Variante (b): T rondas con fallas y políticas de gasto
+
+Resumen de `informe/secciones/07_variante_rondas.tex`. **Sin compilar; `prop:vb-umbral` sin verificar por código** (los comentarios `VERIFIER` del texto marcan lo que falta); la variante no tiene archivo de pruebas propio.
+
+**Qué pide el enunciado.** $T$ rondas; en cada una, cada nodo falla de forma independiente con probabilidad $q$; el presupuesto de cada nodo es total para las $T$ rondas. Se exige derivar el costo total $O(T(Nk\tau+N+B\log N))$ y comparar experimentalmente dos políticas: `uniforme` (tope $\lceil\text{restante}/(T-t+1)\rceil$) y `concentrado` (tope = todo lo restante). Se ejecutan con `--q` y `--politica`.
+
+**Resultados demostrados por nosotros.**
+
+| Resultado | Etiqueta |
+|---|---|
+| costo total $O(T_r(Nk\tau+N+B(1+\log k)))$, dentro de la cota del enunciado, para toda realización de fallas; $\Omega(T_rNM)$ siempre | `prop:vb-costo` |
+| $\sum_tx_{i,t}\le R_i$ con cualquier política | `prop:vb-invariante` |
+| `uniforme`: gasto acumulado $\le s\lceil R_i/T_r\rceil$; nadie con $R_i\ge T_r$ se agota antes de la última ronda | `lem:vb-techo`, `prop:vb-uniforme` |
+| sin fallas, la selección solo cambia cuando alguien se agota | `prop:vb-q0` |
+| con $q=0$, $R_i\ge T_r$ y $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$, `uniforme` es óptima en utilidad para $S$ fija (incluye el caso de la profesora) | `teo:vb-uniforme` |
+| ninguna política domina a la otra; por ronda óptimo no implica óptimo total | `ce:vb-unif`, `ce:vb-tension`, `ce:vb-conc` |
+| en la instancia de `ce:vb-unif`, con fallas, `uniforme` gana en utilidad esperada sii $q<q^\ast=2-\log_23\approx0.415$ | `prop:vb-umbral` |
+
+**No demostrado.** Qué política conviene *en promedio* en general: es la pregunta del experimento E6, cuyo diseño está fijado en el informe antes de medir. Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina; el resultado depende de T y de la capacidad de la ronda. Mecanismo: con q = 0 y T = 6 la capacidad de la ronda de `uniforme` queda bajo B (medición del orquestador, sin archivo en `results/`); para q > 0 es hipótesis.
+
+---
+
+## 8. Variante (c): nodos relacionados
+
+Resumen de `informe/secciones/08_variante_relacionados.tex`. **Sin compilar.** Todo está demostrado por nosotros salvo la NP-completitud de Clique (Karp 1972, **[VERIFICAR]**, citada). Los supuestos de modelado VC-1 a VC-6 se proponen en esa sección y deben registrarse en `agent/DECISIONS.md`.
+
+**Qué pide el enunciado.** Los nodos forman un grafo y el presupuesto de un nodo afecta a sus vecinos. Caso aditivo: $u_i(x_i)+\gamma\sum_{j\in N(i)}h(x_j)$ con $h$ cóncava y creciente; se pide mostrar que sigue siendo separable y cóncavo por nodo, y que el voraz sigue óptimo. Caso de competencia: $u_i(x_i)\bigl(1-\gamma\sum_{j\in N(i)}x_j/B\bigr)$; se pide analizar si el voraz sigue óptimo, dar contraejemplo y proponer una heurística con su eficiencia. La selección (Parte 2) no cambia: solo cambia el reparto dentro de cada ronda (`vc:obs-p2`).
+
+**Supuestos (nuestros).** VC-1: vecinos = pares con $w_{ij}>0$. VC-2: por defecto se cuenta la utilidad de los participantes ($W=S$); `--beneficiarios V` cuenta la de todos. VC-3: $h(0)=0$ con incremento no negativo y no creciente; por defecto $h=\ln(1+x)$. VC-4: $\gamma\ge0$ en la aditiva y $\gamma\in[0,1]$ en la competencia; por defecto 0.5. VC-5: con $B=0$ el único reparto es $x=0$. VC-6: la búsqueda local hace a lo sumo $B$ movimientos con tolerancia $10^{-12}$.
+
+**Resultados.**
+
+| Caso | Resultado | Etiqueta |
+|---|---|---|
+| aditivo, $\gamma\ge0$ | utilidad separable y cóncava por nodo; el voraz de la Parte 1 es **exacto**; con $h=\ln(1+x)$ es el mismo algoritmo con $\tilde a_j=a_j+\gamma\,d_W(j)$, y valen su costo y su certificado de dualidad | `vc:teo-aditivo`, `vc:cor-ln` |
+| aditivo, $\gamma<0$ | sigue separable; el voraz puede fallar (contraejemplo); con $h=\ln(1+x)$ basta filtrar los nodos con $\tilde a_j\le0$ | `vc:ce-gneg`, `vc:obs-gneg-ln` |
+| competencia | no separable; los dos voraces naturales fallan | `vc:prop-nosep`, `vc:ce-comp` |
+| competencia | NP-difícil (reducción desde Clique, incluso con $a_i=1$, $r_i=1$); dureza de Clique **citada** | `vc:prop-np` |
+| competencia | $\rho\,U^0\le U^{co}\le U^0$ con $\rho=1-\gamma\frac{B-1}{B}$; el voraz que ignora la competencia es una $\rho$-aproximación, ajustada para ese voraz | `vc:prop-cota`, `vc:teo-garantia`, `vc:obs-ajustada` |
+| competencia | heurística $H$ (voraz con montículo indexado, búsqueda local de una unidad, desde dos arranques): factible, $\ge\rho\,\mathrm{OPT}$, razón certificada $U^{co}(x^H)/\mathrm{OPT}_0$, costo $O(N+m+n^2+B(\Delta+1)(1+\log n)+K_{\max}n^2)$; **no es óptima** | `vc:teo-heur`, `vc:ce-H` |
+
+**No demostrado.** Que $\rho$ sea ajustada para $H$ (con $\gamma=1$ y $B=3$ solo se sabe que su peor razón está entre $\frac13$ y $\frac{20}{27}$); ninguna razón de aproximación para el voraz real por sí solo ($U^{co}$ no es monótona, así que no se aplica la cota $1-1/e$); nada sobre elegir $S$ pensando en el reparto; caso promedio de $H$.
+
+**Ejecución sobre el caso de la profesora** (`results/variantes/`, $\gamma=0.5$, modo `ambos`, semilla 20261105; origen: `resultado.json` de cada carpeta). Su grafo es completo ($K_{15}$), así que $G[S]$ es completo para todo $S$.
+
+| Corrida | $\sum U$ (3 rondas) |
+|---|---|
+| `variante_c_aditiva_entrada_G2_red_15_nodos/` | 320.6104 (107.9406; 107.9406; 104.7292) |
+| `variante_c_competencia_entrada_G2_red_15_nodos/` | 163.8843 (54.6281 en cada ronda) |
+
+En la competencia, ronda 1: el reparto de la Parte 1 evaluado con la utilidad de la variante vale 53.3567 y el de $H$ vale 54.6281; la enumeración de los 302 792 repartos factibles confirma que 54.6281 es el óptimo (razón real 1.0); $\rho=0.5167$ y la razón certificada con $\mathrm{OPT}_0=88.5640$ es 0.6168. En la aditiva, ronda 1: el óptimo por DP con los $\tilde a$ coincide con el del voraz (diferencia 0.0) y la brecha de dualidad es 0. Evidencia por código: `tests/test_variante_c.py` (74 pruebas). Código: `src/ada_g2/related.py`, `related_exact.py`, `related_trace.py`; subcomando `python -m ada_g2 relacionados`.
 
 ---
 

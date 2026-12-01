@@ -1,8 +1,11 @@
 # Interfaz gráfica de ADA-G2
 
 **La interfaz no calcula nada por su cuenta.** Guarda el JSON cargado en una carpeta temporal, ejecuta el mismo
-programa de la línea de comandos (`ada_g2 run`, en el mismo proceso) y muestra los cuatro archivos que ese programa
-escribe (`resultado.json`, `tiempo.csv`, `traza.md`, `traza.csv`). Por construcción, el resultado es idéntico al del CLI.
+programa de la línea de comandos (`ada_g2 run`, en el mismo proceso) y muestra cuatro de los cinco archivos que ese
+programa escribe: `resultado.json`, `tiempo.csv`, `traza.md` y `traza.csv`. El quinto, `LEEME.md` (descripción de la
+carpeta del caso: fecha, versión, comando, protocolo de cronometraje), el CLI lo escribe pero la interfaz **no lo lee ni
+lo muestra**. Por construcción, el resultado es idéntico al del CLI. Solo ejecuta `run`: las variantes (subcomando
+`relacionados`) se usan desde la terminal.
 
 ## Instalar y abrir
 
@@ -31,7 +34,7 @@ opciones (modo, política de gasto, q, semilla, repeticiones; valores por defect
   x_i<=tope...), certificados y comparación con el exacto cuando existe.
 - **Traza completa:** el `traza.md`.
 - **Tiempos:** el `tiempo.csv`.
-- **Descargas:** los cuatro archivos.
+- **Descargas:** los cuatro archivos de datos (`resultado.json`, `tiempo.csv`, `traza.md`, `traza.csv`); no incluye `LEEME.md`.
 
 Entrada inválida (código 2): se muestra la lista de errores tal como la emite el programa. Código 3: falla una
 restricción o certificado. Las tablas largas tienen desplazamiento; no se asume ningún número de nodos ni de rondas.

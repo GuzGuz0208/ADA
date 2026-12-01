@@ -703,3 +703,25 @@
 - **Verificación:** sin verificar (el scribe no ejecutó pytest ni compiló nada).
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0032, feat): `3f5aabb`.
 - **Siguiente paso:** report-writer termina R12 y entrega su registro; verifier reporta los 4 fallos de `tests/test_auditoria_variante_c.py`.
+
+### C-0034 · 2026-12-01 09:24 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); trabajo de report-writer (claude-sonnet-5.5) · tarea R12 (sincronización de documentación) con E6 y variantes
+- **Tipo:** docs
+- **Archivos:**
+  - M `README.md` — H5 corregido, variantes (a), (b) y (c), garantías por modo, experimentos nuevos y E6.
+  - M `manual/MANUAL_TECNICO.md` — mismo contenido que el manual en LaTeX; cifra de pruebas y duración pendientes.
+  - M `manual/manual_tecnico.tex` — espejo LaTeX del manual .md.
+  - M `informe/INFORME.md` — espejo del informe; "Cubre este informe" corregido.
+  - M `informe/secciones/07_variante_rondas.tex` — resultados de E6 (`sec:vb-res`) y dos figuras.
+  - A `informe/figuras/E6_medias_seed20261105_v0.1.0.png` — figura de medias de E6.
+  - A `informe/figuras/E6_distribucion_DU_seed20261105_v0.1.0.png` — figura de distribución de D_U de E6.
+  - M `ui/README.md`, M `ui/envoltura.py` — H5 y variantes; "cuatro archivos" corregido a "cinco".
+  - A `experimentos/capacidad_uniforme.py` — script que produce la cifra de capacidad del reparto uniforme (180 rondas, capacidad media 14.58, máximo 20; ocioso = B − capacidad).
+  - A `results/experimentos/E6_capacidad_uniforme_v0.1.0.csv` — salida de `experimentos/capacidad_uniforme.py`.
+  - M `agent/CHANGELOG.md`, M `agent/CONTEXT.md`, M `agent/TASKS.md`, M `agent/log/auto_changes.log` — registro de este bloque.
+  - Sin cambios en `agent/DECISIONS.md` (sin decisión nueva).
+  - No incluido (en curso, verifier): `tests/test_auditoria_variante_c.py` (?).
+- **Qué y por qué:** R12 cerrado. La documentación pasa a describir H5 corregido (D-46), las variantes (a), (b) y (c), las garantías por modo y E6 (ninguna política domina; ver C-0032). Correcciones del orquestador aplicadas en 07: con T = 3 el IC incluye 0 en dos celdas con q = 0.3; tras Holm solo una se rechaza. La cifra de capacidad del uniforme ya tiene archivo de origen (`experimentos/capacidad_uniforme.py`).
+  - Pendiente en README, manuales y 05: la cifra de pruebas `614 passed, 6 xfailed` se midió antes de terminar la auditoría de la variante c; hay que actualizarla al cierre. `duracion_total_s` de los metadatos (365 s) no coincide con "unos dos minutos" de README, manual y 05.
+- **Verificación:** sin verificar. El scribe no ejecutó pytest (por orden) ni compiló en letX. Por indicación del orquestador: cifras de 07 frente a `results/experimentos/E6_resumen*` y referencias de LaTeX sin romper; no reproducido por el scribe.
+- **Commit:** pendiente (hash en el reporte del scribe). Commits previos: C-0032 `3f5aabb`; C-0033 `b9aeae4`.
+- **Siguiente paso:** verifier cierra la auditoría de la variante c (`tests/test_auditoria_variante_c.py`, 4 fallos) y, después, se actualiza la cifra de pruebas y la duración en README, `manual/` y 05.

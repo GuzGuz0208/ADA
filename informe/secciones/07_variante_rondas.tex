@@ -284,6 +284,76 @@ Los resultados se reportan con la validación experimental. Aquí se fija el dis
 \paragraph{Alcance.} Las conclusiones valen para la instancia de la profesora y para el modelo del generador (D-36), no para otras distribuciones. Gráficas: $\overline F$ y $\overline U$ contra $q$ por política, con sus intervalos, y la distribución de $D_U$ por $q$.
 
 % ------------------------------------------------------------
+\subsection{Resultados de E6}\label{sec:vb-res}
+
+Fuente: \cod{results/experimentos/RESUMEN.md} (sección E6) y los \cod{E6_*_seed20261105_v0.1.0.csv}; el diseño es el de la Sección~\ref{sec:vb-exp}, sin cambios. Se informa $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$: positivo favorece a \texttt{uniforme}. \textbf{[M]} = medido; \textbf{[H]} = hipótesis no aislada.
+
+\paragraph{Comprobaciones exactas: todas cumplidas} (\cod{E6_comprobaciones_seed20261105_v0.1.0.csv}). \textbf{[M]} \cod{ok} es verdadero en las $85\,442$ ejecuciones (ninguna con \cod{ok=False}). Con $q=0$ en el bloque P, $D_F=0$ y $U_{\mathrm{unif}}=136.2\ln7=265.0330$, $U_{\mathrm{conc}}=262.7387$, luego $D_U=2.2943>0$ (Ejemplo~\ref{ej:vb-profesora}). Con \texttt{uniforme} y $q=0$, $S_t$ es constante en las $121$ ejecuciones (ninguna con $S_t$ no constante). La cota de gasto acumulado de la Proposición~\ref{prop:vb-uniforme} no se viola en las $42\,721$ ejecuciones uniformes. La simulación de la Proposición~\ref{prop:vb-umbral} (instancia de \ref{ce:vb-unif}, $2000$ semillas) queda a $|z|\le1.71$ del valor exacto: $\overline{D_U}=0.188246$ frente a $0.196531$ ($q=0.1$), $0.056464$ frente a $0.055817$ ($q=0.3$) y $-0.028805$ frente a $-0.029446$ ($q=0.5$).
+
+\paragraph{Bloque P (instancia de la profesora, $200$ semillas por $q$).}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $+/0/-$ & $p_{\mathrm{Holm}}(D_U)$\\
+\midrule
+0.1 & 0.0000 & 1.000 & 0.7491 & $[0.5587,\,0.9396]$ & 123/0/77 & $2.7\cdot10^{-12}$\\
+0.2 & 0.0016 & 0.956 & 0.3054 & $[0.0431,\,0.5678]$ & 85/0/115 & 0.114\\
+0.3 & $-0.0049$ & 0.956 & 0.2627 & $[0.0311,\,0.4943]$ & 69/0/131 & 0.114\\
+\bottomrule
+\end{tabular}
+\caption{E6, bloque P. $+/0/-$ cuenta semillas con $D_U$ positiva, nula y negativa. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-P}
+\end{table}
+\textbf{[M]} $D_F$ es nula en casi todas las semillas (en $200$, $199$ y $199$ de $200$) y no se rechaza $H_0^F$. $\overline{D_U}>0$: \texttt{uniforme} gana en promedio en $U$; con $q=0.1$ se rechaza $H_0^U$ tras Holm. Con $q=0.2$ y $0.3$ el IC sin corregir excluye $0$, pero con Holm $p=0.114$ y no se rechaza. Aun así, \texttt{uniforme} pierde en $77$, $115$ y $131$ de las $200$ semillas.
+
+\paragraph{Bloque G (generador, $N=15$, $k=5$, $B=30$; $30$ instancias por celda, media por instancia).}
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r l r l r@{}}
+\toprule
+Celda & $q$ & $\overline{D_F}$ & $p_{\mathrm{H}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $p_{\mathrm{H}}(D_U)$\\
+\midrule
+$T{=}3$, dens.\ 1 & 0.1 & 0.287 & 0.0028 & $-0.673$ & $[-2.445,\,1.098]$ & 0.443\\
+ & 0.2 & 0.320 & $2.8\cdot10^{-4}$ & $-0.839$ & $[-1.836,\,0.157]$ & 0.191\\
+ & 0.3 & 0.351 & $3.8\cdot10^{-5}$ & $-1.628$ & $[-2.579,\,-0.676]$ & 0.0046\\
+$T{=}3$, dens.\ 0.3 & 0.1 & 3.851 & $2.8\cdot10^{-5}$ & $-0.101$ & $[-2.288,\,2.087]$ & 0.926\\
+ & 0.2 & 3.070 & $1.2\cdot10^{-5}$ & $-0.776$ & $[-2.371,\,0.818]$ & 0.655\\
+ & 0.3 & 2.798 & $3.2\cdot10^{-6}$ & $-1.520$ & $[-2.862,\,-0.177]$ & 0.084\\
+$T{=}6$, dens.\ 1 & 0.1 & 11.56 & $7.1\cdot10^{-9}$ & $-76.72$ & $[-87.59,\,-65.85]$ & $4.5\cdot10^{-14}$\\
+ & 0.2 & 10.90 & $7.1\cdot10^{-9}$ & $-61.07$ & $[-70.03,\,-52.11]$ & $8.8\cdot10^{-14}$\\
+ & 0.3 & 10.95 & $7.1\cdot10^{-9}$ & $-53.37$ & $[-60.67,\,-46.07]$ & $2.2\cdot10^{-14}$\\
+$T{=}6$, dens.\ 0.3 & 0.1 & 54.02 & $3.4\cdot10^{-12}$ & $-67.22$ & $[-79.09,\,-55.35]$ & $3.4\cdot10^{-12}$\\
+ & 0.2 & 47.83 & $2.2\cdot10^{-12}$ & $-56.39$ & $[-65.46,\,-47.31]$ & $1.1\cdot10^{-12}$\\
+ & 0.3 & 43.29 & $1.1\cdot10^{-12}$ & $-52.06$ & $[-59.02,\,-45.10]$ & $1.2\cdot10^{-14}$\\
+\bottomrule
+\end{tabular}
+\caption{E6, bloque G; $p_{\mathrm{H}}$ es el valor $p$ corregido por Holm. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-G}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E6_medias_seed20261105_v0.1.0.png}
+\caption{E6: $\overline F$ y $\overline U$ contra $q$ por política. Archivo: \cod{results/experimentos/E6_medias_seed20261105_v0.1.0.png}.}\label{fig:vb-medias}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E6_distribucion_DU_seed20261105_v0.1.0.png}
+\caption{E6: distribución de $D_U$ por $q$. Archivo: \cod{results/experimentos/E6_distribucion_DU_seed20261105_v0.1.0.png}.}\label{fig:vb-dist}
+\end{figure}
+
+\textbf{[M] En $F$} gana \texttt{uniforme} en las cuatro celdas y los tres valores de $q$ ($p_{\mathrm{Holm}}\le0.0028$); la ventaja es $0.29$--$0.35$ con $T=3$ y densidad $1$, $2.8$--$3.9$ con $T=3$ y densidad $0.3$, $10.9$--$11.6$ con $T=6$ y densidad $1$, y $43.3$--$54.0$ con $T=6$ y densidad $0.3$. \textbf{[M] En $U$} el signo depende de $T$: con $T=3$ el IC de $\overline{D_U}$ incluye $0$ salvo con $q=0.3$ (en las dos densidades), y tras Holm solo se rechaza en densidad $1$; con $T=6$ gana \texttt{concentrado} en las $30$ instancias de cada celda y cada $q$ ($\overline{D_U}$ entre $-76.7$ y $-52.1$).
+
+\paragraph{Conjetura} ($\mathbb E[D_U]$ decrece con $q$; \cod{E6_conjetura_seed20261105_v0.1.0.csv}, diferencia $\overline{D_U}(0.1)-\overline{D_U}(0.3)$). \textbf{[M]} Se cumple en el bloque P ($0.4864$, IC $[0.2199,\,0.7529]$). \textbf{No concluyente} con $T=3$ (IC $[-0.5600,\,2.4685]$ y $[-0.1718,\,3.0103]$, ambos incluyen $0$). \textbf{Contradicha} con $T=6$: la diferencia es negativa ($-23.3470$, IC $[-29.0637,\,-17.6302]$ con densidad $1$; $-15.1579$, IC $[-22.7985,\,-7.5173]$ con $0.3$), es decir, $\overline{D_U}$ crece hacia $0$ al subir $q$.
+
+\paragraph{Mecanismo.} \textbf{[M, $q=0$, $T=6$, densidad $1$]} (\cod{results/experimentos/E6_capacidad_uniforme_v0.1.0.csv}, script \cod{experimentos/capacidad_uniforme.py}; densidad $1$, $30$ instancias): la capacidad de la ronda de \texttt{uniforme}, $\sum_{i\in S}\mathrm{tope}_i$, vale $14.58$ en promedio y $20$ como máximo, menor que $B=30$ en las $180$ rondas, y el presupuesto ocioso es exactamente $B-$capacidad. Concuerda con lo que guarda \cod{RESUMEN.md}: \texttt{uniforme} deja sin usar $92.5$ de las $180$ unidades de ronda con $q=0$ y $55.9$--$71.3$ con $q>0$, y \texttt{concentrado} menos de $5$. En el caso de la profesora la capacidad es $30=B$ en las tres rondas, y por eso allí \texttt{uniforme} no pierde. \textbf{[H, no aislada para $q>0$]} con $R_i\in[10,24]$ y $T=6$ el tope uniforme $\lceil R_i/m\rceil$ es de $2$--$4$ unidades; con $k=5$ la suma de topes queda por debajo de $B$, el reparto no consume el presupuesto y $U$ baja; \texttt{concentrado} agota nodos y rota los participantes, lo que reparte las unidades entre más nodos de ganancia marginal alta, pero deja rondas sin el cupo completo (en $T=6$, $1.9$--$2.9$ rondas con $|S_t|<k$, frente a $0$--$1.8$ de \texttt{uniforme}) y $F$ menor. No se hizo un experimento que separe estas causas.
+
+\paragraph{Conclusión.} \textbf{Ninguna política domina.} \texttt{uniforme} gana en $F$ donde se distingue de cero y gana en $U$ en el caso de la profesora; \texttt{concentrado} gana en $U$ en las celdas con $T=6$. Esto \emph{no contradice} el Teorema~\ref{teo:vb-uniforme}: este exige $q=0$, $S$ fija y $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$, y en el bloque G con $T=6$ la selección de \texttt{concentrado} rota participantes, es decir, no se cumple $S$ fija. Se puede afirmar: el resultado depende de $T$ y de la capacidad de la ronda frente a $B$; no se puede afirmar una política mejor en general ni la monotonía en $q$. Alcance: la instancia de la profesora y el generador de D-36 con $N=15$, $k=5$, $B=30$; con $B$ menor o $R_i$ mayores los signos podrían invertirse. Con la misma semilla las dos políticas no reproducen las mismas fallas cuando un nodo se agota (\cod{rounds.py} solo sortea nodos no agotados): las medias siguen siendo insesgadas, pero no hay reducción de varianza por pareo.
+
+% ------------------------------------------------------------
 \subsection{Resumen de la variante (b)}\label{sec:vb-resumen}
 \begin{center}
 \small
@@ -298,7 +368,7 @@ Sin fallas, $S_t$ cambia solo si alguien se agota & demostrado por nosotros & Pr
 \texttt{uniforme} óptima en $U$ para $S$ fija (incluye el caso de la profesora) & demostrado por nosotros & Teorema~\ref{teo:vb-uniforme}\\
 Ninguna política domina; por ronda óptimo no implica óptimo total & contraejemplos nuestros & Contraejemplos~\ref{ce:vb-unif}--\ref{ce:vb-conc}\\
 Umbral $q^\ast=2-\log_23$ en una instancia & demostrado por nosotros & Proposición~\ref{prop:vb-umbral}\\
-Qué política conviene en promedio, en general & pregunta abierta & experimento E6\\
+Qué política conviene en promedio, en general & ninguna domina: depende de $T$ y de la capacidad de la ronda; monotonía en $q$ no confirmada & Sección~\ref{sec:vb-res}\\
 \bottomrule
 \end{tabular}
 \end{center}

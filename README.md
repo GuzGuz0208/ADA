@@ -22,10 +22,15 @@
 
 Una red de N nodos entrena un modelo durante T rondas. En cada ronda se resuelven dos problemas encadenados (Parte 2 y luego Parte 1):
 
-- **Parte 2 — selección de participantes (NP-difícil).** Elegir un subconjunto S de nodos con |S| ≤ k y Σ costo ≤ L que maximice la utilidad conjunta f(S) = Σ_j a_j·[1 − Π_{i∈S}(1 − w_ij)]. Se demuestra NP-dureza por reducción desde Cobertura Máxima (informe, Sección 2). Algoritmo: voraz por ganancia marginal; con garantía 1 − (1 − 1/k)^k ≥ 1 − 1/e **solo en el modo `k`** (cupo sin costo). Con cupo y costo a la vez no se afirma garantía teórica (R-01); se certifica a posteriori.
+- **Parte 2 — selección de participantes (NP-difícil).** Elegir un subconjunto S de nodos con |S| ≤ k y Σ costo ≤ L que maximice la utilidad conjunta f(S) = Σ_j a_j·[1 − Π_{i∈S}(1 − w_ij)]. Se demuestra NP-dureza por reducción desde Cobertura Máxima (informe, Sección 2). Algoritmo: voraz por ganancia marginal (y, en los modos con costo, el mejor de tres heurísticas). Garantía según el modo, tal como la demuestra el informe:
+  - **`k`** (cupo sin costo): 1 − (1 − 1/k)^k ≥ 1 − 1/e (Nemhauser–Wolsey–Fisher 1978, *citado*; la prueba y su extensión a la parada temprana son nuestras, informe Sección 3.5).
+  - **`costo`** (costo sin cupo): ½(1 − 1/e) ≈ 0.316, **demostrado por nosotros** para nuestra f (`teo:va-garantia`, informe Sección 6), con el método de Khuller–Moss–Naor 1999.
+  - **`ambos`** (cupo y costo a la vez; el del caso de la profesora): **demostrado que no hay garantía constante** para este algoritmo (`ce:va-ambos`, informe Sección 6): solo la cota trivial OPT/k (`prop:va-unok`) y el certificado a posteriori por ejecución.
 - **Parte 1 — reparto del presupuesto de ruido (exacto, polinomial en N y pseudo-polinomial en B).** Repartir B unidades enteras entre los participantes para maximizar Σ a_i·ln(1 + x_i), con tope por nodo. Algoritmo voraz con montículo, T(N, B) = O(N + B log N), óptimo (teorema de optimalidad, informe Sección 3.1).
 
-Supuestos de modelado (D-01…D-13, más D-21 a D-29) en `agent/DECISIONS.md` y en la Sección 1.5 del informe. Los principales: u_i(x) = a_i·ln(1+x) (D-01); f de cobertura probabilística con w_ii = 1 (D-02); selección con cupo y costo a la vez (D-03); grafo no dirigido (D-10); q = 0 en el caso de la profesora (D-07); desempate por menor índice (D-12); un nodo con presupuesto restante 0 deja de ser candidato (D-21).
+Además hay tres variantes del enunciado (costos de participación, T rondas con fallas y políticas de gasto, nodos relacionados), descritas en la Sección 12.
+
+Supuestos de modelado (D-01…D-13, más D-21 a D-29) en `agent/DECISIONS.md` y en la Sección 1.5 del informe. Los supuestos propios de la variante (c) se llaman VC-1 a VC-6 y están en la Sección 8 del informe. Los principales: u_i(x) = a_i·ln(1+x) (D-01); f de cobertura probabilística con w_ii = 1 (D-02); selección con cupo y costo a la vez (D-03); grafo no dirigido (D-10); q = 0 en el caso de la profesora (D-07); desempate por menor índice (D-12); un nodo con presupuesto restante 0 deja de ser candidato (D-21).
 
 ## 3. Entorno y dependencias
 
@@ -152,7 +157,7 @@ Es de la familia general (N = 2k candidatos ≠ M objetivos), por eso no se expr
 
 ## 7. Interfaz gráfica (opcional)
 
-Una interfaz web local, hecha con Streamlit, para cargar un JSON, elegir opciones y ver el resultado sin usar la terminal. **No calcula nada por su cuenta:** guarda el JSON en una carpeta temporal, llama en el mismo proceso al mismo programa de la línea de comandos (`ada_g2 run`) y muestra los cuatro archivos que ese programa escribe. Por construcción, el resultado es idéntico al del CLI. Su dependencia (`streamlit`) es opcional.
+Una interfaz web local, hecha con Streamlit, para cargar un JSON, elegir opciones y ver el resultado sin usar la terminal. **No calcula nada por su cuenta:** guarda el JSON en una carpeta temporal, llama en el mismo proceso al mismo programa de la línea de comandos (`ada_g2 run`) y muestra cuatro de los cinco archivos que ese programa escribe (`resultado.json`, `tiempo.csv`, `traza.md`, `traza.csv`; **no** lee ni muestra `LEEME.md`). Por construcción, el resultado es idéntico al del CLI. Su dependencia (`streamlit`) es opcional.
 
 - **Windows, doble clic:** `Iniciar_interfaz.bat` (raíz del repositorio). Si no existe `.venv`, lo crea e instala todo (necesita Python 3.10 o superior y conexión a internet la primera vez) y abre la interfaz en el navegador.
 - **A mano** (desde la raíz, con el entorno de la Sección 4):
@@ -168,7 +173,7 @@ Una interfaz web local, hecha con Streamlit, para cargar un JSON, elegir opcione
 ```
 .venv/Scripts/python.exe -m pytest -q      # en Linux/macOS: .venv/bin/python -m pytest -q
 ```
-Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10): **`435 passed, 1 xfailed in 25.92s`**. En esta cifra, `xfailed` es una prueba que **falla a propósito y está marcada como tal**: documenta el defecto conocido **H5** (ver Sección 10). La cifra anterior ("240 pruebas") quedó desactualizada; la cifra vigente es la de esta sección. Conviene ejecutar `pytest` con el Python del entorno virtual: con otro intérprete que no tenga `ada_g2` instalado la recolección falla.
+Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10; salida real de esa ejecución): **`614 passed, 6 xfailed in 48.42s`** (segunda ejecución, con las pruebas de auditoría añadidas después: `614 passed, 6 xfailed in 45.52s`). Los 6 `xfailed` son pruebas que **fallan a propósito y están marcadas como tales**; todas son de `tests/test_auditoria_variante_c.py` y documentan defectos AUD-01 a AUD-03 de la variante (c) hallados por la auditoría: el voraz real agrega una unidad de ganancia nula cuando una clave exactamente 0 sale como +5.6e-17 en coma flotante; el código recorre los N(N-1)/2 pares de la matriz al leer el grafo aunque el texto cuenta Θ(N+m); y `--out` que es un archivo o `--input` que es un directorio terminan con traceback en vez de código 2. El defecto H5 está corregido y su prueba ya no es `xfail` (Sección 10). Las cifras anteriores ("240 pruebas", "435 passed, 1 xfailed", "535 passed") quedaron desactualizadas; la vigente es la de esta sección. Conviene ejecutar `pytest` con el Python del entorno virtual: con otro intérprete que no tenga `ada_g2` instalado la recolección falla.
 
 | Archivo (`tests/`) | Pruebas | Qué cubre |
 |---|---|---|
@@ -177,7 +182,7 @@ Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10): **`435 passed, 1
 | `test_seleccion.py` | 65 | restricciones en los tres modos; razón voraz/exacto ≥ 1 − (1 − 1/k)^k en modo `k`; certificado LP ≥ óptimo; instancia ajustada (3/4, 19/27, 2101/3125); contraejemplos; conteo de evaluaciones; regresión de BUG-1 |
 | `test_np_reduccion.py` | 102 | reducción desde Cobertura Máxima: ejemplo del informe, instancia negativa, equivalencia en la subfamilia M = N |
 | `test_reduccion_total.py` | 10 | reducción total (casos T1–T4 y G): 19 340 instancias exhaustivas más aleatorias, comparadas con fuerza bruta |
-| `test_ejemplos_informe.py` | 96 | cada ejemplo numérico y conteo escrito en las secciones 2 y 3 del informe, con la etiqueta LaTeX que comprueba |
+| `test_ejemplos_informe.py` | 104 | cada ejemplo numérico y conteo escrito en las secciones 2 y 3 del informe, con la etiqueta LaTeX que comprueba |
 | `test_fuerza_bruta_conteo.py` | 8 | visitas de la fuerza bruta = recurrencia V(m,q) = suma de binomiales; con poda por costo = conteo independiente |
 | `test_casos_complejidad.py` | 33 | mejor, peor y promedio contando operaciones (montículo, llamadas a `ganancias_todas`, visitas), sin medir tiempos |
 | `test_conteos_pendientes.py` | 7 | conteos puntuales: `heapreplace` = B con topes holgados; llamadas del voraz en modo `costo`; cotas de I |
@@ -187,9 +192,12 @@ Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10): **`435 passed, 1
 | `test_cli_validacion.py` | 44 | JSON inválidos → código 2 con mensaje; válidos → código 0; CLI sobre JSON sintéticos |
 | `test_cli_codigo3.py` | 9 | código de salida 3 (forzado con `monkeypatch`, porque el código correcto nunca viola una restricción) |
 | `test_smoke.py` | 5 | humo: reparto = DP, caso de la profesora cumple, voraz frente a fuerza bruta en instancia generada, generador determinista |
-| `test_h5_razon.py` | 3 (1 `xfail`) | defecto H5 del voraz por razón con costos 0 (ver Sección 10) |
+| `test_h5_razon.py` | 2 | corrección de H5: el voraz por razón con costos 0 ya no corta con candidatos útiles disponibles (ver Sección 10) |
+| `test_variante_a.py` | 16 | variante (a), modo `costo`: contraejemplos del informe (`ce:va-razon`, `ce:va-ganancia`, `ce:va-h5`, `ce:va-ambos`), `prop:va-unok`, garantía ½(1−1/e) y prefijo de la corrida de referencia en instancias aleatorias, conteos de `prop:va-costo` y `prop:va-enum` |
+| `test_variante_c.py` | 74 | variante (c), nodos relacionados: ejemplos y contraejemplos de la Sección 8 del informe, voraz con montículo indexado contra barrido lineal, heurística H contra enumeración, DP del grafo completo, subcomando `relacionados` (códigos 0, 2 y 3) |
 | `test_verificacion_r11.py` | 9 | las cuatro verificaciones nuevas por ronda, el campo `procedencia` de `resultado.json` y el `LEEME.md` de cada caso |
-| `test_experimentos.py` | 4 | prueba de humo del arnés de experimentos (modo rápido, escribe en carpeta temporal) |
+| `test_auditoria_variante_c.py` | 84 (6 `xfail`) | auditoría de la variante (c): casos borde, entradas inválidas y conteos; los 6 `xfail` documentan AUD-01, AUD-02 y AUD-03 (ver arriba) |
+| `test_experimentos.py` | 7 | prueba de humo del arnés de experimentos (modo rápido, escribe en carpeta temporal) |
 | `test_ui.py` | 5 | interfaz: la envoltura da lo mismo que el CLI; JSON inválido → código 2; prueba de humo (se omite sin Streamlit) |
 
 (`tests/helpers.py` son funciones auxiliares, no pruebas.) Detalle en `manual/MANUAL_TECNICO.md`, Sección 5.
@@ -198,12 +206,12 @@ Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10): **`435 passed, 1
 
 | Ruta | Contenido |
 |---|---|
-| `src/ada_g2/` | código: `io.py`, `model.py`, `select.py`, `allocate.py`, `rounds.py`, `certificates.py`, `exact.py`, `generator.py`, `trace.py`, `cli.py` |
+| `src/ada_g2/` | código: `io.py`, `model.py`, `select.py`, `allocate.py`, `rounds.py`, `certificates.py`, `exact.py`, `generator.py`, `trace.py`, `cli.py` y, de la variante (c), `related.py` (modelos aditivo y de competencia, heurística H), `related_exact.py` (referencias exactas para comparar: enumeración y DP del grafo completo) y `related_trace.py` (escribe `resultado.json`, `tiempo.csv`, `traza.md` y `LEEME.md` de la variante) |
 | `tests/` | pruebas con pytest y hypothesis |
 | `ui/`, `Iniciar_interfaz.bat`, `requirements-ui.txt`, `.streamlit/` | interfaz gráfica opcional (Sección 7) |
-| `results/` | salidas por caso (`caso_<nombre>/`: resultado, tiempo, traza, LEEME) y `results/experimentos/` (validación experimental: CSV, PNG, `RESUMEN.md`) |
+| `results/` | salidas por caso (`caso_<nombre>/`: resultado, tiempo, traza, LEEME), `results/variantes/` (variante (c) sobre el caso de la profesora, Sección 12) y `results/experimentos/` (validación experimental: CSV, PNG, `RESUMEN.md`) |
 | `experimentos/` | arnés de la validación experimental (`python -m experimentos`); ver la Sección 11 |
-| `informe/` | informe técnico en LaTeX (`main.tex`, `secciones/`, `figuras/`, `referencias.tex`), PDF compilado `informe.pdf` y espejo `INFORME.md` (resumen del LaTeX; si difieren, manda el LaTeX) |
+| `informe/` | informe técnico en LaTeX (`main.tex`, `secciones/01…08`, `figuras/`, `referencias.tex`), PDF compilado `informe.pdf` y espejo `INFORME.md` (resumen del LaTeX; si difieren, manda el LaTeX). Las secciones 6 a 8 (variantes) están escritas en `secciones/`; `main.tex` las incluirá al aceptarlas |
 | `manual/` | manual técnico: `manual_tecnico.tex` (fuente LaTeX, PDF compilado en letX) y `MANUAL_TECNICO.md` (misma información en Markdown) |
 | `tools/` | utilidades de apoyo, no forman parte de la solución (`leer_docs.py`: extrae el texto de PDF/DOCX; requiere `requirements-dev.txt`) |
 | `project-docs/` | enunciados y JSON de la profesora (solo lectura) |
@@ -214,16 +222,17 @@ El PDF del informe se recompila en letX a partir de `main.tex`; hasta que se sub
 
 ## 10. Límites y defectos conocidos
 
-- La Parte 2 es NP-difícil: el código es un algoritmo de aproximación. **Garantía demostrada solo en modo `k`** (1 − (1 − 1/k)^k). **Sin garantía en el modo `ambos`** (R-01). Para el modo `costo` no se afirma garantía en este documento.
+- La Parte 2 es NP-difícil: el código es un algoritmo de aproximación. Garantía por modo: `k`, 1 − (1 − 1/k)^k; `costo`, ½(1 − 1/e) (demostrado por nosotros para nuestra f, `teo:va-garantia`); `ambos`, **demostrado que no hay garantía constante** (`ce:va-ambos`), solo OPT/k y el certificado a posteriori. Es un hecho sobre este algoritmo, no sobre el problema. El informe no afirma que ½(1 − 1/e) sea la mejor constante posible.
 - La fuerza bruta de referencia solo se ejecuta con N ≤ 20 y se corta a 3·10⁶ visitas; la DP de referencia del reparto se omite si |S|·B² > 5·10⁷ (D-24).
 - El certificado del programa lineal vale hasta la tolerancia de HiGHS; no es un certificado en aritmética exacta.
 - El caso de la profesora satura f (R-02); la validación de la cota 1 − 1/e usa familias sintéticas.
-- **Defecto conocido H5 (pendiente de corregir):** en `src/ada_g2/select.py`, el voraz por razón ganancia/costo asigna puntaje infinito a todo costo 0 y puede cortar con candidatos útiles todavía disponibles. En la instancia mínima de `tests/test_h5_razon.py` el voraz por razón devuelve f = 9 frente a 12 del voraz por ganancia. En los modos `costo` y `ambos` el código toma el mejor de tres heurísticas, lo que tapa el defecto en ese caso, pero la heurística por sí sola está mal. La prueba `xfail` registra el defecto. No afecta al caso de la profesora (todos sus costos son positivos). El resto de las limitaciones está en el manual, Sección 6.
-- BUG-1 (la selección fallaba con N ≠ M en la familia general) está corregido y tiene prueba de regresión. El código de salida 3 tiene prueba automática (`test_cli_codigo3.py`).
+- **H5 (corregido).** El voraz por razón ganancia/costo daba puntaje infinito a todo costo 0 y podía cortar con candidatos útiles disponibles. Ahora aplica la regla `alg:va-razon` del informe: solo compiten los candidatos con ganancia > 0; primero los de costo 0 (por mayor ganancia) y, si no hay, el de mayor ganancia/costo; empate por menor índice (`src/ada_g2/select.py`). En la instancia mínima de `tests/test_h5_razon.py` el voraz por razón ya alcanza el óptimo, 12 (antes devolvía 9). La prueba que estaba marcada `xfail` se quitó y pasa. El contraejemplo `ce:va-h5` del informe (N = 15, L = 12) muestra que importaba: con la regla anterior el mejor de tres daba f = 4 frente a OPT = 14, por debajo de ½(1 − 1/e)·OPT. No afectaba al caso de la profesora (todos sus costos son positivos).
+- Lo demostrado y lo no demostrado de cada variante está en la Sección 12. El resto de las limitaciones está en el manual, Sección 6.
+- BUG-1 (la selección fallaba con N ≠ M en la familia general) está corregido y tiene prueba de regresión. El código de salida 3 tiene prueba automática (`test_cli_codigo3.py`; para `relacionados`, `test_variante_c.py`).
 
 ## 11. Validación experimental
 
-Mide el tiempo real de `asignar`, `seleccionar` (modo `k`) y `fuerza_bruta` para tamaños crecientes, lo contrasta con el T(n) del informe, y comprueba la razón voraz/óptimo frente a la cota y el reparto frente a la programación dinámica. El arnés no modifica `ada_g2`.
+Mide el tiempo real de `asignar`, `seleccionar` (modo `k`) y `fuerza_bruta` para tamaños crecientes, lo contrasta con el T(n) del informe, y comprueba la razón voraz/óptimo frente a la cota y el reparto frente a la programación dinámica. Incluye conteos deterministas de operaciones (E1d: comparaciones del montículo; E2c y E2d: llamadas a `ganancias_todas`), barridos que separan cada factor (E2c y E2d: M y N del voraz; E3b y E3c: M y V de la fuerza bruta) y un rediagnóstico del paso del voraz. El arnés no modifica `ada_g2`. Los modos `costo` y `ambos` y las políticas de gasto **no** están en estos barridos.
 
 ```
 python -m experimentos                  # barrido completo (unos dos minutos), semilla 20261105
@@ -232,6 +241,51 @@ python -m experimentos --solo-resumen   # regenera RESUMEN.md desde los CSV sin 
 ```
 Se ejecuta desde la raíz del repositorio con el Python del entorno (`.venv/Scripts/python.exe -m experimentos`). Opciones y protocolo (un calentamiento, mediana de al menos 5 repeticiones, solo se cronometra la llamada al algoritmo, 1 hilo de BLAS): `experimentos/README.md`. Resultados: `results/experimentos/` (CSV por experimento, gráficas PNG, `metadatos_*.json` con el entorno y `RESUMEN.md`); análisis en la Sección 5 del informe. Los tiempos dependen de la máquina; el barrido completo **sobrescribe** esos archivos.
 
-## 12. En desarrollo
+## 12. Variantes del enunciado
 
-Siguen en curso y **no se describen aquí todavía** las variantes del enunciado (costos de participación con garantía demostrada, fallas con probabilidad q y comparación de políticas, nodos relacionados). Lo que existe hoy en el código es lo descrito arriba (las opciones `--q` y `--politica` existen; los experimentos con ellas no están reportados).
+Las tres variantes están teorizadas en el informe (secciones 6, 7 y 8 de `informe/secciones/`). Se mantiene la distinción: **demostrado por nosotros** = prueba completa en el informe; **citado** = tomado de la bibliografía.
+
+### 12.1 Variante (a): costos de participación (modo `costo`)
+
+- **Qué hace.** Cada nodo tiene costo c_i y no hay cupo k: se maximiza f(S) con Σ c_i ≤ L (cobertura máxima con presupuesto). Es el modo `costo` del código.
+- **Cómo se ejecuta.** `python -m ada_g2 run --input <json> --out <carpeta> --modo costo`. Escribe los mismos cinco archivos de la Sección 5.
+- **Algoritmo.** El mejor de tres: voraz por ganancia, voraz por razón ganancia/costo (con la regla corregida de H5) y mejor nodo individual factible.
+- **Demostrado por nosotros** (informe, Sección 6): correctitud del voraz por razón corregido (`prop:va-correcto`); garantía max{razón, nodo individual} ≥ ½(1 − 1/e)·OPT ≈ 0.316·OPT para toda f monótona, submodular y con f(∅) = 0, que incluye la nuestra (`teo:va-garantia`); la misma cota para el mejor de tres (`cor:va-dos`); T(n) = Θ(I·N·M) con I ≤ min(N, L+1) si todo c_i ≥ 1 (`prop:va-costo`); costo de la enumeración parcial, Θ(N⁵M) en el peor caso (`prop:va-enum`). El método es de Khuller–Moss–Naor 1999; el enunciado para nuestra f y la prueba son nuestros.
+- **Citado, no demostrado** (con `[VERIFICAR]` en el informe): las garantías originales de Khuller–Moss–Naor 1999 y la garantía 1 − 1/e con enumeración parcial (Sviridenko 2004). La versión con enumeración parcial **no está implementada**.
+- **Modo `ambos`:** no hay garantía constante (`ce:va-ambos`, familia cuya razón tiende a 0); lo único a priori es OPT/k (`prop:va-unok`).
+- **Resultados guardados:** no hay carpeta propia en `results/variantes/` para (a); su evidencia son las pruebas de `tests/test_variante_a.py`.
+
+### 12.2 Variante (b): T rondas con fallas y políticas de gasto
+
+- **Qué hace.** Cada nodo falla con probabilidad q en cada ronda y el presupuesto de cada nodo es total para las T rondas. Dos políticas: `concentrado` (el tope de la ronda es todo lo que le queda al nodo) y `uniforme` (⌈restante/(T−t+1)⌉).
+- **Cómo se ejecuta.** Con `run`: `--q <probabilidad de falla>` y `--politica concentrado|uniforme` (por defecto q = 0 y `concentrado`); con `--seed` fija las fallas son reproducibles. El subcomando `relacionados` acepta las mismas dos opciones.
+- **Demostrado por nosotros** (informe, Sección 7): costo total O(T·(N·k·τ + N + B log k)), dentro de la cota del enunciado (`prop:vb-costo`); Σ_t x_it ≤ R_i con cualquier política (`prop:vb-invariante`); la política uniforme es óptima en utilidad para una selección fija bajo ciertas condiciones, que cumple el caso de la profesora (`teo:vb-uniforme`); ninguna política domina a la otra (`ce:vb-unif`, `ce:vb-tension`, `ce:vb-conc`); en una instancia concreta con fallas, el umbral q* = 2 − log₂3 ≈ 0.415 decide cuál conviene en utilidad esperada (`prop:vb-umbral`, pendiente de revisión adversarial).
+- **No demostrado:** qué política conviene *en promedio* en general. Es la pregunta del experimento E6 (informe, Sección 7). Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina; el resultado depende de T y de la capacidad de la ronda. No se afirma una política mejor en general.
+
+### 12.3 Variante (c): nodos relacionados
+
+- **Qué hace.** El presupuesto dado a un nodo afecta a sus vecinos en el grafo del JSON (vecino de i: j ≠ i con w_ij > 0, supuesto VC-1). La selección (Parte 2) no cambia; solo cambia el reparto dentro de cada ronda, y por eso desde la ronda 2 la selección y los topes pueden diferir de los de `run`. Dos modelos:
+  - **`aditiva`:** U(x) = Σ_i [u_i(x_i) + γ·Σ_{j∈N(i)} ln(1+x_j)]. La utilidad sigue siendo separable y cóncava por nodo; el voraz de la Parte 1 con coeficientes ã_j = a_j + γ·d(j) sigue siendo **exacto**.
+  - **`competencia`:** U(x) = Σ_i u_i(x_i)·(1 − (γ/B)·Σ_{j∈N_S(i)} x_j). No es separable, los dos voraces naturales fallan y el problema es NP-difícil. Se usa la heurística H (voraz con montículo indexado y búsqueda local de una unidad, desde dos arranques).
+- **Cómo se ejecuta** (subcomando propio):
+  ```
+  python -m ada_g2 relacionados --input project-docs/entrada_G2_red_15_nodos.json --out results/variantes/ --relacion aditiva
+  python -m ada_g2 relacionados --input project-docs/entrada_G2_red_15_nodos.json --out results/variantes/ --relacion competencia
+  ```
+  Opciones: `--relacion {aditiva,competencia}` (obligatoria), `--gamma` (por defecto 0.5; aditiva: γ ≥ 0; competencia: γ ∈ [0, 1]), `--beneficiarios {S,V}` (solo aditiva: cuenta la utilidad de los participantes o la de todos los nodos), `--modo`, `--seed`, `--q`, `--politica`. Códigos de salida: 0 todo cumple; 2 entrada o parámetro inválido (p. ej. γ fuera de rango); 3 falla una restricción, un certificado o la referencia exacta. **Con `--out results/variantes/` se sobrescriben los archivos versionados** (mismo aviso que en la Sección 5).
+- **Archivos que produce**, en `<out>/variante_c_<relacion>_<caso>/`: `resultado.json`, `tiempo.csv` (una sola corrida sin calentamiento: no sirve para comparar tiempos), `traza.md` y `LEEME.md`. No escribe `traza.csv`.
+- **Resultados guardados** (`results/variantes/`; caso de la profesora, γ = 0.5, modo `ambos`, semilla 20261105; ambas corridas tienen `todo_cumple = true` en `resultado.json`):
+
+| Corrida | Σ utilidad (3 rondas) | Origen |
+|---|---|---|
+| `variante_c_aditiva_entrada_G2_red_15_nodos/` | 320.6104 (107.9406 + 107.9406 + 104.7292) | `resultado.json`: `totales.suma_U` y `rondas[].U` |
+| `variante_c_competencia_entrada_G2_red_15_nodos/` | 163.8843 (54.6281 en cada ronda) | ídem |
+
+  En la competencia, ronda 1: el reparto de la Parte 1 evaluado con la utilidad de la variante vale 53.3567 y el de la heurística H vale 54.6281. La enumeración de los 302 792 repartos factibles confirma que 54.6281 es el óptimo (razón real 1.0). La garantía a priori es ρ = 1 − γ(B−1)/B = 0.5167 y la razón certificada, con la cota superior OPT₀ = 88.5640, es 0.6168 (`resultado.json`, `rondas[0]`: `rho`, `razon_certificada`, `OPT_0`, `reparto_parte1`, `comparacion_exacto`). En la aditiva, ronda 1: el óptimo por DP con los coeficientes ã coincide con el del voraz (diferencia 0.0) y la brecha de dualidad es 0 (`rondas[0]`: `comparacion_exacto`, `certificado_reparto`).
+- **Demostrado por nosotros** (informe, Sección 8): caso aditivo, utilidad separable y cóncava por nodo, voraz exacto (`vc:teo-aditivo`, `vc:cor-ln`); con γ < 0 el voraz puede fallar (`vc:ce-gneg`); competencia no separable (`vc:prop-nosep`), los dos voraces naturales fallan (`vc:ce-comp`), NP-dificultad por reducción desde Clique (`vc:prop-np`); garantía ρ = 1 − γ(B−1)/B del voraz que ignora la competencia y de H (`vc:teo-garantia`, `vc:teo-heur`), ajustada para el voraz (`vc:obs-ajustada`); costo de H, O(N + m + n² + B(Δ+1)(1+log n) + K_max·n²) (`vc:teo-heur`). **Citado:** solo la NP-completitud de Clique (Karp 1972, `[VERIFICAR]`).
+- **No demostrado:** que ρ sea ajustada para H (con γ = 1 y B = 3 solo se sabe que su peor razón está entre 1/3 y 20/27, `vc:ce-H`); ninguna razón de aproximación para el voraz real por sí solo; nada sobre elegir S pensando en el reparto; caso promedio de H.
+- **Límite del caso de la profesora:** su grafo es completo (K₁₅), así que G[S] es completo para todo S y la relación entre nodos no da motivo para cambiar la selección.
+
+### 12.4 Estado de las variantes
+
+El texto del informe sobre las variantes está escrito pero **sin compilar** en LaTeX y con partes sin revisión adversarial (ver `agent/CONTEXT.md`). Verificaciones por código: `tests/test_variante_a.py` (variante a) y `tests/test_variante_c.py` (variante c). **La variante (b) no tiene todavía un archivo de pruebas propio** (el informe deja marcado con comentarios `VERIFIER` lo que falta comprobar por código, p. ej. `prop:vb-umbral`); su ejecución usa `rounds.py`, cubierto por las pruebas generales del caso y del CLI.

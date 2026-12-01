@@ -2,9 +2,9 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-01 09:19 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0032, por orden de Claude Code (claude-opus-5-5). Commits: C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032 hash en el reporte del scribe.
-**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). En curso (sin commitear): report-writer (R12 + E6 en documentación); verifier (auditoría de la variante c, `tests/test_auditoria_variante_c.py`, 4 fallos pendientes de su reporte).
-**Cómo retomar si la sesión se cierra:** (1) verifier: cerrar la auditoría de la variante c (4 fallos en `tests/test_auditoria_variante_c.py`); (2) report-writer: terminar R12 (`informe/INFORME.md`, `README.md`, `manual/`) con E6 y H5 corregido; (3) verifier: R9 sobre 06, 07 y 08 y `prop:vb-umbral`; (4) decidir la política por defecto (h); (5) corregir "cuatro archivos" a "cinco" en `ui/README.md` y `ui/envoltura.py`; (6) compilación final en letX por el usuario (solo al final).
+**Última actualización:** 2026-12-01 09:24 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0034 (R12), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 hash en el reporte del scribe.
+**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). En curso (sin commitear): solo verifier (auditoría de la variante c, `tests/test_auditoria_variante_c.py`, 4 fallos pendientes de su reporte). R12 cerrado en C-0034.
+**Cómo retomar si la sesión se cierra:** (1) verifier: cerrar la auditoría de la variante c (4 fallos en `tests/test_auditoria_variante_c.py`); (2) orquestador: actualizar cifra de pruebas y duración en README y `manual/` (R12 ya cerrado, C-0034); (3) verifier: R9 sobre 06, 07 y 08 y `prop:vb-umbral`; (4) decidir la política por defecto (h); (5) corregir "cuatro archivos" a "cinco" en `ui/README.md` y `ui/envoltura.py`; (6) compilación final en letX por el usuario (solo al final).
 Hora: `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC: no usarlo.
 
 ## Qué es
@@ -15,11 +15,11 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
-| Informe (formalización, NP-dureza, optimalidad, caso) | 🔄 R1–R3 y ejemplos verificados (C-0020, C-0021). Portada "Informe final" y `main.tex` con 06–08 (C-0031). **PDF DESACTUALIZADO**: recompilar en letX al final. Revisión adversarial R9 pendiente. `INFORME.md` en R12 | `informe/main.tex`, `informe/secciones/01…08`, `informe/INFORME.md` |
+| Informe (formalización, NP-dureza, optimalidad, caso) | 🔄 R1–R3 y ejemplos verificados (C-0020, C-0021). Portada "Informe final" y `main.tex` con 06–08 (C-0031). **PDF DESACTUALIZADO**: recompilar en letX al final. Revisión adversarial R9 pendiente. | `informe/main.tex`, `informe/secciones/01…08`, `informe/INFORME.md` |
 | Variantes del informe | 🔄 Teoría (a) 06, (b) 07, (c) 08 ✅ (C-0027, C-0028). Implementación: H5 ✅ (C-0031, D-46) y variante (c) ✅ (C-0031). **Pendiente:** R9 sobre 06 y 07; `prop:vb-umbral` sin verificar; lectura línea a línea de `related.py` por el orquestador; letX sin compilar | `informe/secciones/06…08`, `src/ada_g2/related*.py`, `src/ada_g2/select.py`, `results/variantes/` |
 | Validación experimental (R5b, R5c) | ✅ R5c (C-0029) y R5b (C-0030). Sección 05 con E1d, E2c/E2d, E3b/E3c. R² corregido en `RESUMEN.md` y `notas_interpretacion.md` (C-0032). Sin explicar: salto de E3b | `informe/secciones/05_validacion_experimental.tex`, `results/experimentos/RESUMEN.md`, `experimentos/` |
 | Políticas de rondas (E6, T21) | ✅ E6 (C-0032): 85 442 ejecuciones, 0 con ok = False. Ninguna política domina. G: el uniforme gana en F (Holm ≤ 0.0028); en U con T=6 gana el concentrado; T=3 no concluyente. Conjetura "E[D_U] decrece con q": cumple en P, no concluyente con T=3, contradicha con T=6. Política por defecto pendiente (h) | `experimentos/politicas.py`, `results/experimentos/E6_*` |
-| Sincronización de documentación (R11b, R12) | R11b ✅ (C-0026). R12 🔄 (report-writer, sin commitear): `INFORME.md`, README, `manual/`, `ui/README.md` | `README.md`, `manual/`, `informe/INFORME.md` |
+| Sincronización de documentación (R11b, R12) | ✅ R11b (C-0026). R12 ✅ (C-0034): `INFORME.md`, README, `manual/`, `ui/`, con H5, variantes, garantías y E6. **Pendiente:** cifra de pruebas (`614 passed, 6 xfailed`, medida antes de la auditoría c) y duración (`duracion_total_s` = 365 s vs "unos dos minutos") | `README.md`, `manual/`, `informe/INFORME.md`, `ui/` |
 | Análisis por casos (mejor, peor, promedio) | ✅ teórico (C-0014), revisado con R2 (C-0020), corregido en `prop:casos-voraz`(c) (C-0021) | `informe/secciones/03_optimalidad_y_cota.tex` (`sec:casos`), `tests/test_casos_complejidad.py` |
 | Código base y pruebas | ✅ `pytest` **535 passed** (C-0031, orquestador, 45.37 s; sin xfail). H5 corregido (R8, R11 i). Variante (c) implementada (`relacionados`) | `src/ada_g2/`, `tests/` |
 | Pruebas independientes (R-V) | ✅ verifier, dos rondas (C-0019, C-0021). Auditoría de la variante c en curso (`tests/test_auditoria_variante_c.py`, 4 fallos, sin commitear) | `tests/test_*.py` |
@@ -56,7 +56,7 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020 `f4b2c60`; C-0021 `1313f5e`; C-0022 `dded4fd`; C-0023 `03747a6`; C-0024 `473401e`; C-0025 (wip) `66c7158`; C-0026 `1ca39e3`; C-0027 `25b4ce0`; C-0028 `7f42e40`; C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032: hash en el reporte del scribe.
 
 ## Siguiente paso inmediato
-**Una acción (verifier, Sonnet 5.5):** `.venv/Scripts/python.exe -m pytest -q tests/test_auditoria_variante_c.py` y reportar los 4 fallos (archivo en curso, sin commitear). El report-writer termina R12 en paralelo (`informe/INFORME.md`, `README.md`, `manual/`).
+**Una acción (verifier, Sonnet 5.5):** `.venv/Scripts/python.exe -m pytest -q tests/test_auditoria_variante_c.py` y reportar los 4 fallos (archivo en curso, sin commitear). Después, el orquestador actualiza en README y `manual/` la cifra de pruebas y la duración (ver TASKS R12).
 **Encargos abiertos:** R12 (report-writer, en curso); auditoría variante c (verifier, en curso); R9 (verifier) sobre 06, 07 y 08; R4 (guía, report-writer); R10 (cierre) al final.
 **Orden del plan (`agent/PLAN_REVISION.md` §5, con cambios del 2026-12-01):** R6 (variantes: a, b, c teoría e implementación hechas; falta R9); R12 (sincronización de documentación); R9 (revisión adversarial); R4 (guía); R10 (cierre y compilación en letX).
 
@@ -75,7 +75,7 @@ Cada bloque de cambios: `scribe` registra antes de cerrar el turno (Regla 0).
 ## Bloqueos
 - Ninguno duro.
 - **H5 corregido (C-0031):** cerrado en código y pruebas; pendiente solo de la documentación (R12, en curso).
-- **Sin commitear (en curso, SIN REVISAR):** `README.md`, `manual/MANUAL_TECNICO.md`, `manual/manual_tecnico.tex`, `informe/INFORME.md`, `ui/README.md`, `ui/envoltura.py` (report-writer); `tests/test_auditoria_variante_c.py` (verifier, 4 fallos). No entran en C-0032.
+- **Sin commitear:** `tests/test_auditoria_variante_c.py` (verifier, 4 fallos). R12 (documentación) entró en C-0034 sin verificar. Cifra de pruebas y duración por actualizar.
 - **Sin verificar / no probado:** demostraciones de 06 y 07 salvo las indicadas (R9); `prop:vb-umbral`; `related.py` línea a línea; citas \VER de la variante (Khuller–Moss–Naor 1999 original, Sviridenko 2004, Tang et al.); razones mínimas tras H5 en otras familias; compilación de C-0020 a C-0031 en letX (sin TeX local, D-20); demostraciones de prop:visitas no leídas línea a línea; formulación exacta de Karp 1972 (\VER); tolerancia HiGHS (\VER en obs:cert-limites); exit 3 de ajustada y de run (salvo test_cli_codigo3.py); instancias aleatorias N>9; hipótesis de caché de E1a; hilos reales de BLAS; E3 solo hasta N = 24; doble clic de Iniciar_interfaz.bat; carga por uploader; salto de E3b sin explicar.
 - No bloqueante: `io.py` — un id de nodo repetido genera cascada de "arista a nodo inexistente" que enmascara el error de peso. Sin asignar.
 - Tolerancias del PL en instancias grandes, reducción solo por fuerza bruta en tamaños pequeños, longitud de codificación en bits (solo N, M ≤ 5), certificados con N > 9 y q > 0: no probados.

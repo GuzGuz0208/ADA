@@ -2,7 +2,7 @@
 
 Guarda el JSON recibido en una carpeta temporal conservando su nombre (el CLI nombra el caso
 por el nombre del archivo), llama EN EL MISMO PROCESO a ``ada_g2.cli.main(["run", ...])``,
-captura stdout/stderr y el código de salida, y lee los cuatro archivos que el CLI escribió.
+captura stdout/stderr y el código de salida, y lee cuatro de los cinco archivos que el CLI escribe (no lee LEEME.md).
 No se recalcula nada: todo dato devuelto sale de esos archivos o de los mensajes del programa.
 """
 from __future__ import annotations
