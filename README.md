@@ -173,7 +173,7 @@ Una interfaz web local, hecha con Streamlit, para cargar un JSON, elegir opcione
 ```
 .venv/Scripts/python.exe -m pytest -q      # en Linux/macOS: .venv/bin/python -m pytest -q
 ```
-Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10; salida real de esa ejecución): **`614 passed, 6 xfailed in 48.42s`** (segunda ejecución, con las pruebas de auditoría añadidas después: `614 passed, 6 xfailed in 45.52s`). Los 6 `xfailed` son pruebas que **fallan a propósito y están marcadas como tales**; todas son de `tests/test_auditoria_variante_c.py` y documentan defectos AUD-01 a AUD-03 de la variante (c) hallados por la auditoría: el voraz real agrega una unidad de ganancia nula cuando una clave exactamente 0 sale como +5.6e-17 en coma flotante; el código recorre los N(N-1)/2 pares de la matriz al leer el grafo aunque el texto cuenta Θ(N+m); y `--out` que es un archivo o `--input` que es un directorio terminan con traceback en vez de código 2. El defecto H5 está corregido y su prueba ya no es `xfail` (Sección 10). Las cifras anteriores ("240 pruebas", "435 passed, 1 xfailed", "535 passed") quedaron desactualizadas; la vigente es la de esta sección. Conviene ejecutar `pytest` con el Python del entorno virtual: con otro intérprete que no tenga `ada_g2` instalado la recolección falla.
+Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10; salida real): **`729 passed in 48.60s`**. Ninguna prueba está marcada como fallo esperado. La auditoría independiente de la variante (c) halló tres defectos, ya corregidos y con prueba de regresión: AUD-01 (el voraz real agregaba una unidad de ganancia nula por redondeo; ahora usa la tolerancia 10⁻¹²), AUD-02 (el informe contaba Θ(N+m) donde el programa recorre los N(N−1)/2 pares de la matriz; se aclaró en el texto) y AUD-03 (`--out` que es un archivo o `--input` que es un directorio terminaban con traceback; ahora dan código 2). H5 también está corregido. Conviene ejecutar `pytest` con el Python del entorno virtual: con otro intérprete que no tenga `ada_g2` instalado la recolección falla.
 
 | Archivo (`tests/`) | Pruebas | Qué cubre |
 |---|---|---|
@@ -194,9 +194,11 @@ Resultado ejecutado el 2026-12-01 (Windows 11, Python 3.12.10; salida real de es
 | `test_smoke.py` | 5 | humo: reparto = DP, caso de la profesora cumple, voraz frente a fuerza bruta en instancia generada, generador determinista |
 | `test_h5_razon.py` | 2 | corrección de H5: el voraz por razón con costos 0 ya no corta con candidatos útiles disponibles (ver Sección 10) |
 | `test_variante_a.py` | 16 | variante (a), modo `costo`: contraejemplos del informe (`ce:va-razon`, `ce:va-ganancia`, `ce:va-h5`, `ce:va-ambos`), `prop:va-unok`, garantía ½(1−1/e) y prefijo de la corrida de referencia en instancias aleatorias, conteos de `prop:va-costo` y `prop:va-enum` |
+| `test_variante_b.py` | 17 | variante (b): contraejemplos `ce:vb-*`, caso docente con `uniforme`, umbral exacto `prop:vb-umbral` enumerando las fallas, invariantes de las políticas |
 | `test_variante_c.py` | 74 | variante (c), nodos relacionados: ejemplos y contraejemplos de la Sección 8 del informe, voraz con montículo indexado contra barrido lineal, heurística H contra enumeración, DP del grafo completo, subcomando `relacionados` (códigos 0, 2 y 3) |
 | `test_verificacion_r11.py` | 9 | las cuatro verificaciones nuevas por ronda, el campo `procedencia` de `resultado.json` y el `LEEME.md` de cada caso |
-| `test_auditoria_variante_c.py` | 84 (6 `xfail`) | auditoría de la variante (c): casos borde, entradas inválidas y conteos; los 6 `xfail` documentan AUD-01, AUD-02 y AUD-03 (ver arriba) |
+| `test_auditoria_variante_c.py` | 84 | auditoría independiente de la variante (c): casos borde, entradas inválidas, conteos, mutantes y regresión de AUD-01 a AUD-03 |
+| `test_revision_r9.py` | 92 | afirmaciones nuevas de la revisión adversarial del informe (hipótesis de 1 − 1/e, dureza con pesos en (0,1), water-filling, testigos de costo, `cor:vb-rotacion`, `vc:ce-K2`) |
 | `test_experimentos.py` | 7 | prueba de humo del arnés de experimentos (modo rápido, escribe en carpeta temporal) |
 | `test_ui.py` | 5 | interfaz: la envoltura da lo mismo que el CLI; JSON inválido → código 2; prueba de humo (se omite sin Streamlit) |
 
@@ -235,7 +237,7 @@ El PDF del informe se recompila en letX a partir de `main.tex`; hasta que se sub
 Mide el tiempo real de `asignar`, `seleccionar` (modo `k`) y `fuerza_bruta` para tamaños crecientes, lo contrasta con el T(n) del informe, y comprueba la razón voraz/óptimo frente a la cota y el reparto frente a la programación dinámica. Incluye conteos deterministas de operaciones (E1d: comparaciones del montículo; E2c y E2d: llamadas a `ganancias_todas`), barridos que separan cada factor (E2c y E2d: M y N del voraz; E3b y E3c: M y V de la fuerza bruta) y un rediagnóstico del paso del voraz. El arnés no modifica `ada_g2`. Los modos `costo` y `ambos` y las políticas de gasto **no** están en estos barridos.
 
 ```
-python -m experimentos                  # barrido completo (unos dos minutos), semilla 20261105
+python -m experimentos                  # barrido completo (unos seis minutos en total: 162 s sin E6 y 203 s de E6), semilla 20261105
 python -m experimentos --rapido --salida carpeta_tmp   # prueba de humo, segundos
 python -m experimentos --solo-resumen   # regenera RESUMEN.md desde los CSV sin medir
 ```
@@ -259,8 +261,8 @@ Las tres variantes están teorizadas en el informe (secciones 6, 7 y 8 de `infor
 
 - **Qué hace.** Cada nodo falla con probabilidad q en cada ronda y el presupuesto de cada nodo es total para las T rondas. Dos políticas: `concentrado` (el tope de la ronda es todo lo que le queda al nodo) y `uniforme` (⌈restante/(T−t+1)⌉).
 - **Cómo se ejecuta.** Con `run`: `--q <probabilidad de falla>` y `--politica concentrado|uniforme` (por defecto q = 0 y `concentrado`); con `--seed` fija las fallas son reproducibles. El subcomando `relacionados` acepta las mismas dos opciones.
-- **Demostrado por nosotros** (informe, Sección 7): costo total O(T·(N·k·τ + N + B log k)), dentro de la cota del enunciado (`prop:vb-costo`); Σ_t x_it ≤ R_i con cualquier política (`prop:vb-invariante`); la política uniforme es óptima en utilidad para una selección fija bajo ciertas condiciones, que cumple el caso de la profesora (`teo:vb-uniforme`); ninguna política domina a la otra (`ce:vb-unif`, `ce:vb-tension`, `ce:vb-conc`); en una instancia concreta con fallas, el umbral q* = 2 − log₂3 ≈ 0.415 decide cuál conviene en utilidad esperada (`prop:vb-umbral`, pendiente de revisión adversarial).
-- **No demostrado:** qué política conviene *en promedio* en general. Es la pregunta del experimento E6 (informe, Sección 7). Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina; el resultado depende de T y de la capacidad de la ronda. No se afirma una política mejor en general.
+- **Demostrado por nosotros** (informe, Sección 7): costo total O(T·(N·k·τ + N + B log k)), dentro de la cota del enunciado (`prop:vb-costo`); Σ_t x_it ≤ R_i con cualquier política (`prop:vb-invariante`); la política uniforme es óptima en utilidad para una selección fija bajo ciertas condiciones, que cumple el caso de la profesora (`teo:vb-uniforme`); ninguna política domina a la otra (`ce:vb-unif`, `ce:vb-tension`, `ce:vb-conc`); en una instancia concreta con fallas, el umbral q* = 2 − log₂3 ≈ 0.415 decide cuál conviene en utilidad esperada (`prop:vb-umbral`).
+- **No demostrado:** qué política conviene *en promedio* en general. Es la pregunta del experimento E6 (informe, Sección 7). Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina: en las instancias generadas `uniforme` gana en F, y `concentrado` tiene mejor media de U en las 16 celdas (significativo tras Holm con T = 6); en el caso de la profesora gana `uniforme` con q = 0. Con q = 0 la causa está demostrada: `concentrado` rota participantes (`cor:vb-rotacion`). No se afirma una política mejor en general.
 
 ### 12.3 Variante (c): nodos relacionados
 
@@ -288,4 +290,4 @@ Las tres variantes están teorizadas en el informe (secciones 6, 7 y 8 de `infor
 
 ### 12.4 Estado de las variantes
 
-El texto del informe sobre las variantes está escrito pero **sin compilar** en LaTeX y con partes sin revisión adversarial (ver `agent/CONTEXT.md`). Verificaciones por código: `tests/test_variante_a.py` (variante a) y `tests/test_variante_c.py` (variante c). **La variante (b) no tiene todavía un archivo de pruebas propio** (el informe deja marcado con comentarios `VERIFIER` lo que falta comprobar por código, p. ej. `prop:vb-umbral`); su ejecución usa `rounds.py`, cubierto por las pruebas generales del caso y del CLI.
+Evidencia por código: `tests/test_variante_a.py` (16 pruebas), `tests/test_variante_b.py` (17), `tests/test_variante_c.py` (74), `tests/test_auditoria_variante_c.py` (84) y `tests/test_revision_r9.py` (92). El texto de las tres variantes pasó una revisión adversarial independiente el 2026-12-01 y sus hallazgos están corregidos.

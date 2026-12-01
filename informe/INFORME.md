@@ -2,7 +2,7 @@
 
 > Espejo de lectura del LaTeX (`main.tex` + `secciones/01…08` + `referencias.tex`; `main.tex` incluirá las secciones 6 a 8 al aceptarlas). **Si difieren, manda el LaTeX.** Este espejo resume: las demostraciones completas (todos los pasos) están en el PDF (`informe/informe.pdf`, que se recompila en letX a partir de `main.tex`). Aquí los resultados se citan **por nombre** y no por número, porque la numeración la asigna LaTeX al compilar y cambió con la reescritura de las secciones 2 y 3.
 > Universidad de Caldas · Análisis y Diseño de Algoritmos 2026-B · Profesora Luz Enith Guerrero · Subproyecto 2 — Reparto de presupuesto y selección de participantes · Integrante: Juan Esteban Guzmán Henao · Repositorio: https://github.com/GuzGuz0208/ADA · Versión: entrega final (Manizales, diciembre de 2026; sin etiqueta todavía). La primera entrega es la etiqueta `v0.1-primera-entrega` (6 de noviembre de 2026).
-> Estado de este espejo: sincronizado con `secciones/01` a `08` (la Sección 5 es la validación experimental; las Secciones 6, 7 y 8 son las variantes del enunciado, resumidas aquí). Las secciones 6 a 8 están **sin compilar** en LaTeX y con partes sin revisión adversarial (ver cada una). El experimento de políticas de la variante (b) (E6) está resumido en la Sección 7 y sus datos en `results/experimentos/`.
+> Estado de este espejo: sincronizado con `secciones/01` a `08` (la Sección 5 es la validación experimental; las Secciones 6, 7 y 8 son las variantes del enunciado, resumidas aquí). Las secciones 2, 3 y 6 a 8 pasaron una revisión adversarial independiente (2026-12-01). El experimento de políticas de la variante (b) (E6) está resumido en la Sección 7 y sus datos en `results/experimentos/`.
 
 **Convenciones.** "Demostrado por nosotros" = prueba completa en el informe; "citado" = tomado de la bibliografía. **[VERIFICAR]** = cita no confirmada con la fuente original. Las cifras del caso de la profesora vienen de `results/caso_entrada_G2_red_15_nodos/` (semilla 20261105) y la Sección 4 cita el archivo de origen de cada una; ninguna se escribió a mano. D-xx = decisiones de `agent/DECISIONS.md`. $\mathbb N=\{0,1,\dots\}$, $[n]=\{1,\dots,n\}$, $\ln$ natural, $\log$ en base 2 en los costos. El símbolo ■ marca el fin de una demostración.
 
@@ -589,7 +589,7 @@ Origen: `results/experimentos/RESUMEN.md`, "Barridos de tiempo" (CSV `ajustes_se
 
 ## 6. Variante (a): costos de participación distintos (modo `costo`)
 
-Resumen de `informe/secciones/06_variante_costos.tex`. **Sin compilar; solo tres resultados revisados línea a línea por el orquestador** (`lem:va-prefijo`, `lem:va-paso`, `teo:va-garantia`); el resto sin revisión adversarial.
+Resumen de `informe/secciones/06_variante_costos.tex`. Evidencia por código: `tests/test_variante_a.py`.
 
 **Qué pide el enunciado.** Cobertura máxima con presupuesto: cada nodo tiene costo $c_i$, hay un presupuesto $L$ y no hay cupo. El enunciado exige implementar y citar una de dos versiones de Khuller, Moss y Naor 1999: (i) el mejor entre el voraz por razón utilidad/costo y el mejor nodo individual, con garantía $\frac12(1-\frac1e)$; (ii) la versión con enumeración parcial, con garantía $1-\frac1e$. Se elige la (i). En el código es el modo `costo`.
 
@@ -614,7 +614,7 @@ En `ambos` no hay garantía constante a priori (solo $\mathrm{OPT}/k$), pero cad
 
 ## 7. Variante (b): T rondas con fallas y políticas de gasto
 
-Resumen de `informe/secciones/07_variante_rondas.tex`. **Sin compilar; `prop:vb-umbral` sin verificar por código** (los comentarios `VERIFIER` del texto marcan lo que falta); la variante no tiene archivo de pruebas propio.
+Resumen de `informe/secciones/07_variante_rondas.tex`. Evidencia por código: `tests/test_variante_b.py`.
 
 **Qué pide el enunciado.** $T$ rondas; en cada una, cada nodo falla de forma independiente con probabilidad $q$; el presupuesto de cada nodo es total para las $T$ rondas. Se exige derivar el costo total $O(T(Nk\tau+N+B\log N))$ y comparar experimentalmente dos políticas: `uniforme` (tope $\lceil\text{restante}/(T-t+1)\rceil$) y `concentrado` (tope = todo lo restante). Se ejecutan con `--q` y `--politica`.
 
@@ -628,15 +628,16 @@ Resumen de `informe/secciones/07_variante_rondas.tex`. **Sin compilar; `prop:vb-
 | sin fallas, la selección solo cambia cuando alguien se agota | `prop:vb-q0` |
 | con $q=0$, $R_i\ge T_r$ y $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$, `uniforme` es óptima en utilidad para $S$ fija (incluye el caso de la profesora) | `teo:vb-uniforme` |
 | ninguna política domina a la otra; por ronda óptimo no implica óptimo total | `ce:vb-unif`, `ce:vb-tension`, `ce:vb-conc` |
+| con $q=0$ y las hipótesis de `teo:vb-uniforme`, `concentrado` solo supera a `uniforme` en utilidad si cambia de participantes | `cor:vb-rotacion` |
 | en la instancia de `ce:vb-unif`, con fallas, `uniforme` gana en utilidad esperada sii $q<q^\ast=2-\log_23\approx0.415$ | `prop:vb-umbral` |
 
-**No demostrado.** Qué política conviene *en promedio* en general: es la pregunta del experimento E6, cuyo diseño está fijado en el informe antes de medir. Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina; el resultado depende de T y de la capacidad de la ronda. Mecanismo: con q = 0 y T = 6 la capacidad de la ronda de `uniforme` queda bajo B (medición del orquestador, sin archivo en `results/`); para q > 0 es hipótesis.
+**No demostrado.** Qué política conviene *en promedio* en general: es la pregunta del experimento E6, cuyo diseño está fijado en el informe antes de medir. Resultados de E6 (políticas de gasto): `results/experimentos/` (`E6_*.csv`, `RESUMEN.md`); análisis en la Sección 7 del informe: ninguna política domina: en las instancias generadas `uniforme` gana en F, y `concentrado` tiene mejor media de U en las 16 celdas (significativo tras Holm con T = 6); en el caso de la profesora gana `uniforme` con q = 0. Con q = 0 la causa está demostrada: `concentrado` rota participantes (`cor:vb-rotacion`) (en las 60 instancias con T = 6, `uniforme` gasta Σ R_i, 87.50 y 88.43 de 180 unidades según la densidad, y `concentrado` 176.93 y 175.07). Para q > 0 el mecanismo es hipótesis.
 
 ---
 
 ## 8. Variante (c): nodos relacionados
 
-Resumen de `informe/secciones/08_variante_relacionados.tex`. **Sin compilar.** Todo está demostrado por nosotros salvo la NP-completitud de Clique (Karp 1972, **[VERIFICAR]**, citada). Los supuestos de modelado VC-1 a VC-6 se proponen en esa sección y deben registrarse en `agent/DECISIONS.md`.
+Resumen de `informe/secciones/08_variante_relacionados.tex`. Todo está demostrado por nosotros salvo la NP-completitud de Clique (Karp 1972, **[VERIFICAR]**, citada). Los supuestos de modelado VC-1 a VC-6 están registrados como D-45 en `agent/DECISIONS.md`.
 
 **Qué pide el enunciado.** Los nodos forman un grafo y el presupuesto de un nodo afecta a sus vecinos. Caso aditivo: $u_i(x_i)+\gamma\sum_{j\in N(i)}h(x_j)$ con $h$ cóncava y creciente; se pide mostrar que sigue siendo separable y cóncavo por nodo, y que el voraz sigue óptimo. Caso de competencia: $u_i(x_i)\bigl(1-\gamma\sum_{j\in N(i)}x_j/B\bigr)$; se pide analizar si el voraz sigue óptimo, dar contraejemplo y proponer una heurística con su eficiencia. La selección (Parte 2) no cambia: solo cambia el reparto dentro de cada ronda (`vc:obs-p2`).
 
@@ -648,7 +649,7 @@ Resumen de `informe/secciones/08_variante_relacionados.tex`. **Sin compilar.** T
 |---|---|---|
 | aditivo, $\gamma\ge0$ | utilidad separable y cóncava por nodo; el voraz de la Parte 1 es **exacto**; con $h=\ln(1+x)$ es el mismo algoritmo con $\tilde a_j=a_j+\gamma\,d_W(j)$, y valen su costo y su certificado de dualidad | `vc:teo-aditivo`, `vc:cor-ln` |
 | aditivo, $\gamma<0$ | sigue separable; el voraz puede fallar (contraejemplo); con $h=\ln(1+x)$ basta filtrar los nodos con $\tilde a_j\le0$ | `vc:ce-gneg`, `vc:obs-gneg-ln` |
-| competencia | no separable; los dos voraces naturales fallan | `vc:prop-nosep`, `vc:ce-comp` |
+| competencia | no separable (en lo factible, si $B\ge2$ y los topes de una arista son $\ge1$); los dos voraces naturales fallan, también en grafo completo ($K_2$, $a=(10,9)$, $r=(1,5)$, $B=5$, $\gamma=1$: 12.9742 frente a $9\ln6=16.1258$; la búsqueda local lo corrige) | `vc:prop-nosep`, `vc:ce-comp`, `vc:ce-K2` |
 | competencia | NP-difícil (reducción desde Clique, incluso con $a_i=1$, $r_i=1$); dureza de Clique **citada** | `vc:prop-np` |
 | competencia | $\rho\,U^0\le U^{co}\le U^0$ con $\rho=1-\gamma\frac{B-1}{B}$; el voraz que ignora la competencia es una $\rho$-aproximación, ajustada para ese voraz | `vc:prop-cota`, `vc:teo-garantia`, `vc:obs-ajustada` |
 | competencia | heurística $H$ (voraz con montículo indexado, búsqueda local de una unidad, desde dos arranques): factible, $\ge\rho\,\mathrm{OPT}$, razón certificada $U^{co}(x^H)/\mathrm{OPT}_0$, costo $O(N+m+n^2+B(\Delta+1)(1+\log n)+K_{\max}n^2)$; **no es óptima** | `vc:teo-heur`, `vc:ce-H` |
