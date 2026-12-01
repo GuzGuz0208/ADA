@@ -694,3 +694,12 @@
   - No revisar estos archivos como aceptados por el commit de C-0032.
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0031, feat + fix): `bea50d1`.
 - **Siguiente paso:** orquestador decide la política por defecto (h); report-writer termina R12 (`informe/INFORME.md`, `README.md`, `manual/`) y la verifier reporta los 4 fallos de `tests/test_auditoria_variante_c.py`.
+
+### C-0033 · 2026-12-01 09:20 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R12 / R6 (registro de trabajo en curso, sin commit de código)
+- **Tipo:** docs
+- **Archivos:**
+  - M `agent/CHANGELOG.md` — esta entrada.
+- **Qué y por qué:** nota de trabajo EN CURSO, SIN REVISAR y sin commitear, que no entra en C-0032 (`3f5aabb`). Del report-writer (R12 + E6): M `README.md`, M `manual/MANUAL_TECNICO.md`, M `manual/manual_tecnico.tex`, M `informe/INFORME.md`, M `ui/README.md`, M `ui/envoltura.py`, M `informe/secciones/07_variante_rondas.tex`, ?? `informe/figuras/E6_distribucion_DU_seed20261105_v0.1.0.png`, ?? `informe/figuras/E6_medias_seed20261105_v0.1.0.png`. Del verifier (auditoría de la variante c): ?? `tests/test_auditoria_variante_c.py`, con 4 fallos pendientes de su reporte. Ninguno de estos archivos está revisado ni aceptado por C-0032.
+- **Verificación:** sin verificar (el scribe no ejecutó pytest ni compiló nada).
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0032, feat): `3f5aabb`.
+- **Siguiente paso:** report-writer termina R12 y entrega su registro; verifier reporta los 4 fallos de `tests/test_auditoria_variante_c.py`.
