@@ -721,7 +721,7 @@ def f4(x):
     return f"{x:.4g}"
 
 
-def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion_total, notas, diag=None, e1d=None):
+def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion_total, notas, diag=None, e1d=None, e6_md=None):
     L = ["# Resumen de la validación experimental (T13)\n",
          f"Semilla `{args.semilla}`, versión del paquete `{VERSION}`, modo `{'rápido' if args.rapido else 'completo'}`. "
          f"Duración total: {duracion_total:.1f} s. Todo número de este archivo sale de la ejecución "
@@ -845,6 +845,8 @@ def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion
             ms = e3b.get(f["M"])
             medido = f"{ms['mediana_s'] / f['V'] * 1e6:.2f}" if ms else "n/d"
             L.append(f"| {f['M']} | {f['bytes_array_KB']:.0f} | {f['W_MB']:.1f} | {f['visita_aislada_us']:.2f} | {f['ns_por_elemento']:.3f} | {medido} |")
+    if e6_md:
+        L += e6_md
     L.append("\n## Duración por experimento (s)\n")
     for k, v in duraciones.items():
         L.append(f"- {k}: {v:.1f}")
@@ -852,6 +854,11 @@ def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion
         L.append("\n## Interpretación\n")
         L.append(notas)
     (salida / "RESUMEN.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def _resumen_e6(salida):
+    from . import politicas
+    return politicas.resumen_md(salida, VERSION)
 
 
 def calentamiento_global(rapido: bool):
@@ -960,10 +967,10 @@ def cargar_estado(salida: Path, suf: str):
 
 # ---------------------------------------------------------------- principal
 def main(argv=None) -> int:
-    todos = ["E1", "E1c", "E1d", "E2", "E2c", "E2d", "E3", "E3b", "E3c", "E4", "E5", "D", "D2"]
+    todos = ["E1", "E1c", "E1d", "E2", "E2c", "E2d", "E3", "E3b", "E3c", "E4", "E5", "E6", "D", "D2"]
     ap = argparse.ArgumentParser(prog="experimentos", description="Validacion experimental T13 (ver experimentos/README.md)")
     ap.add_argument("--exp", nargs="+", default=todos, choices=todos,
-                    help="E1 = E1a+E1b; E1c = E1a con B grande; E1d = conteo de comparaciones; E2c/E2d = voraz M o N creciente; E3b/E3c = fuerza bruta M creciente / V creciente con M grande; D = diagnosticos; D2 = solo el diagnostico del paso del voraz")
+                    help="E1 = E1a+E1b; E1c = E1a con B grande; E1d = conteo de comparaciones; E2c/E2d = voraz M o N creciente; E3b/E3c = fuerza bruta M creciente / V creciente con M grande; E6 = politicas de gasto con fallas (variante b); D = diagnosticos; D2 = solo el diagnostico del paso del voraz")
     ap.add_argument("--semilla", type=int, default=SEMILLA)
     ap.add_argument("--reps", type=int, default=None, help="repeticiones (>=5); por defecto 7 (E1,E2) y 5 (E3)")
     ap.add_argument("--rapido", action="store_true", help="tamanos pequenos (humo/pruebas)")
@@ -1033,12 +1040,23 @@ def main(argv=None) -> int:
             t0 = time.perf_counter()
             correr_E1d(cfg, args.semilla, salida, graf)
             dur["E1d"] = time.perf_counter() - t0
+        if "E6" in args.exp:
+            from . import politicas
+            t0 = time.perf_counter()
+            politicas.correr_E6(politicas.CFG["rapido" if args.rapido else "completo"], args.semilla, salida, VERSION,
+                                graf, RAIZ / "project-docs" / "entrada_G2_red_15_nodos.json")
+            dur["E6"] = time.perf_counter() - t0
+            meta_e6 = dict(politicas.CFG["rapido" if args.rapido else "completo"], semillas_falla="20261105+j", qs=list(politicas.QS), modo="ambos", certificar=False, politicas=list(politicas.POLS), holm="6 pruebas por bloque/celda")
         if "D" in args.exp or "D2" in args.exp:
             t0 = time.perf_counter()
             correr_diag(cfg, args.semilla, salida, solo_e2=("D" not in args.exp))
             dur["D" if "D" in args.exp else "D2"] = time.perf_counter() - t0
         total = time.perf_counter() - t_ini
         meta = entorno(args)
+        if "E6" in args.exp:
+            meta["E6"] = meta_e6
+        elif "E6" in meta_prev:
+            meta["E6"] = meta_prev["E6"]
         todos_dur = dict(meta_prev.get("duracion_por_experimento_s", {}))
         todos_dur.update(dur)
         meta["duracion_por_experimento_s"] = todos_dur
@@ -1050,6 +1068,7 @@ def main(argv=None) -> int:
     ajustes, e4, aj_e4, e5, diag, e1d = cargar_estado(salida, suf)
     notas = notas_p.read_text(encoding="utf-8") if (notas_p.exists() and not args.rapido) else ""
     construir_resumen(salida, args, ajustes, e4, aj_e4, e5, meta_prev.get("duracion_por_experimento_s", {}),
-                      meta_prev.get("duracion_total_s", 0.0), notas, diag, e1d)
+                      meta_prev.get("duracion_total_s", 0.0), notas, diag, e1d,
+                      e6_md=_resumen_e6(salida))
     print(f"Listo. Salida: {salida}")
     return 0

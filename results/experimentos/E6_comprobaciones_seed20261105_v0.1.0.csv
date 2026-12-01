@@ -1,0 +1,10 @@
+comprobacion,cumple,detalle
+ok=True en todas las ejecuciones,1,"85442 ejecuciones, 0 con ok=False"
+"P, q=0: D_F=0",1,D_F=0.0
+"P, q=0: U_uniforme = 136.2*ln7",1,U_unif=265.03296230133367; 136.2 ln7=265.0329623013336
+"P, q=0: D_U = 136.2*ln7 - U_conc > 0",1,D_U=2.29428123628378; U_conc=262.7386810650499
+uniforme y q=0: S_t constante (R_i>=T en S_1),1,121 ejecuciones; con S_t no constante: 0; con R_i<T en S_1 (hipotesis no valida): 0
+"uniforme: gasto acumulado <= s*d_i+min(s,rho_i)",1,"42721 ejecuciones uniformes, 0 con violacion"
+umbral q=0.1: media de D_U a < 4 errores estandar del exacto,1,n=2000; media=0.188246; exacto=0.196531; ee=0.004847; z=-1.709
+umbral q=0.3: media de D_U a < 4 errores estandar del exacto,1,n=2000; media=0.056464; exacto=0.055817; ee=0.005940; z=0.109
+umbral q=0.5: media de D_U a < 4 errores estandar del exacto,1,n=2000; media=-0.028805; exacto=-0.029446; ee=0.005492; z=0.117

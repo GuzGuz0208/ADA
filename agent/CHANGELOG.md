@@ -668,3 +668,29 @@
   - Sin verificar: compilación en letX; lectura línea a línea de `src/ada_g2/related.py` por el orquestador; `informe/INFORME.md`, README y manual siguen describiendo H5 como pendiente y no describen las variantes (R12).
 - **Commit:** pendiente (hash en el reporte del scribe). Commits previos: C-0028 (docs) `7f42e40`, C-0029 (feat) `c331808`, C-0030 (docs) `099e1db`.
 - **Siguiente paso:** report-writer (Sonnet 5.5, R12) actualiza `informe/INFORME.md`, `README.md` y `manual/MANUAL_TECNICO.md` con H5 corregido y las variantes a, b y c; no tocar `experimentos/` mientras E6 esté en curso.
+
+### C-0032 · 2026-12-01 09:19 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); trabajo de experimenter (claude-sonnet-5.5) · tarea T21 / R6 (E6, políticas de gasto con fallas)
+- **Tipo:** feat (experimento)
+- **Archivos:**
+  - A `experimentos/politicas.py` — políticas de gasto uniforme y concentrado con fallas (q), arnés E6.
+  - M `experimentos/nucleo.py` — ajustes para E6.
+  - M `experimentos/notas_interpretacion.md` — interpretación de E6; corrige la cita de R² (0.99727 ya no aparece en el archivo).
+  - M `tests/test_experimentos.py` — pruebas de humo de E6.
+  - M `results/experimentos/RESUMEN.md` — sección E6; R² corregido.
+  - M `results/experimentos/metadatos_seed20261105_v0.1.0.json` — metadatos de E6.
+  - A `results/experimentos/E6_G_diferencias_instancia_seed20261105_v0.1.0.csv`, `E6_G_medias_instancia_seed20261105_v0.1.0.csv`, `E6_P_corridas_seed20261105_v0.1.0.csv`, `E6_comprobaciones_seed20261105_v0.1.0.csv`, `E6_conjetura_seed20261105_v0.1.0.csv`, `E6_distribucion_DU_seed20261105_v0.1.0.png`, `E6_medias_seed20261105_v0.1.0.csv`, `E6_medias_seed20261105_v0.1.0.png`, `E6_resumen_seed20261105_v0.1.0.csv`, `E6_umbral_seed20261105_v0.1.0.csv` — salidas de E6.
+  - M `agent/CHANGELOG.md`, `agent/CONTEXT.md`, `agent/TASKS.md`, `agent/log/auto_changes.log` — registro de este bloque.
+  - Sin cambios en `agent/DECISIONS.md`.
+- **Qué y por qué:** E6 compara la política uniforme frente a la concentrada en rondas con fallas (q), con 85 442 ejecuciones y 0 con `ok = False`. Resultado: ninguna política domina. Bloque P (instancia de la profesora, q > 0): el uniforme gana en U en media, pero solo q = 0.1 pasa Holm. Bloque G: en F gana el uniforme en todas las celdas (p Holm ≤ 0.0028); en U, con T = 6 gana claramente el concentrado; con T = 3 no es concluyente salvo densidad 1 con q = 0.3. Conjetura "E[D_U] decrece con q": se cumple en P, no concluyente con T = 3, contradicha con T = 6. Comprobaciones exactas cumplidas: con P y q = 0, D_F = 0 y U = 265.0330 (= 136.2·ln 7); umbral dentro de 4 errores estándar.
+  - Política por defecto: el orquestador recomienda mantener `concentrado` (decisión pendiente del usuario, (h) de CONTEXT).
+- **Verificación:**
+  - Experimenter: `pytest` de la suite, 4 fallos en `tests/test_auditoria_variante_c.py` (archivo de la auditoría en curso, no de este bloque).
+  - Orquestador: reprodujo dos celdas con el mismo resultado: G, T = 6, densidad 1, q = 0.2: D_F 10.8977, D_U −61.0715; G, T = 3, densidad 1, q = 0.3: D_F 0.3513, D_U −1.6276. Confirmó el mecanismo con q = 0: capacidad media 14.58 < B = 30 en 180 de 180 rondas; ocioso = B − capacidad.
+  - Sin verificar: los demás análisis estadísticos y los supuestos de normalidad de los IC.
+  - El scribe no ejecutó pytest.
+- **EN CURSO, SIN REVISAR, sin commitear (no entra en C-0032):**
+  - report-writer (R12 + E6): `README.md` (M), `manual/MANUAL_TECNICO.md` (M), `manual/manual_tecnico.tex` (M), `informe/INFORME.md` (M), `ui/README.md` (M), `ui/envoltura.py` (M); `informe/secciones/07` y `informe/figuras/` cuando aparezcan.
+  - verifier (auditoría variante c): `tests/test_auditoria_variante_c.py` (?), con 4 fallos a la vista, pendientes de su reporte.
+  - No revisar estos archivos como aceptados por el commit de C-0032.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0031, feat + fix): `bea50d1`.
+- **Siguiente paso:** orquestador decide la política por defecto (h); report-writer termina R12 (`informe/INFORME.md`, `README.md`, `manual/`) y la verifier reporta los 4 fallos de `tests/test_auditoria_variante_c.py`.

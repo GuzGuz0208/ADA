@@ -1,6 +1,6 @@
 # Resumen de la validación experimental (T13)
 
-Semilla `20261105`, versión del paquete `v0.1.0`, modo `completo`. Duración total: 162.3 s. Todo número de este archivo sale de la ejecución (`.venv/Scripts/python.exe -m experimentos`). **Medición** = lo que dice el CSV; **hipótesis** = explicación no comprobada.
+Semilla `20261105`, versión del paquete `v0.1.0`, modo `completo`. Duración total: 365.0 s. Todo número de este archivo sale de la ejecución (`.venv/Scripts/python.exe -m experimentos`). **Medición** = lo que dice el CSV; **hipótesis** = explicación no comprobada.
 
 Protocolo: `time.perf_counter`, un calentamiento sin medir, mediana de las repeticiones indicadas (mín. y máx. en el CSV), solo se cronometra la llamada al algoritmo (no la generación), 1 hilo de BLAS. El ajuste de constantes es por mínimos cuadrados del error relativo (constantes no negativas, `scipy.optimize.nnls`); R² está en escala absoluta. «Pend. modelo» = pendiente log-log del propio modelo T(n) en los mismos tamaños (es la esperada); «Pend. nominal» = la asintótica (1 lineal, 2 cuadrática); «Pend. t vs modelo» = pendiente de log t contra log T(n) (ideal 1).
 
@@ -288,6 +288,112 @@ E3b: operaciones por visita de `fuerza_bruta` (`aw*R`, `W[i]@aR`, `R*(1-W[i])`) 
 | 100000 | 781 | 9.6 | 792.67 | 7.927 | 603.28 |
 | 300000 | 2344 | 28.8 | 2271.48 | 7.572 | 1862.64 |
 
+## E6: políticas de gasto con fallas, uniforme frente a concentrado (variante b; `experimentos/politicas.py`)
+
+Diseño fijado antes de medir en el informe (sec. «Diseño del experimento de políticas»). Modo `ambos`, `certificar=False`, semillas de falla 20261105+j, q ∈ {0, 0.1, 0.2, 0.3}. Bloque P: instancia de la profesora (200 semillas por q>0 y política). Bloque G: `generar(n=15, k=5, B=30, L por defecto)` con T ∈ {3, 6} y densidad ∈ {1.0, 0.3}, 30 instancias por celda (semillas 1..30) y 100 semillas de falla por q>0 y política; en G se promedia por instancia y el IC se calcula sobre las 30 medias. No hay tiempos: se mide calidad (F, U). D_F = F_uniforme − F_concentrado, D_U = U_uniforme − U_concentrado. IC 95 % por t de Student. Conteo +/0/− con |D| ≤ 1e-9 como cero (en G, sobre las medias por instancia). Contraste H0: E[D]=0 bilateral (t de una muestra); corrección de Holm sobre la familia de 6 pruebas {H0^F, H0^U} × q ∈ {0.1, 0.2, 0.3} de cada bloque/celda (5 familias; no se corrige entre familias). **Advertencia:** con la misma semilla las dos políticas no ven las mismas fallas en cuanto alguien se agota en una y no en la otra (`rounds.py` solo sortea nodos no agotados); los pares (D_F, D_U) siguen siendo independientes entre semillas y sus medias son insesgadas.
+
+### Comprobaciones exactas
+
+| Comprobación | Cumple | Detalle |
+|---|---|---|
+| ok=True en todas las ejecuciones | sí | 85442 ejecuciones, 0 con ok=False |
+| P, q=0: D_F=0 | sí | D_F=0.0 |
+| P, q=0: U_uniforme = 136.2*ln7 | sí | U_unif=265.03296230133367; 136.2 ln7=265.0329623013336 |
+| P, q=0: D_U = 136.2*ln7 - U_conc > 0 | sí | D_U=2.29428123628378; U_conc=262.7386810650499 |
+| uniforme y q=0: S_t constante (R_i>=T en S_1) | sí | 121 ejecuciones; con S_t no constante: 0; con R_i<T en S_1 (hipotesis no valida): 0 |
+| uniforme: gasto acumulado <= s*d_i+min(s,rho_i) | sí | 42721 ejecuciones uniformes, 0 con violacion |
+| umbral q=0.1: media de D_U a < 4 errores estandar del exacto | sí | n=2000; media=0.188246; exacto=0.196531; ee=0.004847; z=-1.709 |
+| umbral q=0.3: media de D_U a < 4 errores estandar del exacto | sí | n=2000; media=0.056464; exacto=0.055817; ee=0.005940; z=0.109 |
+| umbral q=0.5: media de D_U a < 4 errores estandar del exacto | sí | n=2000; media=-0.028805; exacto=-0.029446; ee=0.005492; z=0.117 |
+
+### Diferencias por celda y q (uniforme − concentrado)
+
+| Bloque | Celda | q | n | D̄_F [IC 95 %] | +/0/− (F) | p Holm (F) | D̄_U [IC 95 %] | +/0/− (U) | p Holm (U) |
+|---|---|---|---|---|---|---|---|---|---|
+| P | profesora | 0.0 | 1 | 0.0000 [nan, nan] | 0/1/0 | — | 2.2943 [nan, nan] | 1/0/0 | — |
+| P | profesora | 0.1 | 200 | 0.0000 [0.0000, 0.0000] | 0/200/0 | 1 | 0.7491 [0.5587, 0.9396] | 123/0/77 | 2.66e-12 |
+| P | profesora | 0.2 | 200 | 0.0016 [-0.0016, 0.0048] | 1/199/0 | 0.956 | 0.3054 [0.0431, 0.5678] | 85/0/115 | 0.114 |
+| P | profesora | 0.3 | 200 | -0.0049 [-0.0146, 0.0048] | 0/199/1 | 0.956 | 0.2627 [0.0311, 0.4943] | 69/0/131 | 0.114 |
+| G | T=3,dens=1.0 | 0.0 | 30 | 0.2638 [0.0068, 0.5208] | 16/9/5 | — | -3.0216 [-7.2383, 1.1952] | 14/2/14 | — |
+| G | T=3,dens=1.0 | 0.1 | 30 | 0.2868 [0.1324, 0.4413] | 25/2/3 | 0.00277 | -0.6734 [-2.4446, 1.0978] | 16/0/14 | 0.443 |
+| G | T=3,dens=1.0 | 0.2 | 30 | 0.3195 [0.1809, 0.4581] | 25/1/4 | 0.000281 | -0.8394 [-1.8358, 0.1570] | 12/0/18 | 0.191 |
+| G | T=3,dens=1.0 | 0.3 | 30 | 0.3513 [0.2206, 0.4821] | 28/0/2 | 3.85e-05 | -1.6276 [-2.5792, -0.6761] | 7/0/23 | 0.00459 |
+| G | T=3,dens=0.3 | 0.0 | 30 | 5.6700 [3.6044, 7.7356] | 23/6/1 | — | -0.3722 [-4.4022, 3.6577] | 15/3/12 | — |
+| G | T=3,dens=0.3 | 0.1 | 30 | 3.8508 [2.4088, 5.2927] | 26/2/2 | 2.81e-05 | -0.1006 [-2.2879, 2.0867] | 15/0/15 | 0.926 |
+| G | T=3,dens=0.3 | 0.2 | 30 | 3.0699 [1.9992, 4.1407] | 29/1/0 | 1.16e-05 | -0.7764 [-2.3710, 0.8181] | 14/0/16 | 0.655 |
+| G | T=3,dens=0.3 | 0.3 | 30 | 2.7979 [1.9038, 3.6920] | 29/0/1 | 3.21e-06 | -1.5198 [-2.8623, -0.1774] | 9/0/21 | 0.0836 |
+| G | T=6,dens=1.0 | 0.0 | 30 | 11.8290 [8.9679, 14.6901] | 30/0/0 | — | -111.1625 [-125.8616, -96.4634] | 0/0/30 | — |
+| G | T=6,dens=1.0 | 0.1 | 30 | 11.5598 [8.7752, 14.3444] | 30/0/0 | 7.06e-09 | -76.7167 [-87.5880, -65.8453] | 0/0/30 | 4.52e-14 |
+| G | T=6,dens=1.0 | 0.2 | 30 | 10.8977 [8.1634, 13.6320] | 30/0/0 | 7.06e-09 | -61.0715 [-70.0331, -52.1100] | 0/0/30 | 8.79e-14 |
+| G | T=6,dens=1.0 | 0.3 | 30 | 10.9482 [8.2655, 13.6309] | 30/0/0 | 7.06e-09 | -53.3697 [-60.6695, -46.0699] | 0/0/30 | 2.19e-14 |
+| G | T=6,dens=0.3 | 0.0 | 30 | 62.0850 [49.8178, 74.3521] | 30/0/0 | — | -100.5071 [-118.5386, -82.4755] | 0/0/30 | — |
+| G | T=6,dens=0.3 | 0.1 | 30 | 54.0211 [44.5711, 63.4711] | 30/0/0 | 3.4e-12 | -67.2192 [-79.0894, -55.3490] | 0/0/30 | 3.4e-12 |
+| G | T=6,dens=0.3 | 0.2 | 30 | 47.8284 [39.7430, 55.9139] | 30/0/0 | 2.23e-12 | -56.3868 [-65.4589, -47.3147] | 0/0/30 | 1.1e-12 |
+| G | T=6,dens=0.3 | 0.3 | 30 | 43.2943 [36.3163, 50.2723] | 30/0/0 | 1.1e-12 | -52.0613 [-59.0221, -45.1006] | 0/0/30 | 1.21e-14 |
+
+### Medias por política (IC 95 %) y auxiliares
+
+| Bloque | Celda | q | Política | F̄ [IC] | Ū [IC] | unidades | Σ_t(B−Σx) | agotados | rondas con #(S_t) < k |
+|---|---|---|---|---|---|---|---|---|---|
+| P | profesora | 0.0 | concentrado | 436.739 [nan, nan] | 262.739 [nan, nan] | 90.00 | 0.00 | 5.00 | 0.00 |
+| P | profesora | 0.0 | uniforme | 436.739 [nan, nan] | 265.033 [nan, nan] | 90.00 | 0.00 | 5.00 | 0.00 |
+| P | profesora | 0.1 | concentrado | 435.648 [435.511, 435.786] | 271.324 [270.306, 272.343] | 90.00 | 0.00 | 2.44 | 0.00 |
+| P | profesora | 0.1 | uniforme | 435.648 [435.511, 435.786] | 272.073 [271.134, 273.013] | 90.00 | 0.00 | 2.55 | 0.00 |
+| P | profesora | 0.2 | concentrado | 434.537 [434.333, 434.741] | 275.303 [274.197, 276.409] | 90.00 | 0.00 | 1.55 | 0.01 |
+| P | profesora | 0.2 | uniforme | 434.539 [434.335, 434.742] | 275.608 [274.495, 276.722] | 89.97 | 0.03 | 1.66 | 0.01 |
+| P | profesora | 0.3 | concentrado | 433.275 [433.001, 433.548] | 277.339 [276.088, 278.590] | 90.00 | 0.00 | 1.12 | 0.02 |
+| P | profesora | 0.3 | uniforme | 433.270 [432.994, 433.546] | 277.602 [276.323, 278.881] | 89.94 | 0.06 | 1.22 | 0.02 |
+| G | T=3,dens=1.0 | 0.0 | concentrado | 436.864 [425.037, 448.690] | 279.269 [262.133, 296.405] | 89.53 | 0.47 | 3.10 | 0.13 |
+| G | T=3,dens=1.0 | 0.0 | uniforme | 437.128 [425.338, 448.918] | 276.247 [258.948, 293.547] | 84.77 | 5.23 | 4.23 | 0.00 |
+| G | T=3,dens=1.0 | 0.1 | concentrado | 436.297 [424.511, 448.083] | 280.763 [265.469, 296.058] | 89.77 | 0.23 | 2.60 | 0.26 |
+| G | T=3,dens=1.0 | 0.1 | uniforme | 436.584 [424.812, 448.356] | 280.090 [264.868, 295.312] | 87.26 | 2.74 | 2.74 | 0.17 |
+| G | T=3,dens=1.0 | 0.2 | concentrado | 435.564 [423.831, 447.298] | 281.102 [267.476, 294.728] | 89.83 | 0.17 | 2.22 | 0.43 |
+| G | T=3,dens=1.0 | 0.2 | uniforme | 435.884 [424.152, 447.616] | 280.263 [266.513, 294.012] | 87.57 | 2.43 | 2.00 | 0.35 |
+| G | T=3,dens=1.0 | 0.3 | concentrado | 434.541 [422.880, 446.202] | 279.527 [267.342, 291.713] | 89.86 | 0.14 | 1.96 | 0.65 |
+| G | T=3,dens=1.0 | 0.3 | uniforme | 434.892 [423.217, 446.568] | 277.900 [265.506, 290.293] | 87.34 | 2.66 | 1.54 | 0.58 |
+| G | T=3,dens=0.3 | 0.0 | concentrado | 355.320 [342.440, 368.199] | 301.013 [286.021, 316.005] | 89.47 | 0.53 | 3.10 | 0.40 |
+| G | T=3,dens=0.3 | 0.0 | uniforme | 360.990 [348.227, 373.753] | 300.641 [285.202, 316.080] | 85.03 | 4.97 | 4.13 | 0.10 |
+| G | T=3,dens=0.3 | 0.1 | concentrado | 351.704 [339.177, 364.232] | 297.484 [283.840, 311.127] | 89.77 | 0.23 | 2.58 | 0.55 |
+| G | T=3,dens=0.3 | 0.1 | uniforme | 355.555 [343.034, 368.076] | 297.383 [283.558, 311.209] | 86.81 | 3.19 | 2.64 | 0.39 |
+| G | T=3,dens=0.3 | 0.2 | concentrado | 346.221 [333.918, 358.525] | 292.620 [279.885, 305.356] | 89.83 | 0.17 | 2.26 | 0.75 |
+| G | T=3,dens=0.3 | 0.2 | uniforme | 349.291 [336.933, 361.649] | 291.844 [278.935, 304.752] | 86.93 | 3.07 | 1.97 | 0.64 |
+| G | T=3,dens=0.3 | 0.3 | concentrado | 339.392 [327.402, 351.381] | 287.154 [275.170, 299.138] | 89.81 | 0.19 | 2.04 | 0.98 |
+| G | T=3,dens=0.3 | 0.3 | uniforme | 342.189 [330.103, 354.276] | 285.634 [273.428, 297.840] | 86.56 | 3.44 | 1.58 | 0.89 |
+| G | T=6,dens=1.0 | 0.0 | concentrado | 862.426 [839.704, 885.149] | 506.572 [483.026, 530.118] | 176.93 | 3.07 | 8.43 | 1.90 |
+| G | T=6,dens=1.0 | 0.0 | uniforme | 874.255 [850.676, 897.835] | 395.410 [369.121, 421.698] | 87.50 | 92.50 | 5.00 | 0.00 |
+| G | T=6,dens=1.0 | 0.1 | concentrado | 861.588 [838.981, 884.195] | 510.142 [489.481, 530.803] | 177.61 | 2.39 | 8.14 | 1.99 |
+| G | T=6,dens=1.0 | 0.1 | uniforme | 873.148 [849.632, 896.664] | 433.425 [408.916, 457.934] | 108.69 | 71.31 | 4.51 | 0.36 |
+| G | T=6,dens=1.0 | 0.2 | concentrado | 860.874 [838.300, 883.448] | 512.276 [492.487, 532.064] | 177.64 | 2.36 | 7.86 | 2.16 |
+| G | T=6,dens=1.0 | 0.2 | uniforme | 871.772 [848.331, 895.212] | 451.204 [428.325, 474.084] | 118.81 | 61.19 | 3.96 | 0.70 |
+| G | T=6,dens=1.0 | 0.3 | concentrado | 858.729 [836.207, 881.251] | 511.309 [492.194, 530.423] | 177.64 | 2.36 | 7.55 | 2.45 |
+| G | T=6,dens=1.0 | 0.3 | uniforme | 869.677 [846.356, 892.999] | 457.939 [436.925, 478.952] | 124.07 | 55.93 | 3.34 | 1.18 |
+| G | T=6,dens=0.3 | 0.0 | concentrado | 659.895 [635.169, 684.621] | 532.667 [508.022, 557.311] | 175.07 | 4.93 | 8.43 | 2.33 |
+| G | T=6,dens=0.3 | 0.0 | uniforme | 721.980 [696.453, 747.507] | 432.159 [406.782, 457.537] | 88.43 | 91.57 | 4.97 | 0.20 |
+| G | T=6,dens=0.3 | 0.1 | concentrado | 656.956 [632.921, 680.992] | 529.943 [507.826, 552.060] | 177.20 | 2.80 | 8.10 | 2.39 |
+| G | T=6,dens=0.3 | 0.1 | uniforme | 710.977 [686.026, 735.929] | 462.724 [439.146, 486.301] | 109.45 | 70.55 | 4.41 | 0.76 |
+| G | T=6,dens=0.3 | 0.2 | concentrado | 650.822 [627.013, 674.630] | 527.215 [505.887, 548.542] | 177.52 | 2.48 | 7.72 | 2.61 |
+| G | T=6,dens=0.3 | 0.2 | uniforme | 698.650 [674.033, 723.268] | 470.828 [448.438, 493.218] | 118.43 | 61.57 | 3.83 | 1.26 |
+| G | T=6,dens=0.3 | 0.3 | concentrado | 640.220 [616.666, 663.774] | 521.713 [501.131, 542.296] | 177.51 | 2.49 | 7.45 | 2.94 |
+| G | T=6,dens=0.3 | 0.3 | uniforme | 683.514 [659.316, 707.713] | 469.652 [448.342, 490.962] | 122.67 | 57.33 | 3.22 | 1.79 |
+
+### Conjetura (no demostrada): E[D_U] decrece con q; IC de D̄_U(0.1) − D̄_U(0.3)
+
+| Bloque | Celda | n | Diferencia media | IC 95 % | IC excluye 0 |
+|---|---|---|---|---|---|
+| P | profesora | 200 | 0.4864 | [0.2199, 0.7529] | sí |
+| G | T=3,dens=1.0 | 30 | 0.9542 | [-0.5600, 2.4685] | no |
+| G | T=3,dens=0.3 | 30 | 1.4192 | [-0.1718, 3.0103] | no |
+| G | T=6,dens=1.0 | 30 | -23.3470 | [-29.0637, -17.6302] | sí |
+| G | T=6,dens=0.3 | 30 | -15.1579 | [-22.7985, -7.5173] | sí |
+
+### Instancia del umbral (Proposición del informe), simulación frente a valor exacto
+
+| q | n | D̄_U simulada | D_U exacta | error estándar | z | D̄_F simulada | D_F exacta (1−q)² |
+|---|---|---|---|---|---|---|---|
+| 0.1 | 2000 | 0.188246 | 0.196531 | 0.004847 | -1.71 | 0.7960 | 0.8100 |
+| 0.3 | 2000 | 0.056464 | 0.055817 | 0.005940 | 0.11 | 0.4845 | 0.4900 |
+| 0.5 | 2000 | -0.028805 | -0.029446 | 0.005492 | 0.12 | 0.2480 | 0.2500 |
+
 ## Duración por experimento (s)
 
 - E1: 14.3
@@ -303,6 +409,7 @@ E3b: operaciones por visita de `fuerza_bruta` (`aw*R`, `W[i]@aR`, `R*(1-W[i])`) 
 - E3c: 7.6
 - E1d: 7.3
 - D2: 6.6
+- E6: 202.7
 
 ## Interpretación
 
@@ -314,7 +421,7 @@ Las cifras citadas son las de las tablas de este mismo archivo (salen de la ejec
 
 **E1d (reparto, conteo determinista de comparaciones; sin tiempos).** [M] Se instrumentó el montículo sin tocar `src/` (claves con `__lt__` contador, `experimentos/conteos.py`); el reparto instrumentado es idéntico al original en los 20 puntos (`x`, utilidad y unidades), y la versión en C de `heapq` y la de Python (Lib/heapq.py) hacen exactamente las mismas comparaciones en `heapify` y en el ciclo en los 20 puntos. En E1d_N (B=2000, N=100…102400) las comparaciones del ciclo son 0.8915·B(1+log2 N) con N=100 y 0.9624·B(1+log2 N) con N=102400 (cociente máx/mín 1.080; ajuste c=0.9439, R²=0.993757; pendiente de comparaciones contra el modelo 1.0951), y las de `heapify` son entre 1.590·N y 1.657·N (pendiente contra N: 1.0024). En E1d_B (N=1000, B=1000…256000) las comparaciones del ciclo son proporcionales a B(1+log2 N): c=0.9177, R²=1.000000, pendiente 0.9999, cociente máx/mín 1.002; `heapify` queda en 1626–1654 comparaciones (constante en B). Por operación, las comparaciones nunca superaron 2·⌊log2 h⌋ (0 violaciones en los 20 puntos) y esa cota se alcanzó (máximo 18 = 2·⌊log2 1000⌋ en E1d_B con B≥128000). Conclusión [M]: el conteo de operaciones coincide con T(N,B)=Θ(N+B(1+log2 N)); la pendiente 1.0951 (no exactamente 1) refleja que el modelo lleva un «+1» por iteración que no es una comparación (promedio de 16.98 comparaciones por iteración con N=102400 frente a log2 N=16.64), y por eso el cociente sube lentamente de 0.89 a 0.96. **Efecto sobre la anomalía de E1a/E1c:** el costo por iteración del ciclo en tiempo crece ×3.5 entre N=100 y N=102400, mientras que las comparaciones por iteración crecen ×2.5 (6.81 → 16.98, de 13629/2000 a 33962/2000). El conteo explica ×2.5 de ×3.5; el factor restante, ≈1.4 por comparación, no está en el conteo de operaciones. [H, no comprobada] jerarquía de memoria (cada comparación toca tuplas y floats de Python dispersos). No hay contadores de hardware que lo confirmen.
 
-**E2a (voraz en modo k, N creciente, M=N) — anomalía y diagnóstico.** [M] La pendiente de la mitad superior es 1.710 (esperada 2) y el cociente tiempo/modelo cae de ×10.0 sobre el ajuste con N=100 a 0.79 con N=6400; el modelo ampliado (término lineal en k·N y constante) sube el R² de 0.90654 a 0.99727. [M] Diagnóstico (segunda medición, 31 rondas por punto con las partes intercaladas; reemplaza a una primera tabla de 9 repeticiones que era internamente inconsistente: en N=1600 daba paso completo < producto): la construcción de la lista `evaluados` (trabajo de Python por candidato) cuesta 5.33, 4.76, 4.17 y 1.72 veces el producto `W@(a·R)` con N=100, 200, 400 y 800, y 0.42 y 0.20 veces con N=1600 y 3200 (comparando mínimos: 5.43, 4.74, 4.22, 1.80, 0.43, 0.23). Todas las filas son consistentes (producto ≤ `seleccionar` con k=1); la fracción que el producto representa de `seleccionar` con k=1 es 0.08, 0.11, 0.14, 0.30, 0.64 y 0.78. Es decir, el producto domina (más de la mitad del tiempo) solo desde N=1600; con N≤800 domina el trabajo de Python por candidato, Θ(k·N). Esto corrige la frase de la versión anterior (producto dominante desde N≥800): en N=800 la lista todavía cuesta 1.7 veces el producto. El ruido sigue siendo visible en los máximos del producto (por ejemplo 27.3 ms frente a una mediana de 4.6 ms en N=3200), pero las medianas y los mínimos coinciden. [H] Con N=6400 la matriz ocupa 328 MB y el producto está limitado por ancho de banda de memoria; el cociente tiempo/modelo sigue bajando (0.88, 0.83, 0.79). Conclusión: la clase Θ(k·N·M) con M=N se observa solo para N≳1600; por debajo domina un sobrecosto Θ(k·N) de Python, medido.
+**E2a (voraz en modo k, N creciente, M=N) — anomalía y diagnóstico.** [M] La pendiente de la mitad superior es 1.710 (esperada 2) y el cociente tiempo/modelo cae de ×10.0 sobre el ajuste con N=100 a 0.79 con N=6400; el R² del modelo c·k·N·M es 0.90654 (el ajuste con modelo ampliado no se guarda para E2a en los CSV, por lo que no se cita su R²). [M] Diagnóstico (segunda medición, 31 rondas por punto con las partes intercaladas; reemplaza a una primera tabla de 9 repeticiones que era internamente inconsistente: en N=1600 daba paso completo < producto): la construcción de la lista `evaluados` (trabajo de Python por candidato) cuesta 5.33, 4.76, 4.17 y 1.72 veces el producto `W@(a·R)` con N=100, 200, 400 y 800, y 0.42 y 0.20 veces con N=1600 y 3200 (comparando mínimos: 5.43, 4.74, 4.22, 1.80, 0.43, 0.23). Todas las filas son consistentes (producto ≤ `seleccionar` con k=1); la fracción que el producto representa de `seleccionar` con k=1 es 0.08, 0.11, 0.14, 0.30, 0.64 y 0.78. Es decir, el producto domina (más de la mitad del tiempo) solo desde N=1600; con N≤800 domina el trabajo de Python por candidato, Θ(k·N). Esto corrige la frase de la versión anterior (producto dominante desde N≥800): en N=800 la lista todavía cuesta 1.7 veces el producto. El ruido sigue siendo visible en los máximos del producto (por ejemplo 27.3 ms frente a una mediana de 4.6 ms en N=3200), pero las medianas y los mínimos coinciden. [H] Con N=6400 la matriz ocupa 328 MB y el producto está limitado por ancho de banda de memoria; el cociente tiempo/modelo sigue bajando (0.88, 0.83, 0.79). Conclusión: la clase Θ(k·N·M) con M=N se observa solo para N≳1600; por debajo domina un sobrecosto Θ(k·N) de Python, medido.
 
 **E2c y E2d (voraz con W rectangular N×M; separan los factores de Θ(k·N·M)).** [M] En ambos, las llamadas a `ganancias_todas` son exactamente k=10 y los pasos del voraz son 10 en todos los tamaños (conteo en corrida aparte, fuera del cronómetro; 9 + 8 tamaños). E2d (M=50000, k=10, N=10…1600, 160×; W llega a 640 MB): pendiente 0.960 (todos) y 1.003 (mitad superior) frente a 1; cociente tiempo/modelo entre 1.226 (N=10) y 0.947, con máx/mín 1.29 en todo el rango y 1.02 en la mitad superior; R² 0.99772; constante 3.63e-10 s por unidad k·N·M. Los únicos puntos fuera del 5 % son N=10 (1.226) y N=20 (1.065), compatibles con un costo fijo por llamada (el modelo ampliado da 4.8e-4 s de constante, R² 0.99971). E2c (N=50, k=10, M=2000…1 000 000, 500×; W llega a 400 MB): pendiente 1.010 (todos) y 1.092 (mitad superior); el cociente máx/mín es 2.11 en todo el rango y 1.38 en la mitad superior; R² 0.95688; error relativo máximo 39.95 %; constante 3.93e-10. La pendiente es ≈1 sobre 500×, pero el costo por unidad no es constante: es mínimo (0.79 sobre el ajuste) hacia M=10⁴ y sube a 1.19–1.30 con M≥2·10⁵, y con M=2000 es 1.665 (costo fijo). [H, no comprobada] Con M≥2·10⁵ la matriz (80 MB o más) ya no cabe en caché y el producto queda limitado por memoria; no explico por qué el costo por unidad de E2c (≈0.47 ns con M≥2·10⁵) es ≈25 % mayor que el de E2d (≈0.35 ns) estando ambos fuera de caché. Resumen [M]: los tres factores de k·N·M se observan por separado con pendiente ≈1 (k: E2b 0.979; N: E2d 1.003 arriba; M: E2c 1.010 todos / 1.092 arriba), con constante que varía entre ≈0.35 y ≈0.47 ns por unidad según la forma de la matriz; eso confirma la clase de crecimiento y no la constante.
 
@@ -323,4 +430,6 @@ Las cifras citadas son las de las tablas de este mismo archivo (salen de la ejec
 **E4.** [M] Ninguna de las 600 instancias queda por debajo de la cota 1−(1−1/k)^k ni de 1−1/e (0 y 0); el mínimo observado es 0.847 y la mediana 1.0 (el voraz suele ser óptimo en estas familias). En las instancias ajustadas con k=2, 3, 4, 5 la razón coincide con la cota hasta 1.1·10⁻¹⁶, es decir, la cota es ajustada para el voraz.
 
 **E5.** [M] En 500 instancias pequeñas `asignar` coincide con la programación dinámica; la diferencia absoluta máxima de utilidad es la de la tabla (orden de 10⁻¹⁴, error de coma flotante) y todas las asignaciones son factibles.
+
+**E6 (políticas de gasto con fallas, variante b; tablas de la sección E6 de este archivo).** Lectura honesta: **no hay política que domine**; el signo de D_U depende de la celda y D_F favorece al uniforme donde se distingue de cero. [M] Comprobaciones exactas: `ok` en las 85442 ejecuciones; con q=0 en el bloque P, D_F=0 y D_U=2.2943 (U_uniforme = 136.2·ln7 = 265.0330, U_concentrado = 262.7387); S_t constante con uniforme y q=0 en las 121 ejecuciones; cota de gasto acumulado del uniforme sin violaciones en 42721 ejecuciones; en la instancia del umbral (2000 semillas) las medias de D_U están a |z| ≤ 1.71 del valor exacto (0.188246 frente a 0.196531, 0.056464 frente a 0.055817, −0.028805 frente a −0.029446). [M] **Bloque P** (instancia de la profesora): D_F es nula en casi todas las semillas (0/200/0, 1/199/0 y 0/199/1 en +/0/− para q=0.1, 0.2, 0.3; p Holm ≥ 0.956); D̄_U vale 0.7491 [0.5587, 0.9396] con q=0.1 (123 positivas, 77 negativas, p Holm 2.7e-12), 0.3054 [0.0431, 0.5678] con q=0.2 y 0.2627 [0.0311, 0.4943] con q=0.3; en estos dos últimos el IC sin corregir excluye 0, pero con Holm p=0.114 y no se rechaza H0. El uniforme gana en promedio en U, pero en 77, 115 y 131 de 200 semillas (q=0.1, 0.2, 0.3) pierde. **Bloque G**: en F gana el uniforme en las 4 celdas y los 3 valores de q (p Holm ≤ 0.0028); la ventaja es 0.29–0.35 con T=3 y densidad 1, 2.8–3.9 con T=3 y densidad 0.3, 10.9–11.6 con T=6 y densidad 1, y 43.3–54.0 con T=6 y densidad 0.3. En U el signo depende de T: con T=3 el IC de D̄_U incluye 0 salvo en densidad 1 con q=0.3 (−1.6276 [−2.5792, −0.6761], p Holm 0.0046); con T=6 gana el concentrado en las 30 instancias de cada celda y cada q (D̄_U entre −76.7 y −52.1, p Holm ≤ 4.5e-14). [M] Auxiliares con T=6: el uniforme deja sin usar 55.9–71.3 de las 180 unidades de presupuesto de ronda con q>0 (92.5 y 91.6 con q=0), el concentrado menos de 5; el concentrado agota 7.5–8.4 nodos y tiene 1.9–2.9 rondas con |S_t|<k, el uniforme 3.2–5.0 nodos agotados y 0–1.8 rondas incompletas. [H, no aislada] Con R_i en [10, 24] y T=6 el tope uniforme ⌈R_i/m⌉ es de 2–4 unidades; con k=5 la suma de topes queda por debajo de B=30, el reparto no consume el presupuesto de ronda y U baja; el concentrado, en cambio, agota nodos y rota los participantes, lo que reparte las unidades entre más nodos con ganancia marginal alta, pero deja rondas sin cupo completo y F menor. No se hizo un experimento que separe estas dos causas. **Conjetura E[D_U] decreciente en q** (IC de D̄_U(0.1) − D̄_U(0.3)): [M] se cumple en el bloque P (0.4864 [0.2199, 0.7529]); no se puede afirmar con T=3 (los dos IC incluyen 0); y se contradice con T=6, donde la diferencia es negativa (−23.3470 [−29.0637, −17.6302] con densidad 1 y −15.1579 [−22.7985, −7.5173] con 0.3): ahí D̄_U crece hacia 0 al subir q. Alcance: instancia de la profesora y generador de D-36 con N=15, k=5, B=30; una distribución con B menor o con R_i mayores podría invertir los signos. La misma semilla no reproduce las mismas fallas en las dos políticas cuando un nodo se agota (`rounds.py` solo sortea nodos no agotados); las medias siguen siendo insesgadas, pero no hay reducción de varianza por pareo.
 

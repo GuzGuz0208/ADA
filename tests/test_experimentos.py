@@ -118,3 +118,27 @@ def test_e2_e3_nuevos_barridos(tmp_path):
     for nombre in ("E1d_N", "E1d_B"):
         filas = _csv(tmp_path / f"{nombre}_{suf}.csv")
         assert all(int(r["violaciones_cota_exacta"]) == 0 and int(r["c_y_py_coinciden"]) == 1 for r in filas)
+
+
+# ---------------------------------------------------------------- E6: politicas de gasto con fallas (modo reducido)
+def test_e6_politicas_reducido(tmp_path):
+    import math
+
+    from experimentos import politicas as pol
+    from experimentos.nucleo import RAIZ
+
+    cfg = dict(nP=4, nG=2, ninst=1, Ts=(3,), dens=(1.0,), nUmbral=150)
+    suf = f"seed{SEMILLA}_{VERSION}"
+    res = pol.correr_E6(cfg, SEMILLA, tmp_path, VERSION, False, RAIZ / "project-docs" / "entrada_G2_red_15_nodos.json")
+    assert all(c["cumple"] for c in res["comprobaciones"])          # si falla alguna, correr_E6 habria lanzado
+    for nombre in ("E6_P_corridas", "E6_resumen", "E6_medias", "E6_conjetura", "E6_umbral", "E6_comprobaciones"):
+        assert (tmp_path / f"{nombre}_{suf}.csv").exists(), nombre
+    q0 = [r for r in res["resumen"] if r["bloque"] == "P" and r["q"] == 0.0][0]
+    assert q0["DF_media"] == 0.0 and abs(q0["DU_media"] - (136.2 * math.log(7) - 262.7386810650499)) < 1e-6
+    # valores exactos de la proposicion del umbral
+    for q, v in ((0.1, 0.196531), (0.3, 0.055817), (0.5, -0.029446)):
+        assert abs(pol.umbral_exacto(q) - v) < 5e-7
+    # Holm: 6 pruebas, ajustes monotonos y acotados por 1
+    aj = pol.holm([0.01, 0.04, 0.03, 0.5, 0.2, 0.001])
+    assert aj[5] == pytest.approx(0.006) and max(aj) <= 1.0 and aj[0] == pytest.approx(0.05)
+    assert pol.signos([1.0, 1e-10, -1.0, 0.0]) == (1, 2, 1)
