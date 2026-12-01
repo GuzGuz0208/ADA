@@ -6,7 +6,7 @@
 % ============================================================
 \section{Validación experimental}\label{sec:experimentos}
 
-El enunciado pide medir el tiempo real para tamaños de entrada crecientes, graficarlo y contrastar el crecimiento observado con el $T(n)$ deducido en las Secciones~\ref{sec:algoritmos} y~\ref{sec:casos}. Esta sección lo hace para los algoritmos de la Parte~1 y de la Parte~2 (reparto, voraz de selección y fuerza bruta) y comprueba además dos resultados no temporales: la razón voraz/óptimo frente a la cota y el reparto frente a la programación dinámica. No basta con decir cuánto tardó una ejecución: lo que se contrasta es la \emph{forma} del crecimiento.
+El enunciado pide medir el tiempo real para tamaños de entrada crecientes, graficarlo y contrastar el crecimiento observado con el $T(n)$ deducido en las Secciones~\ref{sec:algoritmos} y~\ref{sec:casos}. Esta sección lo hace para los algoritmos de la Parte~1 y de la Parte~2 (reparto, voraz de selección y fuerza bruta) y comprueba además dos resultados no temporales: la razón voraz/óptimo frente a la cota y el reparto frente a la programación dinámica. No basta con decir cuánto tardó una ejecución: lo que se contrasta es la \emph{forma} del crecimiento. Se usan dos clases de evidencia que no deben mezclarse: \emph{conteos deterministas} de operaciones (E1d, \cod{visitados}, llamadas a \cod{ganancias_todas}), que verifican el $T(n)$ como \emph{número de operaciones} y no dependen de la máquina, y \emph{tiempos} de CPython (resto de los barridos), que dependen de la caché y de la sobrecarga del intérprete.
 
 \paragraph{Cómo se lee.} Todo número de esta sección sale de los archivos de \cod{results/experimentos/} (la tabla de cada experimento es una copia del CSV correspondiente o de \cod{RESUMEN.md}); nada se calculó a mano. Como en \cod{RESUMEN.md}, se distingue \textbf{[M]} = \emph{medido} (lo que dice el CSV) de \textbf{[H]} = \emph{hipótesis} (explicación no comprobada). Los experimentos validan la \emph{clase} de crecimiento, no las constantes: son tiempos de CPython sobre una sola máquina.
 
@@ -15,11 +15,11 @@ El enunciado pide medir el tiempo real para tamaños de entrada crecientes, graf
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{Semilla y versión.} Semilla $20261105$ y paquete \cod{ada_g2} versión 0.1.0 en todos los archivos (el nombre de cada CSV termina en \cod{_seed20261105_v0.1.0}). Las instancias se generan con \cod{numpy.random.default_rng([semilla, id, tamano])}, con la distribución del generador del proyecto (coeficientes $a\in[5,15]$, pesos $w\in[0.1,0.9]$); las matrices $W$ se construyen directamente, sin pasar por JSON, para tamaños que el generador no soportaría.
-\item \textbf{Cronometraje.} \cod{time.perf_counter}; un calentamiento sin medir por punto (y otro global de unos $0.6$ s); mediana de al menos $5$ repeticiones (la columna \cod{reps} de cada CSV da el número exacto: $7$ en E1 y E2, $5$ en E3), con mínimo, máximo y desviación absoluta mediana en el CSV. \emph{Solo se cronometra la llamada al algoritmo} (\cod{asignar}, \cod{seleccionar} o \cod{fuerza_bruta}); la generación de la instancia queda fuera. Antes de cada repetición se llama a \cod{gc.collect()}, también fuera del cronómetro.
+\item \textbf{Cronometraje.} \cod{time.perf_counter}; un calentamiento sin medir por punto (y otro global de unos $0.6$ s); mediana de al menos $5$ repeticiones (la columna \cod{reps} de cada CSV da el número exacto: $7$ en E1, E2, E2c y E2d; $5$ en E3, E3b y E3c; E1d no mide tiempo), con mínimo, máximo y desviación absoluta mediana en el CSV. \emph{Solo se cronometra la llamada al algoritmo} (\cod{asignar}, \cod{seleccionar} o \cod{fuerza_bruta}); la generación de la instancia queda fuera. Antes de cada repetición se llama a \cod{gc.collect()}, también fuera del cronómetro.
 \item \textbf{Un hilo de BLAS.} Se fijan \cod{OMP_NUM_THREADS}, \cod{OPENBLAS_NUM_THREADS} y \cod{MKL_NUM_THREADS} en $1$ antes de importar NumPy (\cod{experimentos/__init__.py}). Motivo: el producto matriz-vector del voraz está limitado por la memoria y, con varios hilos, el tiempo depende de la carga del sistema; con un hilo $T(n)$ es un costo secuencial, que es el modelo de este informe. Los metadatos registran que NumPy no estaba importado antes de fijar los hilos, y que \cod{threadpoolctl} no está instalado, de modo que los hilos reales de BLAS no se consultaron (solo las variables de entorno).
-\item \textbf{Entorno} (\cod{metadatos_seed20261105_v0.1.0.json}). Python 3.12.10, NumPy 2.5.4, SciPy 1.18.1, OpenBLAS 0.3.34.106.0 (\cod{scipy-openblas}), Windows-11-10.0.26300-SP0, procesador Intel64 Family 6 Model 165 Stepping 2 con 8 CPU lógicas. Duración total de la corrida: $113.7$ s.
+\item \textbf{Entorno} (\cod{metadatos_seed20261105_v0.1.0.json}). Python 3.12.10, NumPy 2.5.4, SciPy 1.18.1, OpenBLAS 0.3.34.106.0 (\cod{scipy-openblas}), Windows-11-10.0.26300-SP0, procesador Intel64 Family 6 Model 165 Stepping 2 con 8 CPU lógicas. Duración total de la corrida: $162.3$ s (\cod{duracion_total_s} del mismo archivo).
 \item \textbf{Ajuste del modelo.} Para cada barrido se ajustan por mínimos cuadrados del error relativo (constantes no negativas, \cod{scipy.optimize.nnls}) las constantes del $T(n)$ del informe. R$^2$ está en escala absoluta. \emph{Pendiente medida} es la pendiente log-log del tiempo contra el tamaño; \emph{pendiente del modelo} es la del propio $T(n)$ en los mismos tamaños (es la esperada en ese rango; con dos términos puede estar lejos de la asintótica); ambas se informan sobre todos los puntos y sobre la mitad superior de los tamaños. \emph{Cociente} es tiempo medido dividido por el modelo ajustado (ideal: constante igual a $1$).
-\item \textbf{Reproducir} (desde la raíz del repositorio): \cod{.venv/Scripts/python.exe -m experimentos} (barrido completo, semilla $20261105$, unos dos minutos; escribe en \cod{results/experimentos/}). \cod{python -m experimentos --solo-resumen} regenera \cod{RESUMEN.md} desde los CSV sin medir. Los tiempos cambian de una máquina a otra; \cod{visitados}, las razones y las diferencias del reparto son deterministas.
+\item \textbf{Reproducir} (desde la raíz del repositorio): \cod{.venv/Scripts/python.exe -m experimentos} (barrido completo, semilla $20261105$, unos $162$ s; escribe en \cod{results/experimentos/}). \cod{python -m experimentos --exp E1d} (o cualquier lista de \cod{E1,E1c,E1d,E2,E2c,E2d,E3,E3b,E3c,E4,E5,D,D2}) repite solo esos experimentos y sobrescribe solo sus archivos; \cod{--solo-resumen} regenera \cod{RESUMEN.md} desde los CSV sin medir. Los tiempos cambian de una máquina a otra; \cod{visitados}, las razones, las diferencias del reparto y todos los conteos de E1d y de llamadas (E2c, E2d) son deterministas.
 \end{itemize}
 
 % ------------------------------------------------------------
@@ -38,15 +38,19 @@ E1c & ídem, $B=20000$ & 11; $1024\times$ & 0.276; 0.424 & 0.147; 0.162 & 0.9894
 E1b & ídem, $N=1000$, $B$ creciente & 9; $256\times$ & 0.977; 0.976 & 0.987; 0.998 & 0.99852 & 9.53\,\%\\
 E2a & $c\,kNM$, $M=N$, $k=10$ & 7; $64\times$ & 1.401; 1.710 & 2.000; 2.000 & 0.90654 & 90.01\,\%\\
 E2b & $c\,kNM$, $N=M=800$, $k$ creciente & 7; $64\times$ & 0.979; 0.963 & 1.000; 1.000 & 0.99697 & 9.81\,\%\\
+E2c & $c\,kNM$, $N=50$, $k=10$, $M$ creciente & 9; $500\times$ & 1.010; 1.092 & 1.000; 1.000 & 0.95688 & 39.95\,\%\\
+E2d & $c\,kNM$, $M=50\,000$, $k=10$, $N$ creciente & 8; $160\times$ & 0.960; 1.003 & 1.000; 1.000 & 0.99772 & 18.41\,\%\\
 E3 & $c\,M\,V$, $V=\sum_{r\le k}\binom Nr$ & 6; $3\times$ & 9.375; 13.039 & 10.314; 13.868 & 0.88813 & 49.72\,\%\\
+E3b & $c\,M\,V$, $N=12$, $k=4$, $V=794$, $M$ creciente & 8; $3000\times$ & 0.790; 1.506 & 1.000; 1.000 & 0.40539 & 94.39\,\%\\
+E3c & $c\,M\,V$, $M=5000$, $V$ creciente & 8; $3.3\times$ en $N$ & 6.707; 10.816 & 6.943; 10.713 & 0.99881 & 23.67\,\%\\
 \bottomrule
 \end{tabular}
-\caption{Resumen de los barridos. Origen: \cod{results/experimentos/RESUMEN.md}, tabla ``Barridos de tiempo'' (CSV \cod{ajustes_seed20261105_v0.1.0.csv}). La pendiente nominal es $1$ (E1, E2b) o $2$ (E2a); en E3 el crecimiento es exponencial y la pendiente log-log contra $N$ no es la de un polinomio (se informa solo por completitud).}\label{tab:exp-resumen}
+\caption{Resumen de los barridos. Origen: \cod{results/experimentos/RESUMEN.md}, tabla ``Barridos de tiempo'' (CSV \cod{ajustes_seed20261105_v0.1.0.csv}). La pendiente nominal es $1$ (E1, E2b, E2c, E2d, E3b) o $2$ (E2a); en E3 y E3c el crecimiento es exponencial y la pendiente log-log contra $N$ no es la de un polinomio (se informa solo por completitud). E1d no aparece aquí porque no mide tiempo.}\label{tab:exp-resumen}
 \end{table}
 
-Constantes ajustadas (\cod{RESUMEN.md}): E1a, $c_1=6.4165\cdot10^{-7}$ s por nodo y $c_2=1.1340\cdot10^{-7}$ s por unidad de $B(1+\log_2N)$; E1c, $1.0343\cdot10^{-6}$ y $1.1180\cdot10^{-7}$; E1b, $3.1443\cdot10^{-7}$ y $1.5805\cdot10^{-7}$; E2a, $c=6.7731\cdot10^{-10}$ s por unidad $kNM$; E2b, $7.5132\cdot10^{-10}$; E3, $c=2.2246\cdot10^{-7}$ s por unidad $MV$.
+Constantes ajustadas (\cod{RESUMEN.md}): E1a, $c_1=6.4165\cdot10^{-7}$ s por nodo y $c_2=1.1340\cdot10^{-7}$ s por unidad de $B(1+\log_2N)$; E1c, $1.0343\cdot10^{-6}$ y $1.1180\cdot10^{-7}$; E1b, $3.1443\cdot10^{-7}$ y $1.5805\cdot10^{-7}$; E2a, $c=6.7731\cdot10^{-10}$ s por unidad $kNM$; E2b, $7.5132\cdot10^{-10}$; E2c, $3.9262\cdot10^{-10}$; E2d, $3.6252\cdot10^{-10}$; E3, $c=2.2246\cdot10^{-7}$ s por unidad $MV$; E3b, $1.9487\cdot10^{-9}$; E3c, $2.0574\cdot10^{-9}$.
 
-\textbf{[M] Lectura general.} En los barridos donde crece el término dominante (presupuesto $B$ en E1b, cupo $k$ en E2b) la pendiente medida coincide con la del modelo ($0.977$ frente a $0.987$; $0.979$ frente a $1.000$) y el cociente varía menos de $1.21\times$. En los barridos en $N$ (E1a, E1c, E2a) la coincidencia es solo asintótica y llega tarde; las secciones siguientes lo detallan.
+\textbf{[M] Lectura general.} En los barridos donde crece un solo factor dominante (presupuesto $B$ en E1b, cupo $k$ en E2b, $N$ con $M$ grande fijo en E2d) la pendiente medida coincide con la del modelo ($0.977$ frente a $0.987$; $0.979$ frente a $1.000$; $0.960$ y $1.003$ frente a $1.000$) y el cociente máx/mín es $1.21$, $1.19$ y $1.29$ (\cod{ajustes_seed20261105_v0.1.0.csv}). En los barridos en $N$ con $M=N$ o con $B$ fijo (E1a, E1c, E2a) y en los de $M$ (E2c, E3b) la coincidencia es parcial; las secciones siguientes lo detallan.
 
 % ------------------------------------------------------------
 \subsection{E1: reparto (\texttt{asignar})}\label{sec:exp-e1}
@@ -141,7 +145,48 @@ $N$ & $B=0$ total (ns/nodo) & ciclo sin traza (ns/iter.) & ciclo con traza (ns/i
 \item \textbf{[M] Inconcluso:} el recolector de basura. Desactivarlo cambió el tiempo entre $-39\,\%$ y $+15\,\%$ sin signo consistente: el ruido de la medición es mayor que su efecto.
 \end{enumerate}
 
-\paragraph{Conclusión de E1.} El crecimiento de \cod{asignar} es el esperado en $B$ (lineal; E1b) y es el de $N+B\log N$ en $N$ salvo por una constante de la parte $B\log N$ que crece cerca de $1.5\times$ por encima del logaritmo entre $N=10^2$ y $10^5$ (\textbf{[M]}; su causa, \textbf{[H]}). Esto se alinea con el $\Theta(N+B(1+\log N))$ del informe, pero no confirma el factor $\log N$ de forma limpia.
+\paragraph{E1d: conteo determinista de comparaciones (sin tiempos; \cod{experimentos/conteos.py}).} El $T(n)$ del informe cuenta \emph{operaciones}, y la caché afecta al tiempo de cada operación, no a su número. Por eso se cuentan directamente las comparaciones de claves del montículo (con claves cuyo \cod{\_\_lt\_\_} incrementa un contador, sin tocar \cod{src/}) en \cod{heapify} y en el ciclo de \cod{asignar}, con la versión en C de \cod{heapq} y con la de Python puro (\cod{Lib/heapq.py}). Se midieron $20$ puntos: E1d\_N ($B=2000$, los $11$ valores de $N$ de E1a) y E1d\_B ($N=1000$, los $9$ valores de $B$ de E1b).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$N$ & comps.\ ciclo & $B(1+\log_2N)$ & cociente & comps.\ \cod{heapify} & \cod{heapify}$/N$ & comps./op.\ (mín--máx)\\
+\midrule
+100 & 13\,629 & 15\,287.7 & 0.8915 & 165 & 1.6500 & 6--9\\
+200 & 15\,576 & 17\,287.7 & 0.9010 & 318 & 1.5900 & 7--10\\
+400 & 17\,638 & 19\,287.7 & 0.9145 & 663 & 1.6575 & 8--11\\
+800 & 19\,594 & 21\,287.7 & 0.9204 & 1288 & 1.6100 & 9--11\\
+1600 & 21\,612 & 23\,287.7 & 0.9280 & 2646 & 1.6538 & 10--12\\
+3200 & 23\,655 & 25\,287.7 & 0.9354 & 5232 & 1.6350 & 11--14\\
+6400 & 25\,769 & 27\,287.7 & 0.9443 & 10\,501 & 1.6408 & 12--15\\
+12800 & 27\,937 & 29\,287.7 & 0.9539 & 21\,141 & 1.6516 & 13--16\\
+25600 & 29\,915 & 31\,287.7 & 0.9561 & 42\,227 & 1.6495 & 14--17\\
+51200 & 31\,932 & 33\,287.7 & 0.9593 & 84\,454 & 1.6495 & 15--18\\
+102400 & 33\,962 & 35\,287.7 & 0.9624 & 169\,122 & 1.6516 & 16--19\\
+\bottomrule
+\end{tabular}
+\caption{E1d\_N ($B=2000$). Origen: \cod{E1d_N_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}); en los $11$ puntos la cota por operación $2\lfloor\log_2 h\rfloor$ no se superó y C y Python coinciden.}\label{tab:exp-e1d}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E1d_seed20261105_v0.1.0.png}
+\caption{E1d: comparaciones del ciclo y de \cod{heapify} frente a los modelos $B(1+\log_2N)$ y $N$. Archivo: \cod{results/experimentos/E1d_seed20261105_v0.1.0.png}.}\label{fig:exp-e1d}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{[M] La instrumentación no altera nada.} El reparto instrumentado es idéntico al original en los $20$ puntos (\cod{x}, utilidad y unidades) y las versiones C y Python hacen exactamente las mismas comparaciones, en \cod{heapify} y en el ciclo, en los $20$ puntos (\cod{todos\_identicos} y \cod{todos\_c\_py} en \cod{E1d\_resumen\_seed20261105\_v0.1.0.csv}).
+\item \textbf{[M] Cota por operación del Lema~\ref{lem:heapq}.} Ninguna operación superó $2\lfloor\log_2h\rfloor$ comparaciones ($0$ violaciones en los $20$ puntos), y la cota se alcanzó: máximo $18=2\lfloor\log_2 1000\rfloor$ en E1d\_B con $B\ge128\,000$. Esto es lo que el lema demuestra; aquí se verifica en ejecución, no se vuelve a demostrar.
+\item \textbf{[M] Conteo contra $B(1+\log_2N)$.} En E1d\_B (los $9$ valores de $B$) el cociente comparaciones$/[B(1+\log_2N)]$ es casi constante (máx/mín $1.002$; $c=0.9177$; R$^2=1.000000$; pendiente $0.9999$ frente a $1$). En E1d\_N el cociente sube lentamente de $0.8915$ a $0.9624$ (máx/mín $1.080$; $c=0.9439$; R$^2=0.993757$) y la pendiente log-log del conteo contra el modelo es $1.0951$, no exactamente $1$. \textbf{Explicación [M, aritmética del modelo]:} el modelo lleva un ``$+1$'' por iteración que no es una comparación; con $N=102\,400$ el promedio es $16.98$ comparaciones por iteración frente a $\log_2N=16.64$, y con $N=100$ es $6.81$. Es decir, el modelo $1+\log_2 N$ sobreestima a $N$ pequeño en una constante aditiva; la pendiente $1.095$ viene de ese $+1$, no de que el crecimiento sea peor que $\log N$.
+\item \textbf{[M] \cod{heapify}.} Entre $1.590\,N$ y $1.657\,N$ comparaciones en E1d\_N (pendiente contra $N$: $1.0024$) y $1626$--$1654$ en E1d\_B, constante en $B$ (pendiente $0.0000$): la parte lineal es $\Theta(N)$ y no depende de $B$.
+\end{itemize}
+
+\textbf{Qué queda establecido y qué no.} \textbf{T(n) en operaciones: confirmado} con lo medido: el conteo de comparaciones sigue $\Theta(N+B(1+\log N))$ en los $20$ puntos, con la cota exacta por operación del Lema~\ref{lem:heapq}. \textbf{Tiempo: no sigue al conteo de forma limpia.} El tiempo por iteración del ciclo crece $\times3.5$ entre $N=100$ y $N=102\,400$ ($1129\to3913$ ns, tabla~\ref{tab:exp-diag-e1}), mientras que las comparaciones por iteración crecen $\times2.5$ ($6.81\to16.98$). El conteo explica $\times2.5$ de los $\times3.5$; el factor restante, $\approx1.4$ por comparación, \emph{no está en el conteo de operaciones y queda sin explicar}. \textbf{[H, no comprobada]} jerarquía de memoria (cada comparación toca tuplas y números de Python dispersos); no hay contadores de hardware que lo confirmen.
+
+\paragraph{Conclusión de E1.} \textbf{[M]} En $B$ (E1b) el tiempo es lineal. En $N$, el $T(n)=\Theta(N+B(1+\log N))$ \emph{en operaciones} queda confirmado por E1d; el \emph{tiempo} crece más que $\log N$ por iteración (E1a, E1c: pendientes de la mitad superior $0.812$ y $0.424$ frente a $0.451$ y $0.162$ del modelo), con una parte explicada por el conteo y una parte sin explicar (\textbf{[H]}). Esto se alinea con el $\Theta(N+B(1+\log N))$ del informe en la clase de crecimiento; no valida las constantes de tiempo.
 
 % ------------------------------------------------------------
 \subsection{E2: voraz de selección en modo \texttt{k}}\label{sec:exp-e2}
@@ -179,35 +224,67 @@ $N$ & mediana (ms) & cociente & $k$ & mediana (ms) & cociente\\
 \caption{E2b: voraz en modo \texttt{k}, $k$ creciente, $N=800$. Archivo: \cod{results/experimentos/E2b_seed20261105_v0.1.0.png}.}\label{fig:exp-e2b}
 \end{figure}
 
-\paragraph{Resultado.} \textbf{[M]} En $k$ (E2b) el tiempo es lineal: pendiente medida $0.979$ frente a $1.000$, cociente de $0.911$ a $1.081$ (máx/mín $1.19$), R$^2=0.99697$. En $N$ (E2a) la pendiente de la mitad superior es $1.710$ (esperada $2$) y el cociente cae de $10.0$ con $N=100$ a $0.79$ con $N=6400$; R$^2=0.90654$ y error relativo máximo $90.0\,\%$ del ajuste de una constante. Un modelo ampliado con un término lineal en $kN$ y una constante (diagnóstico, \emph{no} el $T(n)$ del informe) sube R$^2$ a $0.99727$.
+\paragraph{Resultado.} \textbf{[M]} En $k$ (E2b) el tiempo es lineal: pendiente medida $0.979$ frente a $1.000$, cociente de $0.911$ a $1.081$ (máx/mín $1.19$), R$^2=0.99697$. En $N$ con $M=N$ (E2a) la pendiente de la mitad superior es $1.710$ (esperada $2$) y el cociente cae de $10.0$ con $N=100$ a $0.79$ con $N=6400$; R$^2=0.90654$ y error relativo máximo $90.0\,\%$ del ajuste de una constante.
 
-\paragraph{Diagnóstico.}
+\paragraph{Diagnóstico del paso del voraz (rediagnóstico con $31$ rondas intercaladas).} Una primera tabla, de $9$ repeticiones, era internamente inconsistente (con $N=1600$ el paso completo salía menor que el producto) y se descartó. En la medición nueva, las partes del paso (producto \cod{W@(a*R)}, construcción de la lista \cod{evaluados}, y \cod{seleccionar} con $k=1$) se alternan en $31$ rondas por punto; se informan medianas y, entre paréntesis o en la última columna del CSV, mínimos. La fila es ``consistente'' si el producto no excede a \cod{seleccionar} con $k=1$ ($t_{k=1}$): lo es en las $6$ filas.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{@{}r r r r r@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r r r r r r r@{}}
 \toprule
-$N$ & \cod{W@(a*R)} (ms) & lista \cod{evaluados} (ms) & lista/producto & paso completo (ms)\\
+$N$ & $W$ (MB) & producto (ms) & lista \cod{evaluados} (ms) & lista/producto (mediana; mínimos) & $t_{k=1}$ (ms) & producto$/t_{k=1}$\
 \midrule
-100 & 0.0342 & 0.0649 & 1.90 & 0.0989\\
-200 & 0.0559 & 0.0963 & 1.72 & 0.1124\\
-400 & 0.0954 & 0.1593 & 1.67 & 0.2885\\
-800 & 0.3209 & 0.3059 & 0.95 & 0.7794\\
-1600 & 1.5278 & 1.6257 & 1.06 & 1.0258\\
-3200 & 4.2914 & 1.0509 & 0.24 & 5.3901\\
+100 & 0.08 & 0.0049 & 0.0261 & 5.33; 5.43 & 0.0605 & 0.08\
+200 & 0.32 & 0.0099 & 0.0471 & 4.76; 4.74 & 0.0908 & 0.11\
+400 & 1.28 & 0.0223 & 0.0929 & 4.17; 4.22 & 0.1592 & 0.14\
+800 & 5.12 & 0.1186 & 0.2035 & 1.72; 1.80 & 0.3984 & 0.30\
+1600 & 20.48 & 0.9245 & 0.3920 & 0.42; 0.43 & 1.4412 & 0.64\
+3200 & 81.92 & 4.6263 & 0.9377 & 0.20; 0.23 & 5.9544 & 0.78\
 \bottomrule
 \end{tabular}
-\caption{Un paso del voraz: producto matriz-vector frente al resto. Origen: \cod{DIAG_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}). Las medidas individuales de esta tabla son pequeñas y ruidosas (p.\,ej.\ el paso completo con $N=1600$ sale menor que el producto); se usan solo las tendencias.}\label{tab:exp-diag-e2}
+\caption{Un paso del voraz: producto matriz-vector frente al resto, medianas de $31$ rondas intercaladas. Origen: \cod{DIAG_seed20261105_v0.1.0.csv} (filas \cod{E2_paso}; copiado en \cod{RESUMEN.md}).}\label{tab:exp-diag-e2}
 \end{table}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{[M]} Para $N=100$ a $400$, construir la lista \cod{evaluados} de un paso (trabajo de Python por candidato, $\Theta(N)$ y no $\Theta(NM)$) cuesta de $1.7$ a $1.9$ veces el producto matriz-vector; con $N=800$ y $N=1600$ ambos cuestan lo mismo (razones $0.95$ y $1.06$) y solo con $N=3200$ el producto domina con claridad (razón $0.24$). Los coeficientes del modelo ampliado son del orden de lo medido por separado ($0.42$ ns por elemento del producto con $N=3200$; de $0.33$ a $0.65$ $\mu$s por candidato en la lista).
-\item \textbf{[H]} Con $N=6400$ la matriz ocupa $328$ MB y el producto estaría limitado por el ancho de banda de memoria, lo que explicaría que el cociente siga bajando ($0.88$, $0.83$, $0.79$).
-\item El ``costo fijo por llamada'' de la tabla de diagnóstico sale con ruido (incluso negativo en una fila) y no se usa como evidencia.
+\item \textbf{[M]} La lista \cod{evaluados} (trabajo de Python por candidato, $\Theta(N)$ y no $\Theta(NM)$) cuesta $5.33$, $4.76$, $4.17$ y $1.72$ veces el producto con $N=100,200,400,800$, y $0.42$ y $0.20$ veces con $N=1600$ y $3200$. \textbf{El producto domina (más de la mitad de \cod{seleccionar} con $k=1$: $0.64$ y $0.78$) desde $N=1600$}; con $N\le800$ domina el trabajo de Python por candidato.
+\item \textbf{[M]} El ruido sigue visible en los máximos del producto (p.\,ej.\ $27.26$ ms frente a una mediana de $4.63$ ms con $N=3200$, columna \cod{matvec_max_ms}), pero medianas y mínimos coinciden en la razón lista/producto.
+\item \textbf{[H]} Con $N=6400$ la matriz ocupa $328$ MB y el producto estaría limitado por el ancho de banda de memoria, lo que explicaría que el cociente de E2a siga bajando ($0.88$, $0.83$, $0.79$); no se comprobó.
 \end{itemize}
 
-\paragraph{Conclusión de E2.} \textbf{[M]} La clase $\Theta(kNM)$ se observa en $k$ (E2b). En $N$, el cociente tiempo/modelo se aplana desde $N=1600$ ($0.88$, $0.83$, $0.79$), pero la pendiente medida ($1.710$) no llega a $2$ en el rango. Con $N\le400$ pesa más un sobrecosto de Python que es $\Theta(kN)$, cuya existencia está medida; entre $N=800$ y $N=1600$ es comparable al producto. Esto no contradice el $\Theta(kNM)$ del informe (que es asintótico y supone el producto denso dominante), pero muestra que con $N\lesssim1000$ el término $\Theta(NM)$ no es el único que pesa.
+\paragraph{E2c y E2d: cada factor de $kNM$ por separado.} Para no mezclar $N$ y $M$ (en E2a crecen juntos) se usan matrices rectangulares $N\times M$ con $k=10$. E2d: $M=50\,000$ y $N=10,20,50,\dots,1600$ ($8$ tamaños, $160\times$; $W$ llega a $640$ MB). E2c: $N=50$ y $M=2000,\dots,1\,000\,000$ ($9$ tamaños, $500\times$; $W$ llega a $400$ MB). Además, en una corrida aparte (fuera del cronómetro) se cuentan las llamadas a \cod{ganancias_todas}: son exactamente $k=10$, igual que los pasos del voraz, en los $17$ tamaños (\cod{conteo_ok=1} en \cod{E2c_seed20261105_v0.1.0.csv} y \cod{E2d_seed20261105_v0.1.0.csv}). Esto verifica en ejecución el conteo $k$ de la Proposición~\ref{prop:casos-voraz}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r r r@{\hspace{2.5em}}r r r@{}}
+\toprule
+$M$ (E2c) & mediana (ms) & cociente & $N$ (E2d) & mediana (ms) & cociente\
+\midrule
+2000 & 0.654 & 1.665 & 10 & 2.222 & 1.226\
+5000 & 0.932 & 0.949 & 20 & 3.863 & 1.065\
+10000 & 1.550 & 0.790 & 50 & 9.156 & 1.010\
+20000 & 3.366 & 0.857 & 100 & 17.475 & 0.964\
+50000 & 9.240 & 0.941 & 200 & 34.892 & 0.962\
+100000 & 18.878 & 0.962 & 400 & 68.661 & 0.947\
+200000 & 50.896 & 1.296 & 800 & 139.297 & 0.961\
+500000 & 116.954 & 1.192 & 1600 & 280.023 & 0.966\
+1000000 & 238.087 & 1.213 & & & \
+\bottomrule
+\end{tabular}
+\caption{E2c ($N=50$, $k=10$, $M$ creciente) y E2d ($M=50\,000$, $k=10$, $N$ creciente). Origen: \cod{E2c_seed20261105_v0.1.0.csv} y \cod{E2d_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}).}\label{tab:exp-e2cd}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E2d_seed20261105_v0.1.0.png}
+\caption{E2d: voraz con $M=50\,000$ fijo y $N$ creciente. Archivo: \cod{results/experimentos/E2d_seed20261105_v0.1.0.png}.}\label{fig:exp-e2d}
+\end{figure}
+
+\textbf{[M] E2d (factor $N$): coincide con el modelo.} Pendiente $0.960$ (todos) y $1.003$ (mitad superior) frente a $1$; cociente máx/mín $1.29$ en todo el rango y $1.02$ en la mitad superior; R$^2=0.99772$. Solo $N=10$ ($1.226$) y $N=20$ ($1.065$) quedan fuera del $5\,\%$; es compatible con un costo fijo por llamada (el modelo ampliado da $4.8\cdot10^{-4}$ s de constante, R$^2=0.99971$; es diagnóstico, no el $T(n)$ del informe). \textbf{[M] E2c (factor $M$): parcial.} La pendiente es $\approx1$ sobre $500\times$ ($1.010$ todos; $1.092$ mitad superior), pero el costo por unidad no es constante: el cociente va de $1.665$ ($M=2000$, costo fijo) a un mínimo de $0.790$ ($M=10^4$) y sube a $1.19$--$1.30$ con $M\ge2\cdot10^5$ (cociente máx/mín $2.11$; $1.38$ en la mitad superior; R$^2=0.95688$; error relativo máximo $39.95\,\%$). \textbf{[H, no comprobada]} con $M\ge2\cdot10^5$ la matriz ($80$ MB o más) deja de caber en caché y el producto queda limitado por memoria. \textbf{Sin explicar:} por qué el costo por unidad de E2c ($\approx0.47$ ns con $M\ge2\cdot10^5$) es $\approx25\,\%$ mayor que el de E2d ($\approx0.35$ ns) estando ambos fuera de caché.
+
+\paragraph{Conclusión de E2.} \textbf{[M]} Los tres factores de $kNM$ se observan por separado con pendiente $\approx1$: $k$ (E2b, $0.979$), $N$ (E2d, $1.003$ en la mitad superior) y $M$ (E2c, $1.010$ todos, $1.092$ mitad superior); y el número de pasos y de llamadas al producto es exactamente $k$. La constante varía entre $\approx0.35$ y $\approx0.47$ ns por unidad según la forma de la matriz (E2c, E2d; \cod{RESUMEN.md}): se confirma la clase de crecimiento, no la constante, y el factor $M$ queda \textbf{parcial} por la variación del cociente ($0.79$--$1.30$). Con $M=N$ (E2a) el producto domina desde $N=1600$ y la pendiente de la mitad superior es $1.710$ (no $2$) en el rango; con $N\le800$ pesa el sobrecosto de Python $\Theta(kN)$ (tabla~\ref{tab:exp-diag-e2}). Esto no contradice el $\Theta(kNM)$ del informe, que es asintótico y supone el producto denso dominante.
 
 % ------------------------------------------------------------
 \subsection{E3: fuerza bruta (\texttt{fuerza\_bruta})}\label{sec:exp-e3}
@@ -239,7 +316,65 @@ $N$ & $k$ & \cod{visitados} $=V$ & $M\cdot V$ (sin ajustar) & mediana (ms) & coc
 \end{figure}
 
 \paragraph{Resultado.} \textbf{[M]} El contador \cod{visitados} coincide con $\sum_{r\le k}\binom Nr$ en los seis tamaños (columnas \cod{visitados} y \cod{teorico} del CSV): es la comprobación experimental de la Proposición~\ref{prop:visitas}. El tiempo crece unas $10^4$ veces al pasar de $N=9$ a $N=24$ (el rango en $N$ es de solo $2.7\times$, lo que permite el tope de tiempo); la pendiente de $\log t$ contra $\log(M\cdot V)$ es $0.911$ y el cociente tiempo$/(M\cdot V)$ baja de $0.44$ a $0.17$ $\mu$s: no se estabiliza en este rango (máx/mín $2.58$).
-\textbf{[H]} Un modelo ampliado (un término proporcional a $V$ y una constante) explica casi todo (R$^2=0.99992$): el costo por visita no sería proporcional a $M$, sino que habría un costo de recursión de Python por subconjunto visitado (llamadas, listas, \cod{R*(1-W[i])} con arreglos de a lo sumo 24 elementos), dominado por la sobrecarga de NumPy. \textbf{Lo comprobado es el crecimiento exponencial con la forma de $V$, no la proporcionalidad a $M$.}
+\textbf{[H]} Con $M\le24$ el costo por visita no sería proporcional a $M$ sino sobrecarga de Python y NumPy por subconjunto visitado (llamadas, listas, \cod{R*(1-W[i])} con arreglos de a lo sumo 24 elementos); es la explicación que E3b y E3c ponen a prueba abajo. \textbf{Lo comprobado en E3 es el crecimiento exponencial con la forma de $V$, no la proporcionalidad a $M$.}
+
+\paragraph{E3c: $V$ creciente con $M$ grande fijo.} $M=5000$, $N=6,8,\dots,20$ y $k=\lfloor N/3\rfloor$ ($8$ tamaños; $V$ de $22$ a $60\,460$, $2748\times$). \textbf{[M]} Con $M$ grande el cociente tiempo$/(M\cdot V)$ sí se estabiliza: $0.0020$ $\mu$s por unidad para $N\ge10$ ($0.0027$ y $0.0023$ con $N=6$ y $8$); cociente máx/mín $1.41$ en todo el rango y $1.06$ en la mitad superior; pendiente de $\log t$ contra $\log(\text{modelo})$ $0.971$; R$^2=0.99881$; $c=2.0574\cdot10^{-9}$ s por unidad $MV$. Esto confirma que el crecimiento en $V$ es el de $\sum_{r\le k}\binom Nr$ cuando el costo por visita es el de $M$. El modelo ampliado da constante $7.7\cdot10^{-5}$ s y $c'=0$ (R$^2=0.99903$).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+$N$ & $k$ & $V$ & mediana (ms) & cociente & $\mu$s por unidad \
+\midrule
+6 & 2 & 22 & 0.297 & 1.310 & 0.0027\
+8 & 2 & 37 & 0.429 & 1.127 & 0.0023\
+10 & 3 & 176 & 1.771 & 0.978 & 0.0020\
+12 & 4 & 794 & 7.692 & 0.942 & 0.0019\
+14 & 4 & 1471 & 14.343 & 0.948 & 0.0020\
+16 & 5 & 6885 & 65.799 & 0.929 & 0.0019\
+18 & 6 & 31\,180 & 314.502 & 0.981 & 0.0020\
+20 & 6 & 60\,460 & 603.550 & 0.970 & 0.0020\
+\bottomrule
+\end{tabular}
+\caption{E3c ($M=5000$). Origen: \cod{E3c_seed20261105_v0.1.0.csv}; \cod{visitados} y \cod{teorico} coinciden en los $8$ tamaños.}\label{tab:exp-e3c}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E3c_seed20261105_v0.1.0.png}
+\caption{E3c: fuerza bruta con $M=5000$ y $V$ creciente. Archivo: \cod{results/experimentos/E3c_seed20261105_v0.1.0.png}.}\label{fig:exp-e3c}
+\end{figure}
+
+\paragraph{E3b: $M$ creciente con $V$ fijo.} $N=12$, $k=4$ ($V=794$) y $M=100,300,1000,\dots,300\,000$ ($8$ tamaños, $3000\times$). \textbf{[M] No es proporcional a $M$ en todo el rango:} pendiente $0.790$ (todos) y $1.506$ (mitad superior); cociente máx/mín $25.92$; R$^2=0.40539$; error relativo máximo $94.39\,\%$. El tiempo por visita pasa de $3.48$ $\mu$s ($M=100$) a $40.22$ $\mu$s ($M=30\,000$) y a $603.28$ $\mu$s ($M=100\,000$): entre $M=30\,000$ y $10^5$ ($\times3.3$ en $M$) el tiempo se multiplica por $15$. \textbf{[M] Localización:} las tres operaciones de NumPy que \cod{fuerza_bruta} hace por visita (\cod{aw*R}, \cod{W[i]@aR}, \cod{R*(1-W[i])}), medidas aisladas y sin recursión (\cod{DIAG_seed20261105_v0.1.0.csv}, filas \cod{E3b_op}), dan $51.46$ $\mu$s con $M=30\,000$ y $792.67$ $\mu$s con $M=100\,000$ ($\times15.4$): el salto no viene de la recursión del algoritmo. Por tramos sí hay proporcionalidad: $\approx1.7$--$2.1$ ns por elemento con $M=10^4$--$3\cdot10^4$ y $\approx7.6$--$7.9$ ns con $M=10^5$--$3\cdot10^5$, es decir $\approx4\times$ más; con $M\le3000$ domina un costo fijo por visita ($\approx3.5$ $\mu$s). \textbf{[H, causa no comprobada]} NumPy y memoria: desde arreglos de $\approx781$ KB ($M=10^5$) los temporales dejarían de caber en la caché cercana o el asignador devolvería esos bloques al sistema en cada visita; no hay contadores que lo distingan. El modelo ampliado de dos términos tampoco lo describe (R$^2=0.26502$).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+$M$ & array (KB) & mediana (ms) & cociente & visita aislada ($\mu$s) & ns por elemento\
+\midrule
+100 & 1 & 2.759 & 17.835 & 3.45 & 34.480\
+300 & 2 & 3.071 & 6.615 & 3.78 & 12.587\
+1000 & 8 & 4.021 & 2.599 & 5.45 & 5.448\
+3000 & 23 & 5.884 & 1.268 & 8.87 & 2.955\
+10000 & 78 & 12.082 & 0.781 & 21.01 & 2.101\
+30000 & 234 & 31.935 & 0.688 & 51.46 & 1.715\
+100000 & 781 & 479.003 & 3.096 & 792.67 & 7.927\
+300000 & 2344 & 1478.940 & 3.186 & 2271.48 & 7.572\
+\bottomrule
+\end{tabular}
+\caption{E3b ($N=12$, $k=4$, $V=794$). Origen: \cod{E3b_seed20261105_v0.1.0.csv} (medianas y cociente) y \cod{DIAG_seed20261105_v0.1.0.csv}, filas \cod{E3b_op} (columnas aisladas); \cod{visitados} y \cod{teorico} coinciden.}\label{tab:exp-e3b}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figuras/E3b_seed20261105_v0.1.0.png}
+\caption{E3b: fuerza bruta con $V=794$ fijo y $M$ creciente. Archivo: \cod{results/experimentos/E3b_seed20261105_v0.1.0.png}.}\label{fig:exp-e3b}
+\end{figure}
+
+\paragraph{Conclusión de E3.} \textbf{[M]} El contador $V$ coincide con $\sum_{r\le k}\binom Nr$ en los $6+8+8$ tamaños de E3, E3b y E3c. El factor $V$ de $\Theta(M\cdot V)$ queda confirmado (E3c, pendiente $0.971$, cociente máx/mín $1.41$). El factor $M$ es \textbf{parcial}: proporcional por tramos, con un salto de $\approx4\times$ en la constante por elemento entre $\approx234$ KB y $\approx781$ KB por arreglo, localizado en NumPy por medición aislada, de causa no comprobada.
 
 % ------------------------------------------------------------
 \subsection{E4: razón voraz/óptimo frente a la cota}\label{sec:exp-e4}
@@ -304,12 +439,16 @@ $k$ & razón voraz/óptimo & cota $1-(1-1/k)^k$ & diferencia\\
 Afirmación del informe & Evidencia medida & Estado\\
 \midrule
 Reparto: lineal en $B$ (Prop.~\ref{prop:casos-reparto}) & E1b: pendiente $0.977$ frente a $0.987$; cociente máx/mín $1.21$ & \textbf{Confirmado}\\
-Reparto: $N+B(1+\log N)$ en $N$ & E1a, E1c: pendiente de la mitad superior $0.812$ y $0.424$ frente a $0.451$ y $0.162$ del modelo; el cociente sube & \textbf{Parcial}: la forma coincide, el costo por iteración crece más que $\log N$ (medido); la causa es hipótesis\\
+Reparto: $T(n)$ en \emph{operaciones} $N+B(1+\log N)$ (Lema~\ref{lem:heapq}, Prop.~\ref{prop:casos-reparto}) & E1d: $20$ puntos, C y Python coinciden, reparto idéntico, $0$ violaciones de $2\lfloor\log_2h\rfloor$; conteo contra $B(1+\log_2N)$: pendiente $0.9999$ (E1d\_B) y $1.0951$ (E1d\_N, por el ``$+1$'' del modelo) & \textbf{Confirmado} (operaciones, lo medido)\
+Reparto: tiempo en $N$ & E1a, E1c: pendiente de la mitad superior $0.812$ y $0.424$ frente a $0.451$ y $0.162$; tiempo por iteración $\times3.5$ frente a $\times2.5$ del conteo & \textbf{Parcial}: el conteo explica $\times2.5$ de $\times3.5$; el resto queda sin explicar (\textbf{[H]} memoria)\
 Reparto óptimo (Teo.~\ref{teo:optimo}) & E5: 500 instancias, diferencia máxima $1.421\cdot10^{-14}$ & \textbf{Confirmado}\\
 Voraz: $\Theta(kNM)$ en $k$ & E2b: pendiente $0.979$ frente a $1.000$ & \textbf{Confirmado}\\
-Voraz: $\Theta(kNM)$ en $N$ & E2a: pendiente de la mitad superior $1.710$ frente a $2$; cociente $10.0\to0.79$ & \textbf{Parcial}: el cociente se aplana desde $N=1600$; con $N\le400$ pesa más un sobrecosto $\Theta(kN)$ de Python (medido)\\
-Fuerza bruta: visitas $=\sum_{r\le k}\binom Nr$ (Prop.~\ref{prop:visitas}) & E3: coincide en los 6 tamaños & \textbf{Confirmado}\\
-Fuerza bruta: $\Theta(M\cdot V)$ (Teo.~\ref{teo:tfb}) & E3: exponencial con la forma de $V$; cociente $0.44\to0.17$ $\mu$s, máx/mín $2.58$ & \textbf{Parcial}: la forma exponencial sí; la proporcionalidad a $M$ no se estabiliza en el rango\\
+Voraz: $\Theta(kNM)$ en $N$ ($M$ fijo) & E2d: pendiente $1.003$ (mitad superior), máx/mín $1.29$; llamadas $=k$ & \textbf{Confirmado} (lo medido, $N\le1600$, $M=50\,000$)\
+Voraz: $\Theta(kNM)$ en $M$ ($N$ fijo) & E2c: pendiente $1.010$ y $1.092$; cociente entre $0.79$ y $1.30$ (máx/mín $2.11$); llamadas $=k$ & \textbf{Parcial}: el costo por unidad no es constante; la causa es hipótesis y la diferencia con E2d no se explica\
+Voraz con $M=N$ & E2a: pendiente de la mitad superior $1.710$ frente a $2$; lista/producto $5.33,4.76,4.17,1.72,0.42,0.20$ ($N=100,\dots,3200$) & \textbf{Parcial}: el producto domina desde $N=1600$; con $N\le800$ pesa un sobrecosto $\Theta(kN)$ de Python (medido)\
+Fuerza bruta: visitas $=\sum_{r\le k}\binom Nr$ (Prop.~\ref{prop:visitas}) & E3, E3b, E3c: coincide en los 22 tamaños (6+8+8) & \textbf{Confirmado}\\
+Fuerza bruta: factor $V$ de $\Theta(M\cdot V)$ (Teo.~\ref{teo:tfb}) & E3c: pendiente $0.971$, cociente máx/mín $1.41$; E3: forma exponencial & \textbf{Confirmado} ($M=5000$ fijo)\
+Fuerza bruta: factor $M$ de $\Theta(M\cdot V)$ & E3b: pendiente $0.790$ y $1.506$, cociente máx/mín $25.92$; salto $\approx4\times$ en ns por elemento, localizado en NumPy por medición aislada & \textbf{Parcial}: proporcional por tramos; causa no comprobada\
 Cota $1-(1-1/k)^k$, modo \texttt{k} (Teo.~\ref{teo:nwf}) & E4: 0 de 600 bajo la cota; ajustada alcanzada hasta $1.1\cdot10^{-16}$ & \textbf{Confirmado} (solo modo \texttt{k})\\
 Modos \texttt{costo} y \texttt{ambos}, caso promedio con poda, $\mathbb E[V]$ & No se midieron en estos experimentos & \textbf{No evaluado}\\
 Tiempos absolutos & Una máquina, un entorno, tamaños pequeños para CPython & \textbf{No generalizable}: se valida la clase, no la constante\\
@@ -318,4 +457,4 @@ Tiempos absolutos & Una máquina, un entorno, tamaños pequeños para CPython & 
 \caption{Balance de la validación experimental. Cada fila cita el resultado del informe que se contrasta y la evidencia de este capítulo; ``Parcial'' significa que el crecimiento observado es compatible con el $T(n)$ pero con una desviación medida cuya explicación, cuando se da, es hipótesis.}\label{tab:exp-balance}
 \end{table}
 
-\paragraph{Límites de esta validación.} Una sola máquina y una sola semilla; tamaños acotados por el tiempo (E3 llega a $N=24$ con el tope de visitas de la fuerza bruta); constantes y sobrecostes propios de CPython; las explicaciones marcadas \textbf{[H]} (jerarquía de memoria, ancho de banda, sobrecarga de NumPy) no se comprobaron con contadores de hardware.
+\paragraph{Límites de esta validación.} Una sola máquina y una sola semilla; tamaños acotados por el tiempo (E3 llega a $N=24$ y E3c a $N=20$ con el tope de visitas de la fuerza bruta); constantes y sobrecostes propios de CPython; los conteos de E1d y de llamadas son deterministas pero se hicieron solo con la semilla y los tamaños indicados. Las explicaciones marcadas \textbf{[H]} (jerarquía de memoria, ancho de banda, NumPy) no se comprobaron con contadores de hardware, y queda sin explicar el factor $\approx1.4$ por comparación en el ciclo del reparto y la diferencia de $\approx25\,\%$ en el costo por unidad entre E2c y E2d.

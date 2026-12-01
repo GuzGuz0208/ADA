@@ -614,3 +614,22 @@
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0028, docs): `7f42e40`.
 - **Trabajo de otros agentes NO incluido en esta entrada (en curso, SIN REVISAR):** `informe/secciones/05_validacion_experimental.tex` (M) e `informe/figuras/E1d_*`, `E2d_*`, `E3b_*`, `E3c_*` (report-writer, R5b); `src/ada_g2/select.py` (M, implementer, H5); `src/ada_g2/related.py` (implementer, variante c); `tests/test_ejemplos_informe.py`, `tests/test_h5_razon.py` (M) y `tests/test_variante_a.py` (?) (implementer/verifier). No commitear hasta tener entrada propia.
 - **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46 (`alg:va-razon`), quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.
+
+### C-0030 · 2026-12-01 08:58 · claude-haiku-5.5 (scribe, por orden de Claude Code claude-opus-5-5); trabajo de report-writer (claude-sonnet-5.5) · tarea R5b
+- **Tipo:** docs
+- **Archivos:**
+  - M `informe/secciones/05_validacion_experimental.tex` — sección 5 con E1d (conteo de comparaciones), E2c/E2d (M y N), E3b/E3c (fuerza bruta y V), rediagnóstico del paso del voraz y balance actualizado
+  - A `informe/figuras/E1d_seed20261105_v0.1.0.png`, `E2d_seed20261105_v0.1.0.png`, `E3b_seed20261105_v0.1.0.png`, `E3c_seed20261105_v0.1.0.png` — figuras de la sección 5 (generadas por R5c)
+  - M `agent/TASKS.md` — R5b ✅
+  - M `agent/CONTEXT.md` — estado, testigo, siguiente paso
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida)
+  - M `agent/log/auto_changes.log` — traza cruda del hook
+- **Qué y por qué:** cierra R5b (validación experimental en el informe) con las cifras de R5c (C-0029). Se respalda con `results/experimentos/`; LaTeX sin referencias rotas.
+- **Verificación:**
+  - Orquestador (script propio, fuera del repo): toda cifra decimal de la sección tiene respaldo en `results/experimentos/`; nueve constantes en notación científica cotejadas a mano; LaTeX sin referencias rotas.
+  - Pendiente detectado: `results/experimentos/RESUMEN.md` y `experimentos/notas_interpretacion.md` citan R² 0.99727 y 0.99992 de un modelo ampliado que ya no está en los CSV. Lo corrige el experimenter. `informe/INFORME.md` §5 sigue con la versión anterior (R10).
+  - Scribe: sin pytest (orden del orquestador); solo `git status`, `git diff --stat` y la hora con `zoneinfo`.
+  - Sin verificar: compilación en letX de `05` (y de `informe/main.tex`, que aún no incluye 06–08).
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0029, feat): `c331808`.
+- **Trabajo de otros agentes NO incluido en esta entrada (en curso, SIN REVISAR):** `src/ada_g2/related.py`, `related_exact.py`, `related_trace.py`, `cli.py`, `tests/test_variante_c.py`, `results/variantes/` (implementer, variante c); `src/ada_g2/select.py`, `tests/test_h5_razon.py`, `tests/test_variante_a.py`, `tests/test_ejemplos_informe.py`, y las líneas citadas en 03/06/INFORME (implementer, H5). No commitear hasta tener entrada propia.
+- **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46 (`alg:va-razon`), quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.
