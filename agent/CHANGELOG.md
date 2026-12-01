@@ -545,3 +545,22 @@
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0025, wip): `66c7158`.
 - **Siguiente paso:** experimenter (R5c) corrige la frase de N ≥ 800 en `results/experimentos/RESUMEN.md` y `experimentos/notas_interpretacion.md`, y después ejecuta E1d, E2c/E2d y E3b/E3c.
 ---
+
+### C-0027 · 2026-12-01 08:51 · claude-haiku-5.5 (scribe, por orden de Claude Code claude-opus-5-5) · tarea T22 (R6, variante c, teoría)
+- **Tipo:** docs
+- **Archivos:**
+  - A `informe/secciones/08_variante_relacionados.tex` — sección `sec:vc` (687 l.), escrita por `theorist` (claude-opus-5-5, esfuerzo alto): caso aditivo (teorema: U separable y cóncava por nodo, ã_j = a_j + γ·d_W(j); el voraz sigue óptimo); caso competencia (no separable; contraejemplo `vc:ce-comp` donde fallan los dos voraces; NP-dureza por reducción desde Clique `vc:prop-np`; cota ρU⁰ ≤ U ≤ U⁰ con ρ = 1 − γ(B−1)/B; heurística H = mejor de dos búsquedas locales, con T(n) y garantía U(x^H) ≥ ρ·OPT_0; contraejemplo `vc:ce-H` donde H no es óptima); tabla resumen
+  - M `agent/DECISIONS.md` — D-45: parámetros de la variante (c) (origen claude/theorist; el enunciado no los fija): vecinos = pares con peso > 0, sin ponderar; beneficiarios W = S por defecto (V por bandera); h(x) = ln(1+x); γ = 0.5 por defecto (aditiva γ ≥ 0; competencia γ ∈ [0,1]); con B = 0 el reparto es 0; K_max = B y ε = 1e-12 en la búsqueda local. En el texto figuran como VC-1 a VC-6
+  - M `agent/TASKS.md` — T22 y R6: teoría ✅ (C-0027); implementación 🔄 (implementer con Opus: `src/ada_g2/related.py`, subcomando `relacionados`)
+  - M `agent/CONTEXT.md` — estado por producto, siguiente paso, bloqueos y testigo
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida)
+  - M `agent/log/auto_changes.log` — traza cruda del hook
+- **Qué y por qué:** cierra la teoría de la variante (c) del informe (R6/T22). `main.tex` aún no incluye 06–08 (se añaden juntas). Abierto, dicho en el texto: si ρ es ajustada para H; aproximabilidad; caso promedio.
+- **Verificación:**
+  - Orquestador (2026-12-01, script propio por fuerza bruta, fuera del repo): CE-1, CE-2, CE-3, CE-4 y el ejemplo aditivo coinciden a 4 decimales; ρU⁰ ≤ U ≤ U⁰ y U(x^H) ≥ ρ·OPT_0 sin violaciones en 2252 instancias aleatorias (n ≤ 5, B ≤ 4, γ ∈ {0, 0.25, 0.5, 1}); reducción desde Clique sin discrepancias en 400 grafos (n ≤ 6); peor razón U(x^H)/OPT_γ observada 0.7273.
+  - Chequeo estático del theorist: entornos y referencias correctos.
+  - Sin verificar: compilación en letX; pruebas en el repo (las escribe el implementer en `tests/test_variante_c.py`); lectura línea a línea de las demostraciones por el orquestador (leyó enunciados y comprobó ρ y la reducción); Karp 1972 sigue `\VER`.
+  - Scribe: sin pytest (orden del orquestador); solo `git status --short`, `git log` y lectura de agent/.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0026, docs): `1ca39e3`.
+- **Trabajo en curso, SIN REVISAR (no entra en C-0027):** sin commitear en el árbol, de otros agentes: `experimenter` (R5c) `experimentos/conteos.py` (?), `experimentos/diagnostico.py` (M), `experimentos/nucleo.py` (M), `results/experimentos/` (M: `DIAG_seed20261105_v0.1.0.csv`, `RESUMEN.md`, `ajustes_seed20261105_v0.1.0.csv`, `metadatos_seed20261105_v0.1.0.json`; ?: `E1d_*`, `E2c_*`, `E2d_*`, `E3b_*`, `E3c_*`, con sus PNG); `theorist` (variantes a y b) `informe/secciones/06_variante_costos.tex` (?) y `07_variante_rondas.tex` (?); `implementer` (variante c) `src/ada_g2/related.py` y `tests/test_variante_c.py`, cuando aparezcan. Nada verificado; no revisar el commit de C-0027 como aceptación de estos archivos.
+- **Siguiente paso:** implementer (Opus 5.5) crea `src/ada_g2/related.py` y el subcomando `relacionados` con `tests/test_variante_c.py`; después verifier revisa las demostraciones de 08.
