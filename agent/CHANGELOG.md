@@ -586,3 +586,31 @@
 - **Pendiente anotado por theorist sobre `informe/secciones/03_optimalidad_y_cota.tex` (no tocado aquí):** en "Solución completa", J_t(1+log|S_t|) debe ser Σ_j(1+log h_{t,j}) (con topes que se agotan, solo O); en `ambos`, I_t ≤ 2k+1. Lo corrige el orquestador.
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0027, docs): `25b4ce0`.
 - **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46, quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.
+
+### C-0029 · 2026-12-01 08:57 · claude-haiku-5.5 (scribe, por orden de Claude Code claude-opus-5-5); trabajo de experimenter (claude-sonnet-5.5) · tarea R5c (y R5b en lo que depende de ella)
+- **Tipo:** feat
+- **Archivos:**
+  - A `experimentos/conteos.py` — conteo de operaciones del montículo y de comparaciones (E1d)
+  - M `experimentos/nucleo.py` — tamaños independientes y conteo de operaciones
+  - M `experimentos/diagnostico.py` — rediagnóstico del paso del voraz (31 rondas intercaladas)
+  - M `experimentos/notas_interpretacion.md` — corrige la frase "el producto matriz-vector domina desde N ≥ 800", que estaba mal; ahora "desde N = 1600"
+  - M `experimentos/README.md` — opciones de E1d, E2c, E2d, E3b y E3c
+  - M `tests/test_experimentos.py` — pruebas de los nuevos experimentos
+  - M `results/experimentos/DIAG_seed20261105_v0.1.0.csv`, `RESUMEN.md`, `ajustes_seed20261105_v0.1.0.csv`, `metadatos_seed20261105_v0.1.0.json` — regenerados (semilla 20261105)
+  - A `results/experimentos/E1d_B_seed20261105_v0.1.0.csv`, `E1d_N_seed20261105_v0.1.0.csv`, `E1d_resumen_seed20261105_v0.1.0.csv`, `E1d_seed20261105_v0.1.0.png` — conteo de comparaciones del montículo
+  - A `results/experimentos/E2c_seed20261105_v0.1.0.csv` y `.png` — M creciente
+  - A `results/experimentos/E2d_seed20261105_v0.1.0.csv` y `.png` — N creciente, M fijo (pendiente 1.003)
+  - A `results/experimentos/E3b_seed20261105_v0.1.0.csv` y `.png` — M creciente, fuerza bruta
+  - A `results/experimentos/E3c_seed20261105_v0.1.0.csv` y `.png` — V creciente, M fijo (pendiente 0.971)
+  - M `agent/TASKS.md` — R5c ✅; R5b 🔄 (sigue hasta compilar en letX)
+  - M `agent/CONTEXT.md` — estado, testigo, siguiente paso
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida)
+  - M `agent/log/auto_changes.log` — traza cruda del hook
+- **Qué y por qué:** cierra R5c (validación experimental confirmatoria). Confirmado: T(n) del reparto en operaciones; evaluaciones del voraz = k; factor N; factor V; sobrecosto fijo de E2a. Cota por operación del montículo 2⌊log₂ h⌋ con 0 violaciones; C y Python coinciden en comparaciones; reparto idéntico. Rediagnóstico: el producto matriz-vector domina desde N = 1600 (no desde 800). Parcial: factor M del voraz (0.79–1.30) y de la fuerza bruta (salto ≈4× en ns por elemento, en NumPy); tiempo de E1a y E1c. Sin explicar: causa del salto de E3b.
+- **Verificación:**
+  - Experimenter (reportado al orquestador): `.venv/Scripts/python.exe -m pytest -q` → `437 passed, 1 xfailed in 27.58s`. Mientras medía podía haber otros agentes trabajando: posible ruido en los tiempos; los conteos no se afectan.
+  - Scribe: sin pytest (orden del orquestador); solo `git status --short --untracked-files=all results/experimentos/` y la hora con `zoneinfo`.
+  - Sin verificar: compilación en letX de 05 con las figuras E1d/E2d/E3b/E3c; factor M del voraz y de la fuerza bruta como conclusión firme; causa del salto de E3b.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0028, docs): `7f42e40`.
+- **Trabajo de otros agentes NO incluido en esta entrada (en curso, SIN REVISAR):** `informe/secciones/05_validacion_experimental.tex` (M) e `informe/figuras/E1d_*`, `E2d_*`, `E3b_*`, `E3c_*` (report-writer, R5b); `src/ada_g2/select.py` (M, implementer, H5); `src/ada_g2/related.py` (implementer, variante c); `tests/test_ejemplos_informe.py`, `tests/test_h5_razon.py` (M) y `tests/test_variante_a.py` (?) (implementer/verifier). No commitear hasta tener entrada propia.
+- **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46 (`alg:va-razon`), quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.

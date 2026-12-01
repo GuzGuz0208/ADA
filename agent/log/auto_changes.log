@@ -456,3 +456,6 @@
 2026-12-01 08:57:38	Write	tests/test_variante_a.py	sesion=d1d87799
 2026-12-01 08:57:39	Write	tests/test_h5_razon.py	sesion=d1d87799
 2026-12-01 08:57:39	Edit	tests/test_ejemplos_informe.py	sesion=d1d87799
+2026-12-01 08:58:15	Write	src/ada_g2/related.py	sesion=d1d87799
+2026-12-01 08:58:16	Write	src/ada_g2/related_exact.py	sesion=d1d87799
+2026-12-01 08:58:16	Write	src/ada_g2/related_trace.py	sesion=d1d87799

@@ -11,7 +11,7 @@ Arnés que mide `ada_g2` (sin modificarlo), ajusta el T(n) teórico y escribe en
 .venv/Scripts/python.exe -m experimentos --solo-resumen       # regenera RESUMEN.md desde los CSV, sin medir
 ```
 
-Opciones: `--exp {E1,E1c,E2,E3,E4,E5,D}`, `--semilla`, `--reps` (>= 5), `--rapido`, `--salida`, `--sin-graficas`.
+Opciones: `--exp {E1,E1c,E1d,E2,E2c,E2d,E3,E3b,E3c,E4,E5,D,D2}`, `--semilla`, `--reps` (>= 5), `--rapido`, `--salida`, `--sin-graficas`.
 
 | Id | Qué mide | Modelo contrastado |
 |---|---|---|
@@ -20,7 +20,10 @@ Opciones: `--exp {E1,E1c,E2,E3,E4,E5,D}`, `--semilla`, `--reps` (>= 5), `--rapid
 | E3 | `exact.fuerza_bruta`, k=⌊N/3⌋; compara `visitados` con Σ C(N,r) | c·M·V |
 | E4 | razón voraz/óptimo en 3 familias x 200 instancias + instancia ajustada | cota 1−(1−1/k)^k y 1−1/e |
 | E5 | `asignar` frente a `exact.dp_reparto`, 500 instancias | igualdad hasta 1e-9 |
-| D | diagnóstico de sobrecostes (fases de `asignar`, GC, paso del voraz) | solo diagnóstico |
+| E1d | conteo determinista de comparaciones del montículo en `asignar` (C y Python puro), sin tiempos | c·B(1+log2 N) y N |
+| E2c/E2d | `voraz` con W rectangular: M creciente (N=50) y N creciente (M=50000), k=10; cuenta llamadas a `ganancias_todas` | c·k·N·M |
+| E3b/E3c | fuerza bruta con M creciente (N=12, k=4) y con V creciente (M=5000) | c·M·V |
+| D / D2 | diagnóstico de sobrecostes (fases de `asignar`, GC, paso del voraz, operaciones por visita); D2 repite solo el paso del voraz y E3b | solo diagnóstico |
 
 ## Protocolo (D-11)
 

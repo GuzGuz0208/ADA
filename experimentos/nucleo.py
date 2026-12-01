@@ -45,7 +45,14 @@ TAM = {
         "E3": dict(Ns=[9, 12, 15, 18, 21, 24]),
         "E4": dict(por_familia=200),
         "E5": dict(n=500),
-        "D": dict(Ns1=[100, 400, 1600, 6400, 25600, 102400], B1=20000, Ns2=[100, 200, 400, 800, 1600, 3200], reps=9),
+        "D": dict(Ns1=[100, 400, 1600, 6400, 25600, 102400], B1=20000, Ns2=[100, 200, 400, 800, 1600, 3200], reps=9,
+                  reps2=31),
+        "E1d": dict(B=2000, Ns=[100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600, 51200, 102400],
+                    N=1000, Bs=[1000, 2000, 4000, 8000, 16000, 32000, 64000, 128000, 256000]),
+        "E2c": dict(N=50, k=10, Ms=[2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000, 1000000]),
+        "E2d": dict(M=50000, k=10, Ns=[10, 20, 50, 100, 200, 400, 800, 1600]),
+        "E3b": dict(N=12, k=4, Ms=[100, 300, 1000, 3000, 10000, 30000, 100000, 300000]),
+        "E3c": dict(M=5000, Ns=[6, 8, 10, 12, 14, 16, 18, 20]),
         "reps": {"E1": 7, "E2": 7, "E3": 5},
     },
     "rapido": {
@@ -57,7 +64,12 @@ TAM = {
         "E3": dict(Ns=[6, 7, 8, 9, 10, 11]),
         "E4": dict(por_familia=12),
         "E5": dict(n=25),
-        "D": dict(Ns1=[40, 80, 160], B1=200, Ns2=[40, 80, 160], reps=5),
+        "D": dict(Ns1=[40, 80, 160], B1=200, Ns2=[40, 80, 160], reps=5, reps2=5),
+        "E1d": dict(B=100, Ns=[20, 40, 80, 160, 320, 640], N=40, Bs=[50, 100, 200, 400, 800, 1600]),
+        "E2c": dict(N=10, k=3, Ms=[100, 200, 400, 800, 1600, 3200]),
+        "E2d": dict(M=500, k=3, Ns=[5, 10, 20, 40, 80, 160]),
+        "E3b": dict(N=8, k=2, Ms=[10, 20, 40, 80, 160, 320]),
+        "E3c": dict(M=50, Ns=[5, 6, 7, 8, 9, 10]),
         "reps": {"E1": 5, "E2": 5, "E3": 5},
     },
 }
@@ -227,6 +239,136 @@ def spec_E3(cfg, semilla):
                 resultado=lambda r: dict(f=r.f, visitados=r.visitados, teorico=r.teorico))
 
 
+
+class _ConteoGanancias:
+    """Cuenta llamadas a ganancias_todas y actualizar_residual dentro de select.voraz (sin modificar src/)."""
+
+    def __enter__(self):
+        import ada_g2.select as sel
+        self.sel = sel
+        self.g0, self.r0 = sel.ganancias_todas, sel.actualizar_residual
+        self.g = self.r = 0
+
+        def g(*a, **k):
+            self.g += 1
+            return self.g0(*a, **k)
+
+        def r(*a, **k):
+            self.r += 1
+            return self.r0(*a, **k)
+
+        sel.ganancias_todas, sel.actualizar_residual = g, r
+        return self
+
+    def __exit__(self, *e):
+        self.sel.ganancias_todas, self.sel.actualizar_residual = self.g0, self.r0
+
+
+def _fn_voraz(W, a, N, M, k):
+    from ada_g2.select import voraz
+
+    c = [1] * N
+    cand = np.ones(N, dtype=bool)
+
+    def run():
+        return voraz(W, a, c, cand, k, float("inf"), "ganancia")
+
+    def conteo():
+        with _ConteoGanancias() as cg:
+            r = run()
+        return dict(llamadas_ganancias_todas=cg.g, llamadas_actualizar_residual=cg.r, esperado_k=k,
+                    pasos_hechos=len(r.S), conteo_ok=int(cg.g == k and len(r.S) == k))
+
+    run.conteo = conteo
+    return run
+
+
+def _res_voraz(r):
+    return dict(f=r.f, tam_S=len(r.S), ultimo=r.S[-1] if r.S else -1)
+
+
+def _terminos_kNM(p):
+    return [p["k"] * p["N"] * p["M"]]
+
+
+def _ext_kNM(p):
+    return [p["k"] * p["N"] * p["M"], p["k"] * p["M"], 1.0]
+
+
+def spec_E2c(cfg, semilla):
+    N0, k0 = cfg["N"], cfg["k"]
+
+    def construir(M, i):
+        rng = rng_de(semilla, 23, M)
+        W = rng.uniform(0.1, 0.9, (N0, M))
+        a = rng.uniform(5.0, 15.0, M)
+        return _fn_voraz(W, a, N0, M, k0), dict(N=N0, M=M, k=k0)
+
+    return dict(barrido="E2c", xcol="M", xlabel="Número de objetivos M", sizes=cfg["Ms"], construir=construir,
+                p_de_x=lambda x: dict(N=N0, M=x, k=k0), terminos=_terminos_kNM, nominal=1.0,
+                nombres=["c (s por k·N·M)"], terminos_ext=_ext_kNM, nombres_ext=["c (k·N·M)", "c' (k·M)", "c'' (constante)"],
+                titulo=f"E2c voraz (ganancia): M creciente, N={N0}, k={k0} (W rectangular N×M)", resultado=_res_voraz)
+
+
+def spec_E2d(cfg, semilla):
+    M0, k0 = cfg["M"], cfg["k"]
+    rng = rng_de(semilla, 24, M0)
+    cache = {}
+
+    def construir(N, i):
+        if "W" not in cache:                     # una sola matriz de N_max filas; cada N usa sus N primeras filas
+            nmax = max(cfg["Ns"])
+            cache["W"] = rng.uniform(0.1, 0.9, (nmax, M0))
+            cache["a"] = rng.uniform(5.0, 15.0, M0)
+        return _fn_voraz(cache["W"][:N], cache["a"], N, M0, k0), dict(N=N, M=M0, k=k0)
+
+    return dict(barrido="E2d", xcol="N", xlabel="Número de candidatos N", sizes=cfg["Ns"], construir=construir,
+                p_de_x=lambda x: dict(N=x, M=M0, k=k0), terminos=_terminos_kNM, nominal=1.0,
+                nombres=["c (s por k·N·M)"], terminos_ext=lambda p: [p["k"] * p["N"] * p["M"], p["k"] * p["N"], 1.0],
+                nombres_ext=["c (k·N·M)", "c' (k·N)", "c'' (constante)"],
+                titulo=f"E2d voraz (ganancia): N creciente, M={M0}, k={k0} (W rectangular N×M)", resultado=_res_voraz)
+
+
+def spec_E3b(cfg, semilla):
+    N0, k0 = cfg["N"], cfg["k"]
+
+    def construir(M, i):
+        rng = rng_de(semilla, 32, M)
+        W = rng.uniform(0.1, 0.9, (N0, M))
+        a = rng.uniform(5.0, 15.0, M)
+        c = [1] * N0
+        cands = list(range(N0))
+        return (lambda: fuerza_bruta(W, a, c, cands, k0, float("inf"), max_visitas=10**8)), dict(N=N0, M=M, k=k0)
+
+    return dict(barrido="E3b", xcol="M", xlabel="Número de objetivos M", sizes=cfg["Ms"], construir=construir,
+                p_de_x=lambda x: dict(N=N0, M=x, k=k0), terminos=lambda p: [p["M"] * _V(p)], nominal=1.0,
+                nombres=["c (s por M·V)"], terminos_ext=lambda p: [p["M"] * _V(p), float(_V(p)), 1.0],
+                nombres_ext=["c (M·V)", "c' (V)", "c'' (constante)"],
+                titulo=f"E3b fuerza bruta: M creciente, N={N0}, k={k0}, V={sum(comb(N0, r) for r in range(k0 + 1))}",
+                resultado=lambda r: dict(f=r.f, visitados=r.visitados, teorico=r.teorico))
+
+
+def spec_E3c(cfg, semilla):
+    M0 = cfg["M"]
+
+    def construir(N, i):
+        rng = rng_de(semilla, 33, N)
+        W = rng.uniform(0.1, 0.9, (N, M0))
+        a = rng.uniform(5.0, 15.0, M0)
+        c = [1] * N
+        k = N // 3
+        cands = list(range(N))
+        return (lambda: fuerza_bruta(W, a, c, cands, k, float("inf"), max_visitas=10**8)), dict(N=N, M=M0, k=k)
+
+    return dict(barrido="E3c", xcol="N", xlabel="Número de nodos N (k = ⌊N/3⌋; V crece exponencialmente)", sizes=cfg["Ns"],
+                construir=construir, p_de_x=lambda x: dict(N=int(x), M=M0, k=int(x) // 3),
+                terminos=lambda p: [p["M"] * _V(p)], nominal=None, entero=True, logy=True,
+                nombres=["c (s por M·V)"], terminos_ext=lambda p: [p["M"] * _V(p), float(_V(p)), 1.0],
+                nombres_ext=["c (M·V)", "c' (V)", "c'' (constante)"],
+                titulo=f"E3c fuerza bruta: N creciente (k=⌊N/3⌋), M={M0} fijo grande",
+                resultado=lambda r: dict(f=r.f, visitados=r.visitados, teorico=r.teorico))
+
+
 # ---------------------------------------------------------------- ajuste
 def ajustar(X, t):
     """Minimos cuadrados no negativos del error RELATIVO: min sum ((X c - t)/t)^2, c>=0."""
@@ -254,6 +396,8 @@ def correr_barrido(spec, reps, semilla, salida: Path, graficas: bool):
         e = estad(ts)
         fila = dict(experimento=spec["barrido"], semilla=semilla, version=VERSION, **p, **e)
         fila.update(spec["resultado"](res))
+        if hasattr(fn, "conteo"):                 # conteo determinista, fuera del cronometro
+            fila.update(fn.conteo())
         filas.append(fila)
         X.append(spec["terminos"](p))
         if "terminos_ext" in spec:
@@ -478,6 +622,73 @@ def correr_E5(cfg, semilla, salida: Path):
                 no_factibles=sum(1 - f["factible"] for f in filas), con_dif_mayor_1e9=sum(x > 1e-9 for x in d))
 
 
+def correr_E1d(cfg, semilla, salida: Path, graficas: bool):
+    from . import conteos
+
+    c = cfg["E1d"]
+
+    def inst(N, B):
+        rng = rng_de(semilla, 14, N, B)
+        a = [float(x) for x in coef_a(N, rng)]
+        return a, [B + 1 + int(x) for x in rng.integers(0, 10, N)]
+
+    sweeps = {"E1d_N": [(N, c["B"]) for N in c["Ns"]], "E1d_B": [(c["N"], B) for B in c["Bs"]]}
+    filas_por, resumen = {}, []
+    suf = f"seed{semilla}_{VERSION}"
+    for nombre, pares in sweeps.items():
+        filas = []
+        for N, B in pares:
+            a, topes = inst(N, B)
+            f = conteos.fila_conteo(a, topes, B, N)
+            filas.append(dict(experimento=nombre, semilla=semilla, version=VERSION, **f))
+            print(f"  {nombre} N={N} B={B} comps_ciclo={f['comps_ciclo']} heapify={f['comps_heapify']} "
+                  f"C==Py:{f['c_y_py_coinciden']} identico:{f['reparto_identico']} viol:{f['violaciones_cota_exacta']}", flush=True)
+        escribir_csv(salida / f"{nombre}_{suf}.csv", filas)
+        filas_por[nombre] = filas
+        y = np.array([f["comps_ciclo"] for f in filas], float)
+        m = np.array([f["modelo_ciclo"] for f in filas], float)
+        cc = float((m @ y) / (m @ m))                 # minimos cuadrados de y = c*m sin termino independiente
+        pred = cc * m
+        r2 = 1.0 - float(np.sum((y - pred) ** 2)) / float(np.sum((y - y.mean()) ** 2))
+        q = y / m
+        hn = np.array([f["cociente_heapify_sobre_N"] for f in filas])
+        Ns_ = np.array([f["N"] for f in filas], float)
+        resumen.append(dict(barrido=nombre, c_ciclo=cc, r2_ciclo=r2, pend_ciclo_vs_modelo=pendiente(m, y),
+                            pend_heapify_vs_N=pendiente(Ns_, [f["comps_heapify"] for f in filas]) if len(set(Ns_)) > 1 else 0.0,
+                            cociente_ciclo_max_sobre_min=float(q.max() / q.min()), heapify_N_min=float(hn.min()),
+                            heapify_N_max=float(hn.max()), todos_c_py=int(all(f["c_y_py_coinciden"] for f in filas)),
+                            todos_identicos=int(all(f["reparto_identico"] for f in filas)),
+                            violaciones=sum(f["violaciones_cota_exacta"] for f in filas)))
+    escribir_csv(salida / f"E1d_resumen_{suf}.csv", [dict(semilla=semilla, version=VERSION, **r) for r in resumen])
+    if graficas:
+        graficar_E1d(filas_por, resumen, salida / f"E1d_{suf}.png")
+    return resumen
+
+
+def graficar_E1d(filas_por, resumen, ruta: Path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4.4))
+    for a_, (nombre, xcol), r in zip(ax, (("E1d_N", "N"), ("E1d_B", "B")), resumen):
+        filas = filas_por[nombre]
+        x = np.array([f[xcol] for f in filas], float)
+        a_.plot(x, [f["comps_ciclo"] for f in filas], "o", color="black", mfc="white", label="Comparaciones del ciclo (medidas)")
+        a_.plot(x, [r["c_ciclo"] * f["modelo_ciclo"] for f in filas], "-", color="0.35", label="c·B(1+log2 N) ajustado")
+        a_.plot(x, [f["comps_heapify"] for f in filas], "s", color="black", mfc="0.6", label="Comparaciones de heapify")
+        a_.set_xscale("log")
+        a_.set_yscale("log")
+        a_.set_xlabel("Número de nodos N" if xcol == "N" else "Presupuesto de ruido B (unidades)")
+        a_.set_ylabel("Comparaciones de claves (conteo)")
+        a_.set_title(nombre)
+        a_.grid(alpha=0.3, which="both")
+        a_.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(ruta, dpi=130)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- entorno, resumen
 def entorno(args):
     import scipy
@@ -510,7 +721,7 @@ def f4(x):
     return f"{x:.4g}"
 
 
-def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion_total, notas, diag=None):
+def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion_total, notas, diag=None, e1d=None):
     L = ["# Resumen de la validación experimental (T13)\n",
          f"Semilla `{args.semilla}`, versión del paquete `{VERSION}`, modo `{'rápido' if args.rapido else 'completo'}`. "
          f"Duración total: {duracion_total:.1f} s. Todo número de este archivo sale de la ejecución "
@@ -548,6 +759,12 @@ def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion
         for f in a["filas"]:
             L.append(f"| {f[a['xcol']]} | {f['mediana_s']*1e3:.3f} | {f['minimo_s']*1e3:.3f} | {f['maximo_s']*1e3:.3f} | "
                      f"{f['modelo_T']:.4g} | {f['cociente_s_por_unidad']*1e6:.4f} | {f['cociente_ajuste']:.3f} |")
+        if a["barrido"] in ("E2c", "E2d"):
+            ok = all(int(f["llamadas_ganancias_todas"]) == int(f["esperado_k"]) == int(f["pasos_hechos"]) for f in a["filas"])
+            L.append(f"\nConteo determinista (corrida aparte, fuera del cronómetro): llamadas a `ganancias_todas` = k = pasos del voraz en todos los tamaños: **{ok}**.")
+        if a["barrido"] in ("E3b", "E3c"):
+            ok = all(f["visitados"] == f["teorico"] for f in a["filas"])
+            L.append(f"\n`visitados` = Σ_(r≤k) C(N,r) en todos los tamaños: **{ok}**.")
         if a["barrido"] == "E3":
             ok = all(f["visitados"] == f["teorico"] for f in a["filas"])
             L.append(f"\n`visitados` = Σ_(r≤k) C(N,r) en todos los tamaños: **{ok}** (columnas `visitados` y `teorico` del CSV). "
@@ -570,6 +787,26 @@ def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion
         L.append(f"- Instancias: {e5['instancias']}. Máxima diferencia absoluta de utilidad: **{e5['max_dif_abs']:.3e}**; "
                  f"mediana: {e5['mediana_dif_abs']:.3e}; con diferencia > 1e-9: {e5['con_dif_mayor_1e9']}; "
                  f"asignaciones no factibles: {e5['no_factibles']}.")
+    if e1d:
+        L.append("\n## E1d: conteo determinista de comparaciones del montículo (sin tiempos; `experimentos/conteos.py`)\n")
+        L.append("Se cuentan las comparaciones de claves (`__lt__` contador) en `heapify` y en el ciclo de `asignar` con la versión en C de `heapq` "
+                 "y con la versión en Python (Lib/heapq.py); `reparto_identico` comprueba que la instrumentación no cambia el reparto. "
+                 "Cota exacta por operación (Lema heapq): comparaciones ≤ 2·⌊log2 h⌋ con h el tamaño sobre el que opera `_siftup`.\n")
+        for r in e1d["resumen"]:
+            L.append(f"- {r['barrido']}: constante ajustada de comps_ciclo ≈ c·B(1+log2 N): c={r['c_ciclo']:.4f}; R²={r['r2_ciclo']:.6f}; "
+                     f"pendiente log-log de comps_ciclo contra el modelo={r['pend_ciclo_vs_modelo']:.4f} (esperada 1); "
+                     f"pendiente de comps_heapify contra N={r['pend_heapify_vs_N']:.4f} (esperada 1, o 0 si N es fijo); "
+                     f"cociente ciclo máx/mín={r['cociente_ciclo_max_sobre_min']:.3f}; cociente heapify/N entre {r['heapify_N_min']:.3f} y {r['heapify_N_max']:.3f}; "
+                     f"C y Python coinciden en todos: {bool(r['todos_c_py'])}; reparto idéntico en todos: {bool(r['todos_identicos'])}; "
+                     f"violaciones de la cota exacta: {r['violaciones']}.")
+        for nombre, filas in e1d["filas"].items():
+            L.append(f"\n### {nombre}\n")
+            L.append("| N | B | comps ciclo | B(1+log2 N) | cociente | comps heapify | heapify/N | comps/op mín–máx | cota 2·B·⌊log2 N⌋ | C = Python |")
+            L.append("|---|---|---|---|---|---|---|---|---|---|")
+            for f in filas:
+                L.append(f"| {f['N']} | {f['B']} | {f['comps_ciclo']} | {f['modelo_ciclo']:.1f} | {f['cociente_ciclo']:.4f} | {f['comps_heapify']} | "
+                         f"{f['cociente_heapify_sobre_N']:.4f} | {f['comps_por_op_min']}–{f['comps_por_op_max']} | {f['cota_2B_piso_log2N']} | "
+                         f"{'sí' if f['c_y_py_coinciden'] else 'NO'} |")
     if diag:
         L.append("\n## Diagnóstico de E1 y E2 (medición separada; `experimentos/diagnostico.py`)\n")
         d1 = [f for f in diag if f["diagnostico"] == "E1_fases"]
@@ -589,12 +826,25 @@ def construir_resumen(salida, args, ajustes, e4, aj_e4, e5, duraciones, duracion
             for f in d2:
                 L.append(f"| {f['N']} | {f['gc_activo_ms']:.3f} | {f['gc_inactivo_ms']:.3f} | {f['sobrecoste_gc']:.1%} |")
         if d3:
-            L.append("\nPaso del voraz (E2): producto `W@(a·R)` frente al resto del paso:\n")
-            L.append("| N | W (MB) | matvec (ms) | lista `evaluados` (ms) | lista/matvec | paso completo (ms) | matvec/paso | costo fijo por llamada a `seleccionar` (ms) |")
-            L.append("|---|---|---|---|---|---|---|---|")
+            L.append(f"\nPaso del voraz (E2), mediciones intercaladas, {d3[0]['reps']} rondas por punto (medianas; entre paréntesis, mínimos). "
+                     "`t_k1` = `seleccionar` con k=1 (un producto + un paso + costo fijo); «consistente» = producto ≤ t_k1:\n")
+            L.append("| N | W (MB) | matvec (ms) | lista `evaluados` (ms) | lista/matvec (mediana; mínimos) | t_k1 (ms) | paso = (t_k3−t_k1)/2 (ms) | matvec/t_k1 | consistente |")
+            L.append("|---|---|---|---|---|---|---|---|---|")
             for f in d3:
-                L.append(f"| {f['N']} | {f['matriz_MB']:.2f} | {f['matvec_ms']:.4f} | {f['lista_evaluados_ms']:.4f} | "
-                         f"{f['lista_sobre_matvec']:.2f} | {f['paso_voraz_ms']:.4f} | {f['matvec_sobre_paso']:.2f} | {f['fijo_seleccionar_ms']:.4f} |")
+                L.append(f"| {f['N']} | {f['matriz_MB']:.2f} | {f['matvec_ms']:.4f} ({f['matvec_min_ms']:.4f}–{f['matvec_max_ms']:.4f}) | "
+                         f"{f['lista_evaluados_ms']:.4f} | {f['lista_sobre_matvec']:.2f}; {f['lista_sobre_matvec_min']:.2f} | "
+                         f"{f['t_k1_ms']:.4f} | {f['paso_ms']:.4f} | {f['matvec_sobre_k1']:.2f} | {'sí' if f['consistente'] else 'NO'} |")
+    d4 = [f for f in (diag or []) if f["diagnostico"] == "E3b_op"]
+    if d4:
+        L.append("\nE3b: operaciones por visita de `fuerza_bruta` (`aw*R`, `W[i]@aR`, `R*(1-W[i])`) aisladas, sin recursión; "
+                 f"V={d4[0]['V']} visitas con N={d4[0]['N']}:\n")
+        L.append("| M | array (KB) | W (MB) | tiempo de una visita aislada (µs) | ns por elemento | tiempo medido de E3b / V (µs) |")
+        L.append("|---|---|---|---|---|---|")
+        e3b = {f["M"]: f for a in ajustes if a["barrido"] == "E3b" for f in a["filas"]}
+        for f in d4:
+            ms = e3b.get(f["M"])
+            medido = f"{ms['mediana_s'] / f['V'] * 1e6:.2f}" if ms else "n/d"
+            L.append(f"| {f['M']} | {f['bytes_array_KB']:.0f} | {f['W_MB']:.1f} | {f['visita_aislada_us']:.2f} | {f['ns_por_elemento']:.3f} | {medido} |")
     L.append("\n## Duración por experimento (s)\n")
     for k, v in duraciones.items():
         L.append(f"- {k}: {v:.1f}")
@@ -618,7 +868,7 @@ def calentamiento_global(rapido: bool):
 
 
 # ---------------------------------------------------------------- estado en disco (resumen desde CSV)
-ORDEN = ["E1a", "E1c", "E1b", "E2a", "E2b", "E3"]
+ORDEN = ["E1a", "E1c", "E1b", "E2a", "E2b", "E2c", "E2d", "E3", "E3b", "E3c"]
 
 
 def _num(v):
@@ -635,7 +885,7 @@ def _leer_csv(ruta: Path):
         return [{k: _num(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
-def correr_diag(cfg, semilla, salida: Path):
+def correr_diag(cfg, semilla, salida: Path, solo_e2: bool = False):
     from . import diagnostico as d
 
     reps = cfg["D"]["reps"]
@@ -650,12 +900,27 @@ def correr_diag(cfg, semilla, salida: Path):
         return matriz_pesos(N, rng), coef_a(N, rng)
 
     filas = []
-    for f in d.diag_E1(cfg["D"]["Ns1"], cfg["D"]["B1"], reps, inst):
-        filas.append(dict(diagnostico="E1_fases", semilla=semilla, version=VERSION, **f))
-    for f in d.diag_gc(cfg["D"]["Ns1"], cfg["D"]["B1"], reps, inst):
-        filas.append(dict(diagnostico="E1_gc", semilla=semilla, version=VERSION, **f))
-    for f in d.diag_E2(cfg["D"]["Ns2"], reps, mat):
+    if solo_e2:                               # conserva las filas E1 ya medidas, reemplaza solo E2_paso
+        previo = salida / f"DIAG_seed{semilla}_{VERSION}.csv"
+        filas = [r for r in _leer_csv(previo) if r["diagnostico"] != "E2_paso"] if previo.exists() else []
+    else:
+        for f in d.diag_E1(cfg["D"]["Ns1"], cfg["D"]["B1"], reps, inst):
+            filas.append(dict(diagnostico="E1_fases", semilla=semilla, version=VERSION, **f))
+        for f in d.diag_gc(cfg["D"]["Ns1"], cfg["D"]["B1"], reps, inst):
+            filas.append(dict(diagnostico="E1_gc", semilla=semilla, version=VERSION, **f))
+    for f in d.diag_E2(cfg["D"]["Ns2"], cfg["D"]["reps2"], mat):
         filas.append(dict(diagnostico="E2_paso", semilla=semilla, version=VERSION, **f))
+    if "E3b" in cfg:
+        e = cfg["E3b"]
+
+        def mat3(M):
+            rng = rng_de(semilla, 32, M)
+            return rng.uniform(0.1, 0.9, (e["N"], M)), rng.uniform(5.0, 15.0, M)
+
+        Vb = sum(comb(e["N"], r) for r in range(e["k"] + 1))
+        filas = [r for r in filas if r["diagnostico"] != "E3b_op"]
+        for f in d.diag_E3b_op(e["Ms"], e["N"], Vb, cfg["D"]["reps2"], mat3):
+            filas.append(dict(diagnostico="E3b_op", semilla=semilla, version=VERSION, **f))
     cols = []
     for f in filas:
         cols += [c for c in f if c not in cols]
@@ -686,15 +951,19 @@ def cargar_estado(salida: Path, suf: str):
                   no_factibles=sum(1 - f["factible"] for f in f5), con_dif_mayor_1e9=sum(x > 1e-9 for x in d))
     if (salida / f"DIAG_{suf}.csv").exists():
         diag = _leer_csv(salida / f"DIAG_{suf}.csv")
-    return ajustes, e4, aj_e4, e5, diag
+    e1d = None
+    pr = salida / f"E1d_resumen_{suf}.csv"
+    if pr.exists():
+        e1d = dict(resumen=_leer_csv(pr), filas={n: _leer_csv(salida / f"{n}_{suf}.csv") for n in ("E1d_N", "E1d_B")})
+    return ajustes, e4, aj_e4, e5, diag, e1d
 
 
 # ---------------------------------------------------------------- principal
 def main(argv=None) -> int:
-    todos = ["E1", "E1c", "E2", "E3", "E4", "E5", "D"]
+    todos = ["E1", "E1c", "E1d", "E2", "E2c", "E2d", "E3", "E3b", "E3c", "E4", "E5", "D", "D2"]
     ap = argparse.ArgumentParser(prog="experimentos", description="Validacion experimental T13 (ver experimentos/README.md)")
     ap.add_argument("--exp", nargs="+", default=todos, choices=todos,
-                    help="E1 = E1a+E1b; E1c = E1a con B grande; D = diagnosticos de sobrecoste")
+                    help="E1 = E1a+E1b; E1c = E1a con B grande; E1d = conteo de comparaciones; E2c/E2d = voraz M o N creciente; E3b/E3c = fuerza bruta M creciente / V creciente con M grande; D = diagnosticos; D2 = solo el diagnostico del paso del voraz")
     ap.add_argument("--semilla", type=int, default=SEMILLA)
     ap.add_argument("--reps", type=int, default=None, help="repeticiones (>=5); por defecto 7 (E1,E2) y 5 (E3)")
     ap.add_argument("--rapido", action="store_true", help="tamanos pequenos (humo/pruebas)")
@@ -718,7 +987,7 @@ def main(argv=None) -> int:
     notas_p = Path(__file__).resolve().parent / "notas_interpretacion.md"
 
     def reps(g):
-        g = "E1" if g == "E1c" else g
+        g = {"E1c": "E1", "E2c": "E2", "E2d": "E2", "E3b": "E3", "E3c": "E3"}.get(g, g)
         return args.reps if args.reps is not None else cfg["reps"][g]
 
     graf = not args.sin_graficas
@@ -728,9 +997,10 @@ def main(argv=None) -> int:
     meta_prev = json.loads(pm.read_text(encoding="utf-8")) if pm.exists() else {}
     if not args.solo_resumen:
         calentamiento_global(args.rapido)
-        especs = {"E1": [spec_E1a, spec_E1b], "E1c": [spec_E1c], "E2": [spec_E2a, spec_E2b], "E3": [spec_E3]}
+        especs = {"E1": [spec_E1a, spec_E1b], "E1c": [spec_E1c], "E2": [spec_E2a, spec_E2b], "E3": [spec_E3],
+                  "E2c": [spec_E2c], "E2d": [spec_E2d], "E3b": [spec_E3b], "E3c": [spec_E3c]}
         nuevos = []
-        for g in ("E1", "E1c", "E2", "E3"):
+        for g in ("E1", "E1c", "E2", "E2c", "E2d", "E3", "E3b", "E3c"):
             if g not in args.exp:
                 continue
             t0 = time.perf_counter()
@@ -759,10 +1029,14 @@ def main(argv=None) -> int:
             t0 = time.perf_counter()
             print("E5:", correr_E5(cfg["E5"], args.semilla, salida), flush=True)
             dur["E5"] = time.perf_counter() - t0
-        if "D" in args.exp:
+        if "E1d" in args.exp:
             t0 = time.perf_counter()
-            correr_diag(cfg, args.semilla, salida)
-            dur["D"] = time.perf_counter() - t0
+            correr_E1d(cfg, args.semilla, salida, graf)
+            dur["E1d"] = time.perf_counter() - t0
+        if "D" in args.exp or "D2" in args.exp:
+            t0 = time.perf_counter()
+            correr_diag(cfg, args.semilla, salida, solo_e2=("D" not in args.exp))
+            dur["D" if "D" in args.exp else "D2"] = time.perf_counter() - t0
         total = time.perf_counter() - t_ini
         meta = entorno(args)
         todos_dur = dict(meta_prev.get("duracion_por_experimento_s", {}))
@@ -773,9 +1047,9 @@ def main(argv=None) -> int:
                                         nota="una ejecucion parcial sobrescribe solo los archivos de esos experimentos")
         pm.write_text(json.dumps(meta, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         meta_prev = meta
-    ajustes, e4, aj_e4, e5, diag = cargar_estado(salida, suf)
+    ajustes, e4, aj_e4, e5, diag, e1d = cargar_estado(salida, suf)
     notas = notas_p.read_text(encoding="utf-8") if (notas_p.exists() and not args.rapido) else ""
     construir_resumen(salida, args, ajustes, e4, aj_e4, e5, meta_prev.get("duracion_por_experimento_s", {}),
-                      meta_prev.get("duracion_total_s", 0.0), notas, diag)
+                      meta_prev.get("duracion_total_s", 0.0), notas, diag, e1d)
     print(f"Listo. Salida: {salida}")
     return 0

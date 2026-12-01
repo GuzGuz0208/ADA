@@ -73,3 +73,48 @@ def test_e4_e5_cumplen_cotas(dos_corridas):
     for r in _csv(a / f"E4_ajustada_{suf}.csv"):
         assert abs(float(r["dif_razon_cota"])) < 1e-9
     assert max(float(r["dif_abs"]) for r in _csv(a / f"E5_optimalidad_{suf}.csv")) < 1e-9
+
+
+# ---------------------------------------------------------------- conteos deterministas (E1d) y E2c/E2d/E3b/E3c
+def test_conteos_deterministas_y_cota_exacta():
+    import math
+    import random
+
+    from ada_g2.allocate import asignar
+    from experimentos.conteos import contar, fila_conteo
+
+    rng = random.Random(SEMILLA)
+    for N, B in ((2, 5), (3, 40), (17, 60), (64, 100), (257, 300)):
+        a = [round(rng.uniform(5, 15), 1) for _ in range(N)]
+        topes = [B + 1 + rng.randrange(10) for _ in range(N)]
+        f1 = fila_conteo(a, topes, B, N)
+        f2 = fila_conteo(list(a), list(topes), B, N)
+        assert f1 == f2                                              # deterministas
+        assert f1["reparto_identico"] == 1 and f1["c_y_py_coinciden"] == 1
+        assert f1["violaciones_cota_exacta"] == 0                    # por operacion: <= 2*floor(log2 h)
+        assert f1["comps_ciclo"] <= f1["cota_2B_piso_log2N"] <= f1["cota_usuario_2B_1mas_techo_log2N"]
+        assert f1["comps_ciclo"] <= 2 * B * (1 + math.ceil(math.log2(N)))
+        assert f1["unidades"] == B and f1["operaciones_monticulo"] == B
+    # con topes que se agotan (heappop) la cota por operacion tambien vale y el reparto no cambia
+    a = [10.0, 7.0, 5.5, 9.1, 6.2, 8.8]
+    topes = [1, 2, 1, 3, 0, 2]
+    r, env = contar(a, topes, 8, "c")
+    assert r.x == asignar(a, topes, 8).x and env.violaciones == 0
+
+
+def test_e2_e3_nuevos_barridos(tmp_path):
+    suf = f"seed{SEMILLA}_{VERSION}"
+    assert main(["--rapido", "--exp", "E1d", "E2c", "E2d", "E3b", "E3c", "--sin-graficas", "--salida", str(tmp_path)]) == 0
+    for b in ("E2c", "E2d"):
+        filas = _csv(tmp_path / f"{b}_{suf}.csv")
+        assert len(filas) >= 6
+        assert all(int(r["llamadas_ganancias_todas"]) == int(r["esperado_k"]) == int(r["pasos_hechos"]) for r in filas)
+    for b in ("E3b", "E3c"):
+        filas = _csv(tmp_path / f"{b}_{suf}.csv")
+        assert len(filas) >= 6
+        for r in filas:
+            N, k = int(r["N"]), int(r["k"])
+            assert int(r["visitados"]) == sum(comb(N, j) for j in range(k + 1))
+    for nombre in ("E1d_N", "E1d_B"):
+        filas = _csv(tmp_path / f"{nombre}_{suf}.csv")
+        assert all(int(r["violaciones_cota_exacta"]) == 0 and int(r["c_y_py_coinciden"]) == 1 for r in filas)

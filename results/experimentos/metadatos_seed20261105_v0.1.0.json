@@ -17,7 +17,7 @@
   },
   "numpy_importado_antes_de_fijar_hilos": false,
   "decision_hilos": "Se fija 1 hilo de BLAS/OpenMP antes de importar numpy (experimentos/__init__.py): el producto matriz-vector es limitado por memoria y con varios hilos los tiempos dependen de la carga del sistema; con 1 hilo la medicion es mas estable y T(n) se interpreta como costo secuencial, que es el modelo del informe.",
-  "gc": "recoleccion de basura ACTIVA; se llama gc.collect() antes de cada repeticion (fuera del cronometro)",
+  "gc": "recoleccion de basura ACTIVA; gc.collect() antes de cada repeticion (fuera del cronometro); en modo rapido, una vez por punto",
   "threadpoolctl": "threadpoolctl no instalado: hilos reales de BLAS no consultados (solo variables de entorno)",
   "blas": {
     "name": "scipy-openblas",
@@ -36,15 +36,20 @@
     "E4": 1.705473099998926,
     "E5": 0.03630850000081409,
     "E1c": 7.150412999995751,
-    "D": 43.15216319999308
+    "D": 43.15216319999308,
+    "E2c": 6.185446200019214,
+    "E2d": 7.157914500014158,
+    "E3b": 13.705923900008202,
+    "E3c": 7.645775099983439,
+    "E1d": 7.311099300015485,
+    "D2": 6.613500000006752
   },
-  "duracion_total_s": 113.68308799998886,
+  "duracion_total_s": 162.3027470000361,
   "ultima_ejecucion": {
     "experimentos": [
-      "E1c",
-      "D"
+      "D2"
     ],
-    "duracion_s": 50.96015379999881,
+    "duracion_s": 7.267994399997406,
     "nota": "una ejecucion parcial sobrescribe solo los archivos de esos experimentos"
   }
 }

@@ -99,7 +99,11 @@ def diag_gc(Ns, B, reps, instancia):
 
 
 def diag_E2(Ns, reps, matriz):
-    """matriz(N) -> (W, a). Compara matvec con la lista `evaluados` y con un paso completo de voraz (k=1)."""
+    """matriz(N) -> (W, a). Mediciones INTERCALADAS (misma ronda): producto, lista `evaluados`, seleccionar con k=1 y k=3.
+
+    Se repite `reps` veces (>=30) y se informan medianas y minimos. `t_k1` incluye un producto, un paso completo y el
+    costo fijo de la llamada; por construccion debe cumplirse producto <= t_k1 (si no, hay ruido: se marca).
+    """
     filas = []
     for N in Ns:
         W, a = matriz(N)
@@ -108,13 +112,59 @@ def diag_E2(Ns, reps, matriz):
         gan = W @ (a * R)
         cand = np.ones(N, dtype=bool)
         c = [1] * N
-        r = max(reps * 3, 15)
-        t_mv = _med(lambda: W @ (a * R), r)
-        t_ev = _med(lambda: [(int(j), float(gan[j])) for j in np.flatnonzero(fact)], r)
-        t_k1 = _med(lambda: seleccionar(W, a, c, cand, 1, 10**9, "k"), r)
-        t_k2 = _med(lambda: seleccionar(W, a, c, cand, 2, 10**9, "k"), r)
-        filas.append(dict(N=N, matriz_MB=W.nbytes / 1e6, matvec_ms=t_mv * 1e3, lista_evaluados_ms=t_ev * 1e3,
-                          lista_sobre_matvec=t_ev / t_mv, paso_voraz_ms=(t_k2 - t_k1) * 1e3,
-                          fijo_seleccionar_ms=(2 * t_k1 - t_k2) * 1e3,
-                          matvec_sobre_paso=t_mv / (t_k2 - t_k1) if t_k2 > t_k1 else float("nan")))
+        fns = {
+            "mv": lambda: W @ (a * R),
+            "ev": lambda: [(int(j), float(gan[j])) for j in np.flatnonzero(fact)],
+            "k1": lambda: seleccionar(W, a, c, cand, 1, 10**9, "k"),
+            "k3": lambda: seleccionar(W, a, c, cand, 3, 10**9, "k"),
+        }
+        ts = {k: [] for k in fns}
+        for f in fns.values():
+            f()
+        gc.collect()
+        for _ in range(reps):
+            for k, f in fns.items():
+                t0 = time.perf_counter()
+                f()
+                ts[k].append(time.perf_counter() - t0)
+        med = {k: statistics.median(v) for k, v in ts.items()}
+        mn = {k: min(v) for k, v in ts.items()}
+        filas.append(dict(N=N, reps=reps, matriz_MB=W.nbytes / 1e6,
+                          matvec_ms=med["mv"] * 1e3, matvec_min_ms=mn["mv"] * 1e3, matvec_max_ms=max(ts["mv"]) * 1e3,
+                          lista_evaluados_ms=med["ev"] * 1e3, lista_min_ms=mn["ev"] * 1e3,
+                          lista_sobre_matvec=med["ev"] / med["mv"], lista_sobre_matvec_min=mn["ev"] / mn["mv"],
+                          t_k1_ms=med["k1"] * 1e3, t_k1_min_ms=mn["k1"] * 1e3,
+                          paso_ms=(med["k3"] - med["k1"]) / 2 * 1e3,
+                          matvec_sobre_k1=med["mv"] / med["k1"], matvec_sobre_paso=med["mv"] / ((med["k3"] - med["k1"]) / 2)
+                          if med["k3"] > med["k1"] else float("nan"),
+                          consistente=int(med["mv"] <= med["k1"])))
+    return filas
+
+
+def diag_E3b_op(Ms, N, V, reps, matriz):
+    """Costo por elemento de las operaciones que `fuerza_bruta` hace por visita (aw*R, W[i]@aR, R*(1-W[i])) aisladas.
+
+    matriz(M) -> (W N x M, aw). Si el salto de E3b entre M=3e4 y M=1e5 aparece tambien aqui, es de NumPy/memoria y no del algoritmo.
+    """
+    filas = []
+    for M in Ms:
+        W, aw = matriz(M)
+        R = np.ones(M)
+
+        def visita():
+            aR = aw * R
+            g = float(W[1] @ aR)
+            return g, R * (1.0 - W[1])
+
+        t = []
+        visita()
+        gc.collect()
+        for _ in range(reps):
+            t0 = time.perf_counter()
+            for _ in range(50):
+                visita()
+            t.append((time.perf_counter() - t0) / 50)
+        med = statistics.median(t)
+        filas.append(dict(M=M, N=N, V=V, visita_aislada_us=med * 1e6, ns_por_elemento=med * 1e9 / M,
+                          bytes_array_KB=M * 8 / 1024, W_MB=W.nbytes / 1e6))
     return filas
