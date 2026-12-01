@@ -50,7 +50,7 @@ Se reportan dos métricas (D-08): $F=\sum_tf(S_t)$ y $U=\sum_t\sum_{i\in S_t}u_i
   \For{$i=1$ \textbf{hasta} $N$}
     \State $\theta[i]\gets r[i]$ \textbf{si} $pol=\texttt{concentrado}$, \textbf{si no} $\theta[i]\gets\lceil r[i]/(T_r-t+1)\rceil$
   \EndFor
-  \State $x_t\gets$ \textsc{Reparto}$(a|_{S_t},\,\theta|_{S_t},\,B)$ \Comment{Algoritmo~\ref{alg:reparto}}
+  \State $x_t\gets$ \textsc{Reparto}$(a|_{S_t},\,\theta|_{S_t},\,B)$ \Comment{Algoritmo~\ref{alg:reparto}; si $S_t=\emptyset$, $x_t$ es vacío}
   \For{\textbf{cada} $i\in S_t$}
     \State $r[i]\gets r[i]-x_t[i]$;\ $U\gets U+a[i]\ln(1+x_t[i])$
   \EndFor
@@ -60,7 +60,7 @@ Se reportan dos métricas (D-08): $F=\sum_tf(S_t)$ y $U=\sum_t\sum_{i\in S_t}u_i
 \end{algorithmic}
 \end{algorithm}
 
-\noindent\textbf{Correspondencia con el código} (\cod{src/ada_g2/rounds.py}): líneas 1--2, l.~148; línea 4, l.~153; líneas 5--8, l.~154--156; línea 9, l.~158; líneas 10--11, l.~161--164; línea 12, l.~165; líneas 13--14, l.~182--184 (la utilidad la devuelve \cod{asignar}). El código escribe el tope uniforme como $\min(r,\lceil r/m\rceil)$; el mínimo es redundante (Lema~\ref{lem:vb-techo}(a)). La división $r/m$ se hace en punto flotante. Para $r<2^{53}$ el techo es exacto: si $m\nmid r$, $r/m$ dista al menos $1/m$ del entero más cercano, más que el error absoluto de la división, que es a lo sumo $(r/m)\,2^{-53}<1/m$. \textbf{Dos detalles del sorteo}: con $q=0$ no se sortea nada y la ejecución es determinista, sin importar la semilla; y solo se sortea para nodos no agotados. Esto no cambia la ley del proceso descrita en (i), pero dos políticas con la misma semilla dejan de ver las mismas fallas en cuanto se agota un nodo en una y no en la otra.
+\noindent\textbf{Correspondencia con el código} (\cod{src/ada_g2/rounds.py}): líneas 1--2, l.~148; línea 4, l.~153; líneas 5--8, l.~154--156; línea 9, l.~158; líneas 10--11, l.~161--164; línea 12, l.~165; líneas 13--14, l.~182--184 (la utilidad la devuelve \cod{asignar}). Si $S_t=\emptyset$ (por ejemplo, si todos fallan), el Algoritmo~\ref{alg:reparto}, que pide $N\ge1$, no se ejecuta y $x_{\cdot,t}=0$; el código llama a \cod{asignar} con listas vacías, que devuelve el reparto vacío en tiempo $\Theta(1)$. Además, en la l.~179 el código recalcula $f(S_t)$ con \cod{f_directa} como comprobación. El código escribe el tope uniforme como $\min(r,\lceil r/m\rceil)$; el mínimo es redundante (Lema~\ref{lem:vb-techo}(a)). La división $r/m$ se hace en punto flotante. Para $r<2^{53}$ el techo es exacto: si $m\nmid r$, $r/m$ dista al menos $1/m$ del entero más cercano, más que el error absoluto de la división, que es a lo sumo $(r/m)\,2^{-53}<1/m$. \textbf{Dos detalles del sorteo}: con $q=0$ no se sortea nada y la ejecución es determinista, sin importar la semilla; y solo se sortea para nodos no agotados. Esto no cambia la ley del proceso descrita en (i), pero dos políticas con la misma semilla dejan de ver las mismas fallas en cuanto se agota un nodo en una y no en la otra.
 
 % ------------------------------------------------------------
 \subsection{Costo total}\label{sec:vb-costo}
@@ -107,15 +107,15 @@ La lectura del JSON, $\Theta(N^2+|E|)$, se hace una vez y con aristas sin repeti
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
 \item \emph{Suma de la tabla}, de adentro hacia afuera: las líneas 5--8, 10--11 y 13--14 cuestan por ronda $\Theta(N)+\Theta(1+|S_t|)=\Theta(N)$; la 9, $\Theta(I_tNM)$; y la 12, $\Theta(1+|S_t|+\Lambda_t)$. Al sumar sobre $t$ y añadir las líneas 1--3, que cuestan $\Theta(N)$: $T_{\text{vb}}=\Theta\bigl(T_rN+\sum_t(I_tNM+|S_t|+\Lambda_t)\bigr)$.
-\item \emph{$I_t\ge1$.} En el modo \texttt{k}, porque $k\ge1$ y el ciclo del voraz calcula las ganancias antes de salir; en los otros dos, porque el nodo individual siempre hace una llamada (también con $A_t=\emptyset$). Por eso $N\le I_tNM$ y $|S_t|\le N\le I_tNM$, y esos términos quedan absorbidos: (a).
+\item \emph{$I_t\ge1$.} En el modo \texttt{k}, porque $k\ge1$ y el ciclo del voraz calcula las ganancias antes de salir; en los otros dos, porque el nodo individual siempre hace una llamada (también con $A_t=\emptyset$). Por eso $N\le I_tNM$ y $|S_t|\le N\le I_tNM$, y esos términos quedan absorbidos: (a). También queda absorbida la comprobación \cod{f_directa} del código (l.~179), que cuesta $\Theta(1+|S_t|M)$: cada participante de $S_t$ fue elegido en una llamada de su voraz, así que $|S_t|\le I_t$ y $|S_t|M\le I_tNM$.
 \item \emph{(b).} Cada voraz hace a lo sumo $k_{\max}=k$ llamadas. En el modo \texttt{k} hay un voraz, $I_t\le k$; en el modo \texttt{ambos}, dos voraces y el nodo individual, $I_t\le2k+1\le3k$. Además $|S_t|\le k$ da $h_{t,j}\le k$, y $J_t\le B$, así que $\Lambda_t\le B(1+\log k)$. Sustituyendo en (a) se obtiene la primera cota (el sumando $N$ se conserva solo para comparar término a término). Si $k\ge2$, $1+\log k\le2\log k$; y $k<N$ da $\log k\le\log N$. Si $k=1$, $B(1+\log k)=B\le B\log N$, porque $N\ge2$: la cota del enunciado también vale.
 \item \emph{(c).} En el modo \texttt{costo}, cada voraz hace a lo sumo $\min(N,L+1)$ llamadas (Proposiciones~\ref{prop:casos-voraz} y~\ref{prop:va-costo}(a)) y $|S_t|\le\min(N,L)$.
-\item \emph{(d).} La cota inferior es (a) con $I_t\ge1$. El testigo del peor caso es el del párrafo ``Solución completa'' de la Sección~\ref{sec:casos}: $q=0$, política \texttt{concentrado}, modo \texttt{k}, $k<N$, $w_{ij}<1$ fuera de la diagonal y $R_i>T_rB$ para todo $i$. Ahí $I_t=k$, $J_t=B$ y ningún participante llega a su tope, de modo que $h_{t,j}=k$ siempre y $\Lambda_t=B(1+\log k)$.
+\item \emph{(d).} La cota inferior es (a) con $I_t\ge1$. El testigo del peor caso es el del párrafo ``Solución completa'' de la Sección~\ref{sec:casos}: $q=0$, política \texttt{concentrado}, modo \texttt{k}, $k<N$, $w_{ij}<1$ fuera de la diagonal y $R_i>T_rB$ para todo $i$. Ahí $I_t=k$, $J_t=B$ y ningún participante llega a su tope, de modo que $h_{t,j}=k$ siempre y $\Lambda_t=B(1+\log k)$. Para el modo \texttt{ambos} sirve el mismo testigo con $L\ge\sum_ic_i$: la restricción de costo nunca se activa; toda ganancia es positiva, porque para $i\notin S$ vale $\Delta(i\mid S)\ge a_iw_{ii}\prod_{l\in S}(1-w_{li})>0$ ($w_{ii}=1$, $w_{li}<1$ y $a_i>0$); así que los dos voraces hacen $k$ llamadas cada uno y el nodo individual una: $I_t=2k+1\in\Theta(k)$. El ganador es uno de los dos voraces, ambos con $k$ nodos: el voraz por ganancia empieza por el mejor nodo individual y le suma ganancias positivas, así que no es peor que el candidato individual, y en empate gana el primero de la lista, que es él (\cod{select.py::seleccionar}). Luego $|S_t|=k$, $J_t=B$ y $h_{t,j}=k$, como antes.
 \end{enumerate}
 \end{proof}
 
 \begin{observacion}[lectura del resultado]\label{obs:vb-costo}
-\textbf{De dónde sale cada término del enunciado.} $Nk\tau$: la selección ($k$ pasos, $N$ evaluaciones de costo $\tau$). $N$: formar $A_t$ y los topes. $B\log N$: el reparto con un montículo de hasta $N$ nodos. \textbf{Por qué la nuestra es menor}: el montículo solo contiene a los participantes, $|S_t|\le k$, así que cada unidad cuesta $1+\log k$ y no $\log N$. \textbf{Las fallas no abaratan la selección}: el producto matriz-vector del código recorre las $N$ filas aunque el candidato no esté disponible; con fallas solo pueden bajar $I_t$ y $J_t$. Como (b) vale para toda realización, vale también para el valor esperado. \textbf{Pseudo-polinomial en $B$}: igual que en la Sección~\ref{sec:costoP1}. \textbf{Lo que no se cuenta}: los certificados (un programa lineal por ronda, cuyo costo no acotamos) y \cod{verificar_ronda}, que con sus once filas cuesta $O(N)$ por ronda y queda absorbida. \textbf{Precisión}: en (a) aparece $\Lambda_t$ y no $J_t(1+\log|S_t|)$, porque si los topes se agotan el montículo se encoge; $J_t(1+\log|S_t|)$ es en general solo una cota superior de $\Lambda_t$.
+\textbf{De dónde sale cada término del enunciado.} $Nk\tau$: la selección ($k$ pasos, $N$ evaluaciones de costo $\tau$). $N$: formar $A_t$ y los topes. $B\log N$: el reparto con un montículo de hasta $N$ nodos. \textbf{Por qué la nuestra es menor}: el montículo solo contiene a los participantes, $|S_t|\le k$, así que cada unidad cuesta $1+\log k$ y no $\log N$. \textbf{Las fallas no abaratan la selección}: el producto matriz-vector del código recorre las $N$ filas aunque el candidato no esté disponible. Y las fallas pueden hacer \emph{subir o bajar} $I_t$ y $J_t$. Ejemplos: en el Contraejemplo~\ref{ce:vb-tension} con \texttt{concentrado}, sin fallas $J_1=\min(4,R_1)=2$, pero si el nodo 1 falla en la ronda 1 se elige el nodo 2 y $J_1=\min(4,R_2)=4$; en el modo \texttt{k}, si un nodo con $w_{ij}=1$ hacia todos es elegido, el voraz para en la llamada siguiente (todas las ganancias son $0$), y si ese nodo falla el voraz puede necesitar hasta $k$ llamadas. Las cotas de (b) valen para toda realización porque se apoyan solo en $I_t\le2k+1$, $|S_t|\le k$ y $J_t\le B$; por eso valen también para el valor esperado. \textbf{Pseudo-polinomial en $B$}: igual que en la Sección~\ref{sec:costoP1}. \textbf{Lo que no se cuenta}: los certificados (un programa lineal por ronda, cuyo costo no acotamos) y \cod{verificar_ronda}, que con sus once filas cuesta $O(N)$ por ronda y queda absorbida. \textbf{Precisión}: en (a) aparece $\Lambda_t$ y no $J_t(1+\log|S_t|)$, porque si los topes se agotan el montículo se encoge; $J_t(1+\log|S_t|)$ es en general solo una cota superior de $\Lambda_t$.
 \end{observacion}
 
 % ------------------------------------------------------------
@@ -127,7 +127,7 @@ Con cualquiera de las dos políticas y cualquier realización de las fallas, par
 \begin{proof}
 Por inducción sobre $t$ (invariante del ciclo de la línea 4: $r_i(t)=R_i-\sum_{u<t}x_{i,u}$, entero y $\ge0$).
 (1) \emph{Inicialización}: $r_i(1)=R_i\ge0$, suma vacía.
-(2) \emph{Mantenimiento}: $\theta_{i,t}\le r_i(t)$, con igualdad en \texttt{concentrado} y por el Lema~\ref{lem:vb-techo}(a) en \texttt{uniforme}; y $\theta_{i,t}\in\Nat$. La poscondición del reparto (Teorema~\ref{teo:optimo}) da $0\le x_{i,t}\le\theta_{i,t}$ y $\sum_ix_{i,t}\le B$. Luego $r_i(t+1)=r_i(t)-x_{i,t}\ge0$, y vale la fórmula. Si $i\notin S_t$, $x_{i,t}=0$ y no cambia nada.
+(2) \emph{Mantenimiento}: $\theta_{i,t}\le r_i(t)$, con igualdad en \texttt{concentrado} y por el Lema~\ref{lem:vb-techo}(a) en \texttt{uniforme}; y $\theta_{i,t}\in\Nat$. La poscondición del reparto (Teorema~\ref{teo:optimo}) da $0\le x_{i,t}\le\theta_{i,t}$ y $\sum_ix_{i,t}\le B$. Luego $r_i(t+1)=r_i(t)-x_{i,t}\ge0$, y vale la fórmula. Si $i\notin S_t$, $x_{i,t}=0$ y no cambia nada; en particular, si $S_t=\emptyset$ no hay reparto y ningún restante cambia.
 (3) \emph{Terminación}: con $t=T_r$, $\sum_tx_{i,t}=R_i-r_i(T_r+1)\le R_i$.
 El programa comprueba ambas cosas en cada ejecución: por ronda con \cod{verificar_ronda} (l.~171) y en total en las l.~192--194.
 \end{proof}
@@ -171,7 +171,7 @@ Sea $q=0$.
 (b) Por inducción: si $S_u=S_1$ para $u\le t$, los nodos de $S_t=S_1$ tienen $r_i(t+1)\ge1$ para $t<T_r$ (Proposición~\ref{prop:vb-uniforme}(c)), y se aplica (a).
 \end{proof}
 
-\paragraph{Garantías por ronda, y qué no se garantiza.} Dados $S_t$ y los topes $\theta_{i,t}$, el reparto de la ronda es \emph{óptimo} (Teorema~\ref{teo:optimo}). Con \texttt{uniforme} lo es para los topes recortados, no para los restantes. La selección cumple $f(S_t)\ge(1-\frac1e)\OPT_{A_t}$ en el modo \texttt{k} (Observación~\ref{obs:parada}) y $\frac12(1-\frac1e)\OPT_{A_t}$ en el modo \texttt{costo} (Teorema~\ref{teo:va-garantia}). En ambos casos $\OPT_{A_t}$ es el óptimo sobre los disponibles \emph{de esa ronda}, que a su vez depende de lo gastado antes. \textbf{No afirmamos que la secuencia de $T_r$ decisiones sea óptima} para $F$ ni para $U$: cada ronda se resuelve sin mirar las siguientes.
+\paragraph{Garantías por ronda, y qué no se garantiza.} Dados $S_t$ y los topes $\theta_{i,t}$, el reparto de la ronda es \emph{óptimo} (Teorema~\ref{teo:optimo}). Con \texttt{uniforme} lo es para los topes recortados, no para los restantes. La selección cumple $f(S_t)\ge(1-\frac1e)\OPT_{A_t}$ en el modo \texttt{k} (Observación~\ref{obs:parada}) y $\frac12(1-\frac1e)\OPT_{A_t}$ en el modo \texttt{costo} (Teorema~\ref{teo:va-garantia}). En el modo \texttt{ambos}, que es el del experimento E6, \textbf{no hay garantía constante} (Contraejemplo~\ref{ce:va-ambos}); solo $f(S_t)\ge\OPT_{A_t}/k$ (Proposición~\ref{prop:va-unok}). En todos los casos $\OPT_{A_t}$ es el óptimo sobre los disponibles \emph{de esa ronda}, que a su vez depende de lo gastado antes. \textbf{No afirmamos que la secuencia de $T_r$ decisiones sea óptima} para $F$ ni para $U$: cada ronda se resuelve sin mirar las siguientes.
 
 \paragraph{El problema conjunto.} Con $q=0$ y las selecciones $S_1,\dots,S_{T_r}$ ya fijadas, el reparto óptimo del horizonte completo es
 \begin{equation}\label{eq:vb-conjunto}
@@ -180,7 +180,7 @@ Sea $q=0$.
 \text{sujeto a}\ &\sum_{i\in S_t}x_{i,t}\le B\ \ \forall t,\qquad\sum_{t:\,i\in S_t}x_{i,t}\le R_i\ \ \forall i,\qquad x_{i,t}\in\Nat .
 \end{aligned}
 \end{equation}
-Tiene dos familias de restricciones que se cruzan (por ronda y por nodo); el reparto por ronda solo mira la primera. Además, en el proceso real las selecciones dependen de los repartos (quién se agota) y, con $q>0$, hay que decidir sin conocer las fallas futuras. No resolvemos~\eqref{eq:vb-conjunto} en general. El siguiente resultado da una cota y un caso en que la política \texttt{uniforme} la alcanza.
+Tiene dos familias de restricciones que se cruzan (por ronda y por nodo); el reparto por ronda solo mira la primera. Además, en el proceso real las selecciones dependen de los repartos (quién se agota) y, con $q>0$, hay que decidir sin conocer las fallas futuras. No resolvemos~\eqref{eq:vb-conjunto} en general. Con las $S_t$ fijas, \eqref{eq:vb-conjunto} se puede ver como un flujo en una red bipartita rondas--nodos (capacidad $B$ en cada ronda, $R_i$ en cada nodo, arco $(t,i)$ si $i\in S_t$) con utilidades cóncavas separables, es decir, un problema de flujo de costo convexo; para ese tipo de problema hay algoritmos exactos y soluciones óptimas enteras \VER. No lo demostramos, no lo implementamos y no afirmamos su tiempo. Tampoco resolvería el proceso real, donde las $S_t$ dependen de los repartos y de las fallas. El siguiente resultado da una cota y un caso en que la política \texttt{uniforme} la alcanza.
 
 \begin{lema}[repartir parejo entre rondas es lo mejor para un nodo; demostrado por nosotros]\label{lem:vb-parejo}
 Sea $u$ con $u(0)=0$ y ganancias marginales $g$ positivas y no crecientes, y $R=dT_r+\rho$ con $0\le\rho<T_r$. Para todo $y\in\Nat^{T_r}$ con $\sum_ty_t\le R$,
@@ -195,7 +195,7 @@ Si $g$ es estrictamente decreciente, la igualdad solo se da cuando $\rho$ de los
 (3) \emph{Igualdad.} Si $\sum_ty_t<R$, añadir una unidad a cualquier ronda mejora estrictamente ($g>0$) sin salir de las condiciones, así que $y$ no alcanza el máximo. Si $\sum_ty_t=R$ y hay $p,s$ con $y_p\ge y_s+2$, mover una unidad de $p$ a $s$ cambia el valor en $g(y_s)-g(y_p-1)>0$, porque $y_s<y_p-1$ y $g$ es estrictamente decreciente. Luego en un máximo los $y_t$ difieren a lo sumo en $1$ y suman $R$, lo que obliga a la forma indicada.
 \end{proof}
 
-\begin{teorema}[cuándo la política uniforme es óptima para el horizonte; demostrado por nosotros]\label{teo:vb-uniforme}
+\begin{teorema}[cuándo la política uniforme es óptima para el horizonte con la selección $S$ fija; demostrado por nosotros]\label{teo:vb-uniforme}
 Sea $q=0$ y $S=S_1$ (la selección de la ronda 1, que no depende de la política). Supongamos que $R_i\ge T_r$ para todo $i\in S$ y que $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$. Entonces:
 \begin{enumerate}[label=(\alph*),nosep]
 \item con \texttt{uniforme}, $S_t=S$ en todas las rondas, $x_{i,t}=d_i+1$ para $t\le\rho_i$ y $x_{i,t}=d_i$ para $t>\rho_i$ ($R_i=d_iT_r+\rho_i$), todo nodo de $S$ gasta exactamente $R_i$, y $U_{\mathrm{unif}}=\sum_{i\in S}\Phi_i(R_i)$;
@@ -218,7 +218,7 @@ $T_r=3$, $B=30$, $q=0$, $R_i=18$ para todo $i$ y $S_1=\{$N09, N11, N13, N14, N15
 \end{ejemplo}
 
 \begin{observacion}[dónde se usa cada hipótesis del Teorema~\ref{teo:vb-uniforme}]\label{obs:vb-hipotesis}
-\textbf{$q=0$ y $R_i\ge T_r$}: para que la selección sea la misma en todas las rondas (Proposición~\ref{prop:vb-q0}). \textbf{$\sum_i\lceil R_i/T_r\rceil\le B$}: para que el reparto llene los topes. Si no se cumple, el uniforme puede dejar presupuesto del nodo sin gastar o repartirlo de otra forma, y (a) falla. \textbf{Misma $S$}: (b) y (c) comparan repartos con las mismas selecciones; si \texttt{concentrado} agota nodos y elige a otros, puede ganar (Contraejemplos~\ref{ce:vb-tension} y~\ref{ce:vb-conc}).
+\textbf{$q=0$ y $R_i\ge T_r$}: para que la selección sea la misma en todas las rondas (Proposición~\ref{prop:vb-q0}). Sin $q=0$ la conclusión puede invertirse: en la instancia del Contraejemplo~\ref{ce:vb-unif}, que cumple las demás hipótesis, \texttt{concentrado} gana en valor esperado de $U$ si $q>q^\ast\approx0.415$ (Proposición~\ref{prop:vb-umbral}). \textbf{$\sum_i\lceil R_i/T_r\rceil\le B$}: para que el reparto llene los topes. Si no se cumple, el uniforme puede dejar presupuesto del nodo sin gastar o repartirlo de otra forma, y (a) falla. \textbf{Misma $S$}: (b) y (c) comparan repartos con las mismas selecciones. Las hipótesis del teorema \emph{no} garantizan que \texttt{concentrado} mantenga $S$: el Contraejemplo~\ref{ce:vb-tension} las cumple ($q=0$, $S=\{1\}$, $R_1=2\ge T_r=2$ y $\lceil2/2\rceil=1\le B=4$) y, aun así, \texttt{concentrado} agota el nodo 1, elige al nodo 2 en la ronda 2 y gana en $U$. Por eso (c) exige, además, que \texttt{concentrado} tenga la misma $S$ en todas las rondas; sin eso el teorema no compara las dos políticas. El Contraejemplo~\ref{ce:vb-unif} también las cumple ($\lceil2/2\rceil=1\le B=2$); allí \texttt{concentrado} cambia de $S$ (en la ronda 2, $S_2=\emptyset$) y pierde. Con $S$ distinta, el signo puede ser cualquiera.
 \end{observacion}
 
 \paragraph{Ninguna política domina a la otra.} Los tres ejemplos siguientes usan el modo \texttt{k}, $T_r=2$ y $q=0$ (los costos son irrelevantes).
@@ -263,7 +263,7 @@ Solo importa el nodo 1, disponible en cada ronda con probabilidad $1-q$ si no es
 % ------------------------------------------------------------
 \subsection{Diseño del experimento de políticas (E6)}\label{sec:vb-exp}
 
-Los resultados se reportan con la validación experimental. Aquí se fija el diseño \emph{antes} de medir, para que las hipótesis no se ajusten a los datos.
+Los resultados están en la Sección~\ref{sec:vb-res}. Aquí se fija el diseño \emph{antes} de medir, para que las hipótesis no se ajusten a los datos; las precisiones añadidas después de medir se marcan como tales.
 
 \paragraph{Factores.} Política $\in\{\texttt{concentrado},\texttt{uniforme}\}$ y $q\in\{0,\,0.1,\,0.2,\,0.3\}$; modo \texttt{ambos} (D-03). Semillas de falla $s_j=20261105+j$, $j=0,\dots,199$ (se exigen al menos $100$); con $q=0$ la ejecución es determinista y basta una. Dos bloques:
 \begin{itemize}[nosep]
@@ -274,11 +274,12 @@ Los resultados se reportan con la validación experimental. Aquí se fija el dis
 \paragraph{Métricas.} Por ejecución: $F=\sum_tf(S_t)$ (\cod{Corrida.f_total}) y $U=\sum_t\sum_iu_i(x_{i,t})$ (\cod{Corrida.utilidad_total}). Auxiliares, para explicar: unidades gastadas $\sum_{i,t}x_{i,t}$; presupuesto de ronda sin usar $\sum_t(B-\sum_ix_{i,t})$; nodos agotados al final; número de rondas con $|S_t|<k$; y el indicador \texttt{ok}.
 
 \paragraph{Análisis.} Para cada instancia, $q$ y semilla se forman las diferencias $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$. En el bloque P se reportan la media, el intervalo de confianza del $95\,\%$ (t de Student sobre las semillas) y cuántas diferencias son positivas, nulas ($\le10^{-9}$ en valor absoluto) y negativas. En el bloque G, primero se promedia sobre las semillas dentro de cada instancia, y el intervalo se calcula sobre las $30$ medias, porque las semillas de una misma instancia no son instancias independientes. Las políticas no comparten todo el patrón de fallas (Sección~\ref{sec:vb-modelo}); los pares $(D_F,D_U)$ siguen siendo independientes entre semillas y sus medias estiman sin sesgo las diferencias de valores esperados. Se pierde parte de la reducción de varianza, no la validez.
+\emph{Precisiones añadidas después de medir.} (i) Las $30$ instancias de una celda usan las \emph{mismas} $100$ semillas de falla $s_j$ (\cod{experimentos/politicas.py}). Las $30$ medias son independientes condicionadas a ese conjunto de semillas, y el IC del bloque G se interpreta así: condicional a esas $100$ semillas. (ii) Con $q=0$ no se sortea nada: cada instancia da una sola diferencia exacta, y el IC sobre las $30$ instancias mide solo la variación entre instancias; con $q=0$ no se hizo prueba de hipótesis.
 
 \paragraph{Hipótesis que contrasta.}
 \begin{itemize}[nosep]
 \item \textbf{Comprobaciones exactas} (consecuencias de lo demostrado; si fallan, hay un error): \texttt{ok} en todas las ejecuciones; con $q=0$ en el bloque P, $D_F=0$ y $D_U=136.2\ln7-U_{\mathrm{conc}}>0$ (Ejemplo~\ref{ej:vb-profesora}); con \texttt{uniforme} y $q=0$, $S_t$ constante siempre que $R_i\ge T_r$ (se cumple en el bloque G, donde $R_i\ge10$); con \texttt{uniforme}, la cota de la Proposición~\ref{prop:vb-uniforme}(b); y la simulación de la Proposición~\ref{prop:vb-umbral} con $2000$ semillas y $q\in\{0.1,0.3,0.5\}$, con la media a menos de $4$ errores estándar del valor exacto.
-\item \textbf{Hipótesis estadísticas}, para cada bloque o celda y cada $q\in\{0.1,0.2,0.3\}$: $H_0^U:\ \mathbb E[D_U]=0$ frente a $\mathbb E[D_U]\ne0$, y $H_0^F:\ \mathbb E[D_F]=0$ frente a $\mathbb E[D_F]\ne0$. Nivel $0.05$ con corrección de Holm sobre las seis pruebas de cada celda.
+\item \textbf{Hipótesis estadísticas}, para cada bloque o celda y cada $q\in\{0.1,0.2,0.3\}$: $H_0^U:\ \mathbb E[D_U]=0$ frente a $\mathbb E[D_U]\ne0$, y $H_0^F:\ \mathbb E[D_F]=0$ frente a $\mathbb E[D_F]\ne0$. Nivel $0.05$ con corrección de Holm sobre las seis pruebas de cada celda. Son cinco familias (el bloque P y las cuatro celdas de G) y no se corrige entre familias. (Precisión añadida después de medir: si todas las diferencias de una prueba son nulas, la desviación es $0$ y el programa asigna $p=1$ por convención; no es el resultado de una prueba $t$.)
 \item \textbf{Conjetura}, no demostrada: $\mathbb E[D_U]$ decrece con $q$, como en la Proposición~\ref{prop:vb-umbral}. Se contrasta con el intervalo de $\overline{D_U}(q{=}0.1)-\overline{D_U}(q{=}0.3)$.
 \end{itemize}
 \paragraph{Alcance.} Las conclusiones valen para la instancia de la profesora y para el modelo del generador (D-36), no para otras distribuciones. Gráficas: $\overline F$ y $\overline U$ contra $q$ por política, con sus intervalos, y la distribución de $D_U$ por $q$.
@@ -286,7 +287,7 @@ Los resultados se reportan con la validación experimental. Aquí se fija el dis
 % ------------------------------------------------------------
 \subsection{Resultados de E6}\label{sec:vb-res}
 
-Fuente: \cod{results/experimentos/RESUMEN.md} (sección E6) y los \cod{E6_*_seed20261105_v0.1.0.csv}; el diseño es el de la Sección~\ref{sec:vb-exp}, sin cambios. Se informa $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$: positivo favorece a \texttt{uniforme}. \textbf{[M]} = medido; \textbf{[H]} = hipótesis no aislada.
+Fuente: \cod{results/experimentos/RESUMEN.md} (sección E6) y los \cod{E6_*_seed20261105_v0.1.0.csv}; el diseño es el de la Sección~\ref{sec:vb-exp}, sin cambios. El análisis de capacidad del párrafo ``Mecanismo'' (\cod{experimentos/capacidad_uniforme.py}) es posterior a la medición (\emph{post hoc}) y no estaba en el diseño. Se informa $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$: positivo favorece a \texttt{uniforme}. En la escritura de los resultados usamos $T_r$ para el número de rondas. \textbf{[D]} = demostrado; \textbf{[M]} = medido; \textbf{[H]} = hipótesis no aislada.
 
 \paragraph{Comprobaciones exactas: todas cumplidas} (\cod{E6_comprobaciones_seed20261105_v0.1.0.csv}). \textbf{[M]} \cod{ok} es verdadero en las $85\,442$ ejecuciones (ninguna con \cod{ok=False}). Con $q=0$ en el bloque P, $D_F=0$ y $U_{\mathrm{unif}}=136.2\ln7=265.0330$, $U_{\mathrm{conc}}=262.7387$, luego $D_U=2.2943>0$ (Ejemplo~\ref{ej:vb-profesora}). Con \texttt{uniforme} y $q=0$, $S_t$ es constante en las $121$ ejecuciones (ninguna con $S_t$ no constante). La cota de gasto acumulado de la Proposición~\ref{prop:vb-uniforme} no se viola en las $42\,721$ ejecuciones uniformes. La simulación de la Proposición~\ref{prop:vb-umbral} (instancia de \ref{ce:vb-unif}, $2000$ semillas) queda a $|z|\le1.71$ del valor exacto: $\overline{D_U}=0.188246$ frente a $0.196531$ ($q=0.1$), $0.056464$ frente a $0.055817$ ($q=0.3$) y $-0.028805$ frente a $-0.029446$ ($q=0.5$).
 
@@ -298,14 +299,15 @@ Fuente: \cod{results/experimentos/RESUMEN.md} (sección E6) y los \cod{E6_*_seed
 \toprule
 $q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $+/0/-$ & $p_{\mathrm{Holm}}(D_U)$\\
 \midrule
+0 & 0.0000 & --- & 2.2943 & --- & 1/0/0 & ---\\
 0.1 & 0.0000 & 1.000 & 0.7491 & $[0.5587,\,0.9396]$ & 123/0/77 & $2.7\cdot10^{-12}$\\
 0.2 & 0.0016 & 0.956 & 0.3054 & $[0.0431,\,0.5678]$ & 85/0/115 & 0.114\\
 0.3 & $-0.0049$ & 0.956 & 0.2627 & $[0.0311,\,0.4943]$ & 69/0/131 & 0.114\\
 \bottomrule
 \end{tabular}
-\caption{E6, bloque P. $+/0/-$ cuenta semillas con $D_U$ positiva, nula y negativa. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-P}
+\caption{E6, bloque P. $+/0/-$ cuenta semillas con $D_U$ positiva, nula y negativa. Con $q=0$ hay una sola corrida determinista y no hay prueba (---). Con $q=0.1$ las $200$ diferencias $D_F$ son nulas: el $p=1$ es la convención del programa para desviación $0$, no una prueba $t$. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-P}
 \end{table}
-\textbf{[M]} $D_F$ es nula en casi todas las semillas (en $200$, $199$ y $199$ de $200$) y no se rechaza $H_0^F$. $\overline{D_U}>0$: \texttt{uniforme} gana en promedio en $U$; con $q=0.1$ se rechaza $H_0^U$ tras Holm. Con $q=0.2$ y $0.3$ el IC sin corregir excluye $0$, pero con Holm $p=0.114$ y no se rechaza. Aun así, \texttt{uniforme} pierde en $77$, $115$ y $131$ de las $200$ semillas.
+\textbf{[M]} $D_F$ es nula en casi todas las semillas (en $200$, $199$ y $199$ de $200$) y no se rechaza $H_0^F$. $\overline{D_U}>0$ en los cuatro valores de $q$. Con $q=0$ la ventaja de \texttt{uniforme} está demostrada (Ejemplo~\ref{ej:vb-profesora}); con $q=0.1$ se rechaza $H_0^U$ tras Holm. Con $q=0.2$ y $0.3$ el IC sin corregir excluye $0$, pero con Holm $p=0.114$ y no se rechaza. Además, \texttt{uniforme} pierde en $77$, $115$ y $131$ de las $200$ semillas: con $q=0.2$ y $0.3$ pierde en la mayoría.
 
 \paragraph{Bloque G (generador, $N=15$, $k=5$, $B=30$; $30$ instancias por celda, media por instancia).}
 \begin{table}[ht]
@@ -316,21 +318,25 @@ $q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95\,\
 \toprule
 Celda & $q$ & $\overline{D_F}$ & $p_{\mathrm{H}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $p_{\mathrm{H}}(D_U)$\\
 \midrule
-$T{=}3$, dens.\ 1 & 0.1 & 0.287 & 0.0028 & $-0.673$ & $[-2.445,\,1.098]$ & 0.443\\
+$T_r{=}3$, dens.\ 1 & 0 & 0.264 & --- & $-3.022$ & $[-7.238,\,1.195]$ & ---\\
+ & 0.1 & 0.287 & 0.0028 & $-0.673$ & $[-2.445,\,1.098]$ & 0.443\\
  & 0.2 & 0.320 & $2.8\cdot10^{-4}$ & $-0.839$ & $[-1.836,\,0.157]$ & 0.191\\
  & 0.3 & 0.351 & $3.8\cdot10^{-5}$ & $-1.628$ & $[-2.579,\,-0.676]$ & 0.0046\\
-$T{=}3$, dens.\ 0.3 & 0.1 & 3.851 & $2.8\cdot10^{-5}$ & $-0.101$ & $[-2.288,\,2.087]$ & 0.926\\
+$T_r{=}3$, dens.\ 0.3 & 0 & 5.670 & --- & $-0.372$ & $[-4.402,\,3.658]$ & ---\\
+ & 0.1 & 3.851 & $2.8\cdot10^{-5}$ & $-0.101$ & $[-2.288,\,2.087]$ & 0.926\\
  & 0.2 & 3.070 & $1.2\cdot10^{-5}$ & $-0.776$ & $[-2.371,\,0.818]$ & 0.655\\
  & 0.3 & 2.798 & $3.2\cdot10^{-6}$ & $-1.520$ & $[-2.862,\,-0.177]$ & 0.084\\
-$T{=}6$, dens.\ 1 & 0.1 & 11.56 & $7.1\cdot10^{-9}$ & $-76.72$ & $[-87.59,\,-65.85]$ & $4.5\cdot10^{-14}$\\
+$T_r{=}6$, dens.\ 1 & 0 & 11.83 & --- & $-111.16$ & $[-125.86,\,-96.46]$ & ---\\
+ & 0.1 & 11.56 & $7.1\cdot10^{-9}$ & $-76.72$ & $[-87.59,\,-65.85]$ & $4.5\cdot10^{-14}$\\
  & 0.2 & 10.90 & $7.1\cdot10^{-9}$ & $-61.07$ & $[-70.03,\,-52.11]$ & $8.8\cdot10^{-14}$\\
  & 0.3 & 10.95 & $7.1\cdot10^{-9}$ & $-53.37$ & $[-60.67,\,-46.07]$ & $2.2\cdot10^{-14}$\\
-$T{=}6$, dens.\ 0.3 & 0.1 & 54.02 & $3.4\cdot10^{-12}$ & $-67.22$ & $[-79.09,\,-55.35]$ & $3.4\cdot10^{-12}$\\
+$T_r{=}6$, dens.\ 0.3 & 0 & 62.08 & --- & $-100.51$ & $[-118.54,\,-82.48]$ & ---\\
+ & 0.1 & 54.02 & $3.4\cdot10^{-12}$ & $-67.22$ & $[-79.09,\,-55.35]$ & $3.4\cdot10^{-12}$\\
  & 0.2 & 47.83 & $2.2\cdot10^{-12}$ & $-56.39$ & $[-65.46,\,-47.31]$ & $1.1\cdot10^{-12}$\\
  & 0.3 & 43.29 & $1.1\cdot10^{-12}$ & $-52.06$ & $[-59.02,\,-45.10]$ & $1.2\cdot10^{-14}$\\
 \bottomrule
 \end{tabular}
-\caption{E6, bloque G; $p_{\mathrm{H}}$ es el valor $p$ corregido por Holm. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-G}
+\caption{E6, bloque G; $p_{\mathrm{H}}$ es el valor $p$ corregido por Holm. Con $q=0$ cada instancia es determinista: el IC es sobre las $30$ instancias y no hay prueba (---). Con $q>0$ el IC es condicional a las $100$ semillas de falla, comunes a las $30$ instancias. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-G}
 \end{table}
 
 \begin{figure}[ht]
@@ -345,13 +351,39 @@ $T{=}6$, dens.\ 0.3 & 0.1 & 54.02 & $3.4\cdot10^{-12}$ & $-67.22$ & $[-79.09,\,-
 \caption{E6: distribución de $D_U$ por $q$. Archivo: \cod{results/experimentos/E6_distribucion_DU_seed20261105_v0.1.0.png}.}\label{fig:vb-dist}
 \end{figure}
 
-\textbf{[M] En $F$} gana \texttt{uniforme} en las cuatro celdas y los tres valores de $q$ ($p_{\mathrm{Holm}}\le0.0028$); la ventaja es $0.29$--$0.35$ con $T=3$ y densidad $1$, $2.8$--$3.9$ con $T=3$ y densidad $0.3$, $10.9$--$11.6$ con $T=6$ y densidad $1$, y $43.3$--$54.0$ con $T=6$ y densidad $0.3$. \textbf{[M] En $U$} el signo depende de $T$: con $T=3$ el IC de $\overline{D_U}$ incluye $0$ salvo con $q=0.3$ (en las dos densidades), y tras Holm solo se rechaza en densidad $1$; con $T=6$ gana \texttt{concentrado} en las $30$ instancias de cada celda y cada $q$ ($\overline{D_U}$ entre $-76.7$ y $-52.1$).
+\textbf{[M] En $F$} gana \texttt{uniforme} en las cuatro celdas y los tres valores $q>0$ ($p_{\mathrm{Holm}}\le0.0028$); la ventaja es $0.29$--$0.35$ con $T_r=3$ y densidad $1$, $2.8$--$3.9$ con $T_r=3$ y densidad $0.3$, $10.9$--$11.6$ con $T_r=6$ y densidad $1$, y $43.3$--$54.0$ con $T_r=6$ y densidad $0.3$. Con $q=0$ las cuatro medias también son positivas ($0.264$, $5.670$, $11.83$ y $62.08$). \textbf{[M] En $U$} las $16$ medias $\overline{D_U}$ del bloque G (cuatro celdas por cuatro valores de $q$) son \emph{negativas}: el signo de la media no depende de $T_r$. Lo que cambia con $T_r$ es la magnitud y la significancia. Con $T_r=3$ las medias van de $-0.10$ a $-3.02$; el IC incluye $0$ salvo con $q=0.3$ (en las dos densidades), y tras Holm solo se rechaza $H_0^U$ con densidad $1$ y $q=0.3$. Además, por instancia el signo varía: con $q=0$ hay $14/2/14$ instancias con $D_U$ positiva, nula y negativa en densidad $1$, y $15/3/12$ en densidad $0.3$. Con $T_r=6$ las medias van de $-52.1$ a $-111.2$ y \texttt{concentrado} gana en las $30$ instancias de cada celda y cada $q$, también con $q=0$.
 
-\paragraph{Conjetura} ($\mathbb E[D_U]$ decrece con $q$; \cod{E6_conjetura_seed20261105_v0.1.0.csv}, diferencia $\overline{D_U}(0.1)-\overline{D_U}(0.3)$). \textbf{[M]} Se cumple en el bloque P ($0.4864$, IC $[0.2199,\,0.7529]$). \textbf{No concluyente} con $T=3$ (IC $[-0.5600,\,2.4685]$ y $[-0.1718,\,3.0103]$, ambos incluyen $0$). \textbf{Contradicha} con $T=6$: la diferencia es negativa ($-23.3470$, IC $[-29.0637,\,-17.6302]$ con densidad $1$; $-15.1579$, IC $[-22.7985,\,-7.5173]$ con $0.3$), es decir, $\overline{D_U}$ crece hacia $0$ al subir $q$.
+\paragraph{Conjetura} ($\mathbb E[D_U]$ decrece con $q$; \cod{E6_conjetura_seed20261105_v0.1.0.csv}, diferencia $\overline{D_U}(0.1)-\overline{D_U}(0.3)$). \textbf{[M]} Se cumple en el bloque P ($0.4864$, IC $[0.2199,\,0.7529]$). \textbf{No concluyente} con $T_r=3$ (IC $[-0.5600,\,2.4685]$ y $[-0.1718,\,3.0103]$, ambos incluyen $0$). \textbf{Contradicha} con $T_r=6$: la diferencia es negativa ($-23.3470$, IC $[-29.0637,\,-17.6302]$ con densidad $1$; $-15.1579$, IC $[-22.7985,\,-7.5173]$ con $0.3$), es decir, $\overline{D_U}$ crece hacia $0$ al subir $q$.
 
-\paragraph{Mecanismo.} \textbf{[M, $q=0$, $T=6$, densidad $1$]} (\cod{results/experimentos/E6_capacidad_uniforme_v0.1.0.csv}, script \cod{experimentos/capacidad_uniforme.py}; densidad $1$, $30$ instancias): la capacidad de la ronda de \texttt{uniforme}, $\sum_{i\in S}\mathrm{tope}_i$, vale $14.58$ en promedio y $20$ como máximo, menor que $B=30$ en las $180$ rondas, y el presupuesto ocioso es exactamente $B-$capacidad. Concuerda con lo que guarda \cod{RESUMEN.md}: \texttt{uniforme} deja sin usar $92.5$ de las $180$ unidades de ronda con $q=0$ y $55.9$--$71.3$ con $q>0$, y \texttt{concentrado} menos de $5$. En el caso de la profesora la capacidad es $30=B$ en las tres rondas, y por eso allí \texttt{uniforme} no pierde. \textbf{[H, no aislada para $q>0$]} con $R_i\in[10,24]$ y $T=6$ el tope uniforme $\lceil R_i/m\rceil$ es de $2$--$4$ unidades; con $k=5$ la suma de topes queda por debajo de $B$, el reparto no consume el presupuesto y $U$ baja; \texttt{concentrado} agota nodos y rota los participantes, lo que reparte las unidades entre más nodos de ganancia marginal alta, pero deja rondas sin el cupo completo (en $T=6$, $1.9$--$2.9$ rondas con $|S_t|<k$, frente a $0$--$1.8$ de \texttt{uniforme}) y $F$ menor. No se hizo un experimento que separe estas causas.
+\paragraph{Mecanismo.} Primero lo que se puede demostrar.
 
-\paragraph{Conclusión.} \textbf{Ninguna política domina.} \texttt{uniforme} gana en $F$ donde se distingue de cero y gana en $U$ en el caso de la profesora; \texttt{concentrado} gana en $U$ en las celdas con $T=6$. Esto \emph{no contradice} el Teorema~\ref{teo:vb-uniforme}: este exige $q=0$, $S$ fija y $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$, y en el bloque G con $T=6$ la selección de \texttt{concentrado} rota participantes, es decir, no se cumple $S$ fija. Se puede afirmar: el resultado depende de $T$ y de la capacidad de la ronda frente a $B$; no se puede afirmar una política mejor en general ni la monotonía en $q$. Alcance: la instancia de la profesora y el generador de D-36 con $N=15$, $k=5$, $B=30$; con $B$ menor o $R_i$ mayores los signos podrían invertirse. Con la misma semilla las dos políticas no reproducen las mismas fallas cuando un nodo se agota (\cod{rounds.py} solo sortea nodos no agotados): las medias siguen siendo insesgadas, pero no hay reducción de varianza por pareo.
+\begin{corolario}[sin fallas, \texttt{concentrado} solo gana en $U$ si cambia de participantes; demostrado por nosotros]\label{cor:vb-rotacion}
+Sea $q=0$, $S=S_1$, y supongamos las hipótesis del Teorema~\ref{teo:vb-uniforme}: $R_i\ge T_r$ para todo $i\in S$ y $\sum_{i\in S}\lceil R_i/T_r\rceil\le B$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Ningún plan que use $S$ en todas las rondas supera $U_{\mathrm{unif}}$, y ninguno gasta en total más de $\sum_{i\in S}R_i$ unidades.
+\item Si $U_{\mathrm{conc}}>U_{\mathrm{unif}}$, entonces con \texttt{concentrado} $S_t\ne S$ en alguna ronda.
+\item En el bloque G con $T_r=6$ las hipótesis se cumplen en todas las instancias.
+\end{enumerate}
+\end{corolario}
+\begin{proof}
+(a) La primera parte es el Teorema~\ref{teo:vb-uniforme}(b). La segunda es la restricción por nodo de~\eqref{eq:vb-conjunto}, sumada sobre $i\in S$.
+(b) Es el contrarrecíproco del Teorema~\ref{teo:vb-uniforme}(c): si \texttt{concentrado} tuviera $S_t=S$ en todas las rondas, valdría $U_{\mathrm{conc}}\le U_{\mathrm{unif}}$.
+(c) En G, $R_i\in\{10,\dots,24\}$ (\cod{generator.py::generar}, \cod{r_nodo=(10, 24)}) y el modo \texttt{ambos} da $|S|\le k=5$. Con $T_r=6$: $R_i\ge10\ge6$ y $\lceil R_i/6\rceil\le\lceil24/6\rceil=4$, así que $\sum_{i\in S}\lceil R_i/6\rceil\le5\cdot4=20\le30=B$.
+\end{proof}
+
+\textbf{[D] y [M], $q=0$, $T_r=6$.} En las $30$ instancias de cada densidad, $D_U<0$ ($0/0/30$ en \cod{E6_resumen}). Por el Corolario~\ref{cor:vb-rotacion}(b), \texttt{concentrado} cambia de participantes en las $60$ instancias. Esa es la causa de su ventaja, y está demostrada: ningún plan con la selección fija la consigue. Los datos concuerdan (\cod{E6_medias}). Por el Teorema~\ref{teo:vb-uniforme}(a), \texttt{uniforme} gasta exactamente $\sum_{i\in S}R_i$, y se mide $87.50$ (densidad $1$) y $88.43$ (densidad $0.3$) de las $T_rB=180$ unidades de ronda. \texttt{concentrado} gasta $176.93$ y $175.07$, así que, en promedio, al menos $176.93-87.50=89.43$ y $175.07-88.43=86.64$ unidades van a nodos fuera de $S_1$. Agota $8.4$ nodos en promedio; \texttt{uniforme}, a lo sumo $5$ (los de $S$).
+
+\textbf{La capacidad de la ronda es una consecuencia, no la causa.} Con $S$ fija, la capacidad de cada ronda de \texttt{uniforme} es $\sum_{i\in S}\lceil r_i(t)/m_t\rceil\le20<B$, y en total $\sum_{i\in S}R_i\le5\cdot24=120<180$: \emph{ningún} plan con $S$ fija puede usar todo el presupuesto. El análisis posterior \cod{experimentos/capacidad_uniforme.py} (\cod{E6_capacidad_uniforme_v0.1.0.csv}; densidad $1$, $30$ instancias) lo mide: capacidad media $14.58$, máxima $20$, y presupuesto ocioso igual a $B-$capacidad en las $180$ rondas. Con $q=0$ y $T_r=6$ los topes uniformes son de $1$ a $4$ unidades: por el Teorema~\ref{teo:vb-uniforme}(a), $r_i(t)$ sigue la secuencia del Lema~\ref{lem:vb-techo}(b), y el tope vale $d_i$ o $d_i+1$, con $d_i=\lfloor R_i/6\rfloor\in\{1,\dots,4\}$ y $d_i+1$ solo si $\rho_i>0$ (por ejemplo, $R_i=10$ da $2,2,2,2,1,1$ y $R_i=24$ da $4$ en las seis rondas). Pero la capacidad no decide el signo: en el Contraejemplo~\ref{ce:vb-unif} la capacidad de la ronda 1 es $1<B=2$ y gana \texttt{uniforme}; en el~\ref{ce:vb-conc} es $1+50=51>B=4$ y gana \texttt{concentrado}.
+
+\textbf{[D], bloque P, $q=0$.} En la instancia de la profesora, \texttt{concentrado} mantiene $S$ en las tres rondas (Ejemplo~\ref{ej:vb-profesora}), y por el Teorema~\ref{teo:vb-uniforme}(c) $U_{\mathrm{conc}}\le U_{\mathrm{unif}}$; se mide $D_U=2.2943$. La razón es que \texttt{concentrado} no cambia de participantes, no que la capacidad sea $30=B$.
+
+\textbf{[H], no aislada, $q>0$.} Con fallas, la selección de \texttt{uniforme} también cambia (un nodo que falla se reemplaza en esa ronda) y el Teorema~\ref{teo:vb-uniforme} no se aplica. Además, los topes uniformes ya no están acotados por $4$: un nodo que falló en todas las rondas anteriores tiene tope $R_i$ en la última. La hipótesis es que el mismo mecanismo sigue actuando: \texttt{concentrado} agota nodos, cambia de participantes y usa el presupuesto de más nodos. Lo medido es compatible: \texttt{uniforme} deja sin usar $55.9$--$71.3$ (densidad $1$) y $57.3$--$70.5$ (densidad $0.3$) de las $180$ unidades de ronda, y \texttt{concentrado} menos de $3$. A cambio, \texttt{concentrado} tiene más rondas con $|S_t|<k$ ($1.9$--$2.9$ frente a $0$--$1.8$ de \texttt{uniforme}, con $T_r=6$ y cualquier $q$) y $F$ menor. No se hizo un experimento que lo aísle.
+
+\paragraph{Conclusión.} \textbf{Ninguna política domina.}
+\emph{Demostrado}: con $q=0$ y la misma selección, \texttt{uniforme} es óptima en $U$ (Teorema~\ref{teo:vb-uniforme}). En el caso de la profesora con $q=0$ gana \texttt{uniforme}, porque \texttt{concentrado} mantiene $S$. En el bloque G con $T_r=6$ y $q=0$ gana \texttt{concentrado}, y solo puede hacerlo cambiando de participantes (Corolario~\ref{cor:vb-rotacion}). Esto \emph{no contradice} el teorema: sus hipótesis se cumplen ahí, pero el teorema solo compara planes con la misma $S$.
+\emph{Medido}: \texttt{uniforme} gana en $F$ en las cuatro celdas ($p_{\mathrm{Holm}}\le0.0028$ con $q>0$; medias positivas también con $q=0$). En $U$ las $16$ medias del bloque G son negativas; son significativas con $T_r=6$ y, con $T_r=3$, solo con densidad $1$ y $q=0.3$. En el bloque P, \texttt{uniforme} gana en $U$ con $q=0.1$ (Holm); con $q=0.2$ y $0.3$ la media es positiva, pero no se rechaza $H_0^U$ y \texttt{uniforme} pierde en $115$ y $131$ de las $200$ semillas.
+\emph{No se puede afirmar}: una política mejor en general; la monotonía en $q$; ni que la capacidad de la ronda frente a $B$ decida el signo (los Contraejemplos~\ref{ce:vb-unif} y~\ref{ce:vb-conc} lo refutan como criterio).
+Alcance: la instancia de la profesora y el generador de D-36 con $N=15$, $k=5$, $B=30$; otros valores de $B$ o de $R_i$ no se midieron. Con la misma semilla, las dos políticas ven las mismas fallas solo hasta que un nodo se agota en una y no en la otra (\cod{rounds.py} solo sortea nodos no agotados): las medias siguen siendo insesgadas y se conserva solo parte de la reducción de varianza del pareo (Sección~\ref{sec:vb-exp}).
 
 % ------------------------------------------------------------
 \subsection{Resumen de la variante (b)}\label{sec:vb-resumen}
@@ -368,7 +400,8 @@ Sin fallas, $S_t$ cambia solo si alguien se agota & demostrado por nosotros & Pr
 \texttt{uniforme} óptima en $U$ para $S$ fija (incluye el caso de la profesora) & demostrado por nosotros & Teorema~\ref{teo:vb-uniforme}\\
 Ninguna política domina; por ronda óptimo no implica óptimo total & contraejemplos nuestros & Contraejemplos~\ref{ce:vb-unif}--\ref{ce:vb-conc}\\
 Umbral $q^\ast=2-\log_23$ en una instancia & demostrado por nosotros & Proposición~\ref{prop:vb-umbral}\\
-Qué política conviene en promedio, en general & ninguna domina: depende de $T$ y de la capacidad de la ronda; monotonía en $q$ no confirmada & Sección~\ref{sec:vb-res}\\
+Sin fallas y con las hipótesis del teorema, \texttt{concentrado} solo gana en $U$ si cambia de participantes (ocurre en las $60$ instancias de G con $T_r=6$) & demostrado por nosotros; instancias medidas & Corolario~\ref{cor:vb-rotacion}\\
+Qué política conviene en promedio, en general & medido: ninguna domina; \texttt{uniforme} gana en $F$; en $U$ gana \texttt{concentrado} con $T_r=6$; la capacidad no decide el signo; monotonía en $q$ no confirmada & Sección~\ref{sec:vb-res}\\
 \bottomrule
 \end{tabular}
 \end{center}

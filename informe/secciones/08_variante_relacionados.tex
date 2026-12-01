@@ -24,7 +24,7 @@ El enunciado propone como variante que los nodos formen un grafo $G$ y que el pr
 \item \emph{Heurística}: pseudocódigo, correctitud y $T(n)$ (Sección~\ref{vc:sec-heur}).
 \item \emph{Garantía}: la heurística alcanza al menos la fracción $\rho=1-\gamma\frac{B-1}{B}$ del óptimo (Teorema~\ref{vc:teo-heur}). No es óptima (Contraejemplo~\ref{vc:ce-H}).
 \end{enumerate}
-Todo está \textbf{demostrado por nosotros}, salvo la NP-completitud de \textsc{Clique}, que se cita en la Proposición~\ref{vc:prop-np}. Los números de los ejemplos se dan con su expresión exacta (por ejemplo, $18\ln2$) y con cuatro decimales, que reproduce \cod{tests/test_variante_c.py}.
+Todo está \textbf{demostrado por nosotros}, salvo la NP-completitud de \textsc{Clique}, que se cita en la Proposición~\ref{vc:prop-np}. Los números de los ejemplos se dan con su expresión exacta (por ejemplo, $18\ln2$) y con cuatro decimales, que reproduce \cod{tests/test_variante_c.py}; el Contraejemplo~\ref{vc:ce-K2} todavía no tiene prueba automática. Las cifras del caso de la profesora (Observación~\ref{vc:obs-docente}) salen de \cod{results/variantes/}.
 
 \paragraph{Aviso de notación.} En esta sección, $\gamma$ es el parámetro de la variante. No es la constante $\gamma$ del costeo de la Sección~\ref{sec:costoP1} ni la ganancia $\gamma_j$ del Lema~\ref{lem:gnocrece}.
 
@@ -44,9 +44,9 @@ Todo $x\in\Nat^{S}$ se extiende a $V$ con $x_j=0$ para $j\notin S$, porque un no
 \item \textbf{VC-1 (vecinos).} $N(i)$ es el de arriba: el peso solo decide si la arista existe ($w_{ij}>0$). Es lo que escribe el enunciado, que usa $N(i)$ sin pesos. La versión ponderada del caso aditivo está en la Observación~\ref{vc:obs-pesos}.
 \item \textbf{VC-2 (a quién llega el efecto en el caso aditivo).} Sea $W$, con $S\subseteq W\subseteq V$, el conjunto de nodos cuya utilidad se cuenta. Por defecto $W=S$: la utilidad de la ronda es la de los participantes, como en la Definición~\ref{def:reparto}. La alternativa $W=V$ cuenta también el beneficio que reciben los vecinos que no participan. El Teorema~\ref{vc:teo-aditivo} cubre cualquier $W$. En el caso de competencia la elección no importa, porque un nodo que no participa tiene $u_i(0)=0$.
 \item \textbf{VC-3 ($h$).} $h:\Nat\to\Rea$ con $h(0)=0$ y con incremento $\eta(x)=h(x+1)-h(x)$ que cumple $\eta(x)\ge0$ (creciente en sentido amplio) y $\eta(x+1)\le\eta(x)$ (cóncava en el sentido discreto del Lema~\ref{lem:concava}). Por defecto, $h(x)=\ln(1+x)$, la misma forma que $u_i$.
-\item \textbf{VC-4 ($\gamma$).} Es un parámetro de la ejecución. Caso aditivo: $\gamma\ge0$. Caso de competencia: $0\le\gamma\le1$; la Proposición~\ref{vc:prop-factor} justifica el límite. Valor por defecto: $\gamma=0.5$ en los dos casos. Es una elección nuestra, no un dato: en la competencia es el punto medio del intervalo admitido. Para los experimentos se propone el barrido $\gamma\in\{0,\,0.25,\,0.5,\,0.75,\,1\}$. Con la variante desactivada, o con $\gamma=0$, se recupera exactamente la Parte~1, así que el caso de la profesora no cambia.
+\item \textbf{VC-4 ($\gamma$).} Es un parámetro de la ejecución. Caso aditivo: $\gamma\ge0$. Caso de competencia: $0\le\gamma\le1$; la Proposición~\ref{vc:prop-factor} justifica el límite. Valor por defecto: $\gamma=0.5$ en los dos casos. Es una elección nuestra, no un dato: en la competencia es el punto medio del intervalo admitido. Se propuso un barrido $\gamma\in\{0,\,0.25,\,0.5,\,0.75,\,1\}$, pero \textbf{no se ejecutó}: con $\gamma>0$ solo hay resultados para el caso de la profesora con $\gamma=0.5$ (Observación~\ref{vc:obs-docente}) y para los ejemplos de esta sección. Con la variante desactivada, o con $\gamma=0$, se recupera exactamente la Parte~1, así que el caso de la profesora no cambia.
 \item \textbf{VC-5 ($B$).} En la competencia, $B$ divide; si $B=0$ el único reparto factible es $x=0$ y se devuelve sin más cálculo.
-\item \textbf{VC-6 (heurística).} Tope de iteraciones de la búsqueda local $K_{\max}=B$, tolerancia de mejora $\varepsilon=10^{-12}$ (la de D-23) y desempates por menor índice (D-12). En el programa, el voraz real usa la misma tolerancia en su condición de parada (clave máxima $>\varepsilon$ en lugar de $>0$, línea~10 del Algoritmo~\ref{vc:alg-vc}): así no agrega unidades de ganancia exactamente $0$ que el redondeo hace positivas. La Proposición~\ref{vc:prop-vc} vale en aritmética exacta; en la máquina la unidad descartada aporta a lo sumo $\varepsilon$.
+\item \textbf{VC-6 (heurística).} Tope de iteraciones de la búsqueda local $K_{\max}=B$, tolerancia de mejora $\varepsilon=10^{-12}$ (la de D-23) y desempates por menor índice (D-12). En el programa, el voraz real usa la misma tolerancia en su condición de parada (clave máxima $>\varepsilon$ en lugar de $>0$, línea~10 del Algoritmo~\ref{vc:alg-vc}): así no agrega unidades de ganancia exactamente $0$ que el redondeo hace positivas. La Proposición~\ref{vc:prop-vc} está escrita con la guarda $>0$ y en aritmética exacta. Con la guarda $>\varepsilon$, la misma prueba da en (d) $\Uco(y)\le\Uco(x)+(B-b)\,\varepsilon$ para todo $y\in\Xf$ con $y\ge x$, donde $b=\sum_ix_i$: cada una de las a lo sumo $B-b$ unidades que faltan tiene ganancia $\le\varepsilon$ (Lema~\ref{vc:lem-dr}). Y (e) vale si además ninguna ganancia $g_i(x)$ con $x<B$ es $\le\varepsilon$, lo que se cumple si $a_i\ln\frac{B+1}{B}>\varepsilon$ para todo $i$.
 \end{itemize}
 
 \begin{definicion}[Reparto con nodos relacionados]\label{vc:def-variante}
@@ -91,7 +91,7 @@ Si $h:[0,\infty)\to\Rea$ es cóncava, $\eta$ es no creciente en $\Nat$: como $x+
 \end{observacion}
 
 \begin{teorema}[caso aditivo: separable, cóncava por nodo y voraz óptimo; demostrado por nosotros]\label{vc:teo-aditivo}
-Supongamos: $G$ no dirigido y sin lazos; $\gamma\ge0$; $h$ cumple VC-3; y para cada $i\in S$, $u_i(0)=0$ y $g_i$ es positiva y no creciente (Lema~\ref{lem:concava}). Para $j\in S$ definimos
+Supongamos: $G$ no dirigido y sin lazos; $\gamma\ge0$; $h$ cumple VC-3; $u_i(0)=0$ para cada $i\in W$ (también para los de $W\setminus S$, que no participan); y para cada $i\in S$, $g_i$ es positiva y no creciente (Lema~\ref{lem:concava}). Para $j\in S$ definimos
 \[
 \tilde u_j(x)=u_j(x)+\gamma\,d_W(j)\,h(x),\qquad \tilde g_j(x)=\tilde u_j(x+1)-\tilde u_j(x).
 \]
@@ -105,10 +105,10 @@ Entonces:
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
 \item Por~\eqref{vc:eq-ad}, $\Uad_W(x)=\sum_{i\in W}u_i(x_i)+\gamma\sum_{i\in W}\sum_{j\in N(i)}h(x_j)$ (distributividad de la suma).
-\item Como $S\subseteq W$ y, para $i\in W\setminus S$, $x_i=0$ y $u_i(0)=a_i\ln1=0$: $\sum_{i\in W}u_i(x_i)=\sum_{i\in S}u_i(x_i)$.
+\item Como $S\subseteq W$ y, para $i\in W\setminus S$, $x_i=0$ y $u_i(0)=0$ por hipótesis (con D-01, $u_i(0)=a_i\ln1=0$): $\sum_{i\in W}u_i(x_i)=\sum_{i\in S}u_i(x_i)$.
 \item Por el Lema~\ref{vc:lem-agrupar}, el segundo término vale $\gamma\sum_{j\in S}d_W(j)h(x_j)$.
 \item Sumando (2) y (3) por nodo: $\Uad_W(x)=\sum_{j\in S}\bigl[u_j(x_j)+\gamma d_W(j)h(x_j)\bigr]=\sum_{j\in S}\tilde u_j(x_j)$. Esto es (a).
-\item $\tilde u_j(0)=u_j(0)+\gamma d_W(j)h(0)=0+0=0$, por hipótesis sobre $u_j$ y por VC-3.
+\item $\tilde u_j(0)=u_j(0)+\gamma d_W(j)h(0)=0+0=0$, por hipótesis sobre $u_j$ ($j\in S\subseteq W$) y por VC-3.
 \item La diferencia es lineal: $\tilde g_j(x)=[u_j(x+1)-u_j(x)]+\gamma d_W(j)[h(x+1)-h(x)]=g_j(x)+\gamma d_W(j)\eta(x)$.
 \item \emph{Positiva.} $\gamma\ge0$, $d_W(j)\ge0$ y $\eta(x)\ge0$ (VC-3), así que $\gamma d_W(j)\eta(x)\ge0$ y $\tilde g_j(x)\ge g_j(x)>0$.
 \item \emph{No creciente.} $g_j$ es no creciente por hipótesis. Como $\eta$ es no creciente y $\gamma d_W(j)\ge0$, también lo es $\gamma d_W(j)\eta$ (multiplicar por un número no negativo conserva el orden). La suma de dos funciones no crecientes es no creciente. Con (5)--(8) queda probado (b).
@@ -180,7 +180,7 @@ Sumando, con $T_{\textsc{Rep}}(n,B)\in O(n+B(1+\log n))$ (Sección~\ref{sec:cost
 \[
 T_{\text{ad}}(N,m,B)=(\kappa_1+\kappa_2)N+\Theta(m)+(\kappa_8+\kappa_9)n+T_{\textsc{Rep}}(n,B)+O(1)\ \in\ \Theta(N+m)+O\bigl(n+B(1+\log n)\bigr).
 \]
-Como $n\le N$: $T_{\text{ad}}\in O(N+m+B(1+\log n))$. \textbf{Mejor caso} ($B=0$): $\Theta(N+m)$. \textbf{Peor caso} (topes $r_i>B$): $\Theta(N+m+B(1+\log n))$, por la Proposición~\ref{prop:casos-reparto}(b) con $N\leftarrow n$. Es el mismo $T$ de la Parte~1 más el costo $\Theta(N+m)$ de leer el grafo y calcular los grados. En el JSON, $m=\binom N2$, así que ese término es $\Theta(N^2)$; pero leer el grafo de la entrada ya cuesta eso. \textbf{Fidelidad al código}: el algoritmo recibe la lista de aristas; \cod{io.Instancia} conserva solo la matriz $W$, así que \cod{related.py::aristas} construye la lista con los $N(N-1)/2$ pares, $\Theta(N^2)$, una sola vez por ejecución (no en cada ronda). El término $\Theta(N+m)$ describe el algoritmo a partir de esa lista; el costo del programa suma ese preproceso, que no domina cuando $W$ ya se tuvo que leer completa. \textbf{Espacio}: $\Theta(N)$ adicional (arreglo $d$).
+Como $n\le N$: $T_{\text{ad}}\in O(N+m+B(1+\log n))$. \textbf{Mejor caso} ($B=0$): $\Theta(N+m)$. \textbf{Peor caso} (topes $r_i>B$): $\Theta(N+m+B(1+\log n))$, por la Proposición~\ref{prop:casos-reparto}(b) con $N\leftarrow n$. Es el mismo $T$ de la Parte~1 más el costo $\Theta(N+m)$ de leer el grafo y calcular los grados. En el JSON, $m=\binom N2$, así que ese término es $\Theta(N^2)$; pero leer el grafo de la entrada ya cuesta eso. \textbf{Fidelidad al código}: el algoritmo recibe la lista de aristas; \cod{io.Instancia} conserva solo la matriz $W$, así que \cod{related.py::aristas} construye la lista con los $N(N-1)/2$ pares, $\Theta(N^2)$, una sola vez por ejecución (no en cada ronda). El término $\Theta(N+m)$ describe el algoritmo a partir de esa lista; el costo del programa suma ese preproceso, que no domina cuando $W$ ya se tuvo que leer completa. Además, en cada ronda el programa hace dos cosas que el algoritmo no necesita: \cod{related.py::_ronda} construye \cod{subgrafo} ($\Theta(N+m+n^2)$ de tiempo y $\Theta(N+n^2)$ de espacio), que solo usa el caso de competencia; y \cod{reparto_aditivo} arma la lista \cod{vecinos} y evalúa~\eqref{vc:eq-ad} sin agrupar para verificar ($\Theta(N+m)$ de tiempo y de espacio). Por ronda, el programa cuesta $O(N+m+n^2+B(1+\log n))$; en el JSON $m=\Theta(N^2)$ y $n\le N$, así que el orden no cambia. \textbf{Espacio}: $\Theta(N)$ adicional en el algoritmo (arreglo $d$); $\Theta(N+m+n^2)$ en el programa, por esas comprobaciones.
 
 \begin{ejemplo}[caso aditivo a mano]\label{vc:ej-aditivo}
 Camino $1-2-3$, $S=W=V=\{1,2,3\}$, $a=(9,10,9)$, $r=(2,2,2)$, $B=2$, $\gamma=1/2$, $h(x)=\ln(1+x)$. Grados: $d=(1,2,1)$, luego $\tilde a=(9.5,\,11,\,9.5)$.
@@ -237,12 +237,18 @@ Para todo $x\in\Nat^S$ y todo par $p\ne q$ de $S$:
 \end{proof}
 
 \begin{proposicion}[la competencia no es separable; demostrado por nosotros]\label{vc:prop-nosep}
-Si $\gamma>0$ y $G[S]$ tiene al menos una arista, no existen funciones $\psi_i:\Nat\to\Rea$ con $\Uco(x)=\sum_{i\in S}\psi_i(x_i)$ para todo $x\in\Nat^S$.
+Sea $\gamma>0$ y $\{p,q\}$ una arista de $G[S]$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item No existen funciones $\psi_i:\Nat\to\Rea$ con $\Uco(x)=\sum_{i\in S}\psi_i(x_i)$ para todo $x\in\Nat^S$.
+\item Si además $B\ge2$ y $r_p,r_q\ge1$, tampoco existen con la igualdad solo en los repartos factibles, $x\in\Xf$.
+\end{enumerate}
+Sin esas condiciones, (b) puede fallar: con $B=1$, $\Xf=\{0\}\cup\{e_i:r_i\ge1\}$ y $\Uco(e_i)=a_i\ln2=\Usin(e_i)$ (una sola unidad no tiene competencia), así que en $\Xf$ la utilidad \emph{sí} es separable.
 \end{proposicion}
 \begin{proof}
 (1) Si $F(x)=\sum_i\psi_i(x_i)$, para $p\ne q$ su diferencia cruzada es $0$: en $F(x+e_p+e_q)-F(x+e_p)-F(x+e_q)+F(x)$, los sumandos de los nodos distintos de $p$ y $q$ se cancelan, y quedan $[\psi_p(x_p+1)-\psi_p(x_p+1)-\psi_p(x_p)+\psi_p(x_p)]+[\psi_q(x_q+1)-\psi_q(x_q)-\psi_q(x_q+1)+\psi_q(x_q)]=0$.
-(2) Sea $\{p,q\}$ una arista de $G[S]$. Por el Lema~\ref{vc:lem-incr}(d) en $x=0$, la diferencia cruzada de $\Uco$ vale $-c\,(g_p(0)+g_q(0))=-\frac{\gamma}{B}(a_p+a_q)\ln2<0$, porque $\gamma>0$ y $a_p,a_q>0$.
-(3) Por (1) y (2), $\Uco$ no puede escribirse como $F$.
+(2) Por el Lema~\ref{vc:lem-incr}(d) en $x=0$, la diferencia cruzada de $\Uco$ vale $-c\,(g_p(0)+g_q(0))=-\frac{\gamma}{B}(a_p+a_q)\ln2<0$, porque $\gamma>0$ y $a_p,a_q>0$.
+(3) (a): por (1) y (2), $\Uco$ no puede escribirse como $F$ en $\Nat^S$.
+(4) (b): la diferencia cruzada de (2) solo usa los cuatro puntos $0$, $e_p$, $e_q$ y $e_p+e_q$. Con $B\ge2$ y $r_p,r_q\ge1$ los cuatro están en $\Xf$, así que (1) y (2) se pueden aplicar sin salir de $\Xf$.
 \end{proof}
 La razón es el término cruzado $-c\,u_i(x_i)\,x_j$: la ganancia de una unidad en $i$ depende del presupuesto de sus vecinos. Por ejemplo, en el Contraejemplo~\ref{vc:ce-comp}, la primera unidad del nodo 1 vale $A_1(0,0,0)=9\ln2=6.2383$ si el nodo 2 no tiene presupuesto, pero $A_1(0,1,0)=4.25\ln2=2.9459$ si tiene una unidad. Por eso el Algoritmo~\ref{alg:reparto}, que asigna a cada nodo una lista fija de ganancias, no se puede aplicar tal cual. Por (d), además, todas las diferencias cruzadas de $\Uco$ son $\le0$ si $\gamma\ge0$: dos vecinos son \emph{sustitutos}, y la unidad de uno vale menos si el otro ya recibió.
 
@@ -257,7 +263,7 @@ Sea $\gamma\ge0$ y $B\ge1$.
 \emph{(a)} $s_i(x)\ge0$ porque es suma de enteros no negativos. Como $i\notin N_S(i)$, $s_i(x)\le\sum_{j\ne i}x_j=\sum_jx_j-x_i\le B-x_i$. Multiplicando por $-c\le0$ y sumando $1$ salen las cotas de $\phi_i$, y $B-x_i\le B$ da $\phi_i\ge1-\gamma$.
 \emph{(b)} Por (a), $\phi_i\ge1-\gamma\ge0$, y $u_i(x_i)\ge0$.
 \end{proof}
-\noindent\textbf{Por qué basta $\gamma\le1$.} La condición que sugiere mirar el grado, $\gamma\cdot\Delta\cdot\max_jx_j\le B$, también evita factores negativos, pero es innecesariamente fuerte: lo que entra en $\phi_i$ es la \emph{suma} del presupuesto de los vecinos, y esa suma nunca pasa de $B$, sin importar el grado ni los topes.
+\noindent\textbf{Por qué basta $\gamma\le1$.} La condición que sugiere mirar el grado, $\gamma\cdot\Delta\cdot\max_jx_j\le B$, también evita factores negativos, porque $s_i(x)\le\Delta\max_jx_j$. Pero depende de $x$, del grafo y de los topes. Si se exige para todo $x\in\Xf$ y algún tope es $\ge B$ (entonces $\max_jx_j$ puede valer $B$), se reduce a $\gamma\Delta\le1$, que con $\Delta\ge1$ es más fuerte que $\gamma\le1$. Con topes pequeños puede admitir algún $\gamma>1$ (por ejemplo, $\Delta=1$ y $r_j\le B/2$ admiten $\gamma=2$), y entonces las dos condiciones no se comparan. Elegimos $\gamma\le1$ porque no depende del grafo ni de los topes: lo que entra en $\phi_i$ es la \emph{suma} del presupuesto de los vecinos, y esa suma nunca pasa de $B$.
 
 \noindent\textbf{Interpretación.} Cuanto más presupuesto de la ronda va a los vecinos de $i$, más utilidad pierde $i$; $\gamma$ es la fracción que perdería si fuera \emph{todo}. Con $\gamma>1$ un nodo puede tener utilidad negativa: la competencia destruiría más de lo que el nodo aporta, y repartir sería peor que no repartir. Por ejemplo, con una arista $\{1,2\}$, $a=(1,1)$, $r=(1,1)$, $B=2$ y $\gamma=3$: $\Uco(1,1)=2\ln2\,(1-\tfrac32)=-\ln2=-0.6931<0=\Uco(0,0)$. Truncar el factor en $\max\{0,\phi_i\}$ evitaría los negativos, pero la penalización que causa una unidad dejaría de ser constante y la demostración del Lema~\ref{vc:lem-dr} ya no aplica; ese modelo no lo cubrimos. En el caso de competencia, el código debe rechazar $\gamma\notin[0,1]$ como entrada inválida (código de salida 2, D-25).
 
@@ -288,7 +294,7 @@ Este lema dice que, mientras se \emph{agregan} unidades, la ganancia de agregar 
 
 \textbf{Voraz 2, por ganancia marginal real} (en cada paso, la unidad que más aumenta $\Uco$, contando el efecto sobre los vecinos; es el Algoritmo~\ref{vc:alg-vc}). Paso 1: en $x=0$, $A_i(0)=a_i\ln2=(6.2383,\ 6.9315,\ 6.2383)$; gana el nodo 2. Paso 2: en $x=(0,1,0)$, $A_1=9\ln2\cdot\tfrac34-\tfrac14\cdot10\ln2=4.25\ln2=2.9459$, $A_2=10\ln\tfrac32\cdot1-0=4.0547$ y $A_3=A_1=2.9459$; gana el nodo 2. Resultado $x^B=(0,2,0)$ con $\Uco(x^B)=10\ln3=10.9861$. Razón $10\ln3/(18\ln2)=0.8805$.
 
-\textbf{Los dos fallan}, y desde el primer paso: los dos ponen la primera unidad en el nodo 2, y el único óptimo tiene $x^\ast_2=0$. Así que ningún óptimo domina a $x^{(1)}=(0,1,0)$, y el invariante (c) de la demostración del Teorema~\ref{teo:optimo} se rompe en la primera iteración.
+\textbf{Los dos fallan}, y desde el primer paso: los dos ponen la primera unidad en el nodo 2, y el único óptimo tiene $x^\ast_2=0$. Así que ningún óptimo domina a $x^{(1)}=(0,1,0)$, y el invariante (c) de la demostración del Teorema~\ref{teo:optimo} se rompe en la primera iteración. Este grafo es un camino; el Contraejemplo~\ref{vc:ce-K2} muestra que los dos voraces también fallan en un grafo completo, como el del JSON.
 \end{contraejemplo}
 
 \begin{table}[h]
@@ -322,7 +328,7 @@ $(1,0,1)$ & $9\ln2+9\ln2=18\ln2$ & $12.4766$\\
 Una arista $\{1,2\}$, $a=(1,\tfrac12)$, $r=(1,1)$, $B=2$, $\gamma=1$ (luego $c=\tfrac12$). $\Uco(1,0)=\ln2=0.6931$, $\Uco(0,1)=0.5\ln2=0.3466$, $\Uco(1,1)=\ln2\cdot\tfrac12+0.5\ln2\cdot\tfrac12=0.75\ln2=0.5199$ y $\Uco(0,0)=0$. El único óptimo es $(1,0)$, con una unidad sin usar. El Algoritmo~\ref{alg:reparto} gasta las dos unidades (ignora la competencia) y obtiene $0.5199$. El Algoritmo~\ref{vc:alg-vc} da la primera al nodo 1; después la clave del nodo 2 es $A_2(1,0)=0.5\ln2\cdot\tfrac12-\tfrac12\ln2=-0.25\ln2=-0.1733<0$, y el nodo 1 ya llegó a su tope, así que para en $(1,0)$, que es óptimo.
 \end{ejemplo}
 
-\begin{proposicion}[el reparto con competencia es NP-difícil; reducción demostrada por nosotros, dureza de \textsc{Clique} citada \cite{karp1972}]\label{vc:prop-np}
+\begin{proposicion}[el reparto con competencia es NP-difícil; reducción demostrada por nosotros, dureza de \textsc{Clique} citada \cite{karp1972}\,\VER]\label{vc:prop-np}
 Sea $\gamma\in(0,1]$ un racional fijo. Decidir si existe $x\in\Xf$ con $\Uco(x)\ge t\ln2$, para $t$ racional dado, es NP-difícil, incluso con $a_i=1$ y $r_i=1$ para todo $i$ y $B\le n$; y en esa subfamilia es NP-completo. Por lo tanto, maximizar $\Uco$ es NP-difícil.
 \end{proposicion}
 \begin{proof}
@@ -370,7 +376,7 @@ Además, para cualquier $x\in\Xf$, la razón $\Uco(x)/\OPT_0$ (con $\OPT_0>0$) e
 \noindent\textbf{Lectura.} En el Contraejemplo~\ref{vc:ce-comp}, $\rho=1-\tfrac12\cdot\tfrac12=\tfrac34$ y $\rho\,\OPT_0=0.75\cdot19\ln2=14.25\ln2=\Uco(x^A)$: la cota inferior de la Proposición~\ref{vc:prop-cota} se alcanza con igualdad en $x^A$. Frente a $\OPT_\gamma$ la razón real es $0.7917>0.75$. \textbf{Casos extremos}: con $\gamma=0$ o con $B=1$, $\rho=1$ y $x^A$ es exacto (una sola unidad no tiene competencia, $s_i=0$); un nodo aislado tiene $\phi_i=1\ge\rho$; si los topes impiden gastar $B$, $s_i(x)\le\sum_jx_j-x_i$ es aún menor y la cota sigue valiendo. Con $\gamma=1$, $\rho=1/B$: con $B$ grande la garantía casi no dice nada, y por eso importa la razón certificada $\Uco(x)/\OPT_0$.
 
 \begin{observacion}[$\rho$ es ajustada para $x^A$; demostrado por nosotros]\label{vc:obs-ajustada}
-Para todo $B\ge1$ y $\gamma\in[0,1]$: $2B$ nodos con $a_i=1$ y $r_i=1$; los nodos $1,\dots,B$ forman un grafo completo y los otros $B$ están aislados. Todas las claves valen $\ln2$ y el desempate por menor índice da $x^A=$ una unidad a cada nodo del grafo completo. Cada uno tiene $s_i=B-1$, así que $\Uco(x^A)=\rho\,B\ln2$. Dar las unidades a los aislados vale $B\ln2=\OPT_0=\OPT_\gamma$. La razón es exactamente $\rho$: el análisis del Teorema~\ref{vc:teo-garantia} no se puede mejorar sin cambiar el algoritmo. (El Algoritmo~\ref{vc:alg-vc} sí es óptimo aquí: después del nodo 1, la clave de los aislados es $\ln2$ y la de los demás es menor o, si $\gamma=0$, igual.)
+Para todo $B\ge1$ y $\gamma\in[0,1]$: $2B$ nodos con $a_i=1$ y $r_i=1$; los nodos $1,\dots,B$ forman un grafo completo y los otros $B$ están aislados. Todas las claves valen $\ln2$ y el desempate por menor índice da $x^A=$ una unidad a cada nodo del grafo completo. Cada uno tiene $s_i=B-1$, así que $\Uco(x^A)=\rho\,B\ln2$. Dar las unidades a los aislados vale $B\ln2=\OPT_0=\OPT_\gamma$. La razón es exactamente $\rho$: el análisis del Teorema~\ref{vc:teo-garantia} no se puede mejorar sin cambiar el algoritmo. (El Algoritmo~\ref{vc:alg-vc} sí es óptimo aquí: después del nodo 1, la clave de los aislados es $\ln2$ y la de los demás es menor o, si $\gamma=0$, igual.) \textbf{Sin depender del desempate}: si los nodos del grafo completo tienen $a_i=1+\delta$ con $\delta>0$, $x^A$ los elige por clave estricta y $\Uco(x^A)=\rho\,B(1+\delta)\ln2$, mientras que $\OPT_\gamma\ge B\ln2$ (las unidades a los aislados). La razón es a lo sumo $\rho(1+\delta)$, que tiende a $\rho$ cuando $\delta\to0$: con esos $B$ y $\gamma$, ninguna constante mayor que $\rho$ vale para $x^A$.
 \end{observacion}
 
 % ------------------------------------------------------------
@@ -541,7 +547,7 @@ T_{\textsc{VC}}(n,B,\Delta)\ \in\ O\bigl(n+B\,(\Delta+1)(1+\log n)\bigr).
 \noindent En la línea 23, agregar una unidad a $i$ suma $1$ a $s[q]$ y $g_i(x_i)$ a $V[q]$ para cada $q\in Ady[i]$ (con el $x_i$ anterior); quitarla resta $1$ y $g_i(x_i-1)$; transferir de $p$ a $q$ es quitar en $p$ y agregar en $q$. Cuesta $O(1+d_S(p)+d_S(q))\subseteq O(1+\Delta)$.
 
 \begin{proposicion}[correctitud del Algoritmo~\ref{vc:alg-bl}; demostrado por nosotros]\label{vc:prop-bl}
-Bajo su precondición el algoritmo termina tras $it\le K_{\max}$ movimientos aplicados y cumple su poscondición. No necesita $\gamma\le1$.
+Bajo su precondición y en aritmética exacta, el algoritmo termina tras $it\le K_{\max}$ movimientos aplicados y cumple su poscondición. No necesita $\gamma\le1$. (En la máquina, $\delta$ se calcula con redondeo: la mejora real de cada movimiento puede diferir de $\delta$ en ese error, y la poscondición vale salvo redondeo.)
 \end{proposicion}
 \begin{proof}
 \emph{Invariante}, antes de cada evaluación de la línea 5: $x\in\Xf$, $b=\sum_ix_i$, $s[i]=s_i(x)$ y $V[i]=V_i(x)$ para todo $i$, y $\Uco(x)\ge\Uco(x_{\text{ini}})+it\cdot\varepsilon$. Al inicio vale por las líneas 1--3 e $it=0$.
@@ -553,7 +559,7 @@ Bajo su precondición el algoritmo termina tras $it\le K_{\max}$ movimientos apl
 \item \emph{Poscondición.} Si se sale con $it<K_{\max}$, fue por $seguir=$ falso: la última pasada revisó todos los movimientos factibles y ninguno superó $\varepsilon$.\qedhere
 \end{enumerate}
 \end{proof}
-Sin el tope $K_{\max}$ el algoritmo también termina: $\Uco$ sube más de $\varepsilon$ por movimiento y está acotada por $\OPT_0$ (la cota superior de la Proposición~\ref{vc:prop-cota}, que solo usa $\gamma\ge0$), así que $it\le(\OPT_0-\Uco(x_{\text{ini}}))/\varepsilon$. Pero esa cota es enorme; el tope $K_{\max}$ (VC-6) es el que controla el costo.
+Sin el tope $K_{\max}$ el algoritmo también termina (en aritmética exacta): $\Uco$ sube más de $\varepsilon$ por movimiento y está acotada por $\OPT_0$ (la cota superior de la Proposición~\ref{vc:prop-cota}, que solo usa $\gamma\ge0$), así que $it\le(\OPT_0-\Uco(x_{\text{ini}}))/\varepsilon$. Pero esa cota es enorme; el tope $K_{\max}$ (VC-6) es el que controla el costo.
 
 \paragraph{Costeo del Algoritmo~\ref{vc:alg-bl}.} Sea $R$ el número de veces que se ejecuta el cuerpo del ciclo de la línea 5. Por el paso (4), $R\le K_{\max}$: o se aplican $K_{\max}$ movimientos ($R=K_{\max}$), o se para con $it<K_{\max}$ movimientos y una pasada final sin movimiento ($R=it+1\le K_{\max}$).
 \begin{center}
@@ -629,6 +635,25 @@ Con $\varepsilon=10^{-12}$. \textbf{Desde $x^B=(0,2,0)$}: ningún movimiento mej
 Comprobación de $2\to3$ con la fórmula del Lema~\ref{vc:lem-incr}(c): $D_2+A_3+c\,(g_3(0)+g_2(0))=-5.25\ln2+4.25\ln2+\frac14(9\ln2+10\ln2)=3.75\ln2$, con $A_3=9\ln2\cdot\frac34-\frac14\cdot10\ln2=4.25\ln2$.
 \end{ejemplo}
 
+\begin{contraejemplo}[los dos voraces fallan también en un grafo completo; verificable a mano]\label{vc:ce-K2}
+El grafo del JSON es completo (Observación~\ref{vc:obs-json}) y el camino del Contraejemplo~\ref{vc:ce-comp} no lo es. Basta $K_2$: una arista $\{1,2\}$, $a=(10,9)$, $r=(1,5)$, $B=5$ y $\gamma=1$, luego $c=\frac15$. Explícitamente,
+\[
+\Uco(x)=10\ln(1+x_1)\Bigl(1-\frac{x_2}{5}\Bigr)+9\ln(1+x_2)\Bigl(1-\frac{x_1}{5}\Bigr).
+\]
+\textbf{Óptimo.} Con $x_1=0$, $\Uco=9\ln(1+x_2)$, máximo en $x_2=5$: $9\ln6=16.1258$. Con $x_1=1$ (y entonces $x_2\le4$), $\Uco=2\ln2\,(5-x_2)+7.2\ln(1+x_2)$, que vale $10\ln2=6.9315$, $15.2\ln2=10.5358$, $6\ln2+7.2\ln3=12.0689$, $18.4\ln2=12.7539$ y $2\ln2+7.2\ln5=12.9742$ para $x_2=0,\dots,4$. El óptimo es único: $x^\ast=(0,5)$, con $\OPT_\gamma=9\ln6=16.1258$.
+
+\textbf{Voraz real} (Algoritmo~\ref{vc:alg-vc}). Paso 1: $A_1(0)=10\ln2=6.9315>A_2(0)=9\ln2=6.2383$; gana el nodo 1, que llega a su tope y sale del montículo. Después solo queda el nodo 2, con $s_2=1$ y $V_2=10\ln2$, así que su clave con $x_2=y$ es $\frac45\cdot9\ln\frac{y+2}{y+1}-\frac15\cdot10\ln2$: vale $5.2\ln2=3.6044$, $1.5331$, $0.6850$ y $0.2203$ para $y=0,1,2,3$. Las cuatro son positivas y con la cuarta se agota $B$: $x^B=(1,4)$, con $\Uco(x^B)=2\ln2+7.2\ln5=12.9742$ (la suma de las cinco claves). Razón $12.9742/16.1258=0.8046$.
+
+\textbf{Voraz de la Parte~1} (Algoritmo~\ref{alg:reparto}). Claves $a_i\ln2$: primero el nodo 1 (tope $1$) y después cuatro unidades al nodo 2: $x^A=(1,4)=x^B$. Así, $\OPT_0=\Usin(1,4)=10\ln2+9\ln5=21.4164$ y $\rho=1-\frac45=\frac15$.
+
+\textbf{Por qué fallan.} La primera unidad del nodo 1 vale más por sí sola ($10\ln2>9\ln2$), pero en $(1,4)$ las cuatro unidades del nodo 2 multiplican la utilidad del nodo 1 por $\frac15$, y esa unidad multiplica la del nodo 2 por $\frac45$.
+
+\textbf{La heurística lo corrige.} Desde $x^A=x^B=(1,4)$ no se puede agregar ($b=B$). Quitar la unidad del nodo 1 da $9\ln5-12.9742=+1.5107$; quitar una del nodo 2 da $12.7539-12.9742=-0.2203$; transferir del nodo 2 al 1 no es factible ($r_1=1$); transferir del nodo 1 al 2 da $9\ln6-12.9742=+3.1516$, el mejor. Se llega a $(0,5)$, que es el óptimo global, y $\Uco(x^H)=\OPT_\gamma$. Razón certificada $16.1258/21.4164=0.7530\ge\rho$. Comprobación de la transferencia con el Lema~\ref{vc:lem-incr}(c), con $\phi_1=\frac15$, $V_1=9\ln5$, $\phi_2=\frac45$ y $V_2=10\ln2$: $D_1=-\frac15\cdot10\ln2+\frac15\cdot9\ln5=1.5107$, $A_2=\frac45\cdot9\ln\frac65-\frac15\cdot10\ln2=-0.0736$ y $c\,(g_2(4)+g_1(0))=\frac15\bigl(9\ln\frac65+10\ln2\bigr)=1.7145$; la suma es $3.1516$.
+% VERIFIER: heuristica_competencia([10.0, 9.0], [1, 5], 5, 1.0, ady=[[1],[0]], mady=[[F,T],[T,F]]):
+%   xA = xB = [1, 4], U = 2 ln2 + 7.2 ln5 = 12.974247; xH = [0, 5], U = 9 ln6 = 16.125835;
+%   OPT_0 = 10 ln2 + 9 ln5 = 21.416413; razon certificada 0.752966; enumeracion y DP de grafo completo: OPT_gamma = 9 ln6.
+\end{contraejemplo}
+
 \begin{contraejemplo}[$H$ no siempre es óptima; verificable a mano y por código]\label{vc:ce-H}
 $n=5$, $r\equiv1$, $B=3$, $\gamma=1$ (luego $c=\tfrac13$). Los nodos 1 y 2 tienen $a=10$; los nodos 3, 4 y 5 tienen $a=9$. Aristas: cada uno de $\{1,2\}$ con cada uno de $\{3,4,5\}$ (seis aristas). Si se eligen $\alpha$ nodos del primer grupo y $\beta$ del segundo, $\Uco=\ln2\,\bigl[10\alpha(1-\tfrac\beta3)+9\beta(1-\tfrac\alpha3)\bigr]$.
 
@@ -639,8 +664,29 @@ $n=5$, $r\equiv1$, $B=3$, $\gamma=1$ (luego $c=\tfrac13$). Los nodos 1 y 2 tiene
 \textbf{Razones.} Real: $\tfrac{20}{27}=0.7407$. Certificada: $\tfrac{20}{29}=0.6897$. Garantía: $\rho=\tfrac13$. Se cumple $\tfrac13\le0.6897\le0.7407$.
 \end{contraejemplo}
 
+\begin{observacion}[un tercer arranque mejoraría la garantía; demostrado por nosotros, \textbf{no implementado}]\label{vc:obs-tercer}
+Sean $z_i=\min(r_i,B)$, $i^\ast$ un nodo con $u_{i^\ast}(z_{i^\ast})$ máximo y $x^C=z_{i^\ast}e_{i^\ast}$ (todo lo posible a un solo nodo). Si una variante $H'$ de $H$ arranca la búsqueda local también desde $x^C$ y devuelve la mejor de las tres salidas, entonces, en aritmética exacta,
+\[
+\Uco(x^{H'})\ \ge\ \max\Bigl\{\rho,\ \frac1{\min(n,B)}\Bigr\}\,\OPT_0\ \ge\ \max\Bigl\{\rho,\ \frac1{\min(n,B)}\Bigr\}\,\OPT_\gamma .
+\]
+\emph{Prueba.} (1) $x^C\in\Xf$, y $\Uco(x^C)=u_{i^\ast}(z_{i^\ast})$: solo $i^\ast$ tiene presupuesto, así que $s_{i^\ast}(x^C)=0$, y los demás nodos aportan $u_j(0)=0$. (2) Sea $x^A$ la salida del Algoritmo~\ref{alg:reparto}, con $\Usin(x^A)=\OPT_0$ (Teorema~\ref{teo:optimo}). Como $\sum_ix^A_i\le B$, a lo sumo $\min(n,B)$ nodos tienen $x^A_i\ge1$; cada uno cumple $x^A_i\le z_i$ y, como $u_i$ es creciente, $u_i(x^A_i)\le u_i(z_i)\le u_{i^\ast}(z_{i^\ast})$. Sumando, $\OPT_0\le\min(n,B)\,\Uco(x^C)$. (3) La búsqueda local no baja $\Uco$ (Proposición~\ref{vc:prop-bl}); la parte $\rho$ es el Teorema~\ref{vc:teo-heur}(a), y $\OPT_0\ge\OPT_\gamma$ es la Proposición~\ref{vc:prop-cota}. $\blacksquare$
+
+\emph{Costo}: $O(n)$ para elegir $i^\ast$ y una búsqueda local más, $\Theta(n+m_S+Rn^2)$; el orden del Teorema~\ref{vc:teo-heur}(c) no cambia. Mejora la garantía cuando $\gamma$ es grande y $n<B$: en el JSON ($n=5$, $B=30$) con $\gamma=1$ pasaría de $\rho=\frac1{30}$ a $\frac15$. No está en el código ni en las pruebas.
+\end{observacion}
+
 \begin{observacion}[referencias exactas para validar la heurística]\label{vc:obs-enum}
 (1) \emph{Enumeración}, para cualquier grafo: $|\Xf|\le\binom{B+n}{n}$, porque $x\mapsto(x,\,B-\sum_ix_i)$ es una biyección entre los $x\in\Nat^n$ con $\sum_ix_i\le B$ y las soluciones en $\Nat^{n+1}$ de $y_1+\dots+y_{n+1}=B$. Con $n=5$ y $B=30$ son a lo sumo $\binom{35}{5}=324\,632$ repartos: es viable. (2) \emph{Si $G[S]$ es completo} (el JSON), $s_i(x)=b-x_i$ con $b=\sum_jx_j$. Para cada $b$ fijo, $\Uco(x)=\sum_iu_i(x_i)\bigl(1-\frac\gamma B(b-x_i)\bigr)$ \emph{sí} es separable, y una programación dinámica por nodos con suma exactamente $b$ da el mejor reparto en $O(n\,b^2)$ (para $b\ge1$). Tomando el mejor $b\in\{0,\dots,B\}$, $\OPT_\gamma$ se calcula en $O(nB^3)$ (para $B\ge1$).
+\end{observacion}
+
+\begin{observacion}[el caso de la profesora con competencia, $\gamma=0.5$; medido]\label{vc:obs-docente}
+Fuente: \cod{results/variantes/variante_c_competencia_entrada_G2_red_15_nodos/resultado.json}, generado con \texttt{python -m ada\_g2 relacionados} con \texttt{--relacion competencia --gamma 0.5}, modo \texttt{ambos}, política \texttt{concentrado}, $q=0$ y semilla $20261105$. En la ronda 1, $S=\{$N09, N11, N13, N14, N15$\}$, $n=5$, $B=30$ y $G[S]=K_5$. Repartos en ese orden de nodos:
+\begin{itemize}[nosep]
+\item Parte~1 ($x^A$): $(7,5,5,7,6)$, con $\Usin(x^A)=\OPT_0=88.5640$ y $\Uco(x^A)=53.3567$.
+\item Voraz real ($x^B$): $(6,3,4,6,5)$, con $\Uco(x^B)=54.6281$. Usa $24$ de las $30$ unidades (Observación~\ref{vc:obs-falla}(3)). La búsqueda local no lo mueve; desde $x^A$, seis movimientos de ``quitar'' llevan al mismo reparto. Así, $\Uco(x^H)=54.6281$.
+\item Exacto: la enumeración de los $302\,792$ repartos factibles y la programación dinámica de grafo completo (Observación~\ref{vc:obs-enum}(2)) dan $\OPT_\gamma=54.6281$. La razón real es $1.0$.
+\item Garantía: $\rho=1-0.5\cdot\frac{29}{30}=0.5167$ y $\rho\,\OPT_0=45.7580\le53.3567\le54.6281$. Razón certificada: $54.6281/88.5640=0.6168$.
+\end{itemize}
+Las rondas 2 y 3 tienen la misma selección y el mismo reparto de $H$ ($54.6281$, óptimo también por enumeración); en la ronda 3, $\OPT_0=88.4413$ y la razón certificada es $0.6177$. \textbf{Lectura}: en esta instancia $H$ es exacta y la competencia quita el $38\,\%$ de la utilidad sin competencia ($54.63$ frente a $88.56$). La razón certificada ($0.6168$) queda lejos de la real ($1.0$) porque compara con $\OPT_0$ y no con $\OPT_\gamma$. Es una sola instancia y un solo $\gamma$: no generaliza.
 \end{observacion}
 
 \begin{observacion}[dónde se usa cada hipótesis del caso de competencia]\label{vc:obs-hip-co}
@@ -648,7 +694,7 @@ $n=5$, $r\equiv1$, $B=3$, $\gamma=1$ (luego $c=\tfrac13$). Los nodos 1 y 2 tiene
 \end{observacion}
 
 \begin{observacion}[lo que \emph{no} demostramos]\label{vc:obs-nodemo}
-(1) La única garantía a priori de $H$ es $\rho=1-\gamma\frac{B-1}{B}$ (Teorema~\ref{vc:teo-heur}), débil cuando $\gamma\approx1$ y $B$ es grande. Es ajustada para $x^A$ (Observación~\ref{vc:obs-ajustada}), pero \textbf{no sabemos} si lo es para $H$: con $\gamma=1$ y $B=3$ solo sabemos que la peor razón de $H$ está entre $\tfrac13$ y $\tfrac{20}{27}$ (Contraejemplo~\ref{vc:ce-H}). (2) No afirmamos nada sobre hasta qué razón se puede aproximar el problema en tiempo polinomial. (3) El voraz real (Algoritmo~\ref{vc:alg-vc}) solo tiene, por sí solo, la propiedad (d) de la Proposición~\ref{vc:prop-vc}; no le demostramos ninguna razón de aproximación. $\Uco$ cumple rendimientos decrecientes (Lema~\ref{vc:lem-dr}), pero \emph{no es monótona} (agregar una unidad puede bajarla: Ejemplo~\ref{vc:ej-sobra}), así que no aplicamos la cota $1-1/e$ de la Sección~\ref{sec:cota}, que se demostró para funciones de conjunto monótonas. (4) No damos caso promedio de $H$: $J_c$, $D$ y $R$ dependen de los valores de $a$, $\gamma$ y del grafo.
+(1) La única garantía a priori de $H$ es $\rho=1-\gamma\frac{B-1}{B}$ (Teorema~\ref{vc:teo-heur}), débil cuando $\gamma\approx1$ y $B$ es grande. Es ajustada para $x^A$ (Observación~\ref{vc:obs-ajustada}), pero \textbf{no sabemos} si lo es para $H$: con $\gamma=1$ y $B=3$ solo sabemos que la peor razón de $H$ está entre $\tfrac13$ y $\tfrac{20}{27}$ (Contraejemplo~\ref{vc:ce-H}). La garantía $\max\{\rho,1/\min(n,B)\}$ de la Observación~\ref{vc:obs-tercer} es de una variante no implementada. (2) No afirmamos nada sobre hasta qué razón se puede aproximar el problema en tiempo polinomial. (3) El voraz real (Algoritmo~\ref{vc:alg-vc}) solo tiene, por sí solo, la propiedad (d) de la Proposición~\ref{vc:prop-vc}; no le demostramos ninguna razón de aproximación. $\Uco$ cumple rendimientos decrecientes (Lema~\ref{vc:lem-dr}), pero \emph{no es monótona} (agregar una unidad puede bajarla: Ejemplo~\ref{vc:ej-sobra}), así que no aplicamos la cota $1-1/e$ de la Sección~\ref{sec:cota}, que se demostró para funciones de conjunto monótonas. (4) No damos caso promedio de $H$: $J_c$, $D$ y $R$ dependen de los valores de $a$, $\gamma$ y del grafo.
 \end{observacion}
 
 % ------------------------------------------------------------
@@ -680,7 +726,7 @@ Aditivo, $\gamma\ge0$, $h$ cóncava, creciente, $h(0)=0$ & Sí (Lema~\ref{vc:lem
 \addlinespace
 Aditivo, $\gamma<0$ & Sí & No en general (Contraej.~\ref{vc:ce-gneg}); sí con $h=\ln(1+x)$ si se filtra $\tilde a_j\le0$ (Obs.~\ref{vc:obs-gneg-ln}) & Alg.~\ref{vc:alg-aditivo} con filtro & Igual que el aditivo & Exacto solo en ese subcaso\\
 \addlinespace
-Competencia, $0\le\gamma\le1$ & No (Prop.~\ref{vc:prop-nosep}) & No: fallan los dos voraces (Contraej.~\ref{vc:ce-comp}); NP-difícil (Prop.~\ref{vc:prop-np}) & $H$ (Alg.~\ref{vc:alg-heur}) & $O(N+m+n^2+B(\Delta+1)(1+\log n)+K_{\max}n^2)$ & $\Uco(x^H)\ge\rho\,\OPT_\gamma$, $\rho=1-\gamma\frac{B-1}{B}$; razón certificada $\Uco(x^H)/\OPT_0$\\
+Competencia, $0\le\gamma\le1$ & No (Prop.~\ref{vc:prop-nosep}) & No: fallan los dos voraces (Contraej.~\ref{vc:ce-comp}; también en grafo completo, Contraej.~\ref{vc:ce-K2}); NP-difícil (Prop.~\ref{vc:prop-np}) & $H$ (Alg.~\ref{vc:alg-heur}) & $O(N+m+n^2+B(\Delta+1)(1+\log n)+K_{\max}n^2)$ & $\Uco(x^H)\ge\rho\,\OPT_\gamma$, $\rho=1-\gamma\frac{B-1}{B}$; razón certificada $\Uco(x^H)/\OPT_0$\\
 \bottomrule
 \end{tabular}
 \caption{Resumen de la variante (c). $n=|S|$, $m=|E|$, $\Delta$ = grado máximo en $G[S]$. Todo demostrado por nosotros, salvo la dureza de \textsc{Clique} (citada). La garantía de $H$ vale en aritmética exacta (Teorema~\ref{vc:teo-heur}(a)).}\label{vc:tab-resumen}
