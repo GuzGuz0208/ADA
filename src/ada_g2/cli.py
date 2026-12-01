@@ -102,6 +102,37 @@ def cmd_ajustada(args) -> int:
     return 0 if ok else 3
 
 
+def cmd_relacionados(args) -> int:
+    """Variante (c), nodos relacionados: ejecuta, compara con el exacto si cabe y escribe resultado/tiempo/traza.
+
+    0 = todo cumple; 2 = entrada o parametro invalido (p. ej. gamma fuera de rango, VC-4); 3 = alguna restriccion,
+    certificado o referencia exacta fallo.
+    """
+    from .related import ejecutar_relacionados, validar_parametros
+    from .related_exact import comparar_exacto_relacionados
+    from .related_trace import escribir
+
+    try:
+        inst = cargar(args.input)
+        params = (args.relacion, args.gamma, args.beneficiarios, args.modo, args.q)
+        validar_parametros(*params, args.politica, inst.N)
+    except ValueError as ex:                               # EntradaInvalida es un ValueError
+        print(f"ERROR: {ex}", file=sys.stderr)
+        return 2
+    cor = ejecutar_relacionados(inst, *params, args.seed, args.politica)
+    t_ex = comparar_exacto_relacionados(cor)
+    sha = hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
+    destino = escribir(cor, Path(args.out), Path(args.input).name, sha, t_ex)
+    print(f"Variante (c) {cor.relacion}: caso {inst.nombre}, gamma={cor.gamma}, B={inst.B}, modo={cor.modo}")
+    for r in cor.rondas:
+        print(f"  ronda {r.t}: reparto={ {inst.ids[i]: r.x[i] for i in r.S} } U={r.utilidad:.4f} "
+              f"(reparto de la Parte 1: {r.u_xP1:.4f})")
+    print(f"  suma U={cor.utilidad_total:.4f}")
+    print(f"  restricciones y certificados: {'TODO CUMPLE' if cor.ok else 'FALLO (ver resultado.json)'}")
+    print(f"  salida: {destino}")
+    return 0 if cor.ok else 3
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ada_g2", description="ADA 2026-B Grupo 2")
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -127,5 +158,17 @@ def main(argv=None) -> int:
     aj = sp.add_parser("ajustada", help="instancia ajustada (D-15): muestra que la cota 1-(1-1/k)^k del voraz se alcanza")
     aj.add_argument("--k", type=int, nargs="+", default=[2, 3, 5])
     aj.set_defaults(fn=cmd_ajustada)
+    rl = sp.add_parser("relacionados", help="variante (c): nodos relacionados (aditiva o competencia)")
+    rl.add_argument("--input", required=True)
+    rl.add_argument("--out", required=True)
+    rl.add_argument("--relacion", choices=("aditiva", "competencia"), required=True)
+    rl.add_argument("--gamma", type=float, default=0.5, help="aditiva: gamma >= 0; competencia: gamma en [0,1] (VC-4)")
+    rl.add_argument("--beneficiarios", choices=("S", "V"), default="S",
+                    help="aditiva: nodos cuya utilidad se cuenta (VC-2); sin efecto en la competencia")
+    rl.add_argument("--modo", choices=MODOS, default="ambos")
+    rl.add_argument("--seed", type=int, default=SEMILLA_POR_DEFECTO)
+    rl.add_argument("--q", type=float, default=0.0, help="prob. de falla por nodo y ronda (D-07: 0)")
+    rl.add_argument("--politica", choices=POLITICAS, default="concentrado")
+    rl.set_defaults(fn=cmd_relacionados)
     args = ap.parse_args(argv)
     return args.fn(args)

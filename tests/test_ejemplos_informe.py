@@ -1317,6 +1317,9 @@ def _linea(archivo, n):
     ("select.py", 74, "while len(S) < kmax"), ("select.py", 75, "ganancias_todas"), ("select.py", 77, "fact.any()"),
     ("select.py", 78, "break"), ("select.py", 86, "gan[i] <= 0"), ("select.py", 87, "break"),
     ("select.py", 94, "actualizar_residual"),
+    ("select.py", 66, "n = W.shape[0]"), ("select.py", 67, "carr ="), ("select.py", 69, "en_S ="),
+    ("select.py", 76, "fact ="), ("select.py", 85, "np.argmax(masc)"), ("select.py", 90, "PasoSeleccion("),
+    ("select.py", 91, "flatnonzero(fact)"), ("select.py", 95, "return ResultadoVoraz"),
     # allocate.py (prop:casos-reparto, lem:heapq)
     ("allocate.py", 43, "n = len(a)"), ("allocate.py", 46, "heapify"), ("allocate.py", 51, "while paso < B"),
     ("allocate.py", 59, "heapreplace"), ("allocate.py", 61, "heappop"), ("allocate.py", 64, "util_dir"),

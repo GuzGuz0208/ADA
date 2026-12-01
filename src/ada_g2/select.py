@@ -2,8 +2,8 @@
 
 Cada paso evalua Delta(i|S) de todos los candidatos con el vector residual R_j (tau = O(M)).
 Modo 'k': |S|<=k. Modo 'costo': sum c<=L. Modo 'ambos': las dos. Con costo se toma el mejor de
-{voraz por ganancia, voraz por ganancia/costo, mejor singleton factible}. No se afirma garantia teorica
-para la combinacion (R-01).
+{voraz por ganancia, voraz por razon (alg:va-razon), mejor singleton factible}: garantia 1/2(1-1/e) solo en
+modo 'costo' (teo:va-garantia); en 'ambos' no hay garantia constante (ce:va-ambos, R-01).
 """
 from __future__ import annotations
 
@@ -56,12 +56,12 @@ def limites(modo: str, k: int, L: int, n_cand: int):
 
 
 def voraz(W, a, c, cand: np.ndarray, kmax: int, Lmax, criterio: str) -> ResultadoVoraz:
-    """Voraz por 'ganancia' o por 'razon' (ganancia/costo), respetando |S|<=kmax y costo<=Lmax en cada paso.
-
-    Pre: cand es mascara booleana de candidatos; W simetrica con diagonal 1; c enteros>=0.
-    Pos: S factible; f = sum de ganancias marginales = f(S). Para en k elementos o cuando ningun candidato
-    factible tiene ganancia > 0. Desempate: menor indice (np.argmax devuelve la primera aparicion).
-    T = O(kmax * N * M): kmax pasos, cada uno N evaluaciones de tau=O(M) (matvec W @ (a*R)) + O(N) elegir.
+    """Voraz por 'ganancia' o 'razon' (alg:va-razon: solo ganancia>0; primero los de costo 0, luego ganancia/costo).
+    Pre: cand mascara booleana de N candidatos; W de N x M en [0,1]; a>=0; c enteros>=0; criterio 'ganancia'|'razon'.
+    Pos: S factible (|S|<=kmax, costo<=Lmax); f = sum de ganancias = f(S); al salir |S|=kmax o ningun candidato
+    factible tiene ganancia > 0 (exacto, sin tolerancia). Desempate: menor indice (np.argmax da la primera aparicion).
+    T = Theta(N + M + I*N*M), I <= min(kmax, |S|+1) iteraciones (prop:casos-voraz), luego O(kmax*N*M) si kmax>=1:
+    cada iteracion hace N evaluaciones de tau=O(M) (matvec W @ (a*R)) + O(N) para elegir.
     """
     n = W.shape[0]                      # candidatos N (filas de W); a tiene longitud M (objetivos)
     carr = np.asarray(c, dtype=float)
@@ -76,14 +76,14 @@ def voraz(W, a, c, cand: np.ndarray, kmax: int, Lmax, criterio: str) -> Resultad
         fact = cand & ~en_S & (costo + carr <= Lmax)
         if not fact.any():
             break
-        if criterio == "ganancia":
-            punt = gan
-        else:
-            with np.errstate(divide="ignore", invalid="ignore"):
-                punt = np.where(carr > 0, gan / np.where(carr > 0, carr, 1.0), np.inf)
+        punt = gan if criterio == "ganancia" else np.where(carr > 0, gan / np.where(carr > 0, carr, 1.0), np.inf)
         masc = np.where(fact, punt, -np.inf)
+        if criterio != "ganancia":                       # regla def:va-regla (H5)
+            util = fact & (gan > 0)
+            cero = util & (carr == 0)
+            masc = np.where(cero, gan, -np.inf) if cero.any() else np.where(util, punt, -np.inf)
         i = int(np.argmax(masc))
-        if gan[i] <= 0:
+        if masc[i] == -np.inf or gan[i] <= 0:            # ningun candidato factible util (-inf: solo en 'razon')
             break
         f += float(gan[i])
         costo += int(carr[i])
@@ -113,6 +113,8 @@ def seleccionar(W, a, c, cand: np.ndarray, k: int, L: int, modo: str) -> Resulta
 
     Modo 'k': voraz por ganancia (garantia 1-1/e de Nemhauser-Wolsey-Fisher 1978 para f monotona submodular).
     Modos 'costo'/'ambos': mejor de {ganancia, razon, singleton}; en empate gana el primero en ese orden.
+    Garantia: 'costo' f >= 1/2(1-1/e) OPT (teo:va-garantia, cor:va-dos; -TOL por D-23); 'ambos' sin garantia
+    constante (ce:va-ambos), solo f >= OPT/k (prop:va-unok).
     T = O(kmax * N * M) con kmax = k en modos 'k'/'ambos' y kmax = |cand| en modo 'costo'
     (ahi Theta(min(N, L+1) * N * M) si todo c_i >= 1); 2 voraces + 1 singleton. Ver informe sec:casos.
     """

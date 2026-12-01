@@ -459,3 +459,5 @@
 2026-12-01 08:58:15	Write	src/ada_g2/related.py	sesion=d1d87799
 2026-12-01 08:58:16	Write	src/ada_g2/related_exact.py	sesion=d1d87799
 2026-12-01 08:58:16	Write	src/ada_g2/related_trace.py	sesion=d1d87799
+2026-12-01 09:01:46	Write	tests/test_variante_c.py	sesion=d1d87799
+2026-12-01 09:09:55	Write	agent/CONTEXT.md	sesion=d1d87799

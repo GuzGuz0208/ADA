@@ -633,3 +633,38 @@
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0029, feat): `c331808`.
 - **Trabajo de otros agentes NO incluido en esta entrada (en curso, SIN REVISAR):** `src/ada_g2/related.py`, `related_exact.py`, `related_trace.py`, `cli.py`, `tests/test_variante_c.py`, `results/variantes/` (implementer, variante c); `src/ada_g2/select.py`, `tests/test_h5_razon.py`, `tests/test_variante_a.py`, `tests/test_ejemplos_informe.py`, y las líneas citadas en 03/06/INFORME (implementer, H5). No commitear hasta tener entrada propia.
 - **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46 (`alg:va-razon`), quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.
+
+### C-0031 · 2026-12-01 09:09 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); trabajo de implementer (claude-opus-5-5) · tareas R8 (H5, ✅), R11 (i), T22 (variante c, implementación) y R6 (en curso)
+- **Tipo:** feat + fix
+- **Archivos:**
+  - M `src/ada_g2/select.py` — voraz criterio `razon`: solo candidatos con ganancia > 0; costo 0 primero, por mayor ganancia; si no, ganancia/costo. Criterio `ganancia` sin cambios (D-46).
+  - M `src/ada_g2/cli.py` — subcomando `relacionados` (variante c).
+  - A `src/ada_g2/related.py` — variante (c), nodos relacionados (caso aditivo y competencia, D-45).
+  - A `src/ada_g2/related_exact.py` — referencia exacta por enumeración para la variante (c).
+  - A `src/ada_g2/related_trace.py` — traza por ronda de la variante (c).
+  - M `tests/test_h5_razon.py` — xfail quitado (H5 corregido).
+  - A `tests/test_variante_a.py` — 16 pruebas de la regla corregida (variante a).
+  - A `tests/test_variante_c.py` — 74 pruebas de la variante (c).
+  - M `tests/test_ejemplos_informe.py` — 3 líneas nuevas que respaldan ejemplos de H5 y de la variante.
+  - A `results/variantes/variante_c_aditiva_entrada_G2_red_15_nodos/` — `LEEME.md`, `resultado.json`, `tiempo.csv`, `traza.md`.
+  - A `results/variantes/variante_c_competencia_entrada_G2_red_15_nodos/` — `LEEME.md`, `resultado.json`, `tiempo.csv`, `traza.md`.
+  - M `informe/main.tex` — incluye 06, 07 y 08; portada "Informe final" (fecha y etiqueta de la primera entrega, pendientes de R10).
+  - M `informe/secciones/01_formalizacion.tex` — "Qué cubre este informe" al día.
+  - M `informe/secciones/03_optimalidad_y_cota.tex` — `verificar_ronda` cuesta O(N) (antes O(|S|N)); en "Solución completa", Λ_t = Σ_j(1+log h_{t,j}) sustituye a J_t(1+log|S_t|); I_t ≤ 2k+1 en modo `ambos`.
+  - M `informe/secciones/06_variante_costos.tex` — notas de implementación al día.
+  - M `informe/secciones/08_variante_relacionados.tex` — notas de implementación al día.
+  - M `informe/INFORME.md` — líneas de `rounds.py` al día (154, 165, 154–158).
+  - M `agent/CHANGELOG.md`, `agent/CONTEXT.md`, `agent/TASKS.md`, `agent/log/auto_changes.log` — registro de este bloque.
+  - Sin cambios en `agent/DECISIONS.md` (D-45 y D-46 ya cubren lo implementado).
+- **Qué y por qué:** H5 era un fallo real del voraz por razón con costos 0 (N=15, L=12, modo `costo`: f = 4 frente a OPT = 14; cota 4.4248), que incumplía la garantía ½(1−1/e). Corregido según D-46. Razones mínimas medidas antes y después sin cambio: k 0.888455, costo 0.886401, ambos 0.814835. El caso docente da la misma salida. La variante (c) (D-45) queda implementada con el subcomando `relacionados`. El implementer se cortó por el límite de uso antes de entregar su reporte; el orquestador comprobó el trabajo.
+- **Verificación:** ejecutada por el orquestador, no por el scribe (el scribe no ejecutó pytest).
+  - `.venv/Scripts/python.exe -m pytest -q` → `535 passed in 45.37s` (sin xfail).
+  - H5 recomprobado contra el código: N=15 da 14 = OPT.
+  - `run` sobre el caso docente: idéntico al versionado.
+  - Caso docente con competencia: la heurística da 54.6281 en cada ronda, igual al óptimo por enumeración del programa y por una enumeración independiente del orquestador (reparto 6/3/4/6/5).
+  - Caso aditivo: suma U = 320.6104.
+  - Ambos casos: exit 0, TODO CUMPLE.
+  - Chequeo estático de LaTeX: sin referencias rotas.
+  - Sin verificar: compilación en letX; lectura línea a línea de `src/ada_g2/related.py` por el orquestador; `informe/INFORME.md`, README y manual siguen describiendo H5 como pendiente y no describen las variantes (R12).
+- **Commit:** pendiente (hash en el reporte del scribe). Commits previos: C-0028 (docs) `7f42e40`, C-0029 (feat) `c331808`, C-0030 (docs) `099e1db`.
+- **Siguiente paso:** report-writer (Sonnet 5.5, R12) actualiza `informe/INFORME.md`, `README.md` y `manual/MANUAL_TECNICO.md` con H5 corregido y las variantes a, b y c; no tocar `experimentos/` mientras E6 esté en curso.
