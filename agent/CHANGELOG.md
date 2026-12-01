@@ -422,3 +422,24 @@
   - **Sin verificar:** compilación en letX.
 - **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0020: `f4b2c60`.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` en letX (pdfLaTeX, 2 pasadas); en paralelo, el experimenter termina R5 (T13) y el orquestador registra C-0022.
+
+### C-0022 · 2026-12-01 08:24 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R5 en curso (T13) y decisión D-44; registro de R6, R10 y R11
+- **Tipo:** decision
+- **Archivos:**
+  - M `.claude/agents/theorist.md` — frontmatter `model: fable` → `model: opus` (D-44).
+  - M `agent/ROLES.md` — sección nueva "Cambio del 2026-12-01 (D-44)": `theorist` y la sesión principal en Opus 5.5; resto de la tabla sin cambios.
+  - M `agent/DECISIONS.md` — D-44 nueva (`theorist` y sesión principal con Opus 5.5; reemplaza en eso a D-42). D-42 marcada con la nota "parcialmente reemplazada por D-44". Nada borrado.
+  - M `agent/TASKS.md` — R5 (🔄, barrido en `results/experimentos/`; faltan prueba, README y diagnóstico de E1a); R6 (🔄, dos theorist en curso); R10 (decisión del usuario: compilar en letX solo al final; sincronización de README, manual e `INFORME.md` en curso); R11 nueva (⬜): (i) H5 y verificación ampliada por ronda, (ii) garantía del modo `costo` (parte de R6), (iii) procedencia de `results/`.
+  - M `agent/CONTEXT.md` — reescrito con el estado de este checkpoint y el siguiente paso.
+  - M `agent/CHANGELOG.md` — esta entrada.
+  - M `agent/log/auto_changes.log` — traza automática.
+  - Fuera del repo, no versionado: la carpeta `Claude outputs/` (talleres de otras tareas del curso, sin relación con el proyecto) se movió de la raíz del repo a `C:\Users\danna\OneDrive\Documentos\Claude outputs` por pedido del usuario. No se borró nada. Ningún archivo versionado cambió por esto.
+  - No incluido en este commit (en curso, de otros agentes): `experimentos/`, `results/experimentos/`, `tests/test_experimentos.py`, `informe/secciones/06_variante_costos.tex`, `07_variante_rondas.tex`, `08_variante_relacionados.tex`, `README.md`, `manual/` e `informe/INFORME.md`.
+- **Qué y por qué:** el usuario decidió que los agentes de teoría pasen a Opus 5.5 (D-44). El usuario recibió los comentarios del evaluador de la primera entrega; todos describen criterios cumplidos y ninguno pide corrección. El orquestador derivó tres mejoras (R11, incluida la garantía del modo `costo` dentro de R6). El registro de R5, R6 y R10 refleja el estado de trabajos en curso; no cierra ninguna tarea.
+- **Verificación:**
+  - Scribe: `git status --short` y `git diff --stat` antes de registrar. Los cambios de la lista del orquestador coinciden con el repo; no faltaba ningún archivo versionado.
+  - Hora de Bogotá: `python -c` con `zoneinfo` (America/Bogota) → 2026-12-01 08:24. El `TZ=America/Bogota date` de Git Bash devolvió 13:24 (UTC) y no se usó.
+  - Ediciones de DECISIONS, TASKS y CONTEXT leídas tras editar; las tres de TASKS siguen presentes tras un cambio concurrente del archivo (diff de TASKS: 4 inserciones, 3 borrados, sin otros cambios).
+  - **Sin verificar:** `pytest` (no se ejecutó por instrucción del orquestador: el experimenter mide tiempos); compilación de LaTeX en letX; `theorist` con Opus 5.5 todavía no invocado con el nuevo modelo.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0021: `1313f5e`.
+- **Siguiente paso:** cuando terminen R5 (experimenter) y R6 (dos theorist), el orquestador lanza R11 con implementer (Opus 5.5): empezar por `src/ada_g2/select.py` (H5) y `src/ada_g2/certificates.py` (verificación ampliada de S y del reparto entero).

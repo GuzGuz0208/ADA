@@ -29,6 +29,9 @@ Pedido del usuario: Fable 5.2 solo para lo que exige más razonamiento; Opus 5.5
 
 El frontmatter de `.claude/agents/` se lee al iniciar la sesión: si se cambia a mitad de sesión, pasar el modelo como parámetro al invocar el subagente.
 
+## Cambio del 2026-12-01 (D-44; reemplaza la fila de `theorist` y la del orquestador de la tabla anterior)
+Pedido del usuario: los agentes de teoría pasan de Fable 5.2 a **Opus 5.5** (`theorist`: `model: opus`, esfuerzo alto). La sesión principal también corre en Opus 5.5. El resto de la tabla anterior no cambia (`implementer` Opus, `verifier`/`experimenter`/`report-writer` Sonnet, `scribe` Haiku).
+
 ## Con Codex / GPT
 Codex lee `AGENTS.md` solo. Mismos roles, hechos por una sola sesión: teoría con el modelo más fuerte disponible; código y experimentos con uno más barato. Mismas reglas de registro (Regla 0) con el mismo formato de CHANGELOG. Prompt de arranque: `prompts/PROMPT_CODEX.md`.
 
