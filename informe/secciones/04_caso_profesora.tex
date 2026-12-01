@@ -88,7 +88,7 @@ El reparto final es N09$=7$, N11$=5$, N13$=5$, N14$=7$, N15$=6$ con utilidad $88
 % ------------------------------------------------------------
 \subsection{Verificación de restricciones}\label{sec:verificacion}
 
-El código comprueba explícitamente, por ronda, las once condiciones y la coherencia numérica de la Tabla~\ref{tab:verif}, y al final la restricción global del presupuesto total por nodo. Cada fila es un cálculo sobre los datos de la ronda (\cod{rounds.py::verificar_ronda}), no una afirmación genérica: si una falla, la ejecución termina con código~3 (D-25). Las tres primeras filas del bloque inferior (validez y distinción de los nodos, y tipo entero del reparto) se añadieron para la entrega final. Origen: \cod{resultado.json}, campo \cod{rondas[].verificacion_restricciones} y \cod{verificacion_global}; la columna «valor» corresponde a la ronda 1.
+El código comprueba explícitamente, por ronda, las once condiciones y la coherencia numérica de la Tabla~\ref{tab:verif}, y al final la restricción global del presupuesto total por nodo. Cada fila es un cálculo sobre los datos de la ronda (\cod{rounds.py::verificar_ronda}), no una afirmación genérica: si una falla, la ejecución termina con código~3 (D-25). Las cuatro primeras filas del bloque inferior (tipo entero del reparto, nodos distintos, índices válidos y coherencia con la traza) se añadieron para la entrega final, y la fila $x_i\ge0$ entero comprueba ahora las dos cosas (signo y tipo entero). Origen: \cod{resultado.json}, campo \cod{rondas[].verificacion_restricciones} y \cod{verificacion_global}; la columna «valor» corresponde a la ronda 1.
 
 \begin{table}[h]
 \centering
@@ -102,7 +102,7 @@ $\sum c\le L$ & costo de participación & 23 & 24 & sí\\
 $\sum x\le B$ & presupuesto de ruido de la ronda & 30 & 30 & sí\\
 $x_i\le$ tope$_i$ & tope por nodo (política) & $-11$ & 0 & sí\\
 $x_i\le$ restante$_i$ & presupuesto total restante & (sin violaciones) & (ninguna) & sí\\
-$x_i\ge0$ entero & dominio & 5 (mínimo de $x$) & 0 & sí\\
+$x_i\ge0$ entero & dominio (no negativo y entero) & 5 (mínimo de $x$) & 0 & sí\\
 $S\subseteq$ disponibles & participantes disponibles & (sin violaciones) & (ninguna) & sí\\
 \midrule
 $x_i$ entero (tipo) & cada $x_i$ es un entero, no un real & (sin violaciones) & (ninguna) & sí\\
@@ -136,7 +136,7 @@ Una razón de $1.0000$ en un único caso \textbf{no es una garantía}: es una me
 % ------------------------------------------------------------
 \subsection{Tiempos de ejecución}\label{sec:tiempos}
 
-Medición con \cod{time.perf_counter}, un calentamiento sin medir y $5$ repeticiones (D-11); se reporta la mediana. Origen: \texttt{tiempo.csv} (columna \texttt{mediana\_s}, convertida a milisegundos sin redondeo adicional).
+Medición con \cod{time.perf_counter} (D-11); se reporta la mediana. Protocolo tal como lo ejecuta \cod{cli.py}: la carga del JSON (\texttt{carga\_json}) se mide $5$ veces \emph{sin} calentamiento; luego se ejecuta \emph{una vez} el cálculo completo como calentamiento, sin medir, y después $5$ veces midiendo cada fase; \cod{referencia_exacta} se mide una sola vez. \cod{pipeline_total} es la llamada completa a \cod{rounds.ejecutar}, que incluye la comprobación de $f$ incremental frente a $f$ directa, la cual no tiene fase propia: por eso las medianas de las fases no suman el total. Origen: \texttt{tiempo.csv} (columna \texttt{mediana\_s}, en segundos, convertida a milisegundos con cuatro decimales).
 
 \begin{table}[h]
 \centering
@@ -145,20 +145,20 @@ Medición con \cod{time.perf_counter}, un calentamiento sin medir y $5$ repetici
 \toprule
 Fase & Mediana (ms) & Fase & Mediana (ms)\\
 \midrule
-\texttt{carga\_json} & 0.5687 & \cod{seleccion_r1} & 0.4073\\
-\texttt{seleccion} (3 rondas) & 1.2734 & \texttt{reparto\_r1} & 0.0433\\
-\texttt{reparto} (3 rondas) & 0.1350 & \cod{seleccion_r2} & 0.4279\\
-\texttt{verificacion} & 0.0526 & \texttt{reparto\_r2} & 0.0416\\
-\texttt{certificados} & 5.2023 & \cod{seleccion_r3} & 0.3949\\
-\cod{pipeline_total} & 6.6853 & \texttt{reparto\_r3} & 0.0484\\
+\texttt{carga\_json} & 0.5003 & \cod{seleccion_r1} & 0.3740\\
+\texttt{seleccion} (3 rondas) & 1.1350 & \texttt{reparto\_r1} & 0.0353\\
+\texttt{reparto} (3 rondas) & 0.1074 & \cod{seleccion_r2} & 0.3749\\
+\texttt{verificacion} & 0.0726 & \texttt{reparto\_r2} & 0.0346\\
+\texttt{certificados} & 4.7776 & \cod{seleccion_r3} & 0.3840\\
+\cod{pipeline_total} & 6.2548 & \texttt{reparto\_r3} & 0.0364\\
 \midrule
-\multicolumn{4}{l}{\cod{referencia_exacta} (1 sola corrida, fuerza bruta + DP de las 3 rondas): 51.2363 ms}\\
+\multicolumn{4}{l}{\cod{referencia_exacta} (1 sola corrida, fuerza bruta + DP de las 3 rondas): 48.8397 ms}\\
 \bottomrule
 \end{tabular}
-\caption{Tiempos medianos del caso de la profesora. Los certificados (programa lineal incluido) dominan el pipeline; el algoritmo de selección y de reparto, sin certificados, cuesta $1.2734+0.1350=1.4084$ ms.}\label{tab:tiempos}
+\caption{Tiempos medianos del caso de la profesora. Los certificados (programa lineal incluido) dominan el pipeline; el algoritmo de selección y de reparto, sin certificados, cuesta $1.1350+0.1074=1.2424$ ms. Los tiempos dependen de la máquina y cambian en cada ejecución.}\label{tab:tiempos}
 \end{table}
 
-Con una sola instancia ($N=15$) estos tiempos no permiten estimar la curva $T(n)$; esa estimación requiere el barrido por tamaños de la validación experimental (T13), que aún no se ha ejecutado. Se incluyen aquí solo como evidencia de que el caso se resuelve en pocos milisegundos.
+Con una sola instancia ($N=15$) estos tiempos no permiten estimar la curva $T(n)$; esa estimación es el objeto de la validación experimental por tamaños (Sección~\ref{sec:experimentos}). Se incluyen aquí solo como evidencia de que el caso se resuelve en pocos milisegundos.
 
 % ------------------------------------------------------------
 \subsection{Advertencia de saturación (R-02)}\label{sec:saturacion}

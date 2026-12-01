@@ -517,3 +517,31 @@
   - Hora de Bogotá: `python -c` con `zoneinfo` (America/Bogota) → 2026-12-01 08:45. (`TZ=America/Bogota date` en Git Bash devuelve UTC; no usarlo.)
 - **Commit:** `pendiente` (hash en el reporte del scribe). Commit anterior (C-0024): `473401e`.
 - **Siguiente paso:** `agent/CONTEXT.md` § "Siguiente paso inmediato": pedir a los agentes (o a nuevos con los encargos de TASKS R6, R5b y R11b) que terminen `informe/secciones/07_variante_rondas.tex`, el espejo y sus reportes; luego revisar 05 contra `results/experimentos/` y 06–08 con el verifier por fuerza bruta.
+
+### C-0026 · 2026-12-01 08:46 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R11b (cerrada) y R5b (en curso); registro de R5c
+- **Tipo:** docs
+- **Archivos:**
+  - A `informe/secciones/05_validacion_experimental.tex` — sección `sec:experimentos`: protocolo, E1–E5 con tablas y figuras, separación [M] medido / [H] hipótesis y tabla final de qué se confirmó y qué no
+  - A `informe/figuras/` — 7 PNG copiados de `results/experimentos/` (E1a, E1b, E1c, E2a, E2b, E3, E4_razones; semilla 20261105)
+  - M `informe/main.tex` — `\input{secciones/05_validacion_experimental}` (orquestador)
+  - M `informe/secciones/01_formalizacion.tex` — D-36 y D-37 en la tabla de supuestos
+  - M `informe/secciones/03_optimalidad_y_cota.tex` — menciones de T13 sustituidas por `sec:experimentos`; E[V] con poda dicho como no medido
+  - M `informe/secciones/04_caso_profesora.tex` — tabla de tiempos con el `tiempo.csv` regenerado (pipeline_total 6.2548 ms); protocolo tal como está en `cli.py`
+  - M `informe/INFORME.md` — espejo sincronizado con 01–05
+  - M `README.md` — interfaz; 11 verificaciones más la coherencia de f; cinco archivos por caso (`LEEME.md`, `procedencia`); 19 archivos de prueba; `435 passed, 1 xfailed`; garantías separadas por modo; reproducción de los experimentos
+  - M `manual/MANUAL_TECNICO.md` y M `manual/manual_tecnico.tex` — mismos cambios que el README
+  - M `agent/TASKS.md` — R11b ✅; R5b sigue 🔄; nueva R5c 🔄
+  - M `agent/CONTEXT.md` — estado por producto, siguiente paso y testigo
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida)
+  - M `agent/log/auto_changes.log` — traza cruda del hook
+- **Qué y por qué:** R11b (documentación alineada con C-0024) y R5b (validación experimental en el informe). Las cifras de 05 se contrastaron con los CSV de `results/experimentos/`; no hay cifras nuevas. Corrección del orquestador: los datos no sostienen "el producto matriz-vector domina desde N ≥ 800" ni "Θ(kNM) se observa para N ≳ 1600". Razones lista/producto 0.95 (N=800), 1.06 (N=1600) y 0.24 (N=3200); pendiente medida 1.710. Esa frase sigue en `experimentos/notas_interpretacion.md` y `results/experimentos/RESUMEN.md`; la corrige el experimenter (R5c).
+- **Verificación:**
+  - Orquestador: cifras de 05 comparadas con `ajustes_*.csv`, `E3_*.csv`, `E4_*.csv` y `RESUMEN.md`: coinciden.
+  - Orquestador: chequeo estático de LaTeX de 01–05 (entornos, llaves, etiquetas y citas): correcto. Las 7 figuras existen en `informe/figuras/`.
+  - pytest: no ejecutado en este bloque (sin cambios de código; el experimenter está midiendo). Último resultado: `435 passed, 1 xfailed` (C-0024).
+  - Scribe: solo `git status --short`, `git diff --stat`, lectura de `agent/CONTEXT.md` y `agent/TASKS.md`, y la hora con `zoneinfo`.
+  - Sin verificar: compilación en letX de 01–05, `informe/main.tex` y `manual/`; lectura completa de README y manual por el orquestador.
+  - Pendiente detectado: `ui/README.md` y la interfaz dicen "cuatro archivos" (son cinco); portada de `informe/main.tex` todavía de la primera entrega (R10).
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0025, wip): `66c7158`.
+- **Siguiente paso:** experimenter (R5c) corrige la frase de N ≥ 800 en `results/experimentos/RESUMEN.md` y `experimentos/notas_interpretacion.md`, y después ejecuta E1d, E2c/E2d y E3b/E3c.
+---

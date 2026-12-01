@@ -87,8 +87,8 @@ Subproyecto 2 — Reparto de presupuesto y selección de participantes\\[0.6cm]}
 \textbf{Profesora:} Luz Enith Guerrero\\[0.3cm]
 \textbf{Grupo:} 2\\[0.3cm]
 \textbf{Repositorio:} \url{https://github.com/GuzGuz0208/ADA}\\[0.3cm]
-\textbf{Versión:} etiqueta \cod{v0.1-primera-entrega}\\[2cm]}
-{\large Manizales, 6 de noviembre de 2026}
+\textbf{Versión:} paquete 0.1.0; primera entrega: etiqueta \cod{v0.1-primera-entrega}\\[2cm]}
+{\large Manizales. Primera entrega: 6 de noviembre de 2026. Manual actualizado: 1 de diciembre de 2026}
 \end{titlepage}
 
 \tableofcontents
@@ -96,9 +96,9 @@ Subproyecto 2 — Reparto de presupuesto y selección de participantes\\[0.6cm]}
 
 \section*{Presentación}
 \addcontentsline{toc}{section}{Presentación}
-Este manual describe el código de \cod{src/ada_g2/} tal como está en la versión \cod{v0.1-primera-entrega} (paquete 0.1.0). Su propósito es que otra persona entienda cómo está construida la implementación y pueda reproducir su ejecución sin explicaciones adicionales de los autores. Sigue el orden de la guía de la primera entrega (§6): Entorno, Arquitectura, Funcionamiento, Uso, Validación y límites, e Identificación y enlace.
+Este manual describe el código de \cod{src/ada_g2/} tal como está (paquete 0.1.0; la primera entrega es la etiqueta \cod{v0.1-primera-entrega}) y la interfaz opcional de \cod{ui/}. Su propósito es que otra persona entienda cómo está construida la implementación y pueda reproducir su ejecución sin explicaciones adicionales de los autores. Sigue el orden de la guía de la primera entrega (§6): Entorno, Arquitectura, Funcionamiento, Uso, Validación y límites, e Identificación y enlace.
 
-Esta versión es la \textbf{solución base} de la primera entrega y \textbf{no es la solución final}: la Sección~\ref{sec:alcance} separa lo implementado de lo parcial y de lo no desarrollado. Las demostraciones (NP-dureza, optimalidad del reparto, cota $1-1/e$) están en el informe técnico (\cod{informe/main.tex}), no aquí. Los supuestos de modelado se identifican como D-xx (registro de decisiones del proyecto). Toda la salida de consola mostrada en este manual es salida real de ejecuciones del código.
+Lo que el código no hace y lo que no está demostrado se dice en la Sección~\ref{sec:limites}, separado en supuestos de modelado, límites operativos, garantías demostradas, lo que no tiene garantía y defectos conocidos. La Sección~\ref{sec:exp-repro} dice cómo reproducir la validación experimental por tamaños (cuyo análisis está en el informe); las variantes del enunciado están en desarrollo (Sección~\ref{sec:alcance}) y no se describen todavía. Las demostraciones (NP-dureza, optimalidad del reparto, cota $1-1/e$, fuerza bruta, validez de los certificados) están en el informe técnico (\cod{informe/main.tex}), no aquí; este manual las resume y remite al informe por el nombre de la sección. Los supuestos de modelado se identifican como D-xx (registro de decisiones del proyecto). Toda la salida de consola mostrada en este manual es salida real de ejecuciones del código.
 
 % =====================================================================
 \section{Entorno}\label{sec:entorno}
@@ -110,6 +110,8 @@ Esta versión es la \textbf{solución base} de la primera entrega y \textbf{no e
 Lenguaje & Python $\ge 3.10$ (probado con 3.12.10)\\
 Dependencias de ejecución & \cod{numpy>=1.26}, \cod{scipy>=1.11} (\cod{pyproject.toml})\\
 Desarrollo y pruebas & \cod{matplotlib>=3.8}, \cod{pytest>=8.0}, \cod{hypothesis>=6.100} (\cod{requirements.txt})\\
+Interfaz gráfica (opcional) & \cod{streamlit>=1.40} (\cod{requirements-ui.txt}); sin ella todo lo demás funciona\\
+Versiones probadas (\cod{pip list} del \cod{.venv}) & pytest 9.2.0, numpy 2.5.4, scipy 1.18.1, matplotlib 3.11.2, hypothesis 6.170.14, streamlit 1.67.0\\
 Sistema compatible & Probado en Windows 11 (Git Bash y PowerShell). No usa rutas absolutas ni nada específico del sistema, por lo que debería funcionar en Linux y macOS, pero allí \textbf{no se ha probado}.\\
 Instalación & \cod{python -m venv .venv}, activar el entorno, \cod{pip install -r requirements.txt}, \cod{pip install -e .}\\
 Punto de entrada & \cod{python -m ada_g2 run|generar|ajustada} (\cod{src/ada_g2/__main__.py} llama a \cod{cli.main})\\
@@ -130,7 +132,8 @@ Activación del entorno: en Windows, \texttt{.venv\textbackslash{}Scripts\textba
 \textbf{Carpeta} & \textbf{Responsabilidad}\\
 \midrule
 \cod{src/ada_g2/} & el código (paquete instalable)\\
-\cod{tests/} & pruebas (7 archivos, 240 pruebas con parametrización)\\
+\cod{tests/} & pruebas (19 archivos de prueba más \cod{helpers.py}; 435 pasan y 1 está marcada como fallo esperado, Sección~\ref{sec:pruebas})\\
+\cod{ui/}, \cod{Iniciar_interfaz.bat}, \cod{requirements-ui.txt}, \cod{.streamlit/} & interfaz gráfica opcional (Secciones~\ref{sec:ui-arq} y~\ref{sec:ui-uso})\\
 \cod{results/} & salidas por caso: \cod{caso_<nombre>/}\\
 \cod{informe/} & informe técnico en LaTeX, con espejo en Markdown\\
 \cod{manual/} & este manual (fuente \cod{manual_tecnico.tex}; versión PDF \cod{manual_tecnico.pdf}; espejo \cod{MANUAL_TECNICO.md})\\
@@ -152,14 +155,31 @@ Activación del entorno: en Windows, \texttt{.venv\textbackslash{}Scripts\textba
 \cod{allocate.py} & \textbf{Parte 1.} Reparto voraz con montículo (\cod{heapq}) y topes por nodo. & \cod{asignar}, \cod{ResultadoReparto}, \cod{PasoReparto}\\
 \cod{rounds.py} & Cadena de $T$ rondas (Parte 2 y luego Parte 1), topes restantes, política de gasto, fallas con probabilidad $q$, verificación explícita de restricciones y comparación con el exacto. & \cod{ejecutar}, \cod{verificar_ronda}, \cod{comparar_exacto}, \cod{Corrida}, \cod{Ronda}\\
 \cod{certificates.py} & Certificados por ejecución (D-14): dualidad de Lagrange para el reparto; cota por programa lineal (HiGHS) para la selección. & \cod{certificar_reparto}, \cod{certificar_seleccion}\\
-\cod{exact.py} & Referencias exactas solo para validar: fuerza bruta de la selección (DFS) y programación dinámica del reparto. & \cod{fuerza_bruta}, \cod{dp_reparto}, \cod{num_subconjuntos}\\
+\cod{exact.py} & Referencias exactas solo para validar: fuerza bruta de la selección (recorrido en profundidad con poda por costo) y programación dinámica del reparto. & \cod{fuerza_bruta}, \cod{dp_reparto}, \cod{num_subconjuntos}\\
 \cod{generator.py} & Instancias sintéticas con el mismo esquema JSON, deterministas por semilla; instancia ajustada D-15 (familia general con $N\neq M$). & \cod{generar}, \cod{ajustada}, \cod{instancia_ajustada}\\
 \cod{trace.py} & Escribe \cod{resultado.json}, \cod{tiempo.csv}, \cod{traza.md} y \cod{traza.csv}. & \cod{escribir_json}, \cod{escribir_tiempos}, \cod{escribir_traza}, \cod{a_dict}\\
-\cod{cli.py} & Línea de comandos \cod{run}, \cod{generar} y \cod{ajustada}; códigos de salida. & \cod{main}, \cod{cmd_run}, \cod{cmd_generar}, \cod{cmd_ajustada}\\
+\cod{cli.py} & Línea de comandos \cod{run}, \cod{generar} y \cod{ajustada}; protocolo de medición de tiempos; códigos de salida. & \cod{main}, \cod{cmd_run}, \cod{cmd_generar}, \cod{cmd_ajustada}\\
 \bottomrule
 \end{longtable}
 
 Dependencias entre módulos: \cod{cli} $\to$ \cod{io}, \cod{rounds}, \cod{trace}, \cod{generator}; \cod{rounds} $\to$ \cod{select}, \cod{allocate}, \cod{certificates}, \cod{exact}, \cod{model}, \cod{io}; \cod{select} $\to$ \cod{model}; \cod{allocate} $\to$ \cod{model}; \cod{certificates} $\to$ \cod{model}, \cod{allocate}.
+
+\subsection{Interfaz gráfica (\texttt{ui/}, opcional)}\label{sec:ui-arq}
+
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+\toprule
+\textbf{Archivo} & \textbf{Responsabilidad}\\
+\midrule
+\cod{ui/envoltura.py} & Sin Streamlit. Guarda el JSON cargado en una carpeta temporal, llama en el mismo proceso a \cod{ada_g2.cli.main(["run", ...])}, captura la salida y el código de salida, y lee los cuatro archivos que el CLI escribió.\\
+\cod{ui/app.py} & Solo dibuja (Streamlit): pestañas Resumen, Por ronda (Selección, Reparto, Verificación), Traza completa, Tiempos y Descargas.\\
+\cod{Iniciar_interfaz.bat} & Lanzador de doble clic en Windows (crea \cod{.venv} e instala lo necesario si no existe).\\
+\cod{.streamlit/config.toml} & Oculta el botón Deploy y el menú de desarrollador; por eso se lanza desde la raíz del repositorio.\\
+\cod{requirements-ui.txt} & \cod{streamlit>=1.40}.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{La interfaz no calcula nada propio:} todo resultado sale de llamar al mismo CLI, así que es idéntico al de la línea de comandos (comprobado por \cod{tests/test_ui.py} en el caso de la profesora). Su dependencia es opcional: sin Streamlit, esa prueba se omite y el resto del proyecto no cambia. Cada ejecución corre el CLI completo, así que con $N$ grande tarda lo mismo que en la terminal. Los valores por defecto de $q$ y de repeticiones están copiados como constantes en \cod{ui/envoltura.py} (en \cod{cli.py} solo existen como literales).
 
 % =====================================================================
 \section{Funcionamiento}\label{sec:funcionamiento}
@@ -194,16 +214,40 @@ Para cada ronda $t=1,\dots,T$ el programa ejecuta el flujo de la Figura~\ref{fig
 \end{figure}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Disponibles.} $A_t$ = nodos con presupuesto total restante $>0$ (D-21) que no fallan en la ronda; cada nodo falla con probabilidad $q$ (D-07: $q=0$ por defecto).
+\item \textbf{Disponibles.} $A_t$ = nodos con presupuesto total restante $>0$ (D-21) que no fallan en la ronda; cada nodo falla con probabilidad $q$ (D-07: $q=0$ por defecto). Son los candidatos de la selección.
 \item \textbf{Parte 2, selección.} \cod{seleccionar} devuelve $S_t\subseteq A_t$ según el modo (\cod{k}, \cod{costo}, \cod{ambos}).
 \item \textbf{Topes.} $r_i(t)$ es el restante del nodo $i$ (política \cod{concentrado}) o $\lceil \mathrm{restante}_i/(T-t+1)\rceil$ (política \cod{uniforme}, D-22).
 \item \textbf{Parte 1, reparto.} \cod{asignar(a_S, topes_S, B)} reparte $B$ unidades entre $S_t$.
-\item \textbf{Verificación.} \cod{verificar_ronda} comprueba las restricciones y se compara $f$ incremental con $f$ directa.
+\item \textbf{Verificación.} \cod{verificar_ronda} comprueba las restricciones de la tabla de abajo y \cod{ejecutar} añade la coherencia $f$ incremental igual a $f$ directa.
 \item \textbf{Certificados.} Dualidad (reparto) y programa lineal (selección).
 \item \textbf{Actualización.} $\mathrm{restante}_i \leftarrow \mathrm{restante}_i - x_i$.
 \end{enumerate}
 
 Al final se verifica la restricción global $\sum_t x_{i,t}\le R_i$. La corrida es correcta (\cod{ok}) si todo cumple.
+
+\paragraph{Restricciones que el código verifica por ronda.} Son 11 filas de \cod{rounds.py::verificar_ronda} más la coherencia numérica que añade \cod{ejecutar}: 12 filas por ronda. Cada una aparece en \cod{resultado.json}, \cod{traza.md} y \cod{traza.csv} con el nombre de la primera columna.
+
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}Xp{3.4cm}@{}}
+\toprule
+\textbf{Nombre en la salida} & \textbf{Qué comprueba} & \textbf{Aplica en}\\
+\midrule
+\cod{|S|<=k} & cupo de participantes & modos \cod{k} y \cod{ambos}\\
+\cod{sum c<=L} & costo de participación & modos \cod{costo} y \cod{ambos}\\
+\cod{sum x<=B} & presupuesto de ruido de la ronda & siempre\\
+\cod{x_i<=tope_i} & tope por nodo de la política (valor: máximo de $x_i-\text{tope}_i$; $\le0$ cumple) & siempre\\
+\cod{x_i<=restante_i} & presupuesto total restante del nodo & siempre\\
+\cod{x_i>=0 entero} & dominio: no negativo \emph{y} entero (valor: mínimo de $x$) & siempre\\
+\cod{x_i entero (tipo)} & cada $x_i$ es un entero de Python o NumPy, no un real (valor: ids que no lo son) & siempre\\
+\cod{S subconjunto de disponibles} & los elegidos estaban disponibles & siempre\\
+\cod{S sin repetidos} & los nodos de $S$ son distintos (valor: ids repetidos) & siempre\\
+\cod{S indices validos} & cada índice de $S$ está en $[0,N)$ (valor: índices inválidos) & siempre\\
+\cod{sum x = unidades de la traza} & el reparto es coherente con su traza unidad a unidad (valor: $\sum x$; límite: unidades de la traza) & siempre\\
+\cod{f incremental = f directa} & coherencia numérica (tolerancia relativa $10^{-9}$) & siempre\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Al final, una restricción global: \cod{sum_t x_it<=R_i}.
 
 \subsection{Algoritmo de la Parte 2 (\texttt{select.py})}
 
@@ -215,7 +259,7 @@ Al final se verifica la restricción global $\sum_t x_{i,t}\le R_i$. La corrida 
 
 \paragraph{Modos} (\cod{limites}): \cod{k} impone $|S|\le k$; \cod{costo} impone $\sum c\le L$; \cod{ambos} impone las dos. En todos, $|S|\le k$ significa ``a lo sumo'' (D-27).
 
-\paragraph{Heurísticas.} En modo \cod{k} solo se usa \cod{voraz_ganancia}, con garantía $1-(1-1/k)^k\ge 1-1/e$ (Nemhauser, Wolsey y Fisher, 1978; la prueba está en el informe, Sección~3.4). En los modos \cod{costo} y \cod{ambos} se toma el mejor entre \cod{voraz_ganancia}, \cod{voraz_razon} (ganancia/costo) y \cod{singleton} (mejor nodo individual factible); en empate gana la primera en ese orden (D-23). El voraz factible salta a los candidatos que no caben en lugar de detenerse (D-29). \textbf{No se afirma garantía en \cod{costo} ni en \cod{ambos}} (R-01).
+\paragraph{Heurísticas.} En modo \cod{k} solo se usa \cod{voraz_ganancia}, con garantía $1-(1-1/k)^k\ge 1-1/e$ (Nemhauser, Wolsey y Fisher, 1978, citado; la prueba y su extensión a la parada temprana y a los candidatos de la ronda están en el informe, Sección~3.5, «Cota $1-1/e$»). En los modos \cod{costo} y \cod{ambos} se toma el mejor entre \cod{voraz_ganancia}, \cod{voraz_razon} (ganancia/costo) y \cod{singleton} (mejor nodo individual factible); en empate gana la primera en ese orden (D-23). El voraz factible salta a los candidatos que no caben en lugar de detenerse (D-29). \textbf{No se afirma garantía en el modo \cod{ambos}} (R-01), y \textbf{este manual no afirma ninguna garantía para el modo \cod{costo}}; la Sección~\ref{sec:limites} detalla qué está demostrado y qué no.
 
 \paragraph{Costo.} Peor caso $\Theta(k\,N\,M)$ en los modos \cod{k} y \cod{ambos}, que es $\Theta(kN^2)$ con $M=N$ en el JSON de la profesora. Por la parada temprana, el mejor caso es $\Theta(NM)$ (Sección~\ref{sec:casos-manual}). Las evaluaciones útiles son $P=kN-k(k-1)/2$, pero el código calcula las $N$ ganancias en cada paso y hace literalmente $kNM$ multiplicaciones; la clase de complejidad no cambia (informe, Sección~3.2, nota de fidelidad).
 
@@ -245,9 +289,9 @@ La ganancia marginal de dar la unidad $(x+1)$ al nodo $i$ es $g_i(x)=a_i\ln\frac
 
 \paragraph{Condición de parada.} Se asignaron $B$ unidades \textbf{o} el montículo quedó vacío (D-28: si $\sum$ topes $<B$, sobra presupuesto y no es un error).
 
-\paragraph{Invariante.} Tras $j$ pasos, las $j$ unidades tomadas son las $j$ mayores ganancias marginales del multiconjunto; por eso el resultado es óptimo (Teorema~3.1 del informe, por intercambio y concavidad).
+\paragraph{Invariante.} Tras $j$ pasos, las $j$ unidades tomadas son las $j$ mayores ganancias marginales del multiconjunto; por eso el resultado es óptimo (teorema de optimalidad del informe, Sección~3.1, por intercambio y concavidad).
 
-\paragraph{Costo.} Mejor caso $\Theta(N)$ ($B=0$) y peor caso $\Theta(N+B(1+\log N))$ (topes $r_i>B$). El peor caso es $\Theta$ y no solo $O$ porque \cod{heappop} y \cod{heapreplace} de CPython siempre bajan hasta una hoja (informe, Sección~3.3). La utilidad final se recalcula directamente, $\sum a_i\ln(1+x_i)$, y no se acumula.
+\paragraph{Costo.} Mejor caso $\Theta(N)$ ($B=0$) y peor caso $\Theta(N+B(1+\log N))$ (topes $r_i>B$). El peor caso es $\Theta$ y no solo $O$ porque \cod{heappop} y \cod{heapreplace} de CPython siempre bajan hasta una hoja (informe, Sección~3.4). La utilidad final se recalcula directamente, $\sum a_i\ln(1+x_i)$, y no se acumula.
 
 \begin{algorithm}[ht]
 \caption{Reparto voraz con montículo (Parte 1)}\label{alg:reparto}
@@ -267,17 +311,27 @@ La ganancia marginal de dar la unidad $(x+1)$ al nodo $i$ es $g_i(x)=a_i\ln\frac
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Certificados (\texttt{certificates.py})}
+\subsection{Referencias exactas (\texttt{exact.py}, solo validación)}\label{sec:exactas}
 
-\paragraph{Reparto (dualidad).} Con $\lambda$ igual a la ganancia de la última unidad asignada (0 si los topes impiden gastar $B$), la cota $UB(\lambda)=\lambda B+\sum_i \max_{0\le x\le r_i}[a_i\ln(1+x)-\lambda x]$ es mayor o igual que el óptimo. El programa exige que la brecha $UB-\text{utilidad}$ sea $\le 10^{-9}$. Si se cumple, el reparto es óptimo sin conocer el óptimo por otro método.
+\paragraph{\cod{fuerza_bruta} (selección).} Recorrido en profundidad: cada subconjunto $\{i_1<i_2<\dots<i_r\}$ se construye agregando sus elementos en orden creciente de posición, así que se visita \textbf{exactamente una vez} (teorema de correctitud, informe Sección~3.3). Actualiza $f$, $R$ y el costo de forma incremental (cada visita cuesta $\Theta(M)$) y poda la rama cuando agregar un nodo excede $L$, lo que es válido porque $c_i\ge0$ (el validador lo exige). \cod{run} la invoca (vía \cod{comparar_exacto}) solo con $N\le20$, y se aborta con \cod{ExactoDemasiadoGrande} si pasa de $3\cdot10^{6}$ visitas.
 
-\paragraph{Selección (programa lineal).} Para cualquier $S$ factible y $f$ monótona y submodular, $f(S^\ast)\le f(S)+\max\{\sum_e\Delta(e\mid S)z_e:\ \sum z_e\le k,\ \sum c_e z_e\le L,\ 0\le z\le 1\}$. Se resuelve con \cod{scipy.optimize.linprog} (HiGHS). La razón certificada es $f(S)/\text{cota}$. Vale con cupo y costo a la vez.
+\paragraph{Visitas y $T(n)$.} Sin poda, las visitas son $V=\sum_{r\le\min(k_{\max},n)}\binom nr$ (recurrencia $V(m,q)=1+\sum_{t=1}^{m}V(m-t,q-1)$ con $V(m,0)=1$) y el tiempo es $T_{\text{fb}}\in\Theta(M\cdot V)$, exponencial en $k$ (informe, Sección~3.3). En el modo \cod{k} el costo es invariante; con poda (\cod{costo}, \cod{ambos}) depende de los costos y $V\le V_{\max}$ (Sección~\ref{sec:casos-manual}).
 
-\paragraph{Exactos de referencia (\texttt{exact.py}, solo validación).} \cod{fuerza_bruta}: DFS sobre subconjuntos factibles (hasta 3\,000\,000 de visitas). \cod{dp_reparto}: programación dinámica sobre nodos y presupuesto.
+\paragraph{\cod{dp_reparto} (reparto).} Programación dinámica sobre nodos y presupuesto; $\Theta(N(B+1)^2)$ en el peor caso.
+
+\subsection{Certificados (\texttt{certificates.py}) y su validez}\label{sec:certificados-manual}
+
+\paragraph{Reparto (dualidad).} Con $\lambda$ igual a la ganancia de la última unidad asignada (0 si los topes impiden gastar $B$), la cota $UB(\lambda)=\lambda B+\sum_i \max_{0\le x\le r_i}[a_i\ln(1+x)-\lambda x]$ es mayor o igual que el óptimo. El programa exige que la brecha $|UB-\text{utilidad}|$ sea $\le 10^{-9}$ (relativa). Si se cumple, el reparto es óptimo salvo esa tolerancia, sin conocer el óptimo por otro método.
+
+\emph{Por qué vale} (informe, Sección~3.6; demostrado por nosotros): \textbf{dualidad débil} (para todo $\lambda\ge0$ y todo reparto factible $x$, $U(x)\le UB(\lambda)$; no necesita concavidad) y \textbf{brecha cero} (con la salida del voraz, $UB(\lambda^\ast)=U(x)$; esta parte sí usa la concavidad).
+
+\paragraph{Selección (programa lineal).} Para cualquier $S$ (factible o no) y $f$ monótona y submodular, $f(S^\ast)\le f(S)+P(S)$, con $P(S)=\max\{\sum_e\Delta(e\mid S)z_e:\ \sum z_e\le k,\ \sum c_e z_e\le L,\ 0\le z\le 1\}$. Se resuelve con \cod{scipy.optimize.linprog} (HiGHS). La razón certificada es $\rho=f(S)/(f(S)+P(S))$: es una \textbf{cota inferior} de la razón real $f(S)/\mathrm{OPT}$, no la razón. Vale con cupo y costo a la vez. Demostrado por nosotros (informe, Sección~3.6).
+
+\textbf{Límite numérico.} La demostración habla del valor exacto $P(S)$; el código usa el que devuelve HiGHS, calculado en punto flotante y óptimo solo hasta la tolerancia del solver. El valor de esa tolerancia no se cotejó con la versión instalada (marcado \textbf{[VERIFICAR]} en el informe). Por tanto la cota y $\rho$ valen hasta esa tolerancia y \textbf{no} son un certificado en aritmética exacta. El informe describe cómo independizarse del solver con multiplicadores $\mu,\nu$; no está implementado.
 
 \subsection{Casos de complejidad: mejor, peor y promedio}\label{sec:casos-manual}
 
-Resumen de la Sección~3.3 del informe, donde están las demostraciones. Las afirmaciones de conteo se comprueban en \cod{tests/test_casos_complejidad.py}. Notación: $\log=\log_2$; $I$ es el número de llamadas a \cod{ganancias_todas}; $V_{\max}=\sum_{r\le k_{\max}}\binom Nr$; $|E|$ es el número de aristas del JSON. \textbf{Modelo A}: los $a_i$ son aleatorios continuos, con $r$ y $B$ fijos. \textbf{Modelo G}: la distribución de \cod{generator.py} (pesos en $[0.1,0.9]$, $a\ge5$, $c\in\{2,\dots,7\}$).
+Resumen de la Sección~3.4 del informe, donde están las demostraciones. Las afirmaciones de conteo se comprueban en \cod{tests/test_casos_complejidad.py} y \cod{tests/test_conteos_pendientes.py}. Notación: $\log=\log_2$; $I$ es el número de llamadas a \cod{ganancias_todas}; $V_{\max}=\sum_{r\le k_{\max}}\binom Nr$; $|E|$ es el número de aristas del JSON. \textbf{Modelo A}: los $a_i$ son aleatorios continuos, con $r$ y $B$ fijos. \textbf{Modelo G}: la distribución de \cod{generator.py} (pesos en $[0.1,0.9]$, $a\ge5$, $c\in\{2,\dots,7\}$).
 
 {\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -292,7 +346,7 @@ DP del reparto & $\Theta(N(B+1))$ & $\Theta(N(B+1)^2)$ & invariante en $a$ & $\T
 Voraz, \cod{k}/\cod{ambos} & $\Theta(NM)$ & $\Theta(kNM)$ & $\Theta(kNM)$ (G) & $\Theta(NM)+\Theta(N+M+kN)$ & estrella o $c_i>L$ / $w_{ij}<1$, $L\ge\sum c$\\
 Voraz, \cod{costo} & $\Theta(NM)$ & $\Theta(\min(N,L+1)NM)$; $\Theta(N^2M)$ si hay $c_i=0$ & $\Theta(\min(N,L+1)NM)$ (G, $L\ge7$) & $\Theta(NM)+\Theta(N^2)$ & $c_i>L$ / $c\equiv1$, $w_{ij}<1$\\
 Fuerza bruta, \cod{k} & invariante & $\Theta(N+M\sum_{r\le k}\binom Nr)$ & invariante & $\Theta(N+kM)$ & cualquiera\\
-Fuerza bruta, \cod{costo}/\cod{ambos} & $\Theta(N+M)$ & $\Theta(N+M\,V_{\max})$ & entre las cotas de G; se mide en T13 & $\Theta(N+k_{\max}M)$ & $c_i>L$ / $L\ge\sum c$\\
+Fuerza bruta, \cod{costo}/\cod{ambos} & $\Theta(N+M)$ & $\Theta(N+M\,V_{\max})$ & entre las cotas de G (sin fórmula cerrada) & $\Theta(N+k_{\max}M)$ & $c_i>L$ / $L\ge\sum c$\\
 Certificado del reparto & $\Theta(|S|)$ & $\Theta(|S|)$ & $\Theta(|S|)$ & $\Theta(|S|)$ & cualquiera\\
 Certificado de la selección & $\Theta(NM)+C_{\text{PL}}$ & $\Theta(NM)+C_{\text{PL}}$ & --- & $\Theta(N+M)+$PL & $C_{\text{PL}}$ no acotado \textbf{[VERIFICAR]}\\
 Solución completa (\cod{k}/\cod{ambos}, $M=N$, sin certificados) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Omega(T_rkN^2)\cap O(T_r(kN^2+B\log k))$ (G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & $B=0$, $c_i>L$ / $w_{ij}<1$, $R_i>T_rB$\\
@@ -302,7 +356,7 @@ Solución completa (\cod{k}/\cod{ambos}, $M=N$, sin certificados) & $\Theta(N^2+
 
 \begin{itemize}[nosep]
 \item \textbf{Reparto}: cuesta $\Theta(N+\sum_j(1+\log h_j))$, donde $h_j$ es el tamaño del montículo. Con topes que se agotan, \cod{heappop} lo encoge: por ejemplo, con $r\equiv1$ y $B\ge N$ el costo es $\Theta(N\log N)$ aunque $B$ sea enorme.
-\item \textbf{Voraz}: $T=\Theta(I\cdot NM)$ con $p\le I\le\min(k_{\max},p+1)$. La iteración que termina con \cod{break} también paga el producto $W(a\odot R)$.
+\item \textbf{Voraz}: $T=\Theta(I\cdot NM)$ con $p\le I\le\min(k_{\max},p+1)$. La iteración que termina con \cod{break} también paga el producto $W(a\odot R)$. En el caso promedio del modelo G, modo \cod{ambos}, $I\ge\max(1,\min(k,\lfloor L/7\rfloor))$; el mínimo con $k$ es necesario porque $I\le k$ (con $k=2$ y $L=100$ sale $I=2$, no $14$). Con el $L$ por defecto la cota es $\Theta(k)$.
 \item \textbf{Fuerza bruta}: $S$ se visita si y solo si $|S|\le k_{\max}$ y $c(S)\le L$. Por eso $\mathbb E[V]=\sum_S\Pr[c(S)\le L]$; no se da fórmula cerrada.
 \item \textbf{Certificados}: el del reparto no depende de $B$. El de la selección resuelve un programa lineal con \cod{linprog(method="highs")}, que elige entre símplex dual y punto interior; es una verificación y no forma parte del algoritmo.
 \item \textbf{Solución completa}: leer $W$ cuesta $\Theta(N^2)$. En cada ronda hay al menos una llamada a \cod{ganancias_todas}, así que $T_{\text{mejor}}$ es $\Theta(T_rN^2)$. \cod{comparar_exacto} (subcomando \cod{run}) solo se ejecuta si $N\le20$.
@@ -432,9 +486,11 @@ k | N x M | voraz S | f(voraz) | f(optimo) | razon | 1-(1-1/k)^k
 cota alcanzada exactamente
 \end{lstlisting}
 
-\subsection{Significado de la salida}\label{sec:salida}
+\subsection{Significado de la salida: dónde están los archivos y cómo leerlos}\label{sec:salida}
 
-Cada \cod{run} escribe cuatro archivos en \cod{<carpeta>/caso_<nombre>/}.
+Cada \cod{run} escribe cinco archivos (\cod{resultado.json}, \cod{tiempo.csv}, \cod{traza.md}, \cod{traza.csv} y \cod{LEEME.md}) en \texttt{<carpeta>/caso\_<nombre del JSON sin extensión>/}. Por ejemplo, para \cod{entrada_G2_red_15_nodos.json} con \cod{--out results/} la carpeta es \cod{results/caso_entrada_G2_red_15_nodos/}.
+
+\paragraph{Archivos versionados frente a archivos regenerados.} Los archivos que trae el repositorio en \cod{results/caso_entrada_G2_red_15_nodos/} los generó \textbf{nuestra versión 0.1.0} (campo \cod{version} de \cod{resultado.json}) en nuestra máquina (campo \cod{entorno}). \textbf{Al ejecutar el comando con \cod{--out results/} esos archivos se sobrescriben} con los de la máquina de quien ejecuta. Para comparar sin perder los nuestros, use otra carpeta, por ejemplo \cod{--out salida_evaluador/}. \cod{resultado.json} (salvo \cod{entorno}), \cod{traza.md} y \cod{traza.csv} son deterministas y deben coincidir; \textbf{no} \cod{tiempo.csv} ni \cod{LEEME.md}, que cambian en cada ejecución (los tiempos dependen de la máquina; \cod{LEEME.md} lleva fecha y hora). El tiempo que imprime la consola es el del \cod{tiempo.csv} de esa ejecución.
 
 \paragraph{\cod{resultado.json}.} Campos principales:
 
@@ -443,13 +499,14 @@ Cada \cod{run} escribe cuatro archivos en \cod{<carpeta>/caso_<nombre>/}.
 \textbf{Campo} & \textbf{Contenido}\\
 \midrule
 \endhead
-\cod{version}, \cod{caso}, \cod{entorno} & versión del paquete, nombre del caso, versión de Python y plataforma\\
-\cod{parametros} & $N$, $T$, $k$, $B$, $L$, aristas, modo, $q$, política, semilla\\
-\cod{avisos} & lista de avisos de la carga (p.\,ej.\ $k\ge N$)\\
+\cod{version}, \cod{caso}, \cod{entorno} & versión del paquete, nombre del caso, \cod{entorno.python} y \cod{entorno.plataforma}\\
+\cod{procedencia} & de dónde sale el archivo: \cod{paquete}, \cod{version}, \cod{archivo_entrada} (solo el nombre, sin ruta), \cod{sha256_entrada} (huella del JSON de entrada), \cod{comando_equivalente}, \cod{semilla}, \cod{modo}, \cod{politica_gasto}, \cod{q}, \cod{carpeta}, \cod{archivos} (los cinco de la carpeta) y una \cod{nota} sobre sobrescritura\\
+\cod{parametros} & \cod{N}, \cod{T}, \cod{k}, \cod{B}, \cod{L}, \cod{aristas}, \cod{modo}, \cod{q}, \cod{politica_gasto}, \cod{semilla}\\
+\cod{avisos} & lista de avisos de la carga (p.\,ej.\ $k\ge N$); vacía si no hay\\
 \cod{rondas[]} & una entrada por ronda (ver abajo)\\
-\cod{totales} & \cod{suma_f}, \cod{suma_utilidad}, \cod{gasto_por_nodo}, \cod{presupuesto_total_nodo}\\
-\cod{verificacion_global} & $\sum_t x_{i,t}\le R_i$\\
-\cod{todo_cumple} & \cod{true} si todo cumple (código de salida 0)\\
+\cod{totales} & \cod{suma_f}, \cod{suma_utilidad}, \cod{gasto_por_nodo} (solo los nodos que gastaron algo), \cod{presupuesto_total_nodo} (todos)\\
+\cod{verificacion_global} & lista con la restricción $\sum_t x_{i,t}\le R_i$ (\cod{restriccion, descripcion, valor, limite, aplica, cumple})\\
+\cod{todo_cumple} & \cod{true} si todas las restricciones y certificados cumplen (código de salida 0)\\
 \bottomrule
 \end{longtable}
 
@@ -460,25 +517,44 @@ Cada elemento de \cod{rondas[]} contiene:
 \textbf{Campo} & \textbf{Contenido}\\
 \midrule
 \endhead
-\cod{ronda}, \cod{disponibles} & número de ronda; nodos disponibles $A_t$\\
-\cod{seleccion} & ids de $S_t$\\
-\cod{detalle_seleccion} & \cod{elegida} y \cod{alternativas} (heurística, $S$ en orden de elección, $f$ y costo)\\
+\cod{ronda}, \cod{disponibles} & número de ronda ($1,\dots,T$); ids de los nodos disponibles $A_t$\\
+\cod{seleccion} & ids de $S_t$, ordenados por índice de nodo\\
+\cod{detalle_seleccion} & \cod{elegida} (heurística ganadora) y \cod{alternativas} (por heurística: \cod{S} en orden de elección, \cod{f} y \cod{costo})\\
 \cod{f}, \cod{costo_participacion} & valor de $f(S_t)$ y costo $\sum c$ de $S_t$\\
-\cod{topes_antes}, \cod{topes_efectivos} & restante por participante antes de la ronda; tope que aplica la política\\
-\cod{reparto}, \cod{unidades_asignadas}, \cod{gasto_ruido} & unidades por nodo; total asignado; ruido gastado\\
+\cod{topes_antes}, \cod{topes_efectivos} & diccionarios id $\to$ unidades: presupuesto restante de cada participante al empezar la ronda; tope que aplica la política\\
+\cod{reparto}, \cod{unidades_asignadas}, \cod{gasto_ruido} & diccionario id $\to$ unidades; total asignado; ruido gastado\\
 \cod{utilidad} & $\sum a_i\ln(1+x_i)$ de la ronda\\
-\cod{verificacion_restricciones} & lista de objetos con \cod{restriccion, descripcion, valor, limite, aplica, cumple}\\
+\cod{verificacion_restricciones} & lista de objetos con \cod{restriccion, descripcion, valor, limite, aplica, cumple}; \cod{valor} es un número o la lista de ids que violan; \cod{aplica} es \cod{false} si el modo no impone esa restricción\\
 \cod{certificado_reparto} & \cod{lambda}, \cod{cota_superior}, \cod{utilidad}, \cod{brecha}, \cod{tolerancia}, \cod{ok}\\
 \cod{certificado_seleccion} & \cod{f_S}, \cod{extra}, \cod{cota_superior}, \cod{razon_certificada}, \cod{ok}\\
-\cod{comparacion_exacto} & \cod{seleccion_optima}, \cod{f_optima}, \cod{razon_voraz_sobre_optimo}, \cod{subconjuntos_evaluados}, \cod{subconjuntos_teoricos}, \cod{reparto_dp_utilidad}, \cod{reparto_voraz_utilidad}, \cod{reparto_dif_abs}, \cod{reparto_optimo}. Es \cod{null} si $N>20$; \cod{reparto_dp_utilidad} es \cod{null} si $|S|B^2>5\cdot 10^{7}$\\
+\cod{comparacion_exacto} & \cod{seleccion_optima}, \cod{f_optima}, \cod{razon_voraz_sobre_optimo}, \cod{subconjuntos_evaluados}, \cod{subconjuntos_teoricos}, \cod{reparto_dp_utilidad}, \cod{reparto_voraz_utilidad}, \cod{reparto_dif_abs}, \cod{reparto_optimo}. Es \cod{null} si $N>20$; \cod{reparto_dp_utilidad} (y los campos de reparto que dependen de él) es \cod{null} si $|S|B^2>5\cdot 10^{7}$\\
 \bottomrule
 \end{longtable}
 
-\paragraph{\texttt{tiempo.csv}.} Columnas \cod{fase, repeticiones, mediana_s, minimo_s, maximo_s} (segundos, 9 decimales). Fases: \cod{carga_json}; \cod{seleccion} y \cod{reparto} (suma de las $T$ rondas); \cod{verificacion}; \cod{certificados}; \cod{seleccion_r<t>} y \cod{reparto_r<t>} por ronda; \cod{pipeline_total}; \cod{referencia_exacta (1 corrida)} (fuerza bruta y DP, una sola vez; no entra en el pipeline). Se ejecuta una corrida de calentamiento sin medir y luego \cod{--repeticiones} corridas; se reporta la mediana (D-11). Los certificados cuestan más que el algoritmo mismo (programa lineal): en el caso de la profesora, 5.2023 ms de 6.6853 ms.
+\paragraph{\texttt{tiempo.csv}.} Una fila por fase. Columnas: \cod{fase}; \cod{repeticiones} (número de muestras de esa fase); \cod{mediana_s}, \cod{minimo_s} y \cod{maximo_s}. \textbf{Unidad: segundos}, con 9 decimales (p.\,ej.\ \cod{0.006254800} s son 6.2548 ms).
+\begin{itemize}[nosep]
+\item \textbf{Protocolo} (\cod{cli.py::cmd_run}). Se mide con \cod{time.perf_counter}. Primero se carga el JSON \cod{--repeticiones} veces (fase \cod{carga_json}; sin calentamiento). Después se ejecuta \textbf{una vez la corrida completa sin medir (calentamiento)} y luego \cod{--repeticiones} corridas medidas (por defecto 5); cada columna resume esas muestras (mediana, mínimo y máximo; D-11). La referencia exacta se mide \textbf{una sola vez} (\cod{repeticiones} igual a 1) y no entra en el pipeline.
+\item \textbf{Fases.} \cod{carga_json}; \cod{seleccion} y \cod{reparto} (suma de las $T$ rondas); \cod{verificacion} (solo \cod{verificar_ronda}); \cod{certificados} (dualidad y programa lineal); \cod{seleccion_r<t>} y \cod{reparto_r<t>} por ronda; \cod{pipeline_total} (todo el ciclo de rondas, incluida la comparación de $f$ incremental con $f$ directa, que no tiene fase propia: por eso las cuatro fases no suman exactamente el total); \cod{referencia_exacta (1 corrida)} (fuerza bruta y DP, una sola vez; solo aparece si $N\le20$).
+\item \textbf{Qué mide y qué no.} El tiempo depende de la máquina, de su carga y del intérprete: no es un resultado del algoritmo ni se compara entre máquinas. Los certificados cuestan más que el algoritmo mismo (programa lineal): en el caso versionado, 4.7776 ms de 6.2548 ms (\cod{tiempo.csv}).
+\end{itemize}
 
-\paragraph{\texttt{traza.md}.} Por ronda: disponibles; para cada heurística, una tabla por paso (\cod{paso, elegido, ganancia marginal, puntaje, costo acum., f acum.}, más la lista de ganancias de los candidatos factibles, truncada a 10); el reparto unidad a unidad (\cod{unidad, nodo, x antes, ganancia marginal, utilidad acum.}); la tabla de verificación de restricciones; y las líneas de los certificados y del exacto. Cierra con la verificación global.
+\paragraph{\texttt{LEEME.md}.} Descripción de la propia carpeta del caso, escrita por el programa: fecha y hora de generación (es el único archivo con fecha), versión, entrada y su SHA-256, parámetros, el comando que la generó, qué contiene cada archivo, la lista de verificaciones, el protocolo de cronometraje (las fases y qué mide cada una), una copia de los tiempos y cómo regenerar sin sobrescribir.
 
-\paragraph{\texttt{traza.csv}.} Columnas \cod{ronda, fase, heuristica_o_restriccion, paso, nodo, valor, detalle}. Valores de \cod{fase}: \cod{seleccion} (nodo elegido; \cod{valor} es la ganancia y \cod{detalle} trae costo y $f$ acumulados), \cod{seleccion_candidato} (ganancia de cada candidato evaluado en ese paso), \cod{reparto} (\cod{valor} es la ganancia; \cod{detalle} trae $x$ antes y la utilidad acumulada), \cod{verificacion} (una fila por restricción; ronda 0 es la global) y \cod{certificado}.
+\paragraph{\texttt{traza.md}.} Texto legible. Encabezado con modo, parámetros, política, $q$, semilla y versión. Por ronda (\texttt{\#\# Ronda t}): lista de disponibles; \texttt{\#\#\# Seleccion (Parte 2)} con, para cada heurística, la línea \texttt{S = \{...\}, f, costo} y una tabla por paso (\cod{paso, elegido, ganancia marginal, puntaje, costo acum., f acum.} y la lista de ganancias de los candidatos factibles, truncada a 10 con ``(+n)''; la heurística elegida lleva la marca \cod{(elegida)}); \texttt{\#\#\# Reparto (Parte 1), unidad a unidad} (participantes y topes, una fila por unidad con \cod{unidad, nodo, x antes, ganancia marginal, utilidad acum.}, y el reparto final con su utilidad); \texttt{\#\#\# Verificacion de restricciones} (\cod{restriccion, valor, limite, aplica, cumple}); y las líneas de los certificados y del exacto. Cierra con \texttt{\#\# Verificacion global} y la suma de $f$ y de utilidades.
+
+\paragraph{\texttt{traza.csv}.} Una fila por evento. Columnas \cod{ronda, fase, heuristica_o_restriccion, paso, nodo, valor, detalle}. Tipos de evento (\cod{fase}):
+
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\texttt{fase}} & \textbf{\texttt{heuristica\_o\_restriccion}} & \textbf{\texttt{paso}, \texttt{nodo}, \texttt{valor}} & \textbf{\texttt{detalle}}\\
+\midrule
+\cod{seleccion} & nombre de la heurística (\cod{voraz_ganancia}, \cod{voraz_razon}, \cod{singleton}) & paso y nodo elegido; valor = ganancia marginal & \cod{costo_acum=...;f_acum=...;puntaje=...}\\
+\cod{seleccion_candidato} & la heurística & paso y nodo candidato; valor = su ganancia en ese paso & vacío\\
+\cod{reparto} & \cod{voraz_monticulo} & unidad y nodo que la recibe; valor = ganancia marginal & \cod{x_antes=...;utilidad_acum=...}\\
+\cod{verificacion} & nombre de la restricción & paso y nodo vacíos; valor = el valor medido (lista de ids con \cod{;} si hay violaciones) & \cod{limite=...;aplica=...;cumple=...}. La restricción global tiene \cod{ronda} igual a 0\\
+\cod{certificado} & \cod{dualidad_reparto} o \cod{lp_seleccion} & vacíos; valor = brecha (dualidad) o razón certificada (LP) & \cod{ok=...}\\
+\bottomrule
+\end{tabularx}
 
 \subsection{Códigos de salida}\label{sec:codigos}
 
@@ -493,79 +569,115 @@ Cada elemento de \cod{rondas[]} contiene:
 \end{tabularx}
 
 \medskip
-El código 3 en \cod{run} no está cubierto por una prueba automática aún (no probado).
+El código 3 de \cod{run} tiene prueba automática (\cod{tests/test_cli_codigo3.py}, forzado con \cod{monkeypatch} sobre los verificadores); no se ha observado en ejecuciones reales con el código actual, porque el código no viola sus propias restricciones.
+
+\subsection{Interfaz gráfica}\label{sec:ui-uso}
+
+Para quien prefiera no usar la terminal. \textbf{Instalación y apertura:} doble clic en \cod{Iniciar_interfaz.bat} (Windows; crea \cod{.venv} e instala lo necesario la primera vez, con conexión a internet) o, a mano desde la raíz del repositorio, \cod{pip install -r requirements-ui.txt} y \cod{python -m streamlit run ui/app.py}. \textbf{Uso:} en la barra lateral se carga el JSON (mismo esquema) o se usa el caso de ejemplo; se eligen modo, política de gasto, $q$, semilla y repeticiones (mismos valores por defecto que el CLI); botón Ejecutar. \textbf{Pestañas:} Resumen (TODO CUMPLE o FALLO, parámetros, totales, avisos), Por ronda (selección con alternativas y pasos, reparto frente a topes, restricciones, certificados y comparación con el exacto), Traza completa (el \cod{traza.md}), Tiempos (el \cod{tiempo.csv}) y Descargas (los cuatro archivos). Con entrada inválida muestra la lista de errores del programa (código 2). Detalle en \cod{ui/README.md}. \textbf{No se ha verificado} el doble clic real sobre el \cod{.bat} desde cero ni la carga de archivo por el selector.
 
 % =====================================================================
 \section{Validación y límites}\label{sec:validacion}
 
-\subsection{Pruebas disponibles}
+\subsection{Pruebas disponibles}\label{sec:pruebas}
 
-Se ejecutan con \cod{pytest -q}. Resultado verificado al escribir este manual: \textbf{240 passed} en unos 18 s (Python 3.12.10).
+Resultado ejecutado el 1 de diciembre de 2026 con \cod{.venv/Scripts/python.exe -m pytest -q} (Python 3.12.10, Windows 11): \textbf{435 passed, 1 xfailed} en 25.92 s. La cifra anterior (``240 pruebas'') quedó desactualizada. El \emph{xfailed} es \textbf{una prueba que documenta un defecto conocido (H5, Sección~\ref{sec:limites}, apartado (e)) y que falla a propósito}: está marcada \cod{xfail(strict=True)}, de modo que cuando el defecto se corrija la prueba dejará de fallar y \cod{pytest} lo señalará como error hasta que se quite la marca. Conviene usar el Python del entorno virtual: con otro intérprete sin \cod{ada_g2} instalado la recolección falla.
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{11cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{9.4cm}@{}}
 \toprule
-\textbf{Archivo} & \textbf{Qué prueba}\\
+\textbf{Archivo} & \textbf{Pruebas} & \textbf{Qué prueba}\\
 \midrule
 \endhead
-\cod{test_reparto.py} & el voraz coincide con la DP exacta en $\ge 500$ instancias (700 en total); restricciones ($\sum x\le B$, $0\le x\le$ tope, entero); certificado de dualidad (brecha $\le 10^{-9}$)\\
-\cod{test_funcion_f.py} & $f(\emptyset)=0$, monotonía, submodularidad (600 instancias), ganancia incremental igual a la diferencia directa, caso Cobertura Máxima\\
-\cod{test_seleccion.py} & restricciones en los tres modos; sin nodos repetidos; razón voraz/exacto $\ge 1-(1-1/k)^k$ en modo \cod{k} (con \cod{hypothesis}); certificado LP mayor o igual que el óptimo; instancia ajustada D-15 (razones exactas 3/4, 19/27, 2101/3125 para $k=2,3,5$); contraejemplos (voraz no óptimo, falla de submodularidad, falla con costos); conteo de evaluaciones $P$ y $kNM$; regresión BUG-1; subcomando \cod{ajustada}\\
-\cod{test_np_reduccion.py} & la reducción desde Cobertura Máxima: ejemplo $4\times 5$ del informe, instancia negativa, equivalencia CobMax-Dec $\Leftrightarrow$ Sel-Dec en la subfamilia $M=N$, $w_{ii}=1$, $a>0$ (60 instancias)\\
-\cod{test_caso_profesora.py} & valores de referencia del caso (selección, $f$, exacto en modo \cod{k}, reparto) re-derivados con el código\\
-\cod{test_cli_validacion.py} & 13 JSON inválidos con salida 2 y mensaje; 5 válidos con salida 0; CLI sobre JSON sintéticos\\
-\cod{test_smoke.py} & humo: reparto igual a la DP, el caso de la profesora cumple las restricciones, voraz frente a fuerza bruta en una instancia generada, generador determinista, mensajes de validación\\
+\cod{test_reparto.py} & 7 & el voraz coincide con la DP exacta (hasta 700 instancias con \cod{hypothesis}); restricciones ($\sum x\le B$, $0\le x\le$ tope, entero); certificado de dualidad (brecha $\le 10^{-9}$)\\
+\cod{test_funcion_f.py} & 4 & $f(\emptyset)=0$, monotonía, submodularidad (600 instancias), ganancia incremental igual a la diferencia directa, caso Cobertura Máxima\\
+\cod{test_seleccion.py} & 65 & restricciones en los tres modos; sin nodos repetidos; razón voraz/exacto $\ge 1-(1-1/k)^k$ en modo \cod{k} (con \cod{hypothesis}); certificado LP mayor o igual que el óptimo; instancia ajustada D-15 (razones exactas 3/4, 19/27, 2101/3125 para $k=2,3,5$); contraejemplos (voraz no óptimo, falla de submodularidad, falla con costos); conteo de evaluaciones $P$ y $kNM$; regresión BUG-1; subcomando \cod{ajustada}\\
+\cod{test_np_reduccion.py} & 102 & la reducción desde Cobertura Máxima: ejemplo $4\times 5$ del informe, instancia negativa, equivalencia CobMax-Dec $\Leftrightarrow$ Sel-Dec en la subfamilia $M=N$, $w_{ii}=1$, $a>0$ (60 instancias)\\
+\cod{test_reduccion_total.py} & 10 & la reducción \emph{total} (casos T1 a T4 y G) implementada de forma independiente: 19\,340 instancias exhaustivas ($n,m\le3$, $k$ y $t$ en todo el rango) más aleatorias; respuestas iguales a la fuerza bruta; números acotados por $\max(n,m)$; subfamilia simétrica\\
+\cod{test_ejemplos_informe.py} & 96 & cada ejemplo numérico y afirmación contable de las secciones 2 y 3 del informe (cada prueba cita la etiqueta LaTeX que comprueba): tablas de la reducción, costeo de $\varphi$, orden de visita, $V(15,5)=4\,944$, cota por multiplicadores, contraejemplo de la cota del voraz en modo \cod{ambos}, números de línea de \cod{src/ada_g2/} citados en el informe\\
+\cod{test_fuerza_bruta_conteo.py} & 8 & \cod{visitados} igual a $V(n,k)$ por recurrencia y a $\sum_r\binom nr$ para $n\le12$; con poda por costo, igual al conteo con \cod{itertools}\\
+\cod{test_casos_complejidad.py} & 33 & mejor, peor y promedio \emph{contando operaciones} (extracciones del montículo, comparaciones de \cod{heappop}, llamadas a \cod{ganancias_todas}, visitas de la fuerza bruta), sin medir tiempos\\
+\cod{test_conteos_pendientes.py} & 7 & \cod{heapreplace} igual a $B$ y \cod{heappop} igual a 0 con $r_i>B$; $\min(N,L+1)$ llamadas en modo \cod{costo} con $c\equiv1$; $p\le I\le\min(k_{\max},p+1)$\\
+\cod{test_parada_temprana.py} & 4 & en modo \cod{k}, si el voraz para antes de $k$, su $f$ es el óptimo (incluye máscara de candidatos parcial)\\
+\cod{test_certificados_adversarial.py} & 8 & dualidad débil para unos 9\,500 valores de $\lambda$ frente a la DP; \cod{_max_entero} frente a enumeración; ganancias del reparto no crecientes; cota a posteriori para $S$ arbitrario en los tres modos\\
+\cod{test_caso_profesora.py} & 13 & valores de referencia del caso (selección, $f$, exacto en modo \cod{k}, reparto) re-derivados con el código\\
+\cod{test_cli_validacion.py} & 44 & JSON inválidos con salida 2 y mensaje; válidos con salida 0; CLI sobre JSON sintéticos; invariancia por permutación de nodos\\
+\cod{test_cli_codigo3.py} & 9 & código de salida 3 del CLI, forzado con \cod{monkeypatch} (el código correcto nunca viola una restricción)\\
+\cod{test_smoke.py} & 5 & humo: reparto igual a la DP, el caso de la profesora cumple las restricciones, voraz frente a fuerza bruta en una instancia generada, generador determinista, mensajes de validación\\
+\cod{test_h5_razon.py} & 3 (1 xfail) & defecto H5 (Sección~\ref{sec:limites}, (e)): la prueba \cod{xfail} expresa el comportamiento deseado; otra fija el comportamiento actual ($f=9$) y debe eliminarse al corregir el defecto\\
+\cod{test_verificacion_r11.py} & 9 & las cuatro verificaciones nuevas por ronda, el campo \cod{procedencia} de \cod{resultado.json} y el \cod{LEEME.md} de cada caso\\
+\cod{test_experimentos.py} & 4 & prueba de humo del arnés de experimentos (modo rápido, carpeta temporal)\\
+\cod{test_ui.py} & 5 & interfaz: la envoltura da el mismo resultado que el CLI; JSON inválido con código 2; prueba de humo de la app (se omite sin Streamlit)\\
 \bottomrule
 \end{longtable}
+
+\noindent(\cod{tests/helpers.py} contiene funciones auxiliares; no son pruebas.) Las pruebas de conteo acompañan a las demostraciones del informe y no las reemplazan.
 
 \subsection{Certificados por ejecución}
 
-Cada corrida falla (código 3) si algún certificado no se cumple: dualidad del reparto (brecha $\le 10^{-9}$) o cota LP de la selección (cota $\ge f(S)$). Para el caso de la profesora: brecha 0 en las tres rondas, cota 151.9871 y razón certificada 0.9578. El subcomando \cod{ajustada} corre voraz y fuerza bruta sobre la instancia ajustada (D-15) y comprueba que la razón es exactamente $1-(1-1/k)^k$.
+Cada corrida falla (código 3) si algún certificado no se cumple: dualidad del reparto (brecha $\le 10^{-9}$) o cota LP de la selección (cota $\ge f(S)$). Para el caso de la profesora (\cod{resultado.json} versionado): brecha 0 en las tres rondas, cota 151.9871 y razón certificada 0.9578 (cota inferior, válida hasta la tolerancia de HiGHS). El subcomando \cod{ajustada} corre voraz y fuerza bruta sobre la instancia ajustada (D-15) y comprueba que la razón es exactamente $1-(1-1/k)^k$.
 
 \subsection{Razón frente al exacto}
 
-En el caso de la profesora (modo \cod{ambos}) la razón voraz/óptimo es 1.0000 (\cod{resultado.json}). En modo \cod{k} es 0.99775, con óptimo 145.9072. Medido por el verificador (3 familias $\times$ 250 instancias, modo \cod{k}): razón mínima 0.8885, siempre $\ge 1-(1-1/k)^k$; en \cod{costo} 0.8864 y en \cod{ambos} 0.8148, \textbf{sin garantía teórica} (R-01).
+En el caso de la profesora (modo \cod{ambos}) la razón voraz/óptimo es 1.0000 (\cod{resultado.json}). En modo \cod{k} es 0.99775, con óptimo 145.9072 (\cod{tests/test_caso_profesora.py}). Razones mínimas medidas (3 familias $\times$ 250 instancias, \cod{tests/test_seleccion.py}; cifras registradas en \cod{agent/CHANGELOG.md}, C-0008): modo \cod{k} 0.8885, siempre $\ge 1-(1-1/k)^k$; modo \cod{costo} 0.8864 y modo \cod{ambos} 0.8148, \textbf{solo mediciones, sin garantía teórica} (R-01).
 
-\subsection{Errores conocidos}
+\subsection{Supuestos, límites y garantías}\label{sec:limites}
 
-\begin{itemize}[leftmargin=*]
-\item \textbf{Ninguno abierto en la lógica.} BUG-1 (la selección usaba la longitud de $a$, es decir $M$, como número de candidatos $N$ en \cod{voraz} y \cod{mejor_singleton}; fallaba con $N\neq M$ en la familia general) se corrigió usando \cod{W.shape[0]}. No afectaba al caso de la profesora ($M=N$) y tiene prueba de regresión.
-\item \textbf{Ids repetidos.} Un id repetido en \cod{nodos} genera además errores en cascada de ``arista a nodo inexistente'' que pueden ocultar otros mensajes (mejora pendiente en \cod{io.py}).
-\item \textbf{Código de salida 3} en \cod{run}: sin prueba automática.
+Se separan cinco cosas que conviene no mezclar.
+
+\paragraph{(a) Supuestos de modelado} (decisiones nuestras; el enunciado no las fija).
+\begin{itemize}[nosep,leftmargin=*]
+\item D-01: $u_i(x)=a_i\ln(1+x)$. D-02: $f$ de cobertura probabilística con $w_{ii}=1$ (familia $N\times M$). D-03: la base resuelve cupo y costo a la vez; los modos \cod{k} y \cod{costo} son por bandera. D-10: grafo no dirigido y simétrico. D-07: $q=0$ en el caso de la profesora. D-12: desempate por menor índice. D-13: $\ln$ natural, enteros, \cod{float64} con tolerancia $10^{-9}$ en pruebas. D-06: topes $r_i=R_i-$ gastado.
+\item D-21: un nodo con tope restante 0 deja de ser candidato; el criterio de selección no cambia entre rondas. D-22: política de gasto \cod{concentrado} o \cod{uniforme}. D-23, D-27, D-28 y D-29: empate entre heurísticas, cupo como desigualdad, parada del reparto con topes agotados y voraz que salta lo que no cabe.
+\item \textbf{El modelo es una decisión nuestra:} el enunciado no define $u_i$ ni $f$; la profesora puede preferir otras formas.
+\item \textbf{Saturación del caso (R-02).} El grafo de la profesora es completo con pesos $\ge 0.2$: $f(S)$ alcanza 145.5795 de un máximo $\sum a=147.8$ (0.9850) y las heurísticas dan valores muy cercanos. El caso discrimina poco; la cota $1-1/e$ se verifica en familias sintéticas.
 \end{itemize}
 
-\subsection{Supuestos y límites}
+\paragraph{(b) Límites operativos} (del programa, no de la teoría).
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Fuerza bruta de referencia solo con $N\le 20$} (\cod{comparar_exacto}, \cod{max_n = 20}) y con un tope de $3\,000\,000$ de visitas (\cod{ExactoDemasiadoGrande}). Con $N$ mayor, \cod{comparacion_exacto} es \cod{null} y el tiempo de referencia exacta no se mide.
+\item \textbf{DP del reparto omitida si $|S|B^2>5\cdot 10^{7}$} (D-24); entonces \cod{reparto_dp_utilidad}, \cod{reparto_dif_abs} y \cod{reparto_optimo} son \cod{null}. El certificado de dualidad sigue disponible.
+\item \textbf{Tolerancias numéricas:} $10^{-9}$ en la brecha de dualidad y en la coherencia de $f$ incremental frente a directa; $10^{-12}$ como mejora mínima en la fuerza bruta. \textbf{El certificado del programa lineal vale hasta la tolerancia de HiGHS} (valor no cotejado, Sección~\ref{sec:certificados-manual}): no es un certificado en aritmética exacta.
+\item \textbf{Reparto pseudo-polinomial en $B$}: $O(N+B\log N)$ es lineal en el valor de $B$, no en sus bits. Con $B$ enorme y sin topes activos ni fallas es costoso (informe, Sección~1.3); el caso continuo con \emph{water-filling} está esbozado en el informe, no implementado.
+\item \textbf{Punto flotante:} la positividad de las ganancias en el modelo G se usa en doble precisión (irrelevante a los tamaños del proyecto; el informe lo señala).
+\item \textbf{Ids repetidos:} un id repetido en \cod{nodos} genera errores en cascada de ``arista a nodo inexistente'' que pueden ocultar otros mensajes (mejora pendiente en \cod{io.py}).
+\item \textbf{Sistema:} solo probado en Windows 11.
+\end{itemize}
 
-\begin{enumerate}[leftmargin=*]
-\item \textbf{Saturación del caso (R-02).} El grafo de la profesora es completo con pesos $\ge 0.2$: $f(S)$ alcanza 145.5795 de un máximo $\sum a=147.8$ (0.9850) y las heurísticas dan valores muy cercanos. El caso discrimina poco; la cota $1-1/e$ se verifica en familias sintéticas.
-\item \textbf{Sin garantía con cupo y costo a la vez (R-01).} La garantía $1-(1-1/k)^k$ es solo para el modo \cod{k}. En \cod{ambos} se usa el mejor de tres heurísticas y se certifica a posteriori (razón certificada por LP), pero no hay cota a priori demostrada.
-\item \textbf{Fuerza bruta solo para $N\le 20$} (\cod{comparar_exacto}, \cod{max_n = 20}; además se corta a los 3\,000\,000 de visitas). Con $N$ mayor, \cod{comparacion_exacto} es \cod{null} y el tiempo de referencia exacta no se mide.
-\item \textbf{DP del reparto omitida} si $|S|B^2>5\cdot 10^{7}$ (D-24); entonces \cod{reparto_dp_utilidad}, \cod{reparto_dif_abs} y \cod{reparto_optimo} son \cod{null}. El certificado de dualidad sigue disponible.
-\item \textbf{Reparto pseudo-polinomial en $B$}: $O(N+B\log N)$ es lineal en el valor de $B$, no en sus bits. Con $B$ enorme y sin topes activos ni fallas es costoso (informe, Sección~1.3); el caso continuo con \emph{water-filling} está esbozado, no implementado.
-\item \textbf{El modelo es una decisión nuestra} (D-01, D-02): el enunciado no define $u_i$ ni $f$. La profesora puede preferir otras formas.
-\item \textbf{Nodos y topes}: un nodo con tope restante 0 deja de ser candidato (D-21); si $\sum$ topes $<B$ el ciclo termina sin gastar todo (D-28).
-\item \textbf{Aristas no dirigidas} (D-10), semilla por defecto 20261105 (D-11), desempate por menor índice (D-12), $q=0$ por defecto (D-07).
-\end{enumerate}
+\paragraph{(c) Garantías demostradas} (por nosotros, en el informe; el manual no repite las pruebas).
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Reparto exacto} (Parte 1): el voraz con montículo y topes es óptimo (teorema de optimalidad, informe Sección~3.1) y cuesta $O(N+B\log N)$. Además, cada ejecución comprueba el óptimo por dualidad (Sección~\ref{sec:certificados-manual}; informe Sección~3.6), hasta la tolerancia indicada en (b).
+\item \textbf{Fuerza bruta exacta} (referencia de la Parte 2): visita cada subconjunto factible exactamente una vez y devuelve un óptimo (teorema de correctitud, informe Sección~3.3); $T_{\text{fb}}\in\Theta(M\cdot V)$, exponencial en $k$.
+\item \textbf{Voraz de selección, solo en el modo \cod{k}:} $f(S)\ge[1-(1-1/k)^k]\,\mathrm{OPT}\ge(1-1/e)\,\mathrm{OPT}$ (Nemhauser, Wolsey y Fisher 1978, \textbf{citado}; la prueba estándar y su extensión a la parada temprana y a los candidatos de la ronda las escribimos nosotros, informe Sección~3.5). La cota es ajustada para este voraz (instancia D-15: 3/4, 19/27, 2101/3125).
+\item \textbf{NP-dureza de la Parte 2} (reducción desde Cobertura Máxima, total y con las dos direcciones; informe Sección~2). La dureza de Cobertura de Conjuntos es citada (Karp 1972; la forma exacta con la que Karp la enuncia está marcada \textbf{[VERIFICAR]}).
+\end{itemize}
 
-\subsection{Alcance: solución base frente a variantes}\label{sec:alcance}
+\paragraph{(d) Lo que NO tiene garantía.}
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Modo \cod{ambos}} (cupo y costo a la vez; el del caso de la profesora): no hay garantía teórica demostrada para la combinación (R-01). El código toma el mejor de tres heurísticas y certifica \emph{a posteriori} con la razón certificada (cota inferior de la razón real, hasta la tolerancia del solver), más la razón contra el exacto cuando $N\le20$. La razón mínima medida (0.8148) es una medición, no una garantía.
+\item \textbf{Modo \cod{costo}:} \textbf{este manual no afirma ninguna garantía.} La discusión de qué se puede demostrar está en redacción y se incorporará cuando esté terminada. La razón mínima medida (0.8864) es solo una medición.
+\item La garantía de cardinalidad (modo \cod{k}) \textbf{no se traslada} a restricciones de costos sin justificación: el informe da el contraejemplo de la hipótesis (H4), cuya razón tiende a 0.
+\item La razón 1.0000 del caso de la profesora es una medición sobre un caso saturado, no una garantía.
+\end{itemize}
 
-Esta versión (\cod{v0.1-primera-entrega}) es la \textbf{solución base} de la primera entrega y \textbf{no es la solución final}.
+\paragraph{(e) Defectos conocidos.}
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{H5 (pendiente de corregir).} En \cod{src/ada_g2/select.py}, el voraz por razón asigna puntaje infinito a todo costo 0 y puede cortar con candidatos útiles todavía disponibles. En la instancia mínima de \cod{tests/test_h5_razon.py} ($W=I_3$ con $w_{01}=w_{10}=1$, $a=(5,4,3)$, $c=(0,0,1)$, $k_{\max}=3$, $L=10$) el voraz por razón devuelve $f=9$, mientras que el voraz por ganancia y el óptimo dan $12$. En los modos \cod{costo} y \cod{ambos} el mejor de tres lo tapa en ese caso, pero la heurística por razón por sí sola está mal. La prueba \cod{xfail} lo documenta; no afecta al caso de la profesora (todos sus costos son positivos).
+\item \textbf{BUG-1} (la selección usaba la longitud de $a$, es decir $M$, como número de candidatos $N$ en \cod{voraz} y \cod{mejor_singleton}; fallaba con $N\neq M$ en la familia general) está corregido usando \cod{W.shape[0]}; no afectaba al caso de la profesora ($M=N$) y tiene prueba de regresión.
+\item Mensajes en cascada con ids repetidos (ver (b)).
+\end{itemize}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
-\toprule
-\textbf{Componente} & \textbf{Estado en esta versión}\\
-\midrule
-\endhead
-Parte 1, reparto voraz exacto con montículo y topes por nodo & implementado, probado contra DP exacta y certificado por dualidad\\
-Parte 2, selección voraz (modos \cod{k}, \cod{costo}, \cod{ambos}), fuerza bruta de referencia y cota LP a posteriori & implementado y probado\\
-$T$ rondas en cadena (Parte 2 y luego Parte 1) con topes que bajan entre rondas & implementado ($q=0$ en el caso de la profesora, D-07)\\
-Variante (a), costos de participación con garantía demostrada (Khuller et al.) & \textbf{parcial}: hay mejor-de-3 (voraz, razón y mejor nodo único), pero sin garantía para cupo y costo (R-01) ni enumeración parcial\\
-Variante (b), fallas con probabilidad $q$ y comparación de políticas con $\ge 100$ semillas & \textbf{parcial}: \cod{--q} y \cod{--politica} existen; falta el experimento comparativo\\
-Variante (c), nodos relacionados (caso aditivo y caso competencia) & \textbf{no desarrollada}\\
-Validación experimental ($\ge 5$ tamaños, gráfica tiempo frente a $n$ contra $T(n)$) & \textbf{no desarrollada} (tarea T13)\\
-\bottomrule
-\end{longtable}
+\subsection{Validación experimental: cómo reproducirla y dónde están los resultados}\label{sec:exp-repro}
 
-\paragraph{Componentes aún no desarrollados.} Barrido experimental por tamaños y estimación empírica de $T(n)$ (T13); deducción completa de $T(n)$ con constantes; variante (c); experimento comparativo de la variante (b). El informe y este manual se compilan en letX (D-20).
+El arnés \cod{experimentos/} (no modifica \cod{ada_g2}) mide el tiempo real de \cod{asignar}, \cod{seleccionar} (modo \cod{k}) y \cod{fuerza_bruta} con tamaños crecientes y lo contrasta con el $T(n)$ del informe (experimentos E1 a E3); además comprueba la razón voraz/óptimo frente a la cota (E4) y el reparto frente a la programación dinámica (E5), y hace un diagnóstico de sobrecostes. El análisis está en la Sección~5 del informe; aquí solo se dice cómo reproducirlo.
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Comando} (desde la raíz, con el Python del entorno): \cod{.venv/Scripts/python.exe -m experimentos} (barrido completo, semilla 20261105, unos dos minutos). Variantes: \cod{--rapido --salida <carpeta>} (prueba de humo), \cod{--exp E1c D} (solo algunos experimentos) y \cod{--solo-resumen} (regenera \cod{RESUMEN.md} desde los CSV sin medir). Detalle en \cod{experimentos/README.md}.
+\item \textbf{Protocolo:} \cod{time.perf_counter}, un calentamiento sin medir, mediana de al menos 5 repeticiones, solo se cronometra la llamada al algoritmo (no la generación de la instancia) y 1 hilo de BLAS, porque con varios el tiempo del producto matriz-vector depende de la carga del sistema.
+\item \textbf{Resultados:} \cod{results/experimentos/} (un CSV y un PNG por experimento, \cod{ajustes_*.csv}, \cod{DIAG_*.csv}, \cod{metadatos_*.json} con el entorno y \cod{RESUMEN.md}). Las gráficas usadas en el informe están copiadas en \cod{informe/figuras/}. Los tiempos dependen de la máquina; el barrido completo \textbf{sobrescribe} esos archivos.
+\item \textbf{Límite:} son tiempos de CPython en una máquina; validan la clase de crecimiento, no las constantes.
+\end{itemize}
+
+\subsection{En desarrollo}\label{sec:alcance}
+
+Siguen en curso y \textbf{no se describen aquí todavía} las variantes del enunciado (costos de participación con garantía demostrada, fallas con probabilidad $q$ y comparación de políticas, nodos relacionados). Lo que hoy existe en el código es lo descrito arriba (las opciones \cod{--q} y \cod{--politica} existen; los experimentos con ellas no están reportados). El informe y este manual se compilan en letX (D-20).
 
 % =====================================================================
 \section{Identificación y enlace}\label{sec:ident}

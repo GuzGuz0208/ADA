@@ -155,9 +155,11 @@ D-26 & Modelo de cómputo: aritmética real de costo unitario (incluido $\ln$); 
 D-27 & El cupo es una desigualdad, $|S|\le k$, no $|S|=k$; con costos las dos lecturas no equivalen & Def.~\ref{def:seleccion}, Obs.~\ref{obs:exactok}\\
 D-28 & Si los topes se agotan antes que $B$, el reparto para tras $J=\min(B,\sum_ir_i)$ unidades; no es un error & Teorema~\ref{teo:optimo}\\
 D-29 & Voraz con costos: en cada paso elige el mejor candidato \emph{que cabe} (salta los que no caben); para si ninguno cabe, si $|S|=k$ o si la mayor ganancia es $\le0$ & Modos \texttt{costo} y \texttt{ambos}\\
+D-36 & Caso promedio bajo un modelo declarado: la distribución del generador (pesos en $[0.1,0.9]$, $a_i\ge5$); toda cifra promedio se etiqueta con ese modelo & Sección~\ref{sec:casos}\\
+D-37 & Voraz en modo \texttt{costo}: $k_{\max}=|\text{candidatos}|$, luego cuesta $\Theta(\min(N,L+1)NM)$ si todo $c_i\ge1$ & Sección~\ref{sec:casos}\\
 \bottomrule
 \end{tabular}
-\caption{Supuestos de modelado y decisiones que cambian resultados. No se listan las decisiones que solo fijan formato, herramientas, verificación, análisis de costo o entrega (D-09, D-14 a D-20, D-24, D-25 y D-30 en adelante); la validez de los certificados de D-14 se demuestra en la Sección~\ref{sec:cert-validez}.}\label{tab:supuestos}
+\caption{Supuestos de modelado y decisiones que cambian resultados. No se listan las decisiones que solo fijan formato, herramientas, verificación, análisis de costo o entrega (D-09, D-14 a D-20, D-24, D-25, D-30 a D-35 y D-38 en adelante); la validez de los certificados de D-14 se demuestra en la Sección~\ref{sec:cert-validez}.}\label{tab:supuestos}
 \end{table}
 
 \paragraph{Qué cubre esta primera entrega.} Formalización de ambas partes, prueba de NP-dureza de la Parte 2, optimalidad del voraz de la Parte 1 (Teorema~\ref{teo:optimo}), aplicación de la cota $1-1/e$ a nuestra $f$ (Teorema~\ref{teo:nwf}) y ejecución de la solución base sobre el caso de la profesora (Sección~\ref{sec:caso}).
