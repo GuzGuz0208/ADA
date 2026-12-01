@@ -492,3 +492,28 @@
   - Commit de C-0022: `dded4fd`; commit de C-0023: `03747a6` (las entradas C-0022 y C-0023 decían "pendiente").
 - **Commit:** pendiente (hash en el reporte del scribe).
 - **Siguiente paso:** R11 (i) H5 — esperar la especificación de la variante (a) del theorist (R6) y luego el implementer corrige `src/ada_g2/select.py` y quita el xfail de `tests/test_h5_razon.py`. Mientras tanto, R11b (report-writer) alinea README, manual e `informe/INFORME.md` con 11 verificaciones, 5 archivos por caso y la procedencia (`agent/TASKS.md`).
+
+### C-0025 · 2026-12-01 08:45 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R6, R5b y R11b en curso (TRABAJO EN CURSO, SIN REVISAR)
+- **Tipo:** wip
+- **Archivos:**
+  - M `README.md` — sincronización con C-0024 (report-writer, segunda pasada, R11b). Sin revisar.
+  - M `manual/MANUAL_TECNICO.md`, `manual/manual_tecnico.tex` — sincronización con C-0024 (report-writer, R11b). Sin revisar.
+  - M `informe/INFORME.md` — espejo de sincronización (report-writer, R11b/R10). Sin revisar.
+  - M `informe/secciones/01_formalizacion.tex`, `03_optimalidad_y_cota.tex` — referencias a `rounds.py` y ajustes de sincronización (report-writer, R11b). Sin revisar.
+  - M `informe/secciones/04_caso_profesora.tex` — tabla `tab:verif` y tabla de tiempos regenerada con el `tiempo.csv` nuevo (report-writer, R11b). Sin revisar.
+  - A `informe/secciones/05_validacion_experimental.tex` (321 líneas) — sección de validación experimental (report-writer, R5b). Sin revisar.
+  - A `informe/figuras/` — 7 PNG copiados de `results/experimentos/` (report-writer, R5b). Sin revisar.
+  - A `informe/secciones/06_variante_costos.tex` (325 líneas) — variante (a), costos (theorist, Opus 5.5, R6). Sin revisar.
+  - A `informe/secciones/08_variante_relacionados.tex` (656 líneas) — variante (c), relacionados (theorist, Opus 5.5, R6). Sin revisar.
+  - Pendiente: `informe/secciones/07_variante_rondas.tex` (variante b, R6) no existe aún.
+  - Pendiente: `informe/main.tex` no incluye 05–08 (los `\input` los añade el orquestador al aceptar cada sección).
+  - M `agent/CHANGELOG.md` (esta entrada), `agent/CONTEXT.md`, `agent/TASKS.md` (R6, R5b y R11b en 🔄), `agent/log/auto_changes.log` (traza automática).
+- **Qué y por qué:** registro de trabajo a medias antes de cerrar la sesión. Los tres agentes se cortaron por el límite de uso de 5 h (se restablecía a la 1:10 p. m. de Bogotá) y el orquestador los reanudó con SendMessage hacia las 08:45. El sistema avisó de que su trabajo quedó sin revisión de seguridad; el orquestador lo inspeccionó: solo tocaron sus archivos, sin instrucciones ni código ajenos; las únicas URL añadidas son la del repositorio y la de CPython. Se registra como wip porque el orquestador aplazó varias veces el registro que pedía el hook Stop mientras los agentes trabajaban; a partir de ahora el trabajo a medias se registra como wip.
+- **Verificación:**
+  - Orquestador (chequeo estático de LaTeX): entornos y llaves balanceados en 01–06 y 08; única referencia rota `sec:vb` (la sección 07 falta por escribir).
+  - pytest: no ejecutado en este bloque. Último resultado: `435 passed, 1 xfailed` (C-0024, orquestador).
+  - Scribe: no ejecutó nada más que `git status --short` y `git diff --stat`.
+  - **Sin verificar:** demostraciones de 06 y 08 (en particular el contraejemplo `ce:va-ambos` y la garantía de la heurística de 08); cifras de 05 frente a los CSV de `results/experimentos/`; compilación en letX de todo lo anterior.
+  - Hora de Bogotá: `python -c` con `zoneinfo` (America/Bogota) → 2026-12-01 08:45. (`TZ=America/Bogota date` en Git Bash devuelve UTC; no usarlo.)
+- **Commit:** `pendiente` (hash en el reporte del scribe). Commit anterior (C-0024): `473401e`.
+- **Siguiente paso:** `agent/CONTEXT.md` § "Siguiente paso inmediato": pedir a los agentes (o a nuevos con los encargos de TASKS R6, R5b y R11b) que terminen `informe/secciones/07_variante_rondas.tex`, el espejo y sus reportes; luego revisar 05 contra `results/experimentos/` y 06–08 con el verifier por fuerza bruta.
