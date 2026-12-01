@@ -13,7 +13,7 @@
 \caption{\textsc{Reparto} (voraz por ganancia marginal con montículo y topes)}\label{alg:reparto}
 \textbf{Forma/Tipo/Nombre:} E: entero $N$; E: arreglo real $a[1..N]$; E: arreglo entero $r[1..N]$; E: entero $B$; S: arreglo entero $x[1..N]$.
 \begin{algorithmic}[1]
-\Require $N\ge1$, $a_i>0$, $r_i\in\Nat$, $B\in\Nat$.
+\Require $N\ge0$ (en las rondas puede ser $S_t=\emptyset$), $a_i>0$, $r_i\in\Nat$, $B\in\Nat$.
 \Ensure $\sum_i x_i\le B$, $0\le x_i\le r_i$ y $U(x)=\sum_i a_i\ln(1+x_i)$ es máxima entre los repartos factibles.
 \For{$i=1$ \textbf{hasta} $N$}
   \State $x[i]\gets 0$
@@ -78,7 +78,7 @@ En ambos casos $x^{(J)}$ es óptimo.
 Dos nodos, $B=2$, sin topes, con ganancias marginales $g_1=(1,10)$ (convexa: la segunda unidad vale más) y $g_2=(2,1)$. Voraz: paso 1, $\max\{g_1(0),g_2(0)\}=\max\{1,2\}$, elige el nodo 2; paso 2, $\max\{g_1(0),g_2(1)\}=\max\{1,1\}$, empate, elige el nodo 1 (menor índice). Utilidad $2+1=3$. Óptimo: $x=(2,0)$ con utilidad $1+10=11$. El paso (7) falla porque $g_1(1)>g_1(0)$.
 \end{contraejemplo}
 
-\begin{observacion}[prueba alternativa por ``las $B$ mayores ganancias'']
+\begin{observacion}[prueba alternativa por ``las $B$ mayores ganancias'']\label{obs:mayores}
 $U(x)=\sum_i\sum_{s<x_i}g_i(s)$: todo reparto factible toma, de cada nodo, un \emph{prefijo} de su lista $g_i(0)\ge g_i(1)\ge\dots\ge g_i(r_i-1)$, y en total a lo sumo $B$ elementos del multiconjunto $G=\{g_i(s):i\in S,\ 0\le s<r_i\}$. Como todos son positivos, $U(x)\le$ suma de los $\min(B,|G|)$ mayores de $G$. Como cada lista está ordenada de mayor a menor, el máximo de $G$ entre lo no tomado es siempre la cabeza de alguna lista, que es lo que extrae el voraz; así toma exactamente los $\min(B,|G|)$ mayores y alcanza la cota.
 \end{observacion}
 
@@ -114,18 +114,35 @@ Sumando los subtotales, usando $N'\le N$ y agrupando por $N$, por $J$ y por $J(1
 \[
 T(N,B)\le\alpha N+\beta_1J+\beta_2J(1+\log N)+\gamma,
 \]
-con $\alpha=c_1+c_2+c_4+c_5+c_6+c_7$ (líneas 1, 2, 4, 5, 6 y 7), $\beta_1=c_9+c_{11}+c_{12}$ (líneas 9, 11 y 12), $\beta_2=c_{10}+c_{13}$ (líneas 10 y 13) y $\gamma=c_1+c_3+c_4+c_7+c_8+c_9+c_{14}$ (las ejecuciones que no dependen de $N$ ni de $J$: la evaluación de salida de cada ciclo y las líneas 3, 7, 8 y 14). Con $J\le B$, $1\le1+\log N$ y $\beta=\beta_1+\beta_2$:
+con $\alpha=c_1+c_2+c_4+c_5+c_6+c_7$ (líneas 1, 2, 4, 5, 6 y 7), $\beta_1=c_9+c_{11}+c_{12}$ (líneas 9, 11 y 12), $\beta_2=c_{10}+c_{13}$ (líneas 10 y 13) y $\gamma=c_1+c_3+c_4+c_7+c_8+c_9+c_{14}$ (las ejecuciones que no dependen de $N$ ni de $J$: la evaluación de salida de cada ciclo y las líneas 3, 7, 8 y 14). Si $N=0$, el montículo está vacío, $J=0$ y el término en $J$ no aparece: $T=\Theta(1)$. Para $N\ge1$, con $J\le B$, $1\le1+\log N$ y $\beta=\beta_1+\beta_2$:
 \[
-T(N,B)\le \alpha N+\beta B(1+\log N)+\gamma\ \Longrightarrow\ T(N,B)\in O(N+B\log N).
+T(N,B)\le \alpha N+\beta B(1+\log N)+\gamma\ \Longrightarrow\ T(N,B)\in O\bigl(N+B(1+\log N)\bigr),
 \]
+que para $N\ge2$ se escribe $O(N+B\log N)$, porque entonces $1\le\log N$. Con $N=1$ no se puede quitar el ``$1+$'': $\log1=0$, pero el ciclo sigue haciendo hasta $B$ iteraciones.
 \emph{Fidelidad al código:} \cod{allocate.py::asignar} no hace una extracción y una inserción por separado (líneas 10 y 13), sino una sola operación de montículo por iteración: \texttt{heapreplace} si el nodo sigue por debajo de su tope y \texttt{heappop} si lo alcanzó. La clase no cambia; el costeo de ese código, línea a línea, está en la Proposición~\ref{prop:casos-reparto}.
 
-\textbf{Mejor caso} ($B=0$ o todos los $r_i=0$): $J=0$ y $T_{\text{mejor}}\in\Theta(N)$. \textbf{Peor caso}: $T_{\text{peor}}(N,B)\in\Theta(N+B(1+\log N))$, que para $N\ge2$ es $\Theta(N+B\log N)$. La cota superior es la de arriba. La inferior se alcanza con topes holgados ($r_i>B$ para todo $i$): entonces $J=B$, el montículo conserva sus $N$ elementos durante todas las extracciones, y en la implementación de CPython cada extracción baja siempre hasta una hoja, sea cual sea el valor de las claves (Lema~\ref{lem:heapq}). Por eso cada extracción cuesta $\Omega(1+\log N)$ y no solo $O(\log N)$. La deducción completa, con instancia testigo y caso promedio, está en la Proposición~\ref{prop:casos-reparto}. \textbf{Espacio}: el pseudocódigo usa $\Theta(N)$ (arreglos $x$, $a$, $r$ y $H$). El código guarda además la traza de las $J$ unidades, así que usa $\Theta(N+J)\subseteq O(N+B)$.
+\textbf{Mejor caso}: $T_{\text{mejor}}(N,B)\in\Theta(1+N)$. Testigo: $r\equiv0$, que da $J=0$ para \emph{cualquier} $B$ (el ejemplo $B=0$ solo es testigo para los tamaños $(N,0)$, porque $B$ es una de las variables del tamaño). \textbf{Peor caso del código} (\cod{allocate.py::asignar}; la cota inferior depende de cómo extrae \texttt{heapq}, no del pseudocódigo): $T_{\text{peor}}(N,B)\in\Theta(N+B(1+\log N))$ para $N\ge1$, que para $N\ge2$ es $\Theta(N+B\log N)$. La cota superior es la de arriba. La inferior se alcanza con topes holgados ($r_i>B$ para todo $i$): entonces $J=B$, el montículo conserva sus $N$ elementos durante todas las extracciones, y en la implementación de CPython cada extracción baja siempre hasta una hoja, sea cual sea el valor de las claves (Lema~\ref{lem:heapq}). Por eso cada extracción cuesta $\Omega(1+\log N)$ y no solo $O(\log N)$. La deducción completa, con instancia testigo y caso promedio, está en la Proposición~\ref{prop:casos-reparto}. \textbf{Espacio}: el pseudocódigo usa $\Theta(N)$ (arreglos $x$, $a$, $r$ y $H$). El código guarda además la traza de las $J$ unidades, así que usa $\Theta(N+J)\subseteq O(N+B)$.
 
 \paragraph{Pseudo-polinomialidad.} La entrada ocupa $\Theta(N\beta+\log B)$ bits, pero el número de iteraciones $J$ puede ser $B=2^{\log B}$: el algoritmo es polinomial en $N$ y en el \emph{valor} de $B$, pero exponencial en la longitud de $B$. Por ejemplo, duplicar la longitud en bits de $B$ (de $\log B$ a $2\log B$) eleva $B$ al cuadrado y con él el número de iteraciones.
 
-\begin{observacion}[presupuesto continuo, \emph{water-filling}; esbozo, la deducción completa es T11]\label{obs:waterfilling}
-Si $x_i\in[0,r_i]$ es real, el problema $\max\sum_ia_i\ln(1+x_i)$, $\sum_ix_i\le B$, es cóncavo con restricciones lineales y sus condiciones de Karush–Kuhn–Tucker son suficientes. Igualando la derivada $a_i/(1+x_i)$ a un multiplicador común $\lambda$ se obtiene $x_i(\lambda)=\min\{r_i,\max\{0,\,a_i/\lambda-1\}\}$. Si $\sum_ir_i\le B$, la solución es $x=r$; si no, $\lambda>0$ se elige con $\sum_ix_i(\lambda)=B$. La función $\lambda\mapsto\sum_ix_i(\lambda)$ es continua, no creciente y lineal a trozos en $1/\lambda$, con $2N$ puntos de quiebre ($\lambda=a_i$ y $\lambda=a_i/(1+r_i)$): ordenarlos y recorrerlos cuesta $O(N\log N)$, \textbf{independiente de $B$}. Así el caso continuo elimina el factor pseudo-polinomial. El nombre viene de ``llenar con agua'' recipientes de fondo $1/a_i$ hasta el mismo nivel $1/\lambda$.
+\begin{observacion}[presupuesto continuo, \emph{water-filling}; demostrado por nosotros, no implementado]\label{obs:waterfilling}
+Si $y_i\in[0,r_i]$ es real, el problema es $\max U(y)=\sum_ia_i\ln(1+y_i)$ con $\sum_iy_i\le B$, y $a_i>0$. Para $\lambda>0$ sea
+\[
+x_i(\lambda)=\min\bigl\{r_i,\ \max\{0,\ a_i/\lambda-1\}\bigr\},\qquad X(\lambda)=\sum_ix_i(\lambda).
+\]
+\emph{Afirmación.} Si $\sum_ir_i\le B$, el óptimo es $y=r$. Si $\sum_ir_i>B$, existe $\lambda^\ast>0$ con $X(\lambda^\ast)=B$, y $x(\lambda^\ast)$ es óptimo.
+
+\emph{Demostración} (dualidad débil, el mismo argumento de la Proposición~\ref{prop:dualidad}(a), sin condiciones de Karush–Kuhn–Tucker).
+(1) Si $\sum_ir_i\le B$, $r$ es factible y cada $u_i$ es creciente, así que $U(y)\le U(r)$ para todo $y$ factible.
+(2) Sea $\lambda>0$. La función $z\mapsto u_i(z)-\lambda z$ es cóncava en $[0,r_i]$, con derivada $a_i/(1+z)-\lambda$, que es decreciente y se anula en $z^\ast=a_i/\lambda-1$. Luego crece hasta $z^\ast$ y decrece después, y su máximo en $[0,r_i]$ está en la proyección de $z^\ast$ sobre $[0,r_i]$, que es $x_i(\lambda)$.
+(3) $X$ es continua y no creciente en $(0,\infty)$. Si $\lambda\le\min_ia_i/(1+r_i)$, entonces $x_i(\lambda)=r_i$ para todo $i$ y $X(\lambda)=\sum_ir_i>B$. Si $\lambda\ge\max_ia_i$, entonces $X(\lambda)=0\le B$. Por el teorema del valor intermedio existe $\lambda^\ast>0$ con $X(\lambda^\ast)=B$.
+(4) Para todo $y$ factible, como $\lambda^\ast>0$ y $B-\sum_iy_i\ge0$, y por (2),
+\[
+U(y)\le\lambda^\ast B+\sum_i\bigl[u_i(y_i)-\lambda^\ast y_i\bigr]\le\lambda^\ast B+\sum_i\bigl[u_i(x_i(\lambda^\ast))-\lambda^\ast x_i(\lambda^\ast)\bigr]=U(x(\lambda^\ast)),
+\]
+donde la última igualdad usa $X(\lambda^\ast)=B$. Como $x(\lambda^\ast)$ es factible, es óptimo. $\blacksquare$
+
+\emph{Costo.} Cada $x_i(\lambda)$ tiene dos quiebres, $\lambda=a_i/(1+r_i)$ y $\lambda=a_i$: vale $r_i$ antes del primero, $a_i/\lambda-1$ entre ambos y $0$ después del segundo. Entre dos quiebres consecutivos, $X(\lambda)=p+q/\lambda$, con $q$ la suma de los $a_i$ de los nodos ``activos'' (los del tramo central) y $p$ la suma de los $r_i$ saturados menos el número de activos. Ordenar los $2N$ quiebres cuesta $O(N\log N)$ (por ejemplo, con ordenamiento por mezcla \cite[cap.~2]{clrs}); al recorrerlos en orden creciente, cada quiebre cambia el estado de un solo nodo, así que $p$ y $q$ se actualizan y $X$ se evalúa en $O(1)$ por quiebre; en el tramo donde $X$ cruza $B$ se despeja $\lambda^\ast$ de $p+q/\lambda=B$ en $O(1)$; y $x(\lambda^\ast)$ se calcula en $O(N)$. Total $O(N\log N)$, \textbf{independiente de $B$}: el caso continuo no tiene el factor pseudo-polinomial. El nombre viene de ``llenar con agua'' recipientes de fondo $1/a_i$ hasta el mismo nivel $1/\lambda$. No lo implementamos: nuestro modelo reparte unidades enteras (D-13).
 \end{observacion}
 
 % ------------------------------------------------------------
@@ -191,7 +208,7 @@ Línea & Instrucción & Ejecuciones & Subtotal\\
 \end{center}
 El término dominante es la línea 10, ejecutada exactamente $P\cdot M$ veces: $T(N,k,M)\in\Theta(k\cdot N\cdot M)$. Esta clase es \emph{invariante} para el \textbf{pseudocódigo}, porque el Algoritmo~\ref{alg:voraz} no tiene parada temprana: siempre hace $k$ pasos. El \textbf{código} (\cod{select.py::voraz}) sí se detiene antes: cuando ningún candidato factible cabe en el costo o cuando la mayor ganancia es $\le0$. Por eso su mejor caso es $\Theta(NM)$ y solo su peor caso es $\Theta(kNM)$ (Proposición~\ref{prop:casos-voraz}); la garantía $1-1/e$ no se pierde por parar antes (Observación~\ref{obs:parada}). Una evaluación de ganancia marginal (líneas 8–10) cuesta $\tau=\Theta(M)$, de acuerdo con la forma $O(N\cdot k\cdot\tau)$ del enunciado. \textbf{En el JSON} ($M=N$): $T(N,k)\in\Theta(k\,N^2)$. Espacio: $\Theta(NM)$ por la matriz $W$ (entrada) y $\Theta(N+M)$ adicional.
 
-\paragraph{Nota de fidelidad al código (hallazgo del verifier, C-0008).} El pseudocódigo omite los nodos ya elegidos (línea 7), de modo que sus evaluaciones útiles son $P=kN-k(k-1)/2$. La implementación (\cod{src/ada_g2/select.py}) calcula en cada paso las ganancias de \emph{todos} los candidatos con el producto matriz-vector $W(a\odot R)$ y después enmascara a los ya elegidos; por eso hace literalmente $k\cdot N\cdot M$ multiplicaciones y no $P\cdot M$. Como $P>kN/2$, la diferencia es un factor menor que $2$ y la clase $\Theta(kNM)$ se mantiene. La prueba \cod{test_conteo_evaluaciones_P_por_M} (\cod{tests/test_seleccion.py}) cuenta las evaluaciones.
+\paragraph{Nota de fidelidad al código (hallazgo del verifier, C-0008).} El pseudocódigo omite los nodos ya elegidos (línea 7), de modo que sus evaluaciones útiles son $P=kN-k(k-1)/2$. La implementación (\cod{src/ada_g2/select.py}) calcula en cada paso las ganancias de \emph{todos} los candidatos con el producto matriz-vector $W(a\odot R)$ y después enmascara a los ya elegidos; por eso el producto matriz-vector hace literalmente $k\cdot N\cdot M$ multiplicaciones, y no $P\cdot M$. Contando también las $M$ de formar $a\odot R$ y las $M$ de actualizar $R$ en cada paso, son $kNM+2kM$ multiplicaciones cuando se hacen los $k$ pasos. Como $P>kN/2$, la diferencia es un factor menor que $2$, y $2kM\le2kNM$; la clase $\Theta(kNM)$ se mantiene. La prueba \cod{test_conteo_evaluaciones_P_por_M} (\cod{tests/test_seleccion.py}) comprueba que hay $k$ productos de tamaño $N\times M$ y $P$ candidatos evaluados.
 
 % ------------------------------------------------------------
 \subsection{Algoritmo exacto de la Parte 2: fuerza bruta y su $T(n)$}\label{sec:fb}
@@ -429,13 +446,13 @@ T(m,q)=b_0\binom mq+(b_1+b_2M)\,V(m,q-1)+(b_3+b_4M)\bigl(V(m,q)-1\bigr),\qquad V
 porque hay $\binom mq$ llamadas con el cupo lleno, $V(m,q-1)$ con cupo libre y $V(m,q)-1$ iteraciones en total. Con $m=n$ y $q=k_{\max}$ coincide con~\eqref{eq:tfb} sin $T_{\text{pp}}$ ni $E_3$.
 \end{observacion}
 
-\noindent\textbf{Comprobación por atajo} \cite[§2.3.3]{notas}. La operación más ejecutada es la línea 13, con $(V-1)M$ ejecuciones, seguida de la línea 7, con $AM\le VM$. Eso da $\Theta(MV)$ sin hacer la tabla; la tabla confirma que ningún otro término crece más.
+\noindent\textbf{Comprobación por atajo} \cite[§2.3.3]{notas}. Las dos operaciones más ejecutadas son la línea 13, con $(V-1)M$ ejecuciones, y la línea 7, con $AM\le VM$. Cuál de las dos va primero depende de la instancia: si $k_{\max}>n$, ninguna visita tiene el cupo lleno, $A=V$ y la línea 7 se ejecuta $M$ veces más que la 13. En ambos casos el máximo es $\Theta(MV)$ (con $V\ge2$, $(V-1)M\ge VM/2$), sin hacer la tabla; la tabla confirma que ningún otro término crece más.
 
 \begin{observacion}[relación con $\binom Nk$ y por qué es exponencial; demostrado por nosotros]\label{obs:fb-exp}
 Sea $V(N,k)=\sum_{r=0}^{k}\binom Nr$ con $1\le k\le N$.
 \begin{enumerate}[label=(\arabic*),nosep]
 \item \emph{Frente a los $\binom Nk$ subconjuntos de tamaño $k$ del enunciado.} El recorrido pasa por todos los prefijos, así que visita también los tamaños menores: $V(N,k)=\binom Nk+V(N,k-1)\ge\binom Nk$. La diferencia es un factor acotado cuando $k$ es pequeño frente a $N$: para $1\le r\le k$, $\binom N{r-1}\big/\binom Nr=\frac r{N-r+1}\le\frac k{N-k+1}$, y si $3k\le N+1$ ese cociente es $\le\frac12$; entonces $\binom N{k-i}\le2^{-i}\binom Nk$ y $V(N,k)\le2\binom Nk$. Si solo se sabe $k\le N/2$, los binomiales crecen con $r$ y $V(N,k)\le(k+1)\binom Nk$.
-\item \emph{Frente a evaluar cada subconjunto de tamaño $k$ desde cero.} Eso costaría $\Theta(kM)$ por subconjunto, en total $\Theta(kM\binom Nk)$. El recorrido incremental cuesta $\Theta(M\,V(N,k))$, que para $3k\le N+1$ es a lo sumo $2M\binom Nk$ salvo constantes: visitar los prefijos sale más barato que recalcular.
+\item \emph{Frente a evaluar cada subconjunto de tamaño $k$ desde cero.} Eso costaría $\Theta(kM)$ por subconjunto, en total $\Theta(kM\binom Nk)$. El recorrido incremental cuesta $\Theta(M\,V(N,k))$, que para $3k\le N+1$ es a lo sumo $2M\binom Nk$ salvo constantes. El cociente entre los dos costos es $\Theta(k)$: visitar los prefijos sale más barato que recalcular \emph{cuando $k$ crece}. Para $k$ fijo los dos son $\Theta(M\binom Nk)$, y cuál es menor depende de las constantes, que no medimos.
 \item \emph{Crecimiento.} $\binom Nk=\prod_{i=0}^{k-1}\frac{N-i}{k-i}\ge\bigl(\frac Nk\bigr)^k$, porque $\frac{N-i}{k-i}\ge\frac Nk$ para $0\le i<k\le N$. Y $V(N,k)\le\sum_{r=0}^{k}N^r\le(N+1)^k$: lo primero porque $\binom Nr\le N^r$, y lo segundo porque $(N+1)^k=\sum_{r=0}^{k}\binom krN^r$ con $\binom kr\ge1$. Luego $(N/k)^k\le V(N,k)\le(N+1)^k$: el exponente es $k$.
 \item \emph{Exponencial en $N$.} Con $k=\lfloor N/2\rfloor$, $\binom N{\lfloor N/2\rfloor}$ es el mayor de los $N+1$ binomiales, que suman $2^N$, así que $V\ge\binom N{\lfloor N/2\rfloor}\ge\frac{2^N}{N+1}$ y $T_{\text{fb}}\ge C'M\frac{2^N}{N+1}$, que no está acotado por ningún polinomio en $N$. En el modo \texttt{costo} sin poda, $k_{\max}=n$ y $V=2^n$.
 \item \emph{Lectura correcta.} Si $k$ fuera una constante, $T_{\text{fb}}\in O(M(N+1)^k)$ sería polinomial en $N$. No lo es como algoritmo para el problema, porque $k$ es parte de la entrada y el grado del polinomio crece con $k$. El voraz, en cambio, cuesta $\Theta(kNM)$.
@@ -468,13 +485,13 @@ Sea $h\ge1$ el número de elementos sobre los que se llama \cod{_siftup(heap,0)}
 \noindent(Verifier) \texttt{heappop} sobre un montículo de $n\ge2$ elementos hizo al menos $\lfloor\log(n-1)\rfloor$ comparaciones en todos los casos probados, con $n$ de $3$ a $300$ y varios tipos de claves. Con $n=2$ hace $0$ (\cod{test_heappop_*}). Esa prueba es empírica y acompaña a la demostración, pero no la reemplaza.
 
 \begin{proposicion}[casos del reparto, \texttt{allocate.py::asignar}; demostrado por nosotros]\label{prop:casos-reparto}
-Sean $J=\min(B,\sum_ir_i)$ y $h_j$ el tamaño sobre el que opera la extracción $j$ ($h_j\le N'\le N$). Entonces
+Sean $J=\min(B,\sum_ir_i)$ y $h_j$ el tamaño sobre el que opera la extracción $j$ ($h_j\le N'\le N$). Si $h_j=0$ (un \texttt{heappop} que vacía el montículo), el sumando $1+\log h_j$ se toma como $1$, que es el costo $\Theta(1)$ del Lema~\ref{lem:heapq}. Entonces
 \[
-T_{\text{asignar}}=\Theta\Bigl(N+\sum_{j=1}^{J}(1+\log h_j)\Bigr).
+T_{\text{asignar}}=\Theta\Bigl(1+N+\sum_{j=1}^{J}(1+\log h_j)\Bigr).
 \]
 \begin{enumerate}[label=(\alph*),nosep]
-\item $T_{\text{mejor}}(N,B)=\Theta(N)$. Testigo: $B=0$, o $r\equiv0$.
-\item $T_{\text{peor}}(N,B)=\Theta(N+B(1+\log N))$. Testigo: $r_i>B$ para todo $i$.
+\item $T_{\text{mejor}}(N,B)=\Theta(1+N)$. Testigo: $r\equiv0$, para cualquier $B$.
+\item $T_{\text{peor}}(N,B)=\Theta(N+B(1+\log N))$ si $N\ge1$. Testigo: $r_i>B$ para todo $i$.
 \item En el modelo A con $r_i>B$ para todo $i$: $T_{\text{prom}}=\Theta(N+B(1+\log N))=T_{\text{peor}}$. Con topes arbitrarios solo afirmamos $T_{\text{prom}}\in\Omega(N+J)\cap O(N+J(1+\log N))$.
 \end{enumerate}
 \end{proposicion}
@@ -487,14 +504,19 @@ T_{\text{asignar}}=\Theta\Bigl(N+\sum_{j=1}^{J}(1+\log h_j)\Bigr).
 \item l.~64: suma $N$ utilidades, $\Theta(N)$.
 \end{itemize}
 Sumando se obtiene la fórmula.
-(a) Si $J=0$, la suma es vacía y $T=\Theta(N)$. Además $T\ge cN$ siempre, por las líneas 44 y 64.
+(a) Si $J=0$, la suma es vacía y $T=\Theta(1+N)$. Además $T\ge c(1+N)$ siempre, por las líneas 44 y 64. Con $r\equiv0$ el montículo nace vacío y $J=0$ sea cual sea $B$.
 (b) \emph{Cota superior}: $J\le B$ y $h_j\le N$. \emph{Cota inferior}: si $r_i>B$, entonces $\sum_ir_i\ge B$ y $J=B$. Tras cualquier extracción, $x_i\le B<r_i$, así que siempre se ejecuta \texttt{heapreplace} (línea~59), nunca \texttt{heappop}, y $h_j=N$ para todo $j$. Luego $T\ge c\,(N+B(1+\log N))$.
 (c) $J$ no depende de $a$. Si $r_i>B$, el argumento de (b) da $h_j=N$ para \emph{todo} vector $a$. Entonces $T(a)$ está entre dos múltiplos de $N+B(1+\log N)$ que no dependen de $a$, y lo mismo vale para su esperanza. Con topes que se agotan, \texttt{heappop} encoge el montículo (una vez por cada nodo que agota su tope; verifier), y el perfil $(h_j)$ depende de \emph{cuáles} nodos se saturan primero, es decir, de $a$. Solo se sostiene la cota general $1\le 1+\log h_j\le 1+\log N$.
 \end{proof}
 \begin{observacion}[por qué hay que tratar los topes con cuidado]
 Con $r\equiv1$ y $B\ge N$ se tiene $J=N$ y $h_j=N-j$ (cada extracción es un \texttt{heappop}). Entonces $T=\Theta(N+\sum_{j<N}(1+\log(N-j)))=\Theta(N+\log N!)=\Theta(N\log N)$, \emph{aunque $B$ sea enorme}. Como $T$ solo depende de $J$ y no de $B$ directamente, el peor caso en función de $(N,B)$ exige topes holgados.
 \end{observacion}
-\noindent\textbf{En las rondas} el reparto se hace sobre $S$ (\texttt{rounds.py}, l.~165). Con $N\leftarrow|S|$: $\Theta(|S|+J(1+\log|S|))$. Con $|S|\le k$ (modos \texttt{k} y \texttt{ambos}), el peor caso es $\Theta(k+B(1+\log k))$. En el modo \texttt{costo}, $|S|\le N$.
+\noindent\textbf{En las rondas} el reparto se hace sobre $S$ (\texttt{rounds.py}, l.~165). Con $N\leftarrow|S|$: $T=\Theta\bigl(1+|S|+\sum_{j\le J}(1+\log h_j)\bigr)\subseteq O\bigl(1+|S|+J(1+\log|S|)\bigr)$. Con $|S|\le k$ (modos \texttt{k} y \texttt{ambos}), el peor caso es $\Theta(k+B(1+\log k))$, con topes de la ronda mayores que $B$. En el modo \texttt{costo}, $|S|\le N$.
+El \textbf{mejor caso en una ronda no es el de (a)}: todo $i\in S$ tiene tope $\ge1$, porque D-21 excluye a los nodos agotados y las dos políticas (D-22) dan tope $\ge1$ a quien le queda presupuesto. Sea $m=\min(B,|S|)$, con $|S|\ge1$. Entonces $J\ge m$. Antes de la extracción $j$ se han retirado a lo sumo $j-1$ nodos, así que $h_j\ge|S|-j$; en las primeras $\lceil m/2\rceil$ extracciones, $h_j\ge\lfloor|S|/2\rfloor$. Luego la suma es al menos $\lceil m/2\rceil\bigl(1+\log\lfloor|S|/2\rfloor\bigr)$ (con $|S|=1$ el sumando vale $1$, por la convención de $h=0$), que es $\Omega(m(1+\log|S|))$, y
+\[
+T_{\text{mejor}}^{\text{ronda}}=\Theta\bigl(|S|+\min(B,|S|)(1+\log|S|)\bigr),
+\]
+que con $B\ge|S|$ es $\Theta(|S|(1+\log|S|))$, no $\Theta(|S|)$. Testigo: todos los topes de la ronda iguales a $1$; entonces $J=m$, cada extracción es un \texttt{heappop} y $h_j\le|S|$ da la cota superior. Si $S=\emptyset$, $T=\Theta(1)$.
 
 \paragraph{Referencia exacta del reparto (\cod{exact.py::dp_reparto}).} Para cada nodo $i$ y cada $b\in\{0,\dots,B\}$, el ciclo interno hace $\min(b,r_i)+1$ iteraciones. Para $r\le B$, $\sum_{b=0}^{B}\min(b,r)=\tfrac{r(r+1)}2+(B-r)r\in[\tfrac{Br}{2},Br]$; para $r>B$ vale $\tfrac{B(B+1)}2$. Sumando y agregando la creación de las tablas, $\Theta(N(B+1))$, se obtiene $T_{\text{dp}}=\Theta\bigl(N(B+1)+B\sum_i\min(B,r_i)\bigr)$. El costo no depende de $a$, así que $T_{\text{prom}}$ coincide con $T$ en cualquier modelo que fije $(N,B,r)$. $T_{\text{mejor}}=\Theta(N(B+1))$ con $r\equiv0$, y $T_{\text{peor}}=\Theta(N(B+1)^2)$ con $r_i\ge B$. Espacio $\Theta(N(B+1))$.
 
@@ -524,7 +546,7 @@ La línea 75 va \emph{antes} de las dos salidas del ciclo (condiciones en las l�
 
 (a) Si $k_{\max}\ge1$, entonces $I\ge1$, y por tanto $T=\Omega(NM)$. \emph{Testigo 1} (modos \texttt{costo} y \texttt{ambos}): $c_i>L$ para todo $i$. En la primera iteración la máscara \texttt{fact} queda vacía; resultan $I=1$ y $S=\emptyset$. \emph{Testigo 2} (modo \texttt{k}, $k\ge2$): un nodo ``estrella'' $e$ con $w_{ej}=1$ para todo $j$. Como $a_j>0$ y $w\le1$, la ganancia de cualquier $i$ es $\sum_ja_jw_{ij}\le\sum_ja_j$, con igualdad si y solo si la fila $i$ es toda de unos. El elegido tiene, entonces, una fila de unos, y la línea 94 deja $R\equiv0$. En la segunda iteración todas las ganancias valen $0$ y se sale por la línea 86: $I=2$, $|S|=1$. En ambos testigos, $T=\Theta(NM)$ (verifier: \cod{test_voraz_mejor_caso_*}). En \texttt{seleccionar}, el testigo 1 da exactamente $3$ llamadas: $1+1$ de los voraces y $1$ del singleton.
 
-(b) \emph{Modos \texttt{k} y \texttt{ambos}}: $I\le k$ da $O(kNM)$. \emph{Testigo}: $w_{ij}<1$ para todo $i\ne j$, $k<N$ y, en el modo \texttt{ambos}, $L\ge\sum_ic_i$. Si $i\notin S$, entonces $\Delta(i\mid S)\ge a_iw_{ii}R_i=a_i\prod_{l\in S}(1-w_{li})>0$, y siempre quedan candidatos factibles. Por lo tanto nunca se sale por \texttt{break}, y $p=I=k$. \emph{Modo \texttt{costo}}: $I\le k_{\max}\le N$. Si $c_i\ge1$, como cada elemento aceptado consume al menos una unidad de $L$, se tiene $p\le L$ e $I\le\min(N,L+1)$. \emph{Testigo}: $c\equiv1$ y $w_{ij}<1$ fuera de la diagonal. Si $L\ge N$, se eligen todos ($I=N$). Si $L<N$, se eligen $L$ y la iteración $L+1$ sale por \texttt{fact} vacía ($I=L+1$). Con $c\equiv0$, $I=N$.
+(b) \emph{Modos \texttt{k} y \texttt{ambos}}: $I\le k$ da $O(kNM)$. \emph{Testigo}, válido para todo par $(N,M)$: $w_{ij}=\frac12$ para todo $i,j$, algún $a_j>0$, $k<N$ y, en el modo \texttt{ambos}, $L\ge\sum_ic_i$. Si $i\notin S$, entonces $R_j=2^{-|S|}$ y $\Delta(i\mid S)=2^{-|S|-1}\sum_ja_j>0$, y siempre quedan candidatos factibles. Por lo tanto nunca se sale por \texttt{break}, y $p=I=k$. En el JSON ($M=N$, $w_{ii}=1$) sirve también $w_{ij}<1$ para todo $i\ne j$ con $a>0$, porque $\Delta(i\mid S)\ge a_iw_{ii}R_i=a_i\prod_{l\in S}(1-w_{li})>0$; ese testigo exige $M=N$. \emph{Modo \texttt{costo}}: $I\le k_{\max}\le N$. Si $c_i\ge1$, como cada elemento aceptado consume al menos una unidad de $L$, se tiene $p\le L$ e $I\le\min(N,L+1)$. \emph{Testigo}: $c\equiv1$ y $w\equiv\frac12$ (o, en el JSON, $w_{ij}<1$ fuera de la diagonal). Si $L\ge N$, se eligen todos ($I=N$). Si $L<N$, se eligen $L$ y la iteración $L+1$ sale por \texttt{fact} vacía ($I=L+1$). Con $c\equiv0$, $I=N$.
 
 (c) En el modelo G, $1-w_{li}\ge0.1$ y $a_i\ge5$, así que para $i\notin S$ se cumple $\Delta(i\mid S)\ge5\cdot0.1^{|S|}>0$. \emph{Modo \texttt{k}}: el argumento de (b) da $I=k$ para \emph{toda} instancia de G. El costo es invariante sobre G y su promedio es $\Theta(kNM)$ (verifier: exactamente $k_{\max}$ pasos en 60 instancias). \emph{Modo \texttt{ambos}}: si el costo restante es al menos $7\ge\max_ic_i$, todo candidato cabe. Luego $p\ge\min(k,\lfloor L/7\rfloor)$, y como $I\ge p$ e $I\ge1$, $I\ge\max\bigl(1,\min(k,\lfloor L/7\rfloor)\bigr)$. El mínimo con $k$ es necesario: $I\le k$ siempre, así que con $L$ grande la cota $\lfloor L/7\rfloor$ sola sería falsa (por ejemplo $k=2$ y $L=100$ dan $I=2$, no $14$; verifier, \cod{tests/test_ejemplos_informe.py}). Con el valor por defecto $L=\mathrm{round}(3.6k)$ se tiene $\lfloor L/7\rfloor\le(3.6k+0.5)/7<k$, de modo que la cota es $\max(1,\lfloor L/7\rfloor)\ge k/4$ (si $k\le4$, porque es $\ge1$; si $k\ge5$, porque $\lfloor L/7\rfloor\ge(3.6k-0.5)/7-1\ge k/4$), es decir $\Theta(k)$; y como $I\le k$, se obtiene $\Theta(kNM)$. El mismo argumento vale para el criterio de razón, porque también sale solo cuando no cabe nadie o cuando la ganancia es $\le0$. \emph{Modo \texttt{costo}}: $\min(N,\lfloor L/7\rfloor)\le p\le\min(N,\lfloor L/2\rfloor)$; la cota inferior vale porque mientras el costo restante sea al menos $7$ todo candidato cabe, y la superior porque cada costo es al menos $2$.
 \end{proof}
@@ -545,7 +567,7 @@ Sean $n\le N$ el número de candidatos, $c\ge0$ los costos, $V$ el número de vi
 \end{proposicion}
 \begin{proof}
 (i) Es el Teorema~\ref{teo:fb-correcto}(a). En el código: el DFS con \texttt{inicio}$=$\texttt{pos}$+1$ genera cada $S=\{i_1<\dots<i_r\}$ por la cadena de sus prefijos; la rama se corta al agregar $i_m$ si y solo si $c(\{i_1,\dots,i_m\})>L$ (línea 56), o deja de extenderse cuando el tamaño llega a $k_{\max}$ (línea 51). Como $c\ge0$, los costos de los prefijos no decrecen, así que todos los prefijos caben si y solo si $c(S)\le L$.
-(ii) Cada visita distinta de la raíz proviene de una iteración del ciclo, así que $V-1\le X$. Cada iteración del ciclo, podada o no, corresponde a un subconjunto distinto $S\cup\{i\}$ con $|S\cup\{i\}|\le k_{\max}$, así que $X\le V_{\max}-1$. El costo es la fórmula~\eqref{eq:tfb}, que vale con o sin poda: sus términos con $M$ están entre $\alpha_2M(V-1)$ y $(\alpha_1+\alpha_2)MV$, el programa principal aporta $\Theta(M)$ y el resto es $\Theta(V)+\Theta(X)$. En el código, por visita: $\Theta(1)$, más \texttt{aR} de costo $\Theta(M)$ si $|S|<k_{\max}$, más la creación de la visita (\texttt{W[i]@aR} y \texttt{R*(1-W[i])}, $\Theta(M)$; para la raíz, \texttt{np.ones}, $\Theta(M)$), más la copia \texttt{list(S)} cuando mejora el mejor valor (línea 50), de costo $O(|S|)\subseteq O(M)$ por la hipótesis $\min(k_{\max},n)\le M$. Cada iteración podada cuesta $\Theta(1)$. El preámbulo cuesta $\Theta(N)$ (\texttt{carr}), $\Theta(M)$ (\texttt{aw}) y \texttt{sorted}, que es $\Theta(n)$ porque las listas que recibe ya vienen ordenadas (\texttt{rounds.py}, l.~154). \cod{num_subconjuntos} hace $O(k_{\max})$ llamadas a \texttt{comb}, con costo unitario asumido (se usa con $N\le20$).
+(ii) Cada visita distinta de la raíz proviene de una iteración del ciclo, así que $V-1\le X$. Cada iteración del ciclo, podada o no, corresponde a un subconjunto distinto $S\cup\{i\}$ con $|S\cup\{i\}|\le k_{\max}$, así que $X\le V_{\max}-1$. El costo es la fórmula~\eqref{eq:tfb}, que vale con o sin poda: sus términos con $M$ están entre $\alpha_2M(V-1)$ y $(\alpha_1+\alpha_2)MV$, el programa principal aporta $\Theta(M)$, el término de la línea 3 cumple $0\le E_3\le c_3(1+\kappa)V\in O(MV)$ por la hipótesis $\min(k_{\max},n)\le M$, y el resto es $\Theta(V)+\Theta(X)$. En el código, por visita: $\Theta(1)$, más \texttt{aR} de costo $\Theta(M)$ si $|S|<k_{\max}$, más la creación de la visita (\texttt{W[i]@aR} y \texttt{R*(1-W[i])}, $\Theta(M)$; para la raíz, \texttt{np.ones}, $\Theta(M)$), más la copia \texttt{list(S)} cuando mejora el mejor valor (línea 50), de costo $O(|S|)\subseteq O(M)$ por la hipótesis $\min(k_{\max},n)\le M$. Cada iteración podada cuesta $\Theta(1)$. El preámbulo cuesta $\Theta(N)$ (\texttt{carr}), $\Theta(M)$ (\texttt{aw}) y \texttt{sorted}, que es $\Theta(n)$ porque las listas que recibe ya vienen ordenadas (\texttt{rounds.py}, l.~154). \cod{num_subconjuntos} hace $O(k_{\max})$ llamadas a \texttt{comb}, con costo unitario asumido (se usa con $N\le20$).
 (iii) $V=1$ y $X=n$: el costo es $\Theta(N+M+n)=\Theta(N+M)$.
 (iv) Sin poda, $V=V_{\max}$ y $X=V_{\max}-1$ (Proposición~\ref{prop:visitas}). La cota superior sale de (ii), porque $V\le V_{\max}$. En el modo \texttt{costo}, $k_{\max}=n$ y $V_{\max}=2^n$.
 (v) El modo \texttt{k} no poda por costo ($L=\infty$), así que vale (iv) para toda instancia.
@@ -564,7 +586,7 @@ y lo mismo vale para $\mathbb E[V]$. No damos una fórmula cerrada de $\mathbb E
 \paragraph{Solución completa (\cod{rounds.py::ejecutar}, $T_r$ rondas, $M=N$).} Sean $I_t$ las llamadas a \cod{ganancias_todas} en la ronda $t$, $S_t$ la selección y $J_t=\min(B,\sum_{i\in S_t}\text{tope}_i)$.
 \begin{itemize}[nosep]
 \item Leer el JSON cuesta $\Theta(N^2+|E|)$: \texttt{np.eye} crea $W$ en $\Theta(N^2)$ y cada arista se procesa en $\Theta(1)$. Si no hay aristas repetidas, $|E|\le N(N-1)/2$ y el total es $\Theta(N^2)$.
-\item Por ronda: \texttt{disp}, \texttt{mask}, \texttt{topes} y \texttt{rem\_antes} cuestan $\Theta(N)$; la selección, $\Theta(I_t N^2)$ (Proposición~\ref{prop:casos-voraz}); el reparto, $\Theta(|S_t|+\Lambda_t)$, con $\Lambda_t=\sum_{j=1}^{J_t}(1+\log h_{t,j})$ y $h_{t,j}\le|S_t|$ el tamaño del montículo en la extracción $j$ (Proposición~\ref{prop:casos-reparto}); \texttt{sorted}, $O(|S_t|\log|S_t|)$; \cod{verificar_ronda}, $O(N)$, porque construye una vez el conjunto de disponibles y cada consulta cuesta $O(1)$ en promedio; \texttt{f\_directa}, $\Theta(M+|S_t|M)$.
+\item Por ronda: \texttt{disp}, \texttt{mask}, \texttt{topes} y \texttt{rem\_antes} cuestan $\Theta(N)$; la selección, $\Theta(I_t N^2)$ (Proposición~\ref{prop:casos-voraz}); el reparto, $\Theta(|S_t|+\Lambda_t)$, con $\Lambda_t=\sum_{j=1}^{J_t}(1+\log h_{t,j})$ y $h_{t,j}\le|S_t|$ el tamaño del montículo en la extracción $j$ (sumando $1$ si $h_{t,j}=0$; Proposición~\ref{prop:casos-reparto}); \texttt{sorted}, $O(|S_t|\log|S_t|)$; \cod{verificar_ronda}, $O(N)$, porque construye una vez el conjunto de disponibles y cada consulta cuesta $O(1)$ en promedio; \texttt{f\_directa}, $\Theta(M+|S_t|M)$.
 \end{itemize}
 Como $|S_t|\le I_t$ (cada elemento de $S_t$ lo agregó una iteración de algún voraz), todos los términos con $|S_t|$ quedan dominados por $I_tN^2$. Así
 \[
@@ -572,9 +594,9 @@ T_{\text{sol}}=\Theta\Bigl(N^2+|E|+\sum_{t=1}^{T_r}\bigl(I_tN^2+\Lambda_t\bigr)\
 \]
 y con certificados (la opción por defecto) se suma $\sum_t\bigl(\Theta(N^2)+C_{\text{PL},t}\bigr)$. Como $J_t\le\Lambda_t\le J_t(1+\log|S_t|)$, escribir $J_t(1+\log|S_t|)$ en lugar de $\Lambda_t$ solo da una cota superior cuando los topes se agotan (el montículo se encoge). Con $1\le I_t\le k$ en el modo \texttt{k}, $1\le I_t\le2k+1$ en el modo \texttt{ambos} (dos voraces y el nodo individual) y $J_t\le B$:
 \begin{itemize}[nosep]
-\item $T_{\text{mejor}}=\Theta(N^2+|E|+T_rN^2)$. $I_t\ge1$ siempre: en el modo \texttt{k}, porque $k\ge1$; en los otros dos, porque el singleton siempre calcula \cod{ganancias_todas}. Testigo: $B=0$ y $c_i>L$ para todo $i$ (modo \texttt{ambos}), con $I_t=3$ y $S_t=\emptyset$; o $B=0$ con un nodo estrella (modo \texttt{k}), con $I_t=2$.
+\item $T_{\text{mejor}}=\Theta(N^2+|E|+T_rN^2)$. $I_t\ge1$ siempre: en el modo \texttt{k}, porque $k\ge1$; en los otros dos, porque el singleton siempre calcula \cod{ganancias_todas}. Testigos, válidos para \emph{cualquier} $B$ ($B$ es variable del tamaño, así que $B=0$ no sirve de testigo): en el modo \texttt{ambos}, $c_i>L$ para todo $i$, con $I_t=3$, $S_t=\emptyset$ y $J_t=0$; en el modo \texttt{k}, todas las aristas con peso $1$ y $R\equiv1$. En este último, en cada ronda todos los candidatos empatan con ganancia $\sum_ja_j$, el voraz toma el de menor índice, después todas las ganancias valen $0$ y sale ($I_t=2$, $|S_t|=1$), y $J_t\le1$ porque el tope de ese nodo es $1$; cuando ya no quedan candidatos, $I_t=1$ y $S_t=\emptyset$.
 \item $T_{\text{peor}}=\Theta\bigl(N^2+|E|+T_r(kN^2+B(1+\log k))\bigr)$. Testigo: modo \texttt{k} (o \texttt{ambos} con $L\ge\sum c$), $w_{ij}<1$ fuera de la diagonal, $k<N$, política \texttt{concentrado} y $R_i>T_rB$ para todo $i$. Entonces en la ronda $t$ el restante de cada nodo es al menos $R_i-(t-1)B>B$: todos los nodos están disponibles, $I_t=k$, $J_t=B$ y el montículo tiene $k$ elementos en cada extracción. En el modo \texttt{costo}, $k$ se reemplaza por $\min(N,L+1)$, o por $N$ si hay costos $0$.
-\item $T_{\text{prom}}$ en el modelo G (modo \texttt{k}, $q=0$, $N\ge T_rk$): en cada ronda se agotan a lo sumo $k$ nodos, así que hay al menos $N-(t-1)k\ge k$ candidatos e $I_t=k$. Resulta $T_{\text{prom}}=\Theta\bigl(N^2+T_rkN^2+\mathbb E[\sum_t\Lambda_t]\bigr)$, con $0\le\Lambda_t\le B(1+\log k)$. Por lo tanto, $T_{\text{prom}}\in\Omega(T_rkN^2)\cap O(T_r(kN^2+B\log k))$. Con la hipótesis adicional $R_i>T_rB$, se vuelve $\Theta(T_r(kN^2+B\log k))$.
+\item $T_{\text{prom}}=\Theta(T_rkN^2)$ en el modelo G (modo \texttt{k}, o \texttt{ambos} con el $L$ por defecto; $q=0$; $N\ge T_rk$). (1) En cada ronda se agotan a lo sumo $|S_t|\le k$ nodos, así que en la ronda $t$ hay al menos $N-(t-1)k\ge k$ candidatos. (2) Con al menos $k$ candidatos, el argumento de la Proposición~\ref{prop:casos-voraz}(c) da $I_t=k$ en el modo \texttt{k} e $I_t\in\Theta(k)$ en el modo \texttt{ambos}. (3) En G cada nodo tiene presupuesto total $R_i\le24$, luego $J_t\le\sum_{i\in S_t}r_i(t)\le24k$ y, como $k<N$ y $1+\log N\le N$, $\Lambda_t\le24k(1+\log k)\le24kN$. (4) En G el grafo tiene a lo sumo un registro por par, así que $|E|\le N(N-1)/2$. (5) Sustituyendo en la fórmula de $T_{\text{sol}}$, \emph{toda} instancia de G que cumpla las condiciones cuesta entre $c\,T_rkN^2$ y $C\,T_rkN^2$, con constantes que no dependen de la instancia; lo mismo vale para la esperanza. La cota no depende de $B$: en G lo que limita las unidades repartidas es el presupuesto total de cada nodo, no $B$.
 \end{itemize}
 El subcomando \texttt{run} llama además a \cod{comparar_exacto}, que es exponencial (Proposición~\ref{prop:casos-fb}) pero solo se ejecuta si $N\le20$. Por eso es una referencia acotada para pruebas y no entra en el análisis asintótico.
 
@@ -586,22 +608,22 @@ El subcomando \texttt{run} llama además a \cod{comparar_exacto}, que es exponen
 \toprule
 Algoritmo & $T_{\text{mejor}}$ & $T_{\text{peor}}$ & $T_{\text{prom}}$ & $S(n)$ & Instancia testigo\\
 \midrule
-Reparto \texttt{asignar} $(N,B)$ & $\Theta(N)$ & $\Theta(N+B(1+\log N))$ & $\Theta(N+B(1+\log N))$ (modelo A, $r_i>B$) & $\Theta(N+J)$ & mejor: $B=0$; peor y promedio: $r_i>B$ para todo $i$\\
-Reparto en una ronda (sobre $S$) & $\Theta(1+|S|)$ & $\Theta(k+B(1+\log k))$ & igual al peor si $R_i>T_rB$ & $\Theta(k+B)$ & como arriba, con $N\leftarrow|S|\le k$\\
+Reparto \texttt{asignar} $(N,B)$ & $\Theta(1+N)$ & $\Theta(N+B(1+\log N))$ ($N\ge1$) & $\Theta(N+B(1+\log N))$ (modelo A, $r_i>B$) & $\Theta(N+J)$ & mejor: $r\equiv0$; peor y promedio: $r_i>B$ para todo $i$\\
+Reparto en una ronda (sobre $S\ne\emptyset$) & $\Theta(|S|+m(1+\log|S|))$, $m=\min(B,|S|)$ & $\Theta(k+B(1+\log k))$ & igual al peor (modelo A, topes de la ronda $>B$) & $\Theta(k+B)$ & mejor: topes $\equiv1$; peor: $|S|=k$, topes $>B$\\
 DP del reparto (referencia) & $\Theta(N(B+1))$ & $\Theta(N(B+1)^2)$ & invariante en $a$ & $\Theta(N(B+1))$ & mejor: $r\equiv0$; peor: $r_i\ge B$\\
-Voraz / \texttt{seleccionar}, modos \texttt{k} y \texttt{ambos} & $\Theta(NM)$ & $\Theta(kNM)$ & $\Theta(kNM)$ (modelo G) & $\Theta(NM)$ entrada $+\ \Theta(N+M+kN)$ & mejor: nodo estrella (\texttt{k}) o $c_i>L$ (\texttt{ambos}); peor: $w_{ij}<1$ fuera de la diagonal y $L\ge\sum c$\\
-Voraz / \texttt{seleccionar}, modo \texttt{costo} & $\Theta(NM)$ & $\Theta(\min(N,L+1)NM)$ si $c\ge1$; $\Theta(N^2M)$ si hay $c_i=0$ & $\Theta(\min(N,L+1)NM)$ (modelo G, $L\ge7$) & $\Theta(NM)+\Theta(N^2)$ traza & mejor: $c_i>L$; peor: $c\equiv1$ ($c\equiv0$) y $w_{ij}<1$\\
+Voraz / \texttt{seleccionar}, modos \texttt{k} y \texttt{ambos} & $\Theta(NM)$ & $\Theta(kNM)$ & $\Theta(kNM)$ (modelo G) & $\Theta(NM)$ entrada $+\ \Theta(N+M+kN)$ & mejor: nodo estrella (\texttt{k}) o $c_i>L$ (\texttt{ambos}); peor: $w\equiv\frac12$ (si $M=N$, también $w_{ij}<1$ fuera de la diagonal) y $L\ge\sum c$\\
+Voraz / \texttt{seleccionar}, modo \texttt{costo} & $\Theta(NM)$ & $\Theta(\min(N,L+1)NM)$ si $c\ge1$; $\Theta(N^2M)$ si hay $c_i=0$ & $\Theta(\min(N,L+1)NM)$ (modelo G, $L\ge7$) & $\Theta(NM)+\Theta(N^2)$ traza & mejor: $c_i>L$; peor: $c\equiv1$ ($c\equiv0$) y $w\equiv\frac12$\\
 Fuerza bruta (\texttt{k}) & \multicolumn{3}{>{\raggedright}p{7.6cm}}{invariante: $\Theta\bigl(N+M\sum_{r\le k}\binom Nr\bigr)$} & $\Theta(N+kM)$ & cualquiera\\
 Fuerza bruta (\texttt{costo}/\texttt{ambos}) & $\Theta(N+M)$ & $\Theta(N+M\,V_{\max})$ & $\Theta(N+M\,\mathbb E[V]+\mathbb E[X])$, entre las cotas de G (sin medir; ver Sección~\ref{sec:experimentos}) & $\Theta(N+k_{\max}M)$ & mejor: $c_i>L$; peor: $L\ge\sum c$\\
 Certificado del reparto & \multicolumn{3}{>{\raggedright}p{7.6cm}}{invariante: $\Theta(|S|)$, independiente de $B$} & $\Theta(|S|)$ & cualquiera\\
 Certificado de la selección & \multicolumn{3}{>{\raggedright}p{7.6cm}}{$\Theta(NM+|S|M)+C_{\text{PL}}$; $C_{\text{PL}}$ no acotado por nosotros \VER} & $\Theta(N+M)+$PL & ---\\
-Solución completa ($M=N$, \texttt{k}/\texttt{ambos}, sin cert.) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Omega(T_rkN^2)\cap O(T_r(kN^2+B\log k))$ (modelo G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & mejor: $B=0$ y $c_i>L$; peor: $w_{ij}<1$, $R_i>T_rB$\\
+Solución completa ($M=N$, \texttt{k}/\texttt{ambos}, sin cert.) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Theta(T_rkN^2)$ (modelo G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & mejor (todo $B$): $c_i>L$ (\texttt{ambos}), o pesos $1$ y $R\equiv1$ (\texttt{k}); peor: $w_{ij}<1$, $R_i>T_rB$\\
 \bottomrule
 \end{tabular}
-\caption{Resumen de complejidad temporal y espacial, con instancia testigo, de la implementación en \texttt{src/ada\_g2/}. Convención: $1+\log$ cubre $N=1$ y $k=1$.}\label{tab:casos}
+\caption{Resumen de complejidad temporal y espacial, con instancia testigo, de la implementación en \texttt{src/ada\_g2/}. Convención: $1+\log$ cubre $N=1$ y $k=1$. La columna $S(n)$ es la del peor caso.}\label{tab:casos}
 \end{table}
 
-\noindent\textbf{Espacio.} La columna $S(n)$ cuenta la memoria auxiliar más la entrada cuando esta domina. Detalles: el voraz guarda en cada paso la lista \texttt{evaluados} ($O(N)$), de ahí el $\Theta(kN)$; la fuerza bruta tiene profundidad de recursión $\le k_{\max}+1$ y cada marco guarda $R$ y \texttt{aR}, de $\Theta(M)$ cada uno; la solución completa conserva, por ronda, \texttt{disp}, \texttt{rem\_antes}, \texttt{topes} ($\Theta(N)$), las trazas de selección ($O(kN)$) y la del reparto ($O(B)$).
+\noindent\textbf{Espacio.} La columna $S(n)$ cuenta la memoria auxiliar más la entrada cuando esta domina, y corresponde al \emph{peor} caso: en el mejor caso puede ser menor (por ejemplo, la fuerza bruta con $c_i>L$ no baja de la raíz y usa $\Theta(N+M)$, y el reparto con $r\equiv0$ no guarda traza). Detalles: el voraz guarda en cada paso la lista \texttt{evaluados} ($O(N)$), de ahí el $\Theta(kN)$; la fuerza bruta tiene profundidad de recursión $\le k_{\max}+1$ y cada marco guarda $R$ y \texttt{aR}, de $\Theta(M)$ cada uno; la solución completa conserva, por ronda, \texttt{disp}, \texttt{rem\_antes}, \texttt{topes} ($\Theta(N)$), las trazas de selección ($O(kN)$) y la del reparto ($O(B)$).
 
 % ------------------------------------------------------------
 \subsection{Cota $1-1/e$ del voraz (modo \texttt{k})}\label{sec:cota}
@@ -622,7 +644,7 @@ Sea $O$ un óptimo, $|O|\le k$; $S_t$ el conjunto del voraz tras $t$ pasos; $\de
 \item Cada $o_m\notin S_t$ era candidato en el paso $t+1$, así que $\Delta(o_m\mid S_t)\le f(S_{t+1})-f(S_t)$ (elección voraz). Por (H2) esa diferencia es $\ge0$, luego $r\cdot(\cdot)\le k\cdot(\cdot)$.
 \item De (1)–(3): $\OPT\le f(S_t)+k\,[f(S_{t+1})-f(S_t)]$, que se reescribe $\delta_{t+1}\le(1-\frac1k)\,\delta_t$.
 \item $\delta_0=\OPT-f(\emptyset)=\OPT$ por (H1). Iterando $k$ veces: $\delta_k\le(1-\frac1k)^k\OPT$, es decir $f(S_k)\ge[1-(1-\frac1k)^k]\OPT$.
-\item Como $1-z\le e^{-z}$ para todo $z$, $(1-\frac1k)^k\le e^{-1}$.
+\item Como $1-z\le e^{-z}$ para todo $z$, $(1-\frac1k)^k\le e^{-1}$, es decir $1-(1-\frac1k)^k\ge1-\frac1e$. Multiplicar esta desigualdad por $\OPT$ la conserva porque $\OPT\ge f(\emptyset)=0$, por (H1) y (H2); con $\OPT<0$ se invertiría.
 \end{enumerate}
 \end{proof}
 
@@ -645,10 +667,17 @@ Como $S_t$ es factible, $f(S_t)\le\OPT_C$. Luego $f(S_t)=\OPT_C$: el voraz se de
 En los casos (2) y (3) la razón es $1$; solo en el caso (1) hace falta el teorema. La garantía es respecto a $\OPT_C$, el óptimo sobre los candidatos de la ronda, que es el problema que la ronda plantea (D-21); no se afirma nada respecto al óptimo sobre todo $V$ cuando hay nodos no disponibles. En aritmética exacta las ganancias son $\ge0$ (Lema~\ref{lem:submodular}), así que ``$\le0$'' significa ``$=0$''; el código compara en \texttt{float64}. (Verifier) En las instancias de \cod{tests/test_parada_temprana.py}, incluidas las de máscara de candidatos parcial, cuando el voraz para antes de $k$ pasos su valor coincide con el óptimo de la fuerza bruta. Esas pruebas acompañan a la demostración y no la reemplazan.
 \end{observacion}
 
-\paragraph{Verificación empírica de la cota (medida por el verifier; origen: \cod{tests/test_seleccion.py}, tarea T12).} Sobre 3 familias sintéticas de 250 instancias cada una ($3\times250$) y en el modo \texttt{k}, la razón mínima voraz/exacto medida fue $0.8885$ (familia rala; cifra registrada en \cod{agent/CHANGELOG.md}, entrada C-0008), y ninguna instancia quedó por debajo de $1-(1-1/k)^k$, que es lo que comprueba \cod{test_restricciones_razon_y_certificado}. Sobre la instancia ajustada de D-15 (construida por \cod{instancia_ajustada} en \cod{src/ada_g2/generator.py}, reproducible con \cod{python -m ada_g2 ajustada} y verificada en \cod{test_instancia_ajustada_razon_exacta}) las razones son exactamente $3/4$, $19/27$ y $2101/3125$ para $k=2,3,5$, es decir $1-(1-1/k)^k$ en cada caso: la cota es ajustada para este voraz. En los modos \texttt{costo} y \texttt{ambos} las razones mínimas medidas fueron $0.8864$ y $0.8148$ (misma fuente), \textbf{solo como medición y sin garantía teórica} (R-01).
+\paragraph{Verificación empírica de la cota (medida por el verifier; origen: \cod{tests/test_seleccion.py}, tarea T12).} Sobre 3 familias sintéticas de 250 instancias cada una ($3\times250$) y en el modo \texttt{k}, la razón mínima voraz/exacto medida fue $0.8885$ (familia rala; cifra registrada en \cod{agent/CHANGELOG.md}, entrada C-0008), y ninguna instancia quedó por debajo de $1-(1-1/k)^k$, que es lo que comprueba \cod{test_restricciones_razon_y_certificado}. Sobre la instancia ajustada de D-15 (construida por \cod{instancia_ajustada} en \cod{src/ada_g2/generator.py}, reproducible con \cod{python -m ada_g2 ajustada} y verificada en \cod{test_instancia_ajustada_razon_exacta}) las razones son exactamente $3/4$, $19/27$ y $2101/3125$ para $k=2,3,5$, es decir $1-(1-1/k)^k$ en cada caso: la cota es ajustada para este voraz. En los modos \texttt{costo} y \texttt{ambos} las razones mínimas medidas fueron $0.8864$ y $0.8148$ (misma fuente; se repitieron después de corregir el hallazgo H5 con el mismo resultado, entrada C-0031 de \cod{agent/CHANGELOG.md}). Son \textbf{mediciones}, no garantías. Las garantías a priori de esos modos se demuestran en la Sección~\ref{sec:va}: en el modo \texttt{costo}, el mejor de tres cumple $f\ge\frac12(1-\frac1e)\OPT\approx0.316\,\OPT$ (Teorema~\ref{teo:va-garantia} y Corolario~\ref{cor:va-dos}); en el modo \texttt{ambos} no tiene garantía constante (Contraejemplo~\ref{ce:va-ambos}) y solo se asegura $f\ge\OPT/k$ (Proposición~\ref{prop:va-unok}).
 
-\begin{observacion}[qué pasa si falla cada hipótesis]
-\textbf{(H1)}: si $f(\emptyset)=c>0$, el mismo argumento da la cota para $f-c$, no para $f$. \textbf{(H3)}: con $V=\{1,2,3\}$, $f(S)=10\cdot\mathbf{1}[\{1,2\}\subseteq S]+\mathbf{1}[3\in S]$ (monótona, no submodular: $\Delta(2\mid\emptyset)=0<10=\Delta(2\mid\{1\})$) y $k=2$, el voraz elige 3 (ganancia 1) y luego 1 (ganancia 0): $f=1$, mientras $\OPT=f(\{1,2\})=10$; razón $0.1<0.632$. \textbf{(H4)}: con un presupuesto de costos la cota no aplica; con dos elementos de cobertura disjunta, $f(\{1\})=2$, $c_1=1$ y $f(\{2\})=L$, $c_2=L$ (con $L\ge3$), el voraz por razón ganancia/costo elige 1 (razón $2>1$) y ya no cabe 2: obtiene $2$ frente a $\OPT=L$, razón $2/L\to0$. Por esto la variante con costos usa el mejor entre el voraz por razón y el mejor nodo individual \cite{kmn1999}, y \textbf{para el modo \texttt{ambos} (cupo y costo a la vez) no afirmamos ninguna garantía teórica} (R-01): se mide la razón contra el exacto (Sección~\ref{sec:caso} y el párrafo de verificación empírica de la Sección~\ref{sec:cota}).
+\begin{observacion}[qué pasa si falla cada hipótesis; demostrado por nosotros]\label{obs:nwf-hipotesis}
+Escribimos $\beta_k=1-(1-\frac1k)^k$.
+\textbf{(H1)}: los pasos (1)--(4) no usan (H1); solo el (5), para $\delta_0=\OPT$. Si $f(\emptyset)=c$, el mismo argumento da $\delta_k\le(1-\frac1k)^k(\OPT-c)$, es decir
+\[
+f(S_k)\ \ge\ \beta_k\,\OPT+(1-\beta_k)\,c .
+\]
+Si $c>0$, el último término es positivo y \textbf{la cota vale para $f$ misma}: $f(S_k)\ge\beta_k\OPT$. Lo que falla es $c<0$. Contraejemplo: la cobertura del Contraejemplo siguiente menos $6$, $f'=f-6$. Restar una constante no cambia las ganancias marginales, así que $f'$ es monótona y submodular, el voraz hace las mismas elecciones y $f'(\emptyset)=-6$. El voraz obtiene $5-6=-1$, el óptimo es $6-6=0$, y $-1<\beta_2\cdot0=0$.
+\textbf{(H2)}: sin monotonía la cota falla aunque $f$ sea submodular y $f(\emptyset)=0$. Sean $k\ge2$, $N\ge k+1$, $0<\varepsilon<\frac14$ y $f(S)=|S|$ si $1\notin S$, $f(S)=1+\varepsilon$ si $1\in S$. Entonces $f(\emptyset)=0$. Es submodular: para $i\ne1$, $\Delta(i\mid S)$ vale $1$ si $1\notin S$ y $0$ si $1\in S$, que no crece al agrandar $S$; y $\Delta(1\mid S)=1+\varepsilon-|S|$, que decrece con $|S|$. No es monótona: $f(\{1,2,3\})=1+\varepsilon<2=f(\{2,3\})$. El voraz elige primero el nodo 1 (ganancia $1+\varepsilon>1$); después todas las ganancias valen $0$ y termina con $f(S_k)=1+\varepsilon$, mientras $\OPT=f(\{2,\dots,k+1\})=k$. La razón es $(1+\varepsilon)/k<0.625<1-\frac1e\le\beta_k$, y tiende a $0$ cuando $k$ crece. Se rompe el paso (1): con $S_1=\{1\}$ y $O=\{2,\dots,k+1\}$, $f(O\cup S_1)=1+\varepsilon<k=f(O)$.
+\textbf{(H3)}: con $V=\{1,2,3\}$, $f(S)=10\cdot\mathbf{1}[\{1,2\}\subseteq S]+\mathbf{1}[3\in S]$ (monótona, no submodular: $\Delta(2\mid\emptyset)=0<10=\Delta(2\mid\{1\})$) y $k=2$, el voraz elige 3 (ganancia 1) y luego 1 (ganancia 0): $f=1$, mientras $\OPT=f(\{1,2\})=10$; razón $0.1<0.632$. \textbf{(H4)}: con un presupuesto de costos en lugar del cupo, el voraz del teorema (máxima ganancia marginal entre los que caben) puede ser arbitrariamente malo. Es el Contraejemplo~\ref{ce:va-ganancia}: $L+1$ nodos sin aristas, $a=(2,1,\dots,1)$, $c=(L,1,\dots,1)$; el voraz toma el nodo 1, que agota el presupuesto, y obtiene $2$ frente a $\OPT=L$, razón $2/L\to0$. Se rompe el paso (3), ``cada $o_m\notin S_t$ era candidato en el paso $t+1$'': con costos, $o_m$ puede no caber (aquí, después del nodo 1 no cabe ningún nodo del óptimo), y entonces la elección voraz no acota $\Delta(o_m\mid S_t)$. Además el número de elementos del óptimo ya no está acotado por $k$. Por eso la variante con costos usa otro algoritmo, el mejor entre el voraz por razón y el mejor nodo individual \cite{kmn1999}: en el modo \texttt{costo} tiene garantía $\frac12(1-\frac1e)$ (Teorema~\ref{teo:va-garantia}), y en el modo \texttt{ambos} no tiene garantía constante (Contraejemplo~\ref{ce:va-ambos}).
 \end{observacion}
 
 \begin{contraejemplo}[el voraz no es óptimo en la Parte 2]
@@ -667,7 +696,7 @@ Un \emph{certificado} es una cantidad que el programa calcula junto con la soluc
 \subsubsection{Reparto: dualidad débil y brecha cero}\label{sec:cert-reparto}
 Para una instancia $(a,r,B)$ de \textsc{Reparto} y un número $\lambda\ge0$ (el ``precio'' de una unidad de presupuesto) definimos
 \[
-\varphi_i^{\lambda}(z)=u_i(z)-\lambda z,\qquad m_i(\lambda)=\max_{z\in\{0,\dots,r_i\}}\varphi_i^{\lambda}(z),\qquad \mathrm{UB}(\lambda)=\lambda B+\sum_{i}m_i(\lambda).
+\omega_i^{\lambda}(z)=u_i(z)-\lambda z,\qquad m_i(\lambda)=\max_{z\in\{0,\dots,r_i\}}\omega_i^{\lambda}(z),\qquad \mathrm{UB}(\lambda)=\lambda B+\sum_{i}m_i(\lambda).
 \]
 Sea $\OPT_1$ el valor óptimo de la Definición~\ref{def:reparto}.
 
@@ -695,35 +724,35 @@ La concavidad se usa solo en (2): lo que se reinserta no supera lo que se extraj
   \item caso 3, $B=0$: $\lambda^\ast=\max\{g_i(0):r_i>0\}$, o $0$ si ningún nodo tiene tope positivo.
   \end{itemize}
   Entonces $\mathrm{UB}(\lambda^\ast)=U(x)$.
-\item \emph{Consecuencias.} La salida del voraz cumple $U(x)=\OPT_1$. Y para \emph{cualquier} reparto factible $x$, venga de donde venga: si para algún $\lambda\ge0$ se comprueba $\mathrm{UB}(\lambda)-U(x)\le\tau$, entonces $U(x)\ge\OPT_1-\tau$.
+\item \emph{Consecuencias.} La salida del voraz cumple $U(x)=\OPT_1$. Y para \emph{cualquier} reparto factible $x$, venga de donde venga: si para algún $\lambda\ge0$ se comprueba $\mathrm{UB}(\lambda)-U(x)\le\mathrm{tol}$, entonces $U(x)\ge\OPT_1-\mathrm{tol}$. (Llamamos $\mathrm{tol}$ a la tolerancia para no confundirla con $\tau$, el costo de una evaluación.)
 \end{enumerate}
 \end{proposicion}
 \begin{proof}
 \emph{(a)} Sea $x$ factible: $\sum_ix_i\le B$ y $x_i\in\{0,\dots,r_i\}$.
 \begin{enumerate}[label=(\arabic*)]
 \item Como $\lambda\ge0$ y $B-\sum_ix_i\ge0$, sumar su producto no disminuye: $U(x)\le U(x)+\lambda\bigl(B-\sum_ix_i\bigr)$.
-\item Reordenando, $U(x)+\lambda\bigl(B-\sum_ix_i\bigr)=\lambda B+\sum_i\bigl[u_i(x_i)-\lambda x_i\bigr]=\lambda B+\sum_i\varphi_i^{\lambda}(x_i)$.
-\item Como $x_i\in\{0,\dots,r_i\}$, $\varphi_i^{\lambda}(x_i)\le m_i(\lambda)$ para cada $i$. Sumando, $U(x)\le\lambda B+\sum_im_i(\lambda)=\mathrm{UB}(\lambda)$. Tomando $x$ óptimo, $\OPT_1\le\mathrm{UB}(\lambda)$.
+\item Reordenando, $U(x)+\lambda\bigl(B-\sum_ix_i\bigr)=\lambda B+\sum_i\bigl[u_i(x_i)-\lambda x_i\bigr]=\lambda B+\sum_i\omega_i^{\lambda}(x_i)$.
+\item Como $x_i\in\{0,\dots,r_i\}$, $\omega_i^{\lambda}(x_i)\le m_i(\lambda)$ para cada $i$. Sumando, $U(x)\le\lambda B+\sum_im_i(\lambda)=\mathrm{UB}(\lambda)$. Tomando $x$ óptimo, $\OPT_1\le\mathrm{UB}(\lambda)$.
 \end{enumerate}
-\emph{(b)} Basta probar que $m_i(\lambda^\ast)=\varphi_i^{\lambda^\ast}(x_i)$ para todo $i$ (cada $x_i$ maximiza su término) y que $\lambda^\ast(B-\sum_ix_i)=0$. Entonces las desigualdades de (1) y (3) son igualdades y $\mathrm{UB}(\lambda^\ast)=U(x)$. Abreviamos $\varphi_i=\varphi_i^{\lambda^\ast}$ y recordamos que $\varphi_i(s+1)-\varphi_i(s)=g_i(s)-\lambda^\ast$.
+\emph{(b)} Basta probar que $m_i(\lambda^\ast)=\omega_i^{\lambda^\ast}(x_i)$ para todo $i$ (cada $x_i$ maximiza su término) y que $\lambda^\ast(B-\sum_ix_i)=0$. Entonces las desigualdades de (1) y (3) son igualdades y $\mathrm{UB}(\lambda^\ast)=U(x)$. Abreviamos $\omega_i=\omega_i^{\lambda^\ast}$ y recordamos que $\omega_i(s+1)-\omega_i(s)=g_i(s)-\lambda^\ast$.
 
 \emph{Caso 1} ($J=B\ge1$, $\lambda^\ast=\gamma_B\ge0$).
 \begin{enumerate}[label=(\arabic*),resume]
 \item \emph{Unidades tomadas: $g_i(s)\ge\lambda^\ast$ para $0\le s<x_i$.} La unidad $s$ del nodo $i$ se asignó en alguna iteración $j\le B$, con $\gamma_j=g_i(s)$. Por el Lema~\ref{lem:gnocrece}, $\gamma_j\ge\gamma_B=\lambda^\ast$.
 \item \emph{Primera unidad no tomada: $g_i(x_i)\le\lambda^\ast$ si $x_i<r_i$.} Aquí $x$ es el reparto final. Sea $p$ el nodo de la iteración $B$. Si $i\ne p$, $x_i$ no cambió en esa iteración: al empezarla ya valía $x_i<r_i$, así que la clave $g_i(x_i)$ estaba en $K_B$ y es $\le\max K_B=\lambda^\ast$. Si $i=p$, la unidad que recibió en la iteración $B$ fue la número $x_p-1$, de ganancia $g_p(x_p-1)=\gamma_B$, y $g_p(x_p)\le g_p(x_p-1)=\lambda^\ast$ por concavidad.
 \item \emph{Demás unidades no tomadas: $g_i(s)\le\lambda^\ast$ para $x_i\le s<r_i$.} Por concavidad y (5), $g_i(s)\le g_i(x_i)\le\lambda^\ast$.
-\item \emph{$x_i$ maximiza $\varphi_i$ en $\{0,\dots,r_i\}$.} Si $z<x_i$: $\varphi_i(x_i)-\varphi_i(z)=\sum_{s=z}^{x_i-1}\bigl(g_i(s)-\lambda^\ast\bigr)\ge0$ por (4). Si $x_i<z\le r_i$: $\varphi_i(z)-\varphi_i(x_i)=\sum_{s=x_i}^{z-1}\bigl(g_i(s)-\lambda^\ast\bigr)\le0$ por (6). Luego $m_i(\lambda^\ast)=\varphi_i(x_i)$.
+\item \emph{$x_i$ maximiza $\omega_i$ en $\{0,\dots,r_i\}$.} Si $z<x_i$: $\omega_i(x_i)-\omega_i(z)=\sum_{s=z}^{x_i-1}\bigl(g_i(s)-\lambda^\ast\bigr)\ge0$ por (4). Si $x_i<z\le r_i$: $\omega_i(z)-\omega_i(x_i)=\sum_{s=x_i}^{z-1}\bigl(g_i(s)-\lambda^\ast\bigr)\le0$ por (6). Luego $m_i(\lambda^\ast)=\omega_i(x_i)$.
 \item Como $\sum_ix_i=J=B$, $\lambda^\ast(B-\sum_ix_i)=0$. Por lo tanto $\mathrm{UB}(\lambda^\ast)=\lambda^\ast B+\sum_i\bigl[u_i(x_i)-\lambda^\ast x_i\bigr]=U(x)$.
 \end{enumerate}
 \emph{Caso 2} ($J<B$, $\lambda^\ast=0$).
 \begin{enumerate}[label=(\arabic*),resume]
-\item El ciclo terminó porque el montículo quedó vacío, así que $x_i=r_i$ para todo $i$ (terminación del Teorema~\ref{teo:optimo}). Con $\lambda^\ast=0$, $\varphi_i=u_i$, que es no decreciente porque $g_i\ge0$: $m_i(0)=u_i(r_i)=u_i(x_i)$. Y $\lambda^\ast(B-\sum_ix_i)=0$ porque $\lambda^\ast=0$. Luego $\mathrm{UB}(0)=\sum_iu_i(x_i)=U(x)$.
+\item El ciclo terminó porque el montículo quedó vacío, así que $x_i=r_i$ para todo $i$ (terminación del Teorema~\ref{teo:optimo}). Con $\lambda^\ast=0$, $\omega_i=u_i$, que es no decreciente porque $g_i\ge0$: $m_i(0)=u_i(r_i)=u_i(x_i)$. Y $\lambda^\ast(B-\sum_ix_i)=0$ porque $\lambda^\ast=0$. Luego $\mathrm{UB}(0)=\sum_iu_i(x_i)=U(x)$.
 \end{enumerate}
 \emph{Caso 3} ($B=0$).
 \begin{enumerate}[label=(\arabic*),resume]
-\item $x=0$ y $U(x)=0$; el término $\lambda^\ast B$ vale $0$. Si $r_i=0$, $m_i=\varphi_i(0)=0$. Si $r_i>0$, para todo $s$ se tiene $g_i(s)\le g_i(0)\le\lambda^\ast$, así que $\varphi_i$ es no creciente y $m_i=\varphi_i(0)=0$. Luego $\mathrm{UB}(\lambda^\ast)=0=U(x)$.
+\item $x=0$ y $U(x)=0$; el término $\lambda^\ast B$ vale $0$. Si $r_i=0$, $m_i=\omega_i(0)=0$. Si $r_i>0$, para todo $s$ se tiene $g_i(s)\le g_i(0)\le\lambda^\ast$, así que $\omega_i$ es no creciente y $m_i=\omega_i(0)=0$. Luego $\mathrm{UB}(\lambda^\ast)=0=U(x)$.
 \end{enumerate}
-\emph{(c)} De (a) y (b): $U(x)\le\OPT_1\le\mathrm{UB}(\lambda^\ast)=U(x)$. Para la segunda afirmación, por (a), $\OPT_1\le\mathrm{UB}(\lambda)\le U(x)+\tau$.
+\emph{(c)} De (a) y (b): $U(x)\le\OPT_1\le\mathrm{UB}(\lambda^\ast)=U(x)$. Para la segunda afirmación, por (a), $\OPT_1\le\mathrm{UB}(\lambda)\le U(x)+\mathrm{tol}$.
 \end{proof}
 
 \begin{observacion}[lectura de la Proposición~\ref{prop:dualidad} y dónde se usa cada hipótesis]\label{obs:dualidad-uso}
@@ -741,22 +770,22 @@ La concavidad se usa solo en (2): lo que se reinserta no supera lo que se extraj
 \end{observacion}
 
 \begin{lema}[cómo calcula el código $m_i(\lambda)$: \texttt{\_max\_entero}; demostrado por nosotros]\label{lem:maxentero}
-Sean $a>0$, $\lambda>0$, $r\ge1$ entero, $\varphi(z)=a\ln(1+z)-\lambda z$ y $z^\ast=a/\lambda-1$. Sea $\mathrm{rec}(y)=\min(\max(y,0),r)$ (recorte a $[0,r]$) y $D=\{0,\ r,\ \mathrm{rec}(\lfloor z^\ast\rfloor),\ \mathrm{rec}(\lceil z^\ast\rceil)\}$. Entonces
+Sean $a>0$, $\lambda>0$, $r\ge1$ entero, $\omega(z)=a\ln(1+z)-\lambda z$ y $z^\ast=a/\lambda-1$. Sea $\mathrm{rec}(y)=\min(\max(y,0),r)$ (recorte a $[0,r]$) y $D=\{0,\ r,\ \mathrm{rec}(\lfloor z^\ast\rfloor),\ \mathrm{rec}(\lceil z^\ast\rceil)\}$. Entonces
 \[
-\max_{z\in\{0,\dots,r\}}\varphi(z)=\max_{z\in D}\varphi(z),\qquad |D|\le4 .
+\max_{z\in\{0,\dots,r\}}\omega(z)=\max_{z\in D}\omega(z),\qquad |D|\le4 .
 \]
 \end{lema}
 \begin{proof}
-Se estudia $\varphi$ como función de variable real y después se restringe a los enteros.
+Se estudia $\omega$ como función de variable real y después se restringe a los enteros.
 \begin{enumerate}[label=(\arabic*),nosep]
-\item Como función de $z$ real en $(-1,\infty)$, $\varphi'(z)=\frac a{1+z}-\lambda$, que es positiva si $z<z^\ast$, nula en $z^\ast$ y negativa si $z>z^\ast$ (nótese que $z^\ast>-1$). Luego $\varphi$ crece en $(-1,z^\ast]$ y decrece en $[z^\ast,\infty)$.
-\item Si $z^\ast\le0$: $\varphi$ decrece en $[0,r]$ y el máximo entero está en $0\in D$.
-\item Si $z^\ast\ge r$: $\varphi$ crece en $[0,r]$ y el máximo entero está en $r\in D$.
-\item Si $0<z^\ast<r$: un entero $z\le z^\ast$ cumple $z\le\lfloor z^\ast\rfloor$, y por (1) $\varphi(z)\le\varphi(\lfloor z^\ast\rfloor)$; un entero $z\ge z^\ast$ cumple $z\ge\lceil z^\ast\rceil$ y $\varphi(z)\le\varphi(\lceil z^\ast\rceil)$. Como $0\le\lfloor z^\ast\rfloor\le\lceil z^\ast\rceil\le r$, el recorte no los cambia y ambos están en $D$.
+\item Como función de $z$ real en $(-1,\infty)$, $\omega'(z)=\frac a{1+z}-\lambda$, que es positiva si $z<z^\ast$, nula en $z^\ast$ y negativa si $z>z^\ast$ (nótese que $z^\ast>-1$). Luego $\omega$ crece en $(-1,z^\ast]$ y decrece en $[z^\ast,\infty)$.
+\item Si $z^\ast\le0$: $\omega$ decrece en $[0,r]$ y el máximo entero está en $0\in D$.
+\item Si $z^\ast\ge r$: $\omega$ crece en $[0,r]$ y el máximo entero está en $r\in D$.
+\item Si $0<z^\ast<r$: un entero $z\le z^\ast$ cumple $z\le\lfloor z^\ast\rfloor$, y por (1) $\omega(z)\le\omega(\lfloor z^\ast\rfloor)$; un entero $z\ge z^\ast$ cumple $z\ge\lceil z^\ast\rceil$ y $\omega(z)\le\omega(\lceil z^\ast\rceil)$. Como $0\le\lfloor z^\ast\rfloor\le\lceil z^\ast\rceil\le r$, el recorte no los cambia y ambos están en $D$.
 \item En los tres casos $D$ contiene un maximizador, y $D\subseteq\{0,\dots,r\}$, así que el máximo sobre $D$ no supera al máximo sobre $\{0,\dots,r\}$. Son iguales.
 \end{enumerate}
 \end{proof}
-\noindent Las otras dos ramas de \texttt{\_max\_entero} (\cod{certificates.py}, l.~21--32) son inmediatas: si $r\le0$, el único valor posible es $z=0$ y devuelve $\varphi(0)=0$; si $\lambda=0$, $\varphi=u$ es no decreciente y devuelve $u(r)$. Si $a/\lambda$ desborda a $+\infty$ en \texttt{float64}, el código usa solo $\{0,r\}$, que es el caso (3). (Verifier) \texttt{\_max\_entero} coincide con la enumeración de todos los enteros de $[0,r]$ en las instancias de \cod{test_max_entero_igual_enumeracion}.
+\noindent Las otras dos ramas de \texttt{\_max\_entero} (\cod{certificates.py}, l.~21--32) son inmediatas: si $r\le0$, el único valor posible es $z=0$ y devuelve $\omega(0)=0$; si $\lambda=0$, $\omega=u$ es no decreciente y devuelve $u(r)$. Si $a/\lambda$ desborda a $+\infty$ en \texttt{float64}, el código usa solo $\{0,r\}$, que es el caso (3). (Verifier) \texttt{\_max\_entero} coincide con la enumeración de todos los enteros de $[0,r]$ en las instancias de \cod{test_max_entero_igual_enumeracion}.
 
 \subsubsection{Selección: cota a posteriori por programación lineal}\label{sec:cert-seleccion}
 Sea $C\subseteq V$ el conjunto de candidatos de la ronda, y sean $k_{\max}$ y $L$ los límites efectivos del modo (Sección~\ref{sec:fb}; $L=+\infty$ en el modo \texttt{k}). Un conjunto $T\subseteq C$ es factible si $|T|\le k_{\max}$ y $c(T)\le L$, y $\OPT=\max\{f(T):T\text{ factible}\}$. Para $S\subseteq C$ escribimos $\Delta_e=\Delta(e\mid S)$, con $e\in C\setminus S$, y llamamos $P(S)$ al valor óptimo del programa lineal
@@ -791,7 +820,7 @@ $f(S\cup T)-f(S)=\sum_{m=1}^{r}\Delta(t_m\mid S\cup\{t_1,\dots,t_{m-1}\})\le\sum
 \begin{observacion}[lectura de la Proposición~\ref{prop:posteriori}, hipótesis y límites]\label{obs:cert-limites}
 \textbf{Qué hace el código} (\cod{certificar_seleccion}, \cod{certificates.py}, l.~54--85): reconstruye $R$ para $S$ y calcula todas las $\Delta_e$ (l.~61--64); arma la lista de variables con $\Delta_e>0$ fuera de $S$ (l.~66, simplificación c1); si no queda ninguna, $P(S)=0$ y devuelve razón $1$ (l.~67--68); añade la restricción de cupo solo si $k_{\max}$ es menor que el número de variables (l.~71--73, c2) y la de costo solo si $L$ es finito (l.~74--76, c3); resuelve el programa con \texttt{linprog(method="highs")} (l.~78) y devuelve $f(S)+P(S)$ y $\rho$ (l.~82--85). La ejecución falla si el solver no termina con estado ``óptimo'' (l.~79--81) o si la cota resulta menor que $f(S)$.
 
-\textbf{Hipótesis.} Monotonía: paso (1) y (c1). Submodularidad: paso (2). $c_e\ge0$: paso (3). No se usa que $S$ venga del voraz ni que sea factible en (a); la factibilidad de $S$ solo se usa en (b). Por eso el certificado vale en los tres modos, también en \texttt{ambos}, donde no hay garantía a priori (R-01).
+\textbf{Hipótesis.} Monotonía: paso (1) y (c1). Submodularidad: paso (2). $c_e\ge0$: paso (3). No se usa que $S$ venga del voraz ni que sea factible en (a); la factibilidad de $S$ solo se usa en (b). Por eso el certificado vale en los tres modos, también en \texttt{ambos}, donde no hay garantía constante a priori (Contraejemplo~\ref{ce:va-ambos}).
 
 \textbf{La cota no es ajustada.} $\rho$ es una cota \emph{inferior} de la razón real $f(S)/\OPT$, no la razón. En el caso de la profesora la razón certificada es $0.9578$ y la razón real, medida contra la fuerza bruta, es $1.0000$ (Sección~\ref{sec:certificados}).
 

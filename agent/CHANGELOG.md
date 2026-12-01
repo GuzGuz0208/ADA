@@ -765,3 +765,19 @@
 - **Verificación:** orquestador (código propio, fuera de `tests/`): K₂ → H llega a 16.125835 = óptimo por enumeración. Corolario: en las 60 instancias se cumplen las hipótesis; `uniforme` mantiene S y gasta exactamente Σ R_i (medias 87.5 y 88.43); `concentrado` rota en las 60 (gasto 176.93 y 175.07). Tercer arranque: 0 violaciones en 1374 instancias. LaTeX de 07 y 08: sin referencias rotas ni filas mal terminadas (chequeo estático). Scribe: no ejecutó pytest (por orden). Sin verificar: compilación en letX; pruebas automáticas de K₂ y del tercer arranque (no están en `tests/`).
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior: C-0036 `73274e5`.
 - **Siguiente paso:** cuando theorist termine 01–06, `git diff` de esos archivos, registrar en C-0038 y verificar 03 (observación de hipótesis con c < 0) y la garantía del modo `costo`.
+
+### C-0038 · 2026-12-01 13:41 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); correcciones de theorist (claude-opus-5-5, esfuerzo alto) · tarea R9 (correcciones de la revisión adversarial en 01–06) y R6 (variante a)
+- **Tipo:** fix (teoría)
+- **Archivos:**
+  - M `informe/secciones/03_optimalidad_y_cota.tex` — observación de hipótesis de 1−1/e corregida: con f(∅) = c > 0 la cota sí vale; falla con c < 0 (contraejemplo). Añadido el caso sin monotonía (H2) con contraejemplo. (H4) usa `ce:va-ganancia` y dice que se rompe el paso (3). Water-filling demostrado por dualidad débil (sin el "T11" interno). T_prom de la solución completa en el modelo G: Θ(T_r k N²) cerrado. Testigos del mejor caso corregidos (r ≡ 0; reparto en una ronda Θ(|S| + m(1+log|S|))). Bajas B1–B19.
+  - M `informe/secciones/02_np_dureza.tex` — NUEVA `prop:refuerzo-json` (demostrada): la dureza vale también para grafos completos con pesos en (0,1), como los del JSON (perturbación de ψ con δ = 1/(4N²(n+1))).
+  - M `informe/secciones/01_formalizacion.tex`, `04_caso_profesora.tex`, `05_validacion_experimental.tex`, `06_variante_costos.tex` — garantías unificadas: modo `k` 1−(1−1/k)^k; modo `costo` ½(1−1/e) (prueba escrita por nosotros); modo `ambos` sin constante. En 06: "compatible con" en lugar de "como predice"; autoría de Wolsey 1982 y Tang et al. marcada con `\VER`.
+  - M `informe/referencias.tex` — nuevas `tang2021`, `wolsey1982`, `sviridenko2004`, `leskovec2007`, `kst2009` (datos comprobados en web; textos completos sin consultar, `\VER`).
+  - M `informe/main.tex` — portada: "Informe final", "Versión: entrega final", "Manizales, diciembre de 2026".
+  - M `informe/INFORME.md` — refleja todo lo anterior.
+  - M `agent/CHANGELOG.md`, M `agent/CONTEXT.md`, M `agent/TASKS.md`, M `agent/log/auto_changes.log` — registro de este bloque.
+  - Sin cambios en `agent/DECISIONS.md` (sin decisión nueva). Sin cambios en `tests/` ni en código.
+- **Qué y por qué:** corrección de los hallazgos de R9 en 01–06 (C-0036). El theorist no discrepó de ningún hallazgo. La demostración de `prop:refuerzo-json` se leyó paso a paso por el orquestador.
+- **Verificación:** orquestador (Claude Code): chequeo estático de todo el informe (entornos, llaves, `$`, etiquetas, referencias, citas, filas de tabla) sin errores; lectura de la demostración de `prop:refuerzo-json`: correcta. Scribe: no ejecutó pytest (por orden). En curso: el verifier convierte en pruebas automáticas las afirmaciones nuevas de R9 (01–08); sin resultado registrado aquí. Sin verificar: compilación en letX; textos completos de las cinco fuentes nuevas.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0037): `36a9a47`.
+- **Siguiente paso:** R4 (guía de estudio con `agent/PREGUNTAS_SUSTENTACION.md`); después R10 (cierre, compilación en letX solo al final).

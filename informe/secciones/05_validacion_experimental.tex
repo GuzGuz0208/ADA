@@ -191,7 +191,7 @@ $N$ & comps.\ ciclo & $B(1+\log_2N)$ & cociente & comps.\ \cod{heapify} & \cod{h
 % ------------------------------------------------------------
 \subsection{E2: voraz de selección en modo \texttt{k}}\label{sec:exp-e2}
 
-\paragraph{Qué se contrasta.} La Proposición~\ref{prop:casos-voraz}(b) para el modo \texttt{k}: $T_{\text{peor}}=\Theta(kNM)$, con $M=N$ en la instancia del proyecto y, por la nota de fidelidad de la Sección~\ref{sec:costoP2}, $k\cdot N\cdot M$ multiplicaciones exactas. \textbf{Instancias.} Matrices de influencias con la distribución del generador (pesos en $[0.1,0.9]$). E2a: $k=10$ y $N=M=100,200,400,800,1600,3200,6400$ (7 tamaños, $64\times$); E2b: $N=M=800$ y $k=5,10,20,40,80,160,320$ (7 tamaños).
+\paragraph{Qué se contrasta.} La Proposición~\ref{prop:casos-voraz}(b) para el modo \texttt{k}: $T_{\text{peor}}=\Theta(kNM)$, con $M=N$ en la instancia del proyecto y, por la nota de fidelidad de la Sección~\ref{sec:costoP2}, exactamente $k\cdot N\cdot M$ multiplicaciones en el producto matriz-vector ($kNM+2kM$ en total, contando las de formar $a\odot R$ y actualizar $R$). \textbf{Instancias.} Matrices de influencias con la distribución del generador (pesos en $[0.1,0.9]$). E2a: $k=10$ y $N=M=100,200,400,800,1600,3200,6400$ (7 tamaños, $64\times$); E2b: $N=M=800$ y $k=5,10,20,40,80,160,320$ (7 tamaños).
 
 \begin{table}[ht]
 \centering
@@ -421,7 +421,7 @@ $k$ & razón voraz/óptimo & cota $1-(1-1/k)^k$ & diferencia\\
 \caption{E4: razón voraz/óptimo frente a las cotas. Archivo: \cod{results/experimentos/E4_razones_seed20261105_v0.1.0.png}.}\label{fig:exp-e4}
 \end{figure}
 
-\paragraph{Resultado.} \textbf{[M]} Ninguna de las 600 instancias queda por debajo de $1-(1-1/k)^k$ ni de $1-1/e$; el mínimo observado es $0.847$ y la mediana $1.0$ (en estas familias el voraz suele ser óptimo, así que no son un banco de pruebas exigente). En la instancia ajustada la razón coincide con la cota hasta $1.1\cdot10^{-16}$: la cota es ajustada para este voraz. Esto confirma la cota solo en el modo \texttt{k}; no dice nada sobre los modos \texttt{costo} y \texttt{ambos}, donde no se afirma garantía.
+\paragraph{Resultado.} \textbf{[M]} Ninguna de las 600 instancias queda por debajo de $1-(1-1/k)^k$ ni de $1-1/e$; el mínimo observado es $0.847$ y la mediana $1.0$ (en estas familias el voraz suele ser óptimo, así que no son un banco de pruebas exigente). En la instancia ajustada la razón coincide con la cota hasta $1.1\cdot10^{-16}$: la cota es ajustada para este voraz. Esto confirma la cota solo en el modo \texttt{k}. E4 no mide los otros modos, que tienen otras garantías: $\frac12(1-\frac1e)$ demostrada en el modo \texttt{costo} (Teorema~\ref{teo:va-garantia}) y ninguna constante en el modo \texttt{ambos} (Contraejemplo~\ref{ce:va-ambos}).
 
 % ------------------------------------------------------------
 \subsection{E5: reparto frente a la programación dinámica}\label{sec:exp-e5}

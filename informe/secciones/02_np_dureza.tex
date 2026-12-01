@@ -58,7 +58,7 @@ Esta es la versión de decisión del modo \texttt{k} de la Definición~\ref{def:
 \textsc{Sel-Dec} pertenece a NP.
 \end{proposicion}
 \begin{proof}
-Sea $L$ la longitud en bits de la instancia.
+Sea $|Y|$ la longitud en bits de la instancia $Y$ (no la llamamos $L$ para no confundirla con el presupuesto de participación).
 \begin{enumerate}[label=(\arabic*)]
 \item \emph{Certificado}: el conjunto $A\subseteq[N]$, de tamaño $r:=|A|\le k<N$, codificado con $O(N\log N)$ bits.
 \item \emph{Verificador}: comprueba $|A|\le k$ en $O(N)$ y calcula $f(A)$ con aritmética racional exacta: para cada $j$, el producto de los $r$ factores $(1-w_{ij})$, luego el término $a_j(1-\text{producto})$, y al final la suma de los $M$ términos; en total $O(r\cdot M+M)\subseteq O(NM)$ operaciones aritméticas. Por último compara $f(A)$ con $t$.
@@ -68,9 +68,9 @@ Sea $L$ la longitud en bits de la instancia.
   \item \emph{El producto de $r$ factores.} $P_j:=\prod_{i\in A}(1-w_{ij})$ tiene denominador $Q_j$ igual al producto de $r$ denominadores, $Q_j<2^{r\ell}$, y numerador en $[0,Q_j]$ (porque $0\le P_j\le1$). Lo mismo vale para $1-P_j$.
   \item \emph{Un término.} Si $a_j=\alpha/\beta$ con $0\le\alpha<2^{\ell}$ y $1\le\beta<2^{\ell}$, el término $a_j(1-P_j)$ tiene denominador $D_j:=\beta Q_j<2^{(r+1)\ell}$ y numerador $\nu_j<2^{(r+1)\ell}$ (es $\alpha$ por un entero de $[0,Q_j]$).
   \item \emph{La suma de los $M$ términos.} Al sumar fracciones con denominadores distintos, el denominador común es el producto $D:=\prod_{j=1}^{M}D_j<2^{M(r+1)\ell}$, y el numerador es $\sum_{j=1}^{M}\nu_j\prod_{j'\ne j}D_{j'}<M\cdot2^{M(r+1)\ell}$ (cada sumando es un producto de $M$ números menores que $2^{(r+1)\ell}$). Luego el denominador de $f(A)$ ocupa a lo sumo $M(r+1)\ell$ bits y el numerador a lo sumo $M(r+1)\ell+\lceil\log_2M\rceil$ bits. Las mismas cotas valen para cada suma parcial (tiene menos términos). \emph{Este es el punto delicado}: la longitud crece con $M$ y no solo con $|A|$, pero crece como una \emph{suma} de longitudes (lineal en $M$), no de forma exponencial.
-  \item \emph{En función de $L$.} La instancia contiene los $N\cdot M$ elementos de $W$ (al menos un bit cada uno) y, por la definición de $\ell$, un número de $\ell$ bits; luego $NM\le L$ y $\ell\le L$. Como $r+1\le N$, se tiene $M(r+1)\ell\le NM\ell\le L^{2}$: todo número intermedio ocupa $O(L^{2})$ bits.
+  \item \emph{En función de $|Y|$.} La instancia contiene los $N\cdot M$ elementos de $W$ (al menos un bit cada uno) y, por la definición de $\ell$, un número de $\ell$ bits; luego $NM\le|Y|$ y $\ell\le|Y|$. Como $r+1\le N$, se tiene $M(r+1)\ell\le NM\ell\le|Y|^{2}$: todo número intermedio ocupa $O(|Y|^{2})$ bits.
   \end{enumerate}
-\item \emph{Tiempo.} Son $O(NM)\subseteq O(L)$ operaciones (sumas, restas, productos) sobre enteros de $O(L^{2})$ bits; cada una cuesta tiempo polinomial en esa longitud (la multiplicación escolar es cuadrática). La comparación final con $t=\tau/\rho$ ($\rho>0$) se hace sin dividir: $f(A)\ge t$ si y solo si $(\text{numerador de }f(A))\cdot\rho\ge\tau\cdot D$. Por tanto el verificador es polinomial en $L$.
+\item \emph{Tiempo.} Son $O(NM)\subseteq O(|Y|)$ operaciones (sumas, restas, productos) sobre enteros de $O(|Y|^{2})$ bits; cada una cuesta tiempo polinomial en esa longitud (la multiplicación escolar es cuadrática). La comparación final con $t=t_1/t_2$ ($t_2>0$) se hace sin dividir: $f(A)\ge t$ si y solo si $(\text{numerador de }f(A))\cdot t_2\ge t_1\cdot D$. Por tanto el verificador es polinomial en $|Y|$.
 \item \emph{Conclusión.} El verificador acepta $A$ si y solo si $|A|\le k$ y $f(A)\ge t$, es decir, si y solo si $A$ es testigo de una respuesta positiva. Una instancia es positiva si y solo si tiene un certificado de longitud polinomial que el verificador acepta: \textsc{Sel-Dec} $\in$ NP.
 \end{enumerate}
 \end{proof}
@@ -273,7 +273,7 @@ Los dos sentidos usan la misma correspondencia $I\leftrightarrow A$ y el mismo L
 \item \textbf{T4 garantiza $k<N$}, la restricción del enunciado.
 \item \textbf{$a_j=1$ y $w_{ij}\in\{0,1\}$}: se usan en el Lema~\ref{lem:cobertura} (pasos (1) y (4)); con pesos fraccionarios $f$ dejaría de contar elementos.
 \item \textbf{Universo explícito}: se usa para que el costo $O((n+1)(m+1))$ sea polinomial en la longitud de la entrada.
-\item \textbf{$t$ entero}: el Teorema~\ref{teo:equiv} no lo necesita (solo que sea racional); sí se usa en el refuerzo (Proposición~\ref{prop:refuerzo}, paso (5)).
+\item \textbf{$t$ entero} (lo exige la Definición~\ref{def:cobmax}): en el Teorema~\ref{teo:equiv} solo se usa para pasar de ``no es T1'' ($t>0$) a $t\ge1$. Con $t$ racional la prueba sigue valiendo si se escribe $0<t$ en lugar de $1\le t$: en T2, $\mathrm{cob}(\emptyset)=0<t$; en T3 no cambia nada; en T4 con $n=0$, $u=0<t$; y en G, $m\ge t>0$ con $m$ entero da $m\ge1$. Donde sí hace falta que $t$ sea entero es en el refuerzo (Proposición~\ref{prop:refuerzo}, paso (5), y Proposición~\ref{prop:refuerzo-json}).
 \end{itemize}
 \end{observacion}
 
@@ -378,20 +378,38 @@ Se define una transformación $\psi$ de \textsc{CobMax-Dec} a la subfamilia. Sea
 \item \textbf{Pesos enteros}: si se quieren evitar las fracciones, se multiplican todos los pesos y el umbral por $n+1$ ($a(e_j)=n+1$, $a(s_i)=1$, umbral $(n+1)t$). Como $f$ es lineal en $a$, queda multiplicada por $n+1$ y la respuesta no cambia.
 \end{itemize}
 \end{observacion}
-\begin{observacion}
-En la subfamilia los pesos de $W$ son 0/1, mientras que el JSON trae pesos en el intervalo $(0,1)$ y un grafo completo. La Proposición~\ref{prop:refuerzo} prueba la dureza para el \emph{esquema} (que admite cualquier grafo y cualquier peso en $[0,1]$), no para la instancia concreta de 15 nodos, que es finita y se resuelve exactamente por fuerza bruta.
+En la subfamilia anterior los pesos de $W$ son 0/1, mientras que el JSON de la profesora trae un grafo completo con pesos en $(0,1)$. La dureza se mantiene también ahí:
+
+\begin{proposicion}[grafo completo con pesos en $(0,1)$; demostrado por nosotros]\label{prop:refuerzo-json}
+\textsc{Sel-Dec} sigue siendo NP-completo restringido a instancias con $M=N$, $W$ simétrica, $w_{ii}=1$, $w_{ij}\in(0,1)$ para todo $i\ne j$ (grafo completo) y $a_j>0$.
+\end{proposicion}
+\begin{proof}
+Se define $\psi'$: se aplica $\psi$ (Proposición~\ref{prop:refuerzo}) y se perturba su salida. Sea $X$ una instancia de \textsc{CobMax-Dec}.
+\begin{enumerate}[label=(\arabic*),start=0]
+\item \emph{Salidas fijas.} Si $\psi$ devuelve $Y_0'$ o $N_0'$ (casos triviales o limpieza), $\psi'$ devuelve $Y_0''$ o $N_0''$: los mismos datos, pero con $w_{12}=w_{21}=\frac12$. $Y_0''$ es positiva ($t=0=f(\emptyset)$) y $N_0''$ es negativa, porque $f(A)\le\sum_ja_j=2<3$ para todo $A$. Ambas están en la familia: $N=M=2$, $w_{12}=\frac12\in(0,1)$, diagonal $1$, $a>0$ y $1\le k=1<2$.
+\item \emph{Perturbación.} En otro caso, $\psi(X)=(W,a,k,t)$ con $N=M=n+m'\ge3$, $W$ simétrica 0/1 con diagonal $1$, $a(e_j)=1$, $a(s_i)=\frac1{n+1}$ y $t$ entero con $1\le t\le m'$. Sean $\delta=\frac1{4N^2(n+1)}$ y $W'$ con $w'_{vv}=1$ y, para $u\ne v$, $w'_{uv}=1-\delta$ si $w_{uv}=1$ y $w'_{uv}=\delta$ si $w_{uv}=0$. $\psi'$ devuelve $(W',a,k,t')$ con $t'=t-\frac1{2(n+1)}$. Como $0<\delta<\frac12$, todos los pesos fuera de la diagonal están en $(0,1)$ (grafo completo); $W'$ es simétrica porque $W$ lo es; $a>0$, $1\le k<n<N$ y los datos son racionales: es una instancia de la familia.
+\item \emph{Productos cercanos.} Si $x_u,y_u\in[0,1]$, entonces $\bigl|\prod_{u=1}^{r}x_u-\prod_{u=1}^{r}y_u\bigr|\le\sum_{u=1}^{r}|x_u-y_u|$, por la suma telescópica $\prod_ux_u-\prod_uy_u=\sum_{m=1}^{r}\bigl(\prod_{u<m}y_u\bigr)(x_m-y_m)\bigl(\prod_{u>m}x_u\bigr)$, en la que cada producto entre paréntesis está en $[0,1]$.
+\item \emph{$f'$ está cerca de $f$.} Sean $f$ y $f'$ las utilidades con $W$ y con $W'$. Para cada $A$ y cada vértice $v$, los factores $1-w_{uv}$ y $1-w'_{uv}$ difieren en $0$ si $u=v$ y en $\delta$ si $u\ne v$. Por (2), los productos de la columna $v$ difieren en a lo sumo $|A|\delta\le N\delta$. Como $0<a_v\le1$ y hay $N$ columnas, $|f(A)-f'(A)|\le N^2\delta=\frac1{4(n+1)}$.
+\item \emph{Granularidad.} Por el paso (3) de la Proposición~\ref{prop:refuerzo}, $f(A)=C(A)+\frac{D(A)}{n+1}$ con $C(A),D(A)$ enteros: $f(A)$ es múltiplo entero de $\frac1{n+1}$, y $t$ también.
+\item \emph{Mismos testigos.} Para todo $A$: $f'(A)\ge t'\iff f(A)\ge t$. ($\Leftarrow$) $f'(A)\ge f(A)-\frac1{4(n+1)}\ge t-\frac1{4(n+1)}>t'$. ($\Rightarrow$) Por contrarrecíproco: si $f(A)<t$, por (4) $f(A)\le t-\frac1{n+1}$, y entonces $f'(A)\le t-\frac1{n+1}+\frac1{4(n+1)}=t-\frac3{4(n+1)}<t'$. Como el cupo $k$ es el mismo, $\psi'(X)$ es positiva si y solo si $\psi(X)$ lo es, y por la Proposición~\ref{prop:refuerzo}, si y solo si $X$ lo es.
+\item \emph{Costo.} $\psi$ es polinomial. La perturbación escribe $N^2$ racionales cuyos numeradores y denominadores son a lo sumo $4N^2(n+1)$, es decir, de $O(\log(n+m))$ bits cada uno, y $t'=\frac{2(n+1)t-1}{2(n+1)}$ con $t\le m$: la salida mide $O((n+m)^2\log(n+m))$ bits y se escribe en tiempo polinomial.
+\item \emph{Conclusión.} Con el Lema~\ref{lem:cobmax}, la familia es NP-difícil. Pertenece a NP porque es una restricción de \textsc{Sel-Dec} (Proposición~\ref{prop:np}). Luego es NP-completa.
+\end{enumerate}
+\end{proof}
+\begin{observacion}[alcance de los dos refuerzos]
+Las Proposiciones~\ref{prop:refuerzo} y~\ref{prop:refuerzo-json} prueban la dureza de \emph{familias} de instancias del esquema, no de la instancia concreta de 15 nodos, que es finita y se resuelve exactamente por fuerza bruta. Los pesos de $\psi'$ tienen denominadores que crecen con $N$; el JSON de la profesora trae pesos con dos decimales. El esquema pide $w\in[0,1]$ y no encontramos en el enunciado un límite de decimales; si lo hubiera, este argumento no aplicaría tal cual, y no afirmamos nada para esa familia más restringida.
 \end{observacion}
 
 \subsection{Consecuencias y conclusión}
 
 \begin{corolario}[demostrado por nosotros]\label{cor:opt}
-(a) La versión de optimización de la Parte 2 (modo \texttt{k}, con datos racionales) es NP-difícil: si un algoritmo polinomial entregara un óptimo $S^\ast$, \textsc{Sel-Dec} se decidiría en tiempo polinomial calculando $f(S^\ast)$ de forma exacta (como en la Proposición~\ref{prop:np}) y comparándolo con $t$, pues la instancia es positiva si y solo si $f(S^\ast)\ge t$; por el Corolario~\ref{cor:npc}, entonces P$=$NP.
+(a) La versión de optimización de la Parte 2 (modo \texttt{k}, con datos racionales) es NP-difícil. Como no es un problema de decisión, aquí ``NP-difícil'' se entiende con reducciones de Turing polinomiales (se permite llamar al algoritmo de optimización y procesar su respuesta), no con la reducción $\le_p$ entre problemas de decisión del Corolario~\ref{cor:npc}. La reducción es esta: si un algoritmo polinomial entregara un óptimo $S^\ast$, \textsc{Sel-Dec} se decidiría en tiempo polinomial calculando $f(S^\ast)$ de forma exacta (como en la Proposición~\ref{prop:np}) y comparándolo con $t$, pues la instancia es positiva si y solo si $f(S^\ast)\ge t$; por el Corolario~\ref{cor:npc}, entonces P$=$NP.
 (b) Los modos \texttt{costo} y \texttt{ambos} también son NP-difíciles: toda instancia del modo \texttt{k} es una instancia del modo \texttt{costo} con $c_i=1$ y $L=k$ (pues $\sum_{i\in S}1\le k\iff|S|\le k$) y del modo \texttt{ambos} con $c_i=0$, $L=0$ (la restricción de costo $0\le0$ se cumple siempre).
 (c) \textsc{Sel-Dec} es NP-difícil \emph{en sentido fuerte}. En las instancias producidas por $\varphi$ todos los números son pequeños: en el caso G, $a_j=1$, $w_{ij}\in\{0,1\}$, $1\le k<n$ y $1\le t\le m$ (esta última cota la garantiza el caso T3; sin él, $t$ no estaría acotado); en los casos triviales, $Y_0$ y $N_0$ solo contienen números en $\{0,1,2\}$. Luego el mayor número de $\varphi(X)$ es a lo sumo $\max(n,m,2)\le|X|+2$, polinomial en la longitud de $X$. Si existiera un algoritmo para \textsc{Sel-Dec} de tiempo polinomial en la longitud de la instancia y en el valor de su mayor número (pseudo-polinomial), aplicarlo a $\varphi(X)$ decidiría \textsc{CobMax-Dec} en tiempo polinomial en $|X|$, y entonces P$=$NP. Por tanto no existe un algoritmo pseudo-polinomial para la Parte 2 (ni de decisión ni, por (a), de optimización) salvo que P$=$NP. El argumento anterior es nuestro; el nombre y la definición de dureza fuerte son de Garey y Johnson \cite{gj1979} (\VER{} para la página exacta).
 \end{corolario}
 
 \paragraph{Conclusión.}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Componente NP-difícil: la Parte 2 (selección de participantes)}, en sus tres modos, incluida la subfamilia del esquema JSON (simétrica, $w_{ii}=1$, $a>0$). Por eso no se busca un algoritmo exacto polinomial para ella: se usa un voraz con garantía $1-1/e$ en el modo \texttt{k} (Sección~\ref{sec:cota}) y fuerza bruta solo para instancias pequeñas.
-\item \textbf{Parte 1 (reparto)}: tiene un algoritmo exacto en $O(N+B\log N)$ (Sección~\ref{sec:optimo}), polinomial en $N$ y \emph{pseudo-polinomial} en $B$. No afirmamos aquí nada sobre su dureza en la longitud en bits de $B$; solo que el algoritmo implementado es exacto y pseudo-polinomial. No hay contradicción con la NP-dureza: son problemas distintos, y la dificultad del proyecto está en \emph{a quién elegir}, no en \emph{cuánto dar}.
+\item \textbf{Componente NP-difícil: la Parte 2 (selección de participantes)}, en sus tres modos, incluidas las subfamilias del esquema JSON (simétrica, $w_{ii}=1$, $a>0$; y además con grafo completo y pesos en $(0,1)$, Proposición~\ref{prop:refuerzo-json}). Por eso no se busca un algoritmo exacto polinomial para ella: se usa un voraz con garantía $1-1/e$ en el modo \texttt{k} (Sección~\ref{sec:cota}), el mejor de tres con garantía $\frac12(1-\frac1e)$ en el modo \texttt{costo} (Teorema~\ref{teo:va-garantia}), sin garantía constante en el modo \texttt{ambos} (Contraejemplo~\ref{ce:va-ambos}), y fuerza bruta solo para instancias pequeñas.
+\item \textbf{Parte 1 (reparto)}: tiene un algoritmo exacto en $O(N+B(1+\log N))$, es decir $O(N+B\log N)$ para $N\ge2$ (Sección~\ref{sec:optimo}), polinomial en $N$ y \emph{pseudo-polinomial} en $B$. No afirmamos aquí nada sobre su dureza en la longitud en bits de $B$; solo que el algoritmo implementado es exacto y pseudo-polinomial. No hay contradicción con la NP-dureza: son problemas distintos, y la dificultad del proyecto está en \emph{a quién elegir}, no en \emph{cuánto dar}.
 \end{itemize}
