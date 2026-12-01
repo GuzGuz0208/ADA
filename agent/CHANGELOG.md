@@ -839,3 +839,17 @@
 - **Verificación:** `grep -c VERIFICAR` sobre los cinco archivos → 0 en todos. Revisión por muestreo del orquestador, no línea a línea. Sin verificar: pytest (no ejecutado, por orden del orquestador); compilación en letX.
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0040): `503eed5`.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (2 pasadas, con `informe/figuras/`) y pasa el log; después se cierra R10 y se fija la fecha de entrega (Q-07).
+
+### C-0042 · 2026-12-01 16:01 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R10 (PDF recompilado, fecha de entrega, testigo)
+- **Tipo:** docs
+- **Archivos:**
+  - M `informe/informe.pdf` — recompilado por el usuario en letX con los `.tex` de C-0040 (113 págs., 0 marcas [VERIFICAR] y 0 referencias "??" en el texto extraído; tablas y figuras en su sitio). El log de esa compilación no se recibió.
+  - M `manual/manual_tecnico.pdf` — compilación anterior a C-0040 (24 págs., dice "solución base" y tiene 6 [VERIFICAR]). DESACTUALIZADO a propósito; se recompila al final, tras mejorar la interfaz.
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida).
+  - M `agent/CONTEXT.md` — estado, siguiente paso, bloqueos y testigo; corrige 2026-12-16 como fecha de entrega.
+  - M `agent/TASKS.md` — R10 🔄 con subtareas (a–e).
+  - M `agent/DECISIONS.md` — D-50 (entrega final 2026-12-08 a medianoche; cierra Q-07 en lo que toca a la entrega) y D-51 (push autorizado); Q-07 actualizada.
+- **Qué y por qué:** el usuario compiló el informe en letX con los `.tex` de C-0040 y fijó la entrega final. Plan: 2–4 dic interfaz (preguntar al usuario antes de tocar); 5 dic manual, guía y pruebas; 6–7 dic compilación final del usuario; 8 dic etiqueta final y push si lo pide. Retoques pendientes del informe (requieren recompilar): (a) `es-tabla` en babel; (b) huecos por `[H]` en págs. 7, 12, 13, 21, 25, 53, 110; (c) jerga interna, a proponer al usuario; (d) pie del cuadro de supuestos (D-49 a D-51).
+- **Verificación:** `pytest -q` → 729 passed in 59.49 s (ejecutado por el orquestador, no por scribe; no se volvió a ejecutar en este bloque). Sin verificar: compilación del manual (no recompilado); log de la compilación del informe (no recibido).
+- **Commit:** hash en el reporte del scribe. Commit anterior (C-0041): `75eef81`. Sin `push` (lo hace el orquestador, autorizado por D-51).
+- **Siguiente paso:** explicar `ui/` al usuario y preguntarle qué cambiar (`agent/CONTEXT.md`, "Siguiente paso inmediato").

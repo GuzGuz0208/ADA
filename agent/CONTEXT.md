@@ -2,20 +2,20 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-01 15:45 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0041 (espejos .md alineados con las citas verificadas), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 `503eed5`; C-0041 hash en el reporte del scribe.
-**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0041 (sin push). Nadie trabajando: esperando al usuario.
+**Última actualización:** 2026-12-01 16:01 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0042 (informe recompilado por el usuario, fecha de entrega y testigo), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 `503eed5`; C-0041 `75eef81`; C-0042 hash en el reporte del scribe.
+**Testigo:** Claude Code (sesión nueva, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0042 (commit local; push autorizado por el usuario, D-51, lo hace el orquestador). Nadie trabajando: esperando al usuario.
 **Hora:** `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC (comprobado 2026-12-01): no usarlo.
 
 ## Qué es
 Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subproyecto 2 "Reparto de presupuesto y selección de participantes"**: Parte 1 reparto óptimo (voraz por ganancia marginal, exacto, O(N+B log N)); Parte 2 selección de k nodos (NP-difícil por reducción desde Cobertura Máxima; voraz con garantía 1−(1−1/k)^k, ≥ 1−1/e). **Proyecto individual: Juan Esteban Guzmán Henao.** Repo: `C:\Users\danna\OneDrive\Documentos\ADA`, rama `main`, remoto `origin` = https://github.com/GuzGuz0208/ADA.git (sin push sin pedido).
 **Guía de estudio de referencia (D-48): `guia/GUIA_ESTUDIO.md`.** La del Claude Doc (D-16) queda desactualizada hasta que el usuario la sincronice.
 **Primera entrega (2026-11-06): COMPLETA Y EVALUADA.** Etiqueta `v0.1-primera-entrega` → `5beb850` (D-41). Detalle en `agent/SPEC.md` §1 y §8.
-**Fase 4 (2026-11-16 → entrega final): revisión y mejoras.** Plan en `agent/PLAN_REVISION.md`. Presentación final alrededor del 2026-12-16 (Q-07).
+**Fase 4 (2026-11-16 → entrega final): revisión y mejoras.** Plan en `agent/PLAN_REVISION.md`. Entrega final: martes 2026-12-08 a medianoche (D-50). Sustentación: fecha abierta (Q-07).
 
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
-| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08 (C-0037, C-0038); correcciones de letX (C-0040): `[H]` en flotantes, desbordes, avisos, citas sin [VERIFICAR] (D-49). Verificación estática ✅; 196 pruebas de ejemplos y R9 ✅. **Recompilación en letX sin verificar; PDF desactualizado (se reemplaza al recompilar)** | `informe/main.tex`, `informe/secciones/01…08`, `informe/referencias.tex`, `informe/INFORME.md` |
+| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08 (C-0037, C-0038); correcciones de letX (C-0040): `[H]` en flotantes, desbordes, avisos, citas sin [VERIFICAR] (D-49). Verificación estática ✅; 196 pruebas de ejemplos y R9 ✅. **PDF recompilado por el usuario en letX (C-0042): 113 págs., 0 [VERIFICAR], 0 “??”; log no recibido** | `informe/main.tex`, `informe/secciones/01…08`, `informe/referencias.tex`, `informe/INFORME.md` |
 | Variantes del informe | ✅ Teoría (a) 06, (b) 07, (c) 08 con correcciones R9. Implementación: H5 ✅ (D-46), variante (c) ✅ (D-45). Pendiente menor: 07:222 solo parcial (sin contraejemplo corto); VC-4 (barrido de γ) no ejecutado | `informe/secciones/06…08`, `src/ada_g2/related*.py`, `src/ada_g2/select.py`, `results/variantes/` |
 | Validación experimental (R5b, R5c) | ✅ Sección 05 con E1d, E2c/E2d, E3b/E3c; duración real 365 s (162 s sin E6 + 203 s E6). Sin explicar: salto de E3b | `informe/secciones/05_validacion_experimental.tex`, `results/experimentos/RESUMEN.md`, `experimentos/` |
 | Políticas de rondas (E6, T21) | ✅ Datos (C-0032): 85 442 ejecuciones, 0 con ok = False. Ninguna política domina; lecturas en 07 corregidas (C-0037). **Política por defecto pendiente (h)** | `experimentos/politicas.py`, `results/experimentos/E6_*`, `informe/secciones/07_variante_rondas.tex` |
@@ -26,9 +26,9 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 | Sincronización de documentación (R11b, R12) | ✅ Cifras de pruebas (729) y duración (365 s) en README, `manual/` e `informe/INFORME.md` (C-0039); lectura de E6 corregida en los espejos | `README.md`, `manual/`, `informe/INFORME.md`, `ui/` |
 | Caso de la profesora | ✅ exit 0, TODO CUMPLE (C-0031). Cifras de la guía §5 de la salida del código | `results/caso_entrada_G2_red_15_nodos/` |
 | Interfaz (D-43) | ✅ Streamlit en `ui/` (C-0019). Sin verificar: doble clic en `Iniciar_interfaz.bat`; carga por uploader; "cuatro archivos" en `ui/README.md` y `ui/envoltura.py` (son cinco) | `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat` |
-| Manual técnico | ✅ Contenido al día (C-0039); correcciones de letX (C-0040: portada, tabla de complejidad, cabeceras, cuadros 8 y 16). Compilación en letX sin verificar | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
+| Manual técnico | ✅ Contenido al día (C-0039); correcciones de letX (C-0040: portada, tabla de complejidad, cabeceras, cuadros 8 y 16). PDF de 24 págs. anterior a C-0040, desactualizado a propósito; se recompila al final | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
 | Memoria compartida, hooks y modelos | ✅ T00; D-42 parcialmente reemplazada por D-44 (`theorist` y sesión principal en Opus 5.5) | `agent/`, `.claude/`, `agent/hooks/` |
-| Cierre (R10) | 🔄 Faltan: recompilación en letX del informe y del manual tras C-0040 (usuario), PDF, etiqueta final (D-41), push solo si el usuario lo pide. Espejos .md alineados en C-0041 (sin VERIFICAR; pytest no ejecutado en ese bloque) | `agent/TASKS.md` R10 |
+| Cierre (R10) | 🔄 Faltan: retoques del informe (a–d) y de la interfaz y manual (e), recompilación final del usuario (6–7 dic), etiqueta y push solo si se piden (8 dic) | `agent/TASKS.md` R10 |
 
 ## Entorno (comprobado en T00 y C-0006 a C-0039)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
@@ -56,14 +56,21 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020 `f4b2c60`; C-0021 `1313f5e`; C-0022 `dded4fd`; C-0023 `03747a6`; C-0024 `473401e`; C-0025 `66c7158`; C-0026 `1ca39e3`; C-0027 `25b4ce0`; C-0028 `7f42e40`; C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 hash en el reporte del scribe.
 
 ## Siguiente paso inmediato
-**Una acción (usuario):** recompilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (pdfLaTeX, 2 pasadas), subiendo `informe/` completo con `figuras/`, y pasar el log (buscar `Incompatible glue`, `Overfull`, `Float` y `undefined`). Después, el orquestador cierra R10 (etiqueta y PDF) solo si el usuario lo pide. Fijar la fecha exacta de entrega (Q-07).
-**Encargos abiertos:** R10 (cierre, 🔄): solo tras la compilación del usuario. Ningún agente en curso.
+**Acción 1 (con el usuario, 2–4 dic):** explicar la interfaz `ui/` (`ui/app.py`) y preguntarle qué quiere cambiar antes de tocar nada. Probar: `.venv/Scripts/python.exe -m streamlit run ui/app.py`.
+**Acción 2 (retoques del informe; requieren recompilar en letX, en este orden):**
+  a. Pies dicen "Cuadro N" y el texto "Tabla N": añadir `es-tabla` a babel en `informe/main.tex` (comprobar el manual).
+  b. Huecos grandes por `[H]`: páginas impresas 7, 12, 13, 21, 25, 53 y 110 (peores: 7 y 13).
+  c. Jerga interna (verifier, H5, R-01, R-02, T12, C-0008, C-0031, "hallazgo"): proponer al usuario limpiarla.
+  d. Cuadro de supuestos (`informe/secciones/01_formalizacion.tex`): el pie lista D-38 a D-44 y D-48; faltan D-49 a D-51.
+**Acción 3:** manual: actualizar la sección de la interfaz en `manual/manual_tecnico.tex` y recompilar.
+Restricción: no se puede compilar LaTeX localmente; lo hace el usuario en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/`).
+**Encargos abiertos:** R10 (🔄, subtareas en `agent/TASKS.md`). Ningún agente en curso.
 
 ## Pendiente del usuario
-- **(1)** Compilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (solo al final; decisión del 2026-12-01).
+- **(1)** Recompilar en letX el manual y el informe tras los retoques (6–7 dic, plan del usuario).
 - **(2)** Probar el doble clic de `Iniciar_interfaz.bat` y la carga de archivo por el uploader.
 - **(3)** Confirmar la política por defecto de las rondas (h): recomendación `concentrado` (E6: con T=6 gana en U; no hay política dominante).
-- **(4)** Fecha exacta de la entrega final y de la sustentación (Q-07; default alrededor del 2026-12-16).
+- **(4)** Fecha de la sustentación (Q-07). Entrega final fijada: 2026-12-08 a medianoche (D-50).
 - **(5)** Revisar las citas [VERIFICAR] (R-04) y los `\VER` de la variante.
 - **(6)** Decidir etiqueta de la versión final (D-41) y push (solo si lo pide; D-18).
 - **(b)** Q-02: ¿la profesora acepta trabajo individual y sustentación sin pareja?
@@ -73,7 +80,7 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 
 ## Bloqueos
 - Ninguno duro.
-- **Compilación en letX sin verificar** (informe y manual). 05 ya tiene las 42 filas de tabla corregidas (C-0036).
+- **Recompilación en letX:** informe recompilado por el usuario (C-0042, sin log); manual pendiente de recompilar. 05 ya tiene las 42 filas de tabla corregidas (C-0036).
 - **Parcial R9:** 07:222 (sin contraejemplo corto al quitar Σ⌈R_i/T_r⌉ ≤ B). Discrepancia de 08:260 explicada en el texto; lectura pendiente del orquestador.
 - **Sin verificar / no probado:** `related.py` línea a línea; citas \VER de la variante (Khuller–Moss–Naor 1999 original, Sviridenko 2004, Tang et al.); textos completos de las fuentes nuevas; razones mínimas tras H5 en otras familias; compilación de C-0020 a C-0039 en letX (sin TeX local, D-20); formulación exacta de Karp 1972 (\VER); tolerancia HiGHS (\VER en obs:cert-limites); exit 3 de ajustada y de run (salvo test_cli_codigo3.py); instancias aleatorias N>9; hipótesis de caché de E1a; hilos reales de BLAS; E3 solo hasta N = 24; salto de E3b sin explicar; doble clic de `Iniciar_interfaz.bat`; carga por uploader; `prop:vb-umbral` por enumeración (`tests/test_variante_b.py`), sin lectura del código.
 - No bloqueante: `io.py` — un id de nodo repetido genera cascada de "arista a nodo inexistente" que enmascara el error de peso. Sin asignar.
