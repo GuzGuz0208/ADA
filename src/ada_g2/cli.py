@@ -17,6 +17,14 @@ from .rounds import MODOS, POLITICAS, comparar_exacto, ejecutar
 from .trace import escribir_json, escribir_leeme, escribir_tiempos, escribir_traza
 
 
+def _salida_invalida(out) -> int | None:
+    """2 si ``--out`` existe y no es una carpeta (AUD-03); None si es utilizable."""
+    if Path(out).exists() and not Path(out).is_dir():
+        print(f"ERROR: --out debe ser una carpeta, no un archivo: {out}", file=sys.stderr)
+        return 2
+    return None
+
+
 def cmd_run(args) -> int:
     """Carga, ejecuta con calentamiento y N repeticiones, escribe resultado/tiempo/traza/LEEME. Devuelve codigo.
 
@@ -28,9 +36,11 @@ def cmd_run(args) -> int:
             t0 = time.perf_counter()
             inst = cargar(args.input)
             t_c.append(time.perf_counter() - t0)
-    except EntradaInvalida as ex:
+    except (EntradaInvalida, OSError) as ex:
         print(f"ERROR: {ex}", file=sys.stderr)
         return 2
+    if (cod := _salida_invalida(args.out)) is not None:
+        return cod
     kw = dict(modo=args.modo, q=args.q, seed=args.seed, politica=args.politica)
     ejecutar(inst, **kw)                                   # calentamiento (no se mide)
     muestras: dict = {"carga_json": t_c}
@@ -116,9 +126,11 @@ def cmd_relacionados(args) -> int:
         inst = cargar(args.input)
         params = (args.relacion, args.gamma, args.beneficiarios, args.modo, args.q)
         validar_parametros(*params, args.politica, inst.N)
-    except ValueError as ex:                               # EntradaInvalida es un ValueError
+    except (ValueError, OSError) as ex:                    # EntradaInvalida es un ValueError
         print(f"ERROR: {ex}", file=sys.stderr)
         return 2
+    if (cod := _salida_invalida(args.out)) is not None:
+        return cod
     cor = ejecutar_relacionados(inst, *params, args.seed, args.politica)
     t_ex = comparar_exacto_relacionados(cor)
     sha = hashlib.sha256(Path(args.input).read_bytes()).hexdigest()

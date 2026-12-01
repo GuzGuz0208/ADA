@@ -282,7 +282,7 @@ def voraz_competencia(a: list, r: list, B: int, gamma: float, ady: list) -> tupl
     s, V = [0] * n, [0.0] * n
     Q = MonticuloIndexado([(ganancia_marginal(a[i], 0), i) for i in range(n) if r[i] > 0], n)
     b, u, traza = 0, 0.0, []
-    while b < B and len(Q) and Q.maximo()[0] > 0:
+    while b < B and len(Q) and Q.maximo()[0] > EPS_MEJORA:     # el texto dice > 0; la tolerancia evita ruido (VC-6)
         A, p = Q.maximo()
         x[p] += 1
         b += 1

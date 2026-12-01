@@ -725,3 +725,18 @@
 - **Verificación:** sin verificar. El scribe no ejecutó pytest (por orden) ni compiló en letX. Por indicación del orquestador: cifras de 07 frente a `results/experimentos/E6_resumen*` y referencias de LaTeX sin romper; no reproducido por el scribe.
 - **Commit:** pendiente (hash en el reporte del scribe). Commits previos: C-0032 `3f5aabb`; C-0033 `b9aeae4`.
 - **Siguiente paso:** verifier cierra la auditoría de la variante c (`tests/test_auditoria_variante_c.py`, 4 fallos) y, después, se actualiza la cifra de pruebas y la duración en README, `manual/` y 05.
+
+---
+
+### C-0035 · 2026-12-01 09:29 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); auditoría por verifier (claude-sonnet-5.5) · tarea T22 (auditoría de la variante c)
+- **Tipo:** fix + test
+- **Archivos:**
+  - A `tests/test_auditoria_variante_c.py` — 84 pruebas de auditoría independiente de la variante (c), incluidas mutaciones; comprueban AUD-01, AUD-02 y AUD-03.
+  - M `src/ada_g2/related.py` — AUD-01: la condición de parada del voraz usa la tolerancia ε = 1e-12 (VC-6); por redondeo ya no agrega una unidad de ganancia exactamente 0.
+  - M `src/ada_g2/cli.py` — AUD-03: `--out` que es un archivo y `--input` que es un directorio devuelven código 2 (en `run` y en `relacionados`) en vez de traceback.
+  - M `informe/secciones/08_variante_relacionados.tex` — AUD-02: `aristas` recorre N(N−1)/2 pares (Θ(N²)); el texto aclara que Θ(N+m) es del algoritmo a partir de la lista de aristas y que el programa suma ese preproceso una vez.
+  - M `agent/CHANGELOG.md`, M `agent/CONTEXT.md`, M `agent/TASKS.md`, M `agent/log/auto_changes.log` — registro de este bloque.
+- **Qué y por qué:** la auditoría independiente de la variante (c) encontró tres hallazgos, corregidos por el orquestador: AUD-01 (baja), AUD-02 (texto) y AUD-03 (media). Ninguno cambia los resultados de las dos variantes del caso docente.
+- **Verificación:** orquestador (Claude Code): `.venv/Scripts/python.exe -m pytest -q` → `620 passed in 42.74s`; resultados de las dos variantes del caso docente idénticos a los versionados; chequeo estático de 08 correcto. Scribe: no ejecutó pytest (por orden). Reporte del verifier: no llegó; qué no pudo comprobar, sin verificar.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0034, docs): `f569b91`.
+- **Siguiente paso:** R9 (dos theorist, 🔄) revisa 06, 07, 08 y `prop:vb-umbral`; después actualizar la cifra de pruebas y la duración en README y `manual/`.
