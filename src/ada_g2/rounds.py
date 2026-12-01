@@ -70,25 +70,61 @@ def _chk(nombre: str, descripcion: str, valor, limite, aplica: bool, ok: bool) -
             "aplica": aplica, "cumple": bool(ok) if aplica else True}
 
 
-def verificar_ronda(inst: Instancia, modo: str, S: list, x: dict, topes: list, disp: list, rem: list) -> list:
-    """Verifica explicitamente las restricciones de una ronda. T=O(N).
+def _es_entero(v) -> bool:
+    """True si v es un entero de Python o de NumPy (no bool ni float). T=O(1)."""
+    return isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_))
 
-    Pre: x[i] definido para i en S. Pos: lista de checks {restriccion, valor, limite, aplica, cumple}.
+
+def verificar_ronda(inst: Instancia, modo: str, S: list, x: dict, topes: list, disp: list, rem: list,
+                    unidades_traza: int | None = None) -> list:
+    """Verifica explicitamente las restricciones de una ronda.
+
+    Pre: x[i] definido para i en S; topes y rem de longitud N. ``unidades_traza`` = numero de unidades que
+    registro la traza del reparto (None: la fila de coherencia no aplica).
+    Pos: lista de checks {restriccion, descripcion, valor, limite, aplica, cumple}, en este orden:
+    |S|<=k, sum c<=L, sum x<=B, x_i<=tope_i, x_i<=restante_i, x_i>=0 entero, x_i entero (tipo),
+    S subconjunto de disponibles, S sin repetidos, S indices validos, sum x = unidades de la traza.
+    Los indices invalidos de S no se usan para indexar c, topes ni rem (se informan en su propia fila).
+    T(N) = O(N + |S| + |x|) = O(N): conjunto de disponibles O(N), un recorrido de S y uno de x, cada uno O(N)
+    porque |S| <= N y |x| <= N para entradas validas.
     """
+    n = inst.N
+    validos = [i for i in S if _es_entero(i) and 0 <= i < n]
+    invalidos = [int(i) if _es_entero(i) else repr(i) for i in S if not (_es_entero(i) and 0 <= i < n)]
+
+    def nid(i) -> str:
+        return inst.ids[i] if _es_entero(i) and 0 <= i < n else f"#{i}"
+
+    vistos: set = set()
+    repetidos: list = []
+    for i in S:                                           # O(|S|)
+        if i in vistos and nid(i) not in repetidos:
+            repetidos.append(nid(i))
+        vistos.add(i)
     sumx = sum(x.values())
-    costo = sum(inst.c[i] for i in S)
-    viol_tope = [inst.ids[i] for i in S if x[i] > topes[i]]
-    viol_rem = [inst.ids[i] for i in S if x[i] > rem[i]]
+    costo = sum(inst.c[i] for i in validos)
+    viol_tope = [inst.ids[i] for i in validos if x[i] > topes[i]]
+    viol_rem = [inst.ids[i] for i in validos if x[i] > rem[i]]
+    no_enteros = [nid(i) for i, v in x.items() if not _es_entero(v)]
+    disp_set = set(disp)
     return [
         _chk("|S|<=k", "cupo de participantes", len(S), inst.k, modo in ("k", "ambos"), len(S) <= inst.k),
         _chk("sum c<=L", "costo de participacion", costo, inst.L, modo in ("costo", "ambos"), costo <= inst.L),
         _chk("sum x<=B", "presupuesto de ruido de la ronda", sumx, inst.B, True, sumx <= inst.B),
-        _chk("x_i<=tope_i", "tope por nodo (politica)", max((x[i] - topes[i] for i in S), default=0), 0,
+        _chk("x_i<=tope_i", "tope por nodo (politica)", max((x[i] - topes[i] for i in validos), default=0), 0,
              True, not viol_tope),
         _chk("x_i<=restante_i", "presupuesto total restante del nodo", viol_rem, [], True, not viol_rem),
-        _chk("x_i>=0 entero", "dominio", min(x.values(), default=0), 0, True, all(v >= 0 for v in x.values())),
-        _chk("S subconjunto de disponibles", "participantes disponibles", [inst.ids[i] for i in S if i not in disp],
-             [], True, set(S) <= set(disp)),
+        # valor = minimo x_i; cumple exige x_i >= 0 Y entero (antes solo x_i >= 0); el detalle del tipo, abajo
+        _chk("x_i>=0 entero", "dominio", min(x.values(), default=0), 0, True,
+             all(v >= 0 for v in x.values()) and not no_enteros),
+        _chk("x_i entero (tipo)", "nodos cuyo x_i no es un entero de Python/NumPy (p. ej. float)", no_enteros, [],
+             True, not no_enteros),
+        _chk("S subconjunto de disponibles", "participantes disponibles",
+             [nid(i) for i in S if i not in disp_set], [], True, set(S) <= disp_set),
+        _chk("S sin repetidos", "nodos de S distintos (ids repetidos)", repetidos, [], True, not repetidos),
+        _chk("S indices validos", f"indices de S en [0, {n})", invalidos, [], True, not invalidos),
+        _chk("sum x = unidades de la traza", "coherencia del reparto con su traza unidad a unidad", sumx,
+             unidades_traza, unidades_traza is not None, sumx == unidades_traza),
     ]
 
 
@@ -132,7 +168,7 @@ def ejecutar(inst: Instancia, modo: str = "ambos", q: float = 0.0, seed: int = 2
         rem_antes = list(rem)
         r = Ronda(t, disp, S, sel, sel.mejor.f, sum(inst.c[i] for i in S), rem_antes, topes, rep, x, rep.utilidad)
         t3 = time.perf_counter()
-        r.verificacion = verificar_ronda(inst, modo, S, x, topes, disp, rem_antes)
+        r.verificacion = verificar_ronda(inst, modo, S, x, topes, disp, rem_antes, unidades_traza=len(rep.traza))
         t4 = time.perf_counter()
         if certificar:
             r.cert_reparto = cert.certificar_reparto([float(inst.a[i]) for i in S], [topes[i] for i in S],

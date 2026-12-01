@@ -83,7 +83,11 @@ Reparto final: N09=7, N11=5, N13=5, N14=7, N15=6 | utilidad = 88.563953
 | x_i<=tope_i | -11 | 0 | si | SI |
 | x_i<=restante_i | [] | [] | si | SI |
 | x_i>=0 entero | 5 | 0 | si | SI |
+| x_i entero (tipo) | [] | [] | si | SI |
 | S subconjunto de disponibles | [] | [] | si | SI |
+| S sin repetidos | [] | [] | si | SI |
+| S indices validos | [] | [] | si | SI |
+| sum x = unidades de la traza | 30 | 30 | si | SI |
 | f incremental = f directa | 2.842170943040401e-14 | 1e-09 | si | SI |
 
 Certificado reparto (dualidad): lambda = 1.321961, cota = 88.563952810, utilidad = 88.563952810, brecha = 0.00e+00, ok = True
@@ -172,7 +176,11 @@ Reparto final: N09=7, N11=5, N13=5, N14=7, N15=6 | utilidad = 88.563953
 | x_i<=tope_i | -4 | 0 | si | SI |
 | x_i<=restante_i | [] | [] | si | SI |
 | x_i>=0 entero | 5 | 0 | si | SI |
+| x_i entero (tipo) | [] | [] | si | SI |
 | S subconjunto de disponibles | [] | [] | si | SI |
+| S sin repetidos | [] | [] | si | SI |
+| S indices validos | [] | [] | si | SI |
+| sum x = unidades de la traza | 30 | 30 | si | SI |
 | f incremental = f directa | 2.842170943040401e-14 | 1e-09 | si | SI |
 
 Certificado reparto (dualidad): lambda = 1.321961, cota = 88.563952810, utilidad = 88.563952810, brecha = 0.00e+00, ok = True
@@ -261,7 +269,11 @@ Reparto final: N09=4, N11=8, N13=8, N14=4, N15=6 | utilidad = 85.610775
 | x_i<=tope_i | 0 | 0 | si | SI |
 | x_i<=restante_i | [] | [] | si | SI |
 | x_i>=0 entero | 4 | 0 | si | SI |
+| x_i entero (tipo) | [] | [] | si | SI |
 | S subconjunto de disponibles | [] | [] | si | SI |
+| S sin repetidos | [] | [] | si | SI |
+| S indices validos | [] | [] | si | SI |
+| sum x = unidades de la traza | 30 | 30 | si | SI |
 | f incremental = f directa | 2.842170943040401e-14 | 1e-09 | si | SI |
 
 Certificado reparto (dualidad): lambda = 0.895151, cota = 85.610775444, utilidad = 85.610775444, brecha = 0.00e+00, ok = True

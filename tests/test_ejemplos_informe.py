@@ -1330,7 +1330,7 @@ def _linea(archivo, n):
     ("certificates.py", 78, "linprog"), ("certificates.py", 79, "res.status"), ("certificates.py", 82, "extra"),
     ("certificates.py", 85, "razon_certificada"),
     # rounds.py
-    ("rounds.py", 118, "disp ="), ("rounds.py", 129, "asignar("),
+    ("rounds.py", 154, "disp ="), ("rounds.py", 165, "asignar("),
 ])
 def test_lineas_de_codigo_citadas_en_el_informe(archivo, n, subcadena):
     """03_optimalidad_y_cota.tex cita lineas de src/ada_g2: cada una debe contener lo que el texto dice."""

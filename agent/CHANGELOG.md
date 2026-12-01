@@ -466,3 +466,29 @@
   - Sin verificar: hipótesis de caché de E1a (sin contadores de hardware); hilos reales de BLAS (sin threadpoolctl); E3 solo hasta N = 24.
 - **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0022: `dded4fd`.
 - **Siguiente paso:** el implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` y quita el xfail de `tests/test_h5_razon.py` (R11 i); después `.venv/Scripts/python.exe -m pytest -q` y el registro en CHANGELOG.
+
+### C-0024 · 2026-12-01 08:34 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); cambios hechos por implementer (claude-opus-5-5, esfuerzo medio) · tarea R11 (i) parcial y (iii); R11b abierta
+- **Tipo:** feat
+- **Archivos:**
+  - M `src/ada_g2/rounds.py` — `verificar_ronda` pasa de 7 a 11 filas: `x_i entero (tipo)`, `S sin repetidos`, `S indices validos` y `sum x = unidades de la traza`. La fila `x_i>=0 entero` exige x ≥ 0 Y entero (antes solo x ≥ 0). Los índices inválidos ya no se usan para indexar. Nuevo `_es_entero`. Nuevo parámetro opcional `unidades_traza`, que `ejecutar` le pasa. Líneas citadas de la función: 118 → 154 y 129 → 165.
+  - M `src/ada_g2/trace.py` — `resultado.json` lleva el campo determinista `procedencia` (versión, archivo de entrada y su SHA-256, comando equivalente sin rutas absolutas, semilla, modo, política, q y nota de sobrescritura; sin fecha). Nuevo `escribir_leeme`. En `traza.csv`, el `join` de valores en lista usa `map(str, ...)`.
+  - M `src/ada_g2/cli.py` — escribe `LEEME.md` en cada carpeta de caso: fecha y hora, versión, entorno, descripción de los 4 archivos, unidades (segundos), protocolo de cronometraje y cómo regenerar en otra carpeta.
+  - A `tests/test_verificacion_r11.py` — 9 pruebas: nodo repetido, índice inválido, x float o negativo y unidades incoherentes dan `cumple=False`; el caso docente cumple todo; `procedencia` es determinista; existe `LEEME.md`.
+  - M `tests/test_ejemplos_informe.py` — números de línea de `rounds.py` citados en el informe (118 → 154; 129 → 165). La prueba que vigila las líneas citadas detectó el desplazamiento.
+  - M `informe/secciones/01_formalizacion.tex` (l. 154), `informe/secciones/03_optimalidad_y_cota.tex` (l. 154–158 y l. 165) — referencias a `rounds.py` actualizadas.
+  - M `informe/secciones/04_caso_profesora.tex` — tabla `tab:verif` con las 4 filas nuevas (valores de la ronda 1); el texto pasa de "siete restricciones" a "once condiciones", con la frase de que cada fila es un cálculo y no una afirmación genérica.
+  - M `results/caso_entrada_G2_red_15_nodos/resultado.json` (+ campo `procedencia`), `tiempo.csv` (mismas fases y columnas; cambian los tiempos), `traza.csv` y `traza.md` (filas nuevas de verificación). Regenerado con `.venv/Scripts/python.exe -m ada_g2 run --input project-docs/entrada_G2_red_15_nodos.json --out results/`.
+  - A `results/caso_entrada_G2_red_15_nodos/LEEME.md` — procedencia y protocolo de cronometraje de la carpeta.
+  - M `agent/CHANGELOG.md` (esta entrada), `agent/CONTEXT.md`, `agent/TASKS.md` (R11 en 🔄; R11b nueva ⬜), `agent/log/auto_changes.log` (traza automática).
+  - No incluido en este commit (en curso, de otros agentes): `README.md`, `manual/MANUAL_TECNICO.md`, `manual/manual_tecnico.tex`, `informe/INFORME.md`, `informe/secciones/05_*.tex`, `informe/figuras/`, `informe/secciones/06_*.tex`, `07_*.tex`, `08_*.tex`.
+- **Qué y por qué:** el evaluador de la primera entrega valoró como cumplidos "verificaciones calculadas por caso de cupo, validez/distinción de nodos y factibilidad del reparto", "tiempos con unidad asociados inequívocamente al caso y explicación del cronometraje" y "no se confunden los resultados guardados con los nuevos que generó el evaluador". Estos cambios refuerzan esos criterios para la entrega final. Ninguna cifra del algoritmo cambió: el implementer comparó la nueva salida con la anterior ignorando `entorno`, `procedencia` y las filas nuevas; resultado.json, traza.csv y traza.md son idénticos en lo demás, y tiempo.csv solo cambia en los tiempos.
+- **Verificación:**
+  - Orquestador (2026-12-01): `.venv/Scripts/python.exe -m pytest -q` → `435 passed, 1 xfailed in 28.87s`. El xfail es H5 (`tests/test_h5_razon.py`). Ejecutado por el orquestador; el scribe no lo repitió (instrucción expresa).
+  - Implementer: `.venv/Scripts/python.exe -m ada_g2 run --input project-docs/entrada_G2_red_15_nodos.json --out results/` → exit 0, TODO CUMPLE; comparación con la salida anterior (script que ignora `entorno`, `procedencia` y filas nuevas) → sin diferencias en resultado, traza.csv y traza.md.
+  - Orquestador: chequeo estático de LaTeX de 01, 03 y 04 (entornos, `$` y llaves balanceados; sin referencias rotas).
+  - Scribe: `git status --short` y `git diff --stat`; la lista del orquestador estaba completa, solo faltaban los archivos nuevos que ya figuran arriba (no se añadió ningún archivo ajeno).
+  - Hora de Bogotá: `python -c` con `zoneinfo` (America/Bogota) → 2026-12-01 08:34.
+  - **Sin verificar:** compilación de `informe/secciones/0{1,3,4}` en letX (decisión del usuario: solo al final); tiempos nuevos de `tiempo.csv` en otra máquina (el evaluador los regenerará con su propio cronometraje).
+  - Commit de C-0022: `dded4fd`; commit de C-0023: `03747a6` (las entradas C-0022 y C-0023 decían "pendiente").
+- **Commit:** pendiente (hash en el reporte del scribe).
+- **Siguiente paso:** R11 (i) H5 — esperar la especificación de la variante (a) del theorist (R6) y luego el implementer corrige `src/ada_g2/select.py` y quita el xfail de `tests/test_h5_razon.py`. Mientras tanto, R11b (report-writer) alinea README, manual e `informe/INFORME.md` con 11 verificaciones, 5 archivos por caso y la procedencia (`agent/TASKS.md`).

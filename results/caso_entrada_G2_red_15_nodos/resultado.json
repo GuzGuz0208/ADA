@@ -5,6 +5,26 @@
     "python": "3.12.10",
     "plataforma": "Windows-11-10.0.26300-SP0"
   },
+  "procedencia": {
+    "paquete": "ada_g2",
+    "version": "0.1.0",
+    "archivo_entrada": "entrada_G2_red_15_nodos.json",
+    "sha256_entrada": "d643788fd73415419baaa3b5c18694bd837d671630a0907ce1a483d64842b9ca",
+    "comando_equivalente": "python -m ada_g2 run --input entrada_G2_red_15_nodos.json --out <carpeta_salida> --modo ambos --politica concentrado --q 0.0 --seed 20261105",
+    "semilla": 20261105,
+    "modo": "ambos",
+    "politica_gasto": "concentrado",
+    "q": 0.0,
+    "carpeta": "caso_entrada_G2_red_15_nodos",
+    "archivos": [
+      "resultado.json",
+      "tiempo.csv",
+      "traza.md",
+      "traza.csv",
+      "LEEME.md"
+    ],
+    "nota": "Archivos generados por el programa: se SOBRESCRIBEN al volver a ejecutar con el mismo --out. Para comparar sin sobrescribir, use otro --out. resultado.json, traza.md y traza.csv son deterministas (salvo 'entorno'); tiempo.csv cambia en cada ejecucion. Fecha, hora y protocolo de cronometraje: LEEME.md. '--input' es la ruta al archivo indicado en 'archivo_entrada'."
+  },
   "parametros": {
     "N": 15,
     "T": 3,
@@ -158,10 +178,42 @@
           "cumple": true
         },
         {
+          "restriccion": "x_i entero (tipo)",
+          "descripcion": "nodos cuyo x_i no es un entero de Python/NumPy (p. ej. float)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
           "restriccion": "S subconjunto de disponibles",
           "descripcion": "participantes disponibles",
           "valor": [],
           "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S sin repetidos",
+          "descripcion": "nodos de S distintos (ids repetidos)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S indices validos",
+          "descripcion": "indices de S en [0, 15)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "sum x = unidades de la traza",
+          "descripcion": "coherencia del reparto con su traza unidad a unidad",
+          "valor": 30,
+          "limite": 30,
           "aplica": true,
           "cumple": true
         },
@@ -346,10 +398,42 @@
           "cumple": true
         },
         {
+          "restriccion": "x_i entero (tipo)",
+          "descripcion": "nodos cuyo x_i no es un entero de Python/NumPy (p. ej. float)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
           "restriccion": "S subconjunto de disponibles",
           "descripcion": "participantes disponibles",
           "valor": [],
           "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S sin repetidos",
+          "descripcion": "nodos de S distintos (ids repetidos)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S indices validos",
+          "descripcion": "indices de S en [0, 15)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "sum x = unidades de la traza",
+          "descripcion": "coherencia del reparto con su traza unidad a unidad",
+          "valor": 30,
+          "limite": 30,
           "aplica": true,
           "cumple": true
         },
@@ -534,10 +618,42 @@
           "cumple": true
         },
         {
+          "restriccion": "x_i entero (tipo)",
+          "descripcion": "nodos cuyo x_i no es un entero de Python/NumPy (p. ej. float)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
           "restriccion": "S subconjunto de disponibles",
           "descripcion": "participantes disponibles",
           "valor": [],
           "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S sin repetidos",
+          "descripcion": "nodos de S distintos (ids repetidos)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "S indices validos",
+          "descripcion": "indices de S en [0, 15)",
+          "valor": [],
+          "limite": [],
+          "aplica": true,
+          "cumple": true
+        },
+        {
+          "restriccion": "sum x = unidades de la traza",
+          "descripcion": "coherencia del reparto con su traza unidad a unidad",
+          "valor": 30,
+          "limite": 30,
           "aplica": true,
           "cumple": true
         },

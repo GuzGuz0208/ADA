@@ -88,7 +88,7 @@ El reparto final es N09$=7$, N11$=5$, N13$=5$, N14$=7$, N15$=6$ con utilidad $88
 % ------------------------------------------------------------
 \subsection{Verificación de restricciones}\label{sec:verificacion}
 
-El código comprueba explícitamente, por ronda, las siete restricciones y la coherencia numérica de la Tabla~\ref{tab:verif}, y al final la restricción global del presupuesto total por nodo. Origen: \cod{resultado.json}, campo \cod{rondas[].verificacion_restricciones} y \cod{verificacion_global}; la columna «valor» corresponde a la ronda 1.
+El código comprueba explícitamente, por ronda, las once condiciones y la coherencia numérica de la Tabla~\ref{tab:verif}, y al final la restricción global del presupuesto total por nodo. Cada fila es un cálculo sobre los datos de la ronda (\cod{rounds.py::verificar_ronda}), no una afirmación genérica: si una falla, la ejecución termina con código~3 (D-25). Las tres primeras filas del bloque inferior (validez y distinción de los nodos, y tipo entero del reparto) se añadieron para la entrega final. Origen: \cod{resultado.json}, campo \cod{rondas[].verificacion_restricciones} y \cod{verificacion_global}; la columna «valor» corresponde a la ronda 1.
 
 \begin{table}[h]
 \centering
@@ -104,6 +104,11 @@ $x_i\le$ tope$_i$ & tope por nodo (política) & $-11$ & 0 & sí\\
 $x_i\le$ restante$_i$ & presupuesto total restante & (sin violaciones) & (ninguna) & sí\\
 $x_i\ge0$ entero & dominio & 5 (mínimo de $x$) & 0 & sí\\
 $S\subseteq$ disponibles & participantes disponibles & (sin violaciones) & (ninguna) & sí\\
+\midrule
+$x_i$ entero (tipo) & cada $x_i$ es un entero, no un real & (sin violaciones) & (ninguna) & sí\\
+$S$ sin repetidos & los participantes son distintos & (sin violaciones) & (ninguna) & sí\\
+$S$ índices válidos & cada participante es un nodo de $[0,N)$ & (sin violaciones) & (ninguna) & sí\\
+$\sum x=$ unidades de la traza & reparto coherente con la traza & 30 & 30 & sí\\
 $f$ incremental $=f$ directa & coherencia numérica & $2.8422\times10^{-14}$ & $10^{-9}$ & sí\\
 \bottomrule
 \end{tabular}

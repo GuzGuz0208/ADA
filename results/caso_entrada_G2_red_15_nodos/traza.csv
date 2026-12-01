@@ -191,7 +191,11 @@ ronda,fase,heuristica_o_restriccion,paso,nodo,valor,detalle
 1,verificacion,x_i<=tope_i,,,-11,limite=0;aplica=True;cumple=True
 1,verificacion,x_i<=restante_i,,,,limite=[];aplica=True;cumple=True
 1,verificacion,x_i>=0 entero,,,5,limite=0;aplica=True;cumple=True
+1,verificacion,x_i entero (tipo),,,,limite=[];aplica=True;cumple=True
 1,verificacion,S subconjunto de disponibles,,,,limite=[];aplica=True;cumple=True
+1,verificacion,S sin repetidos,,,,limite=[];aplica=True;cumple=True
+1,verificacion,S indices validos,,,,limite=[];aplica=True;cumple=True
+1,verificacion,sum x = unidades de la traza,,,30,limite=30;aplica=True;cumple=True
 1,verificacion,f incremental = f directa,,,2.842170943040401e-14,limite=1e-09;aplica=True;cumple=True
 1,certificado,dualidad_reparto,,,0.000e+00,ok=True
 1,certificado,lp_seleccion,,,0.957841083,ok=True
@@ -387,7 +391,11 @@ ronda,fase,heuristica_o_restriccion,paso,nodo,valor,detalle
 2,verificacion,x_i<=tope_i,,,-4,limite=0;aplica=True;cumple=True
 2,verificacion,x_i<=restante_i,,,,limite=[];aplica=True;cumple=True
 2,verificacion,x_i>=0 entero,,,5,limite=0;aplica=True;cumple=True
+2,verificacion,x_i entero (tipo),,,,limite=[];aplica=True;cumple=True
 2,verificacion,S subconjunto de disponibles,,,,limite=[];aplica=True;cumple=True
+2,verificacion,S sin repetidos,,,,limite=[];aplica=True;cumple=True
+2,verificacion,S indices validos,,,,limite=[];aplica=True;cumple=True
+2,verificacion,sum x = unidades de la traza,,,30,limite=30;aplica=True;cumple=True
 2,verificacion,f incremental = f directa,,,2.842170943040401e-14,limite=1e-09;aplica=True;cumple=True
 2,certificado,dualidad_reparto,,,0.000e+00,ok=True
 2,certificado,lp_seleccion,,,0.957841083,ok=True
@@ -583,7 +591,11 @@ ronda,fase,heuristica_o_restriccion,paso,nodo,valor,detalle
 3,verificacion,x_i<=tope_i,,,0,limite=0;aplica=True;cumple=True
 3,verificacion,x_i<=restante_i,,,,limite=[];aplica=True;cumple=True
 3,verificacion,x_i>=0 entero,,,4,limite=0;aplica=True;cumple=True
+3,verificacion,x_i entero (tipo),,,,limite=[];aplica=True;cumple=True
 3,verificacion,S subconjunto de disponibles,,,,limite=[];aplica=True;cumple=True
+3,verificacion,S sin repetidos,,,,limite=[];aplica=True;cumple=True
+3,verificacion,S indices validos,,,,limite=[];aplica=True;cumple=True
+3,verificacion,sum x = unidades de la traza,,,30,limite=30;aplica=True;cumple=True
 3,verificacion,f incremental = f directa,,,2.842170943040401e-14,limite=1e-09;aplica=True;cumple=True
 3,certificado,dualidad_reparto,,,0.000e+00,ok=True
 3,certificado,lp_seleccion,,,0.957841083,ok=True

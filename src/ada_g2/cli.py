@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import datetime
+import hashlib
 import json
 import statistics
 import sys
@@ -12,11 +14,11 @@ from . import SEMILLA_POR_DEFECTO
 from .generator import generar
 from .io import EntradaInvalida, cargar
 from .rounds import MODOS, POLITICAS, comparar_exacto, ejecutar
-from .trace import escribir_json, escribir_tiempos, escribir_traza
+from .trace import escribir_json, escribir_leeme, escribir_tiempos, escribir_traza
 
 
 def cmd_run(args) -> int:
-    """Carga, ejecuta con calentamiento y N repeticiones, escribe resultado/tiempo/traza. Devuelve codigo de salida.
+    """Carga, ejecuta con calentamiento y N repeticiones, escribe resultado/tiempo/traza/LEEME. Devuelve codigo.
 
     0 = todo cumple; 2 = entrada invalida; 3 = alguna restriccion o certificado fallo.
     """
@@ -42,9 +44,13 @@ def cmd_run(args) -> int:
         muestras["referencia_exacta (1 corrida)"] = [t_ex]
     destino = Path(args.out) / f"caso_{inst.nombre}"
     destino.mkdir(parents=True, exist_ok=True)
-    escribir_json(corrida, destino / "resultado.json")
+    archivo = Path(args.input).name                     # sin carpeta: nada de rutas absolutas en la salida
+    sha = hashlib.sha256(Path(args.input).read_bytes()).hexdigest()
+    generado_en = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    escribir_json(corrida, destino / "resultado.json", archivo, sha)
     escribir_tiempos(destino / "tiempo.csv", muestras, args.repeticiones)
     escribir_traza(corrida, destino / "traza.md", destino / "traza.csv")
+    escribir_leeme(corrida, destino / "LEEME.md", muestras, max(1, args.repeticiones), archivo, sha, generado_en)
     print(f"Caso {inst.nombre}: N={inst.N} T={inst.T} k={inst.k} B={inst.B} L={inst.L} modo={args.modo}")
     for r in corrida.rondas:
         print(f"  ronda {r.t}: S={[inst.ids[i] for i in r.S]} f={r.f:.4f} costo={r.costo} "
