@@ -9,7 +9,7 @@
 
 \subsection{Parte 1: el voraz por ganancia marginal es óptimo}\label{sec:optimo}
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{Reparto} (voraz por ganancia marginal con montículo y topes)}\label{alg:reparto}
 \textbf{Forma/Tipo/Nombre:} E: entero $N$; E: arreglo real $a[1..N]$; E: arreglo entero $r[1..N]$; E: entero $B$; S: arreglo entero $x[1..N]$.
 \begin{algorithmic}[1]
@@ -148,7 +148,7 @@ donde la última igualdad usa $X(\lambda^\ast)=B$. Como $x(\lambda^\ast)$ es fac
 % ------------------------------------------------------------
 \subsection{Parte 2: voraz de mayor ganancia marginal y su costo}\label{sec:costoP2}
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{VorazSelección} (modo \texttt{k}, con $R_j$ incremental)}\label{alg:voraz}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N,M,k$; E: arreglo real $a[1..M]$; E: matriz real $w[1..N][1..M]$; S: conjunto $S$.
 \begin{algorithmic}[1]
@@ -211,7 +211,7 @@ El término dominante es la línea 10, ejecutada exactamente $P\cdot M$ veces: $
 \paragraph{Nota de fidelidad al código (hallazgo del verifier, C-0008).} El pseudocódigo omite los nodos ya elegidos (línea 7), de modo que sus evaluaciones útiles son $P=kN-k(k-1)/2$. La implementación (\cod{src/ada_g2/select.py}) calcula en cada paso las ganancias de \emph{todos} los candidatos con el producto matriz-vector $W(a\odot R)$ y después enmascara a los ya elegidos; por eso el producto matriz-vector hace literalmente $k\cdot N\cdot M$ multiplicaciones, y no $P\cdot M$. Contando también las $M$ de formar $a\odot R$ y las $M$ de actualizar $R$ en cada paso, son $kNM+2kM$ multiplicaciones cuando se hacen los $k$ pasos. Como $P>kN/2$, la diferencia es un factor menor que $2$, y $2kM\le2kNM$; la clase $\Theta(kNM)$ se mantiene. La prueba \cod{test_conteo_evaluaciones_P_por_M} (\cod{tests/test_seleccion.py}) comprueba que hay $k$ productos de tamaño $N\times M$ y $P$ candidatos evaluados.
 
 % ------------------------------------------------------------
-\subsection{Algoritmo exacto de la Parte 2: fuerza bruta y su $T(n)$}\label{sec:fb}
+\subsection{Algoritmo exacto de la Parte 2: fuerza bruta y su \texorpdfstring{$T(n)$}{T(n)}}\label{sec:fb}
 
 El marco común del enunciado (§1.2) exige deducir $T(n)$ del algoritmo exacto contando operaciones o resolviendo una recurrencia, paso a paso \cite{enunciado}. El exacto de la Parte~1 es el Algoritmo~\ref{alg:reparto}, ya costeado en la Sección~\ref{sec:costoP1}. El exacto de la Parte~2 es la fuerza bruta \cod{exact.py::fuerza_bruta}. Esta sección hace su deducción completa en cinco pasos: (1) pseudocódigo; (2) correctitud; (3) recurrencia del número de visitas y su solución; (4) costeo línea a línea; (5) $T_{\text{fb}}$, su relación con $\binom Nk$ y por qué es exponencial. Los casos mejor, peor y promedio \emph{con poda por costo} están en la Proposición~\ref{prop:casos-fb}.
 
@@ -219,7 +219,7 @@ El marco común del enunciado (§1.2) exige deducir $T(n)$ del algoritmo exacto 
 
 \paragraph{Paso 1: pseudocódigo.} La idea es construir cada subconjunto $\{i_1<i_2<\dots<i_r\}$ agregando sus elementos \emph{en orden creciente de posición}: desde un conjunto $S$ solo se intenta agregar candidatos que están después del último agregado. Así cada subconjunto tiene un único camino de construcción (la cadena de sus prefijos) y no se repite. Al bajar un nivel se actualizan $f$, $R$ y el costo de forma incremental, igual que en el voraz, de modo que crear un subconjunto nuevo cuesta $\Theta(M)$ y no $\Theta(|S|\,M)$.
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{FuerzaBruta} (exacto de la Parte 2; programa principal)}\label{alg:fb}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N,M,n,k_{\max}$; E: real $L$ (puede ser $+\infty$); E: arreglo real $a[1..M]$; E: matriz real $w[1..N][1..M]$; E: arreglo real $c[1..N]$; E: arreglo entero $cand[1..n]$; S: conjunto $mejorS$; S: real $mejorF$; S: entero $vis$.
 \begin{algorithmic}[1]
@@ -234,7 +234,7 @@ El marco común del enunciado (§1.2) exige deducir $T(n)$ del algoritmo exacto 
 \end{algorithmic}
 \end{algorithm}
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{Explorar} (procedimiento recursivo: recorrido en profundidad con $R$ incremental)}\label{alg:explorar}
 \textbf{Forma/Tipo/Nombre:} E: entero $ini$; E: arreglo real $R[1..M]$; E: real $f$; E: real $costo$. Variables compartidas con el Algoritmo~\ref{alg:fb} (M, mixtas): pila $S$, conjunto $mejorS$, real $mejorF$, entero $vis$. Datos de solo lectura: $n$, $M$, $k_{\max}$, $L$, $a$, $w$, $c$, $cand$.
 \begin{algorithmic}[1]
@@ -551,7 +551,7 @@ La línea 75 va \emph{antes} de las dos salidas del ciclo (condiciones en las l�
 (c) En el modelo G, $1-w_{li}\ge0.1$ y $a_i\ge5$, así que para $i\notin S$ se cumple $\Delta(i\mid S)\ge5\cdot0.1^{|S|}>0$. \emph{Modo \texttt{k}}: el argumento de (b) da $I=k$ para \emph{toda} instancia de G. El costo es invariante sobre G y su promedio es $\Theta(kNM)$ (verifier: exactamente $k_{\max}$ pasos en 60 instancias). \emph{Modo \texttt{ambos}}: si el costo restante es al menos $7\ge\max_ic_i$, todo candidato cabe. Luego $p\ge\min(k,\lfloor L/7\rfloor)$, y como $I\ge p$ e $I\ge1$, $I\ge\max\bigl(1,\min(k,\lfloor L/7\rfloor)\bigr)$. El mínimo con $k$ es necesario: $I\le k$ siempre, así que con $L$ grande la cota $\lfloor L/7\rfloor$ sola sería falsa (por ejemplo $k=2$ y $L=100$ dan $I=2$, no $14$; verifier, \cod{tests/test_ejemplos_informe.py}). Con el valor por defecto $L=\mathrm{round}(3.6k)$ se tiene $\lfloor L/7\rfloor\le(3.6k+0.5)/7<k$, de modo que la cota es $\max(1,\lfloor L/7\rfloor)\ge k/4$ (si $k\le4$, porque es $\ge1$; si $k\ge5$, porque $\lfloor L/7\rfloor\ge(3.6k-0.5)/7-1\ge k/4$), es decir $\Theta(k)$; y como $I\le k$, se obtiene $\Theta(kNM)$. El mismo argumento vale para el criterio de razón, porque también sale solo cuando no cabe nadie o cuando la ganancia es $\le0$. \emph{Modo \texttt{costo}}: $\min(N,\lfloor L/7\rfloor)\le p\le\min(N,\lfloor L/2\rfloor)$; la cota inferior vale porque mientras el costo restante sea al menos $7$ todo candidato cabe, y la superior porque cada costo es al menos $2$.
 \end{proof}
 \begin{observacion}[aritmética de punto flotante]
-En (c), la positividad se usa en doble precisión IEEE-754. $5\cdot0.1^{|S|}$ es representable mientras $|S|$ no sea del orden de $320$; con $k$ mayor, $R_i$ podría desbordarse por abajo (\emph{underflow}) hasta $0$ y el voraz pararía antes. \VER{} (umbral exacto; irrelevante para los tamaños del proyecto).
+En (c), la positividad se usa en doble precisión IEEE-754. Calculado en la máquina, $5\cdot0.1^{|S|}$ es positivo hasta $|S|=323$ y vale $0$ desde $|S|=324$ (\emph{underflow}); con $k$ mayor, $R_i$ podría llegar a $0$ y el voraz pararía antes. Es irrelevante para los tamaños del proyecto.
 \end{observacion}
 
 \begin{proposicion}[casos de la fuerza bruta, \texttt{exact.py::fuerza\_bruta}; demostrado por nosotros]\label{prop:casos-fb}
@@ -581,7 +581,7 @@ y lo mismo vale para $\mathbb E[V]$. No damos una fórmula cerrada de $\mathbb E
 
 \paragraph{Certificados (\cod{certificates.py}).} Aquí solo se costean; qué demuestran y por qué son válidos está en la Sección~\ref{sec:cert-validez}.
 \emph{Reparto} (\cod{certificar_reparto}, sobre $n=|S|$ nodos): elegir $\lambda$ cuesta $\Theta(1)$, porque es la ganancia de la última unidad de la traza, o $0$. Si $B=0$, se calcula un máximo sobre $n$ nodos, $\Theta(n)$. La cota $\mathrm{UB}(\lambda)$ suma $n$ veces \texttt{\_max\_entero}, que prueba a lo sumo $4$ candidatos enteros de costo $\Theta(1)$ (Lema~\ref{lem:maxentero}). Total $\Theta(n)$ en todos los casos: es invariante y \emph{no depende de $B$}.
-\emph{Selección} (\cod{certificar_seleccion}): reconstruir $R$ cuesta $\Theta(M+|S|M)$; \cod{ganancias_todas}, $\Theta(NM)$; armar \texttt{idx} y los datos del PL, $\Theta(N)$. A eso se suma $C_{\text{PL}}$, el costo de \texttt{linprog(method="highs")} sobre $n'\le N$ variables acotadas en $[0,1]$ y a lo sumo $2$ restricciones. Según la documentación de SciPy \cite{scipy_linprog}, \texttt{"highs"} ``elige automáticamente entre \texttt{highs-ds} y \texttt{highs-ipm}'' (símplex dual o punto interior). \textbf{No acotamos $C_{\text{PL}}$}. La programación lineal es resoluble en tiempo polinomial en general (Khachiyan, 1979 \cite{khachiyan1979}; no está en la bibliografía del enunciado), pero el símplex no tiene una cota polinomial de peor caso conocida en general \VER{}. El certificado es una \emph{verificación} que se suma al algoritmo y no forma parte de él. Observación: si solo hay restricción de cardinalidad, el PL se resuelve sumando las $k$ mayores $\Delta(e\mid S)$, en $O(N\log N)$; no lo implementamos así.
+\emph{Selección} (\cod{certificar_seleccion}): reconstruir $R$ cuesta $\Theta(M+|S|M)$; \cod{ganancias_todas}, $\Theta(NM)$; armar \texttt{idx} y los datos del PL, $\Theta(N)$. A eso se suma $C_{\text{PL}}$, el costo de \texttt{linprog(method="highs")} sobre $n'\le N$ variables acotadas en $[0,1]$ y a lo sumo $2$ restricciones. Según la documentación de SciPy \cite{scipy_linprog}, \texttt{"highs"} ``elige automáticamente entre \texttt{highs-ds} y \texttt{highs-ipm}'' (símplex dual o punto interior). \textbf{No acotamos $C_{\text{PL}}$}. La programación lineal es resoluble en tiempo polinomial en general (Khachiyan, 1979 \cite{khachiyan1979}; no está en la bibliografía del enunciado), pero eso no acota el tiempo del método que elija HiGHS. El certificado es una \emph{verificación} que se suma al algoritmo y no forma parte de él. Observación: si solo hay restricción de cardinalidad, el PL se resuelve sumando las $k$ mayores $\Delta(e\mid S)$, en $O(N\log N)$; no lo implementamos así.
 
 \paragraph{Solución completa (\cod{rounds.py::ejecutar}, $T_r$ rondas, $M=N$).} Sean $I_t$ las llamadas a \cod{ganancias_todas} en la ronda $t$, $S_t$ la selección y $J_t=\min(B,\sum_{i\in S_t}\text{tope}_i)$.
 \begin{itemize}[nosep]
@@ -600,7 +600,7 @@ y con certificados (la opción por defecto) se suma $\sum_t\bigl(\Theta(N^2)+C_{
 \end{itemize}
 El subcomando \texttt{run} llama además a \cod{comparar_exacto}, que es exponencial (Proposición~\ref{prop:casos-fb}) pero solo se ejecuta si $N\le20$. Por eso es una referencia acotada para pruebas y no entra en el análisis asintótico.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -616,7 +616,7 @@ Voraz / \texttt{seleccionar}, modo \texttt{costo} & $\Theta(NM)$ & $\Theta(\min(
 Fuerza bruta (\texttt{k}) & \multicolumn{3}{>{\raggedright}p{7.6cm}}{invariante: $\Theta\bigl(N+M\sum_{r\le k}\binom Nr\bigr)$} & $\Theta(N+kM)$ & cualquiera\\
 Fuerza bruta (\texttt{costo}/\texttt{ambos}) & $\Theta(N+M)$ & $\Theta(N+M\,V_{\max})$ & $\Theta(N+M\,\mathbb E[V]+\mathbb E[X])$, entre las cotas de G (sin medir; ver Sección~\ref{sec:experimentos}) & $\Theta(N+k_{\max}M)$ & mejor: $c_i>L$; peor: $L\ge\sum c$\\
 Certificado del reparto & \multicolumn{3}{>{\raggedright}p{7.6cm}}{invariante: $\Theta(|S|)$, independiente de $B$} & $\Theta(|S|)$ & cualquiera\\
-Certificado de la selección & \multicolumn{3}{>{\raggedright}p{7.6cm}}{$\Theta(NM+|S|M)+C_{\text{PL}}$; $C_{\text{PL}}$ no acotado por nosotros \VER} & $\Theta(N+M)+$PL & ---\\
+Certificado de la selección & \multicolumn{3}{>{\raggedright}p{7.6cm}}{$\Theta(NM+|S|M)+C_{\text{PL}}$; $C_{\text{PL}}$ no acotado por nosotros} & $\Theta(N+M)+$PL & ---\\
 Solución completa ($M=N$, \texttt{k}/\texttt{ambos}, sin cert.) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Theta(T_rkN^2)$ (modelo G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & mejor (todo $B$): $c_i>L$ (\texttt{ambos}), o pesos $1$ y $R\equiv1$ (\texttt{k}); peor: $w_{ij}<1$, $R_i>T_rB$\\
 \bottomrule
 \end{tabular}
@@ -626,7 +626,7 @@ Solución completa ($M=N$, \texttt{k}/\texttt{ambos}, sin cert.) & $\Theta(N^2+|
 \noindent\textbf{Espacio.} La columna $S(n)$ cuenta la memoria auxiliar más la entrada cuando esta domina, y corresponde al \emph{peor} caso: en el mejor caso puede ser menor (por ejemplo, la fuerza bruta con $c_i>L$ no baja de la raíz y usa $\Theta(N+M)$, y el reparto con $r\equiv0$ no guarda traza). Detalles: el voraz guarda en cada paso la lista \texttt{evaluados} ($O(N)$), de ahí el $\Theta(kN)$; la fuerza bruta tiene profundidad de recursión $\le k_{\max}+1$ y cada marco guarda $R$ y \texttt{aR}, de $\Theta(M)$ cada uno; la solución completa conserva, por ronda, \texttt{disp}, \texttt{rem\_antes}, \texttt{topes} ($\Theta(N)$), las trazas de selección ($O(kN)$) y la del reparto ($O(B)$).
 
 % ------------------------------------------------------------
-\subsection{Cota $1-1/e$ del voraz (modo \texttt{k})}\label{sec:cota}
+\subsection{Cota \texorpdfstring{$1-1/e$}{1-1/e} del voraz (modo \texttt{k})}\label{sec:cota}
 Usamos la noción de algoritmo aproximado y de razón de aproximación del libro del curso \cite[cap.~9]{villegas2016}.
 
 
@@ -824,7 +824,7 @@ $f(S\cup T)-f(S)=\sum_{m=1}^{r}\Delta(t_m\mid S\cup\{t_1,\dots,t_{m-1}\})\le\sum
 
 \textbf{La cota no es ajustada.} $\rho$ es una cota \emph{inferior} de la razón real $f(S)/\OPT$, no la razón. En el caso de la profesora la razón certificada es $0.9578$ y la razón real, medida contra la fuerza bruta, es $1.0000$ (Sección~\ref{sec:certificados}).
 
-\textbf{Límite numérico, dicho con claridad.} La Proposición~\ref{prop:posteriori} habla del valor exacto $P(S)$. El código usa el valor que devuelve HiGHS, calculado en punto flotante y óptimo solo hasta las tolerancias del solver (las tolerancias de factibilidad por defecto serían del orden de $10^{-7}$; dato de la documentación de SciPy para el método \texttt{highs} que no pudimos cotejar con la versión instalada \VER). Por lo tanto la cota $f(S)+P(S)$ y la razón $\rho$ que se reportan son válidas \emph{hasta esa tolerancia}, y no son un certificado en aritmética exacta. Lo mismo vale, en menor medida, para el certificado del reparto, que solo hace $O(|S|)$ operaciones en \texttt{float64} y usa tolerancia relativa $10^{-9}$.
+\textbf{Límite numérico, dicho con claridad.} La Proposición~\ref{prop:posteriori} habla del valor exacto $P(S)$. El código usa el valor que devuelve HiGHS, calculado en punto flotante y óptimo solo hasta las tolerancias del solver (las tolerancias de factibilidad primal y dual valen $10^{-7}$ por defecto, según la documentación de la versión instalada, SciPy 1.18.1 \cite{scipy_linprog}). Por lo tanto la cota $f(S)+P(S)$ y la razón $\rho$ que se reportan son válidas \emph{hasta esa tolerancia}, y no son un certificado en aritmética exacta. Lo mismo vale, en menor medida, para el certificado del reparto, que solo hace $O(|S|)$ operaciones en \texttt{float64} y usa tolerancia relativa $10^{-9}$.
 \textbf{Cómo se podría independizar del solver} (no implementado). Para cualesquiera $\mu,\nu\ge0$, el mismo argumento de la Proposición~\ref{prop:dualidad}(a) da
 \[
 P(S)\ \le\ \mu\,k_{\max}+\nu L+\sum_e\max(0,\ \Delta_e-\mu-\nu c_e).

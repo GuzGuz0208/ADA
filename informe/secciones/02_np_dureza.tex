@@ -41,7 +41,7 @@ Solo difieren cuando $k>n$: no existen $k$ subconjuntos distintos, así que la l
 \begin{proof}
 \begin{enumerate}[label=(\arabic*)]
 \item \emph{Pertenece a NP.} El certificado es $I\subseteq[n]$: a lo sumo $n$ índices, es decir $O(n\log n)$ bits, sea cual sea el valor de $k$. El verificador comprueba $|I|\le k$, calcula la unión con un arreglo de $m$ banderas en $O(m+\sum_{i\in I}|S_i|)\subseteq O(m+nm)$ pasos y compara su cardinal con $t$. Es polinomial en $|X|$ porque $n,m\le|X|$ (universo explícito).
-\item \emph{Es NP-difícil (dato citado).} \textsc{CobConj-Dec} es NP-completo: es uno de los 21 problemas de Karp \cite{karp1972} (\emph{Set Covering}) y el enunciado del curso lo usa como conocido (Proposición 4.3.1 de \cite{enunciado}). No se cotejó con el artículo original la forma exacta en que Karp lo enuncia (cupo ``a lo sumo $k$'' y universo igual a la unión de la familia): \VER. Si su universo es la unión de la familia, se trata del caso particular $U=\bigcup_iS_i$ de la Definición~\ref{def:cobconj}, y la dureza de un caso particular implica la del caso general.
+\item \emph{Es NP-difícil (dato citado).} \textsc{CobConj-Dec} es NP-completo: es uno de los 21 problemas de Karp \cite{karp1972} (\emph{Set Covering}) y el enunciado del curso lo usa como conocido (Proposición 4.3.1 de \cite{enunciado}). Karp \cite[p.~94, problema 6]{karp1972} lo enuncia así: dada una familia finita de conjuntos finitos $\{S_j\}$ y un entero positivo $k$, ¿hay una subfamilia con $\le k$ conjuntos y la misma unión que la familia? Es el caso particular $U=\bigcup_iS_i$, $k\ge1$ de la Definición~\ref{def:cobconj}, y la dureza de un caso particular implica la del caso general.
 \item \emph{Reducción (demostrada por nosotros).} Dada una instancia $(U,\{S_i\},k)$ de \textsc{CobConj-Dec}, se produce $(U,\{S_i\},k,t:=m)$, que es una instancia de \textsc{CobMax-Dec} ($k\ge0$ y $t=m$ es un entero), en tiempo lineal en el tamaño de la entrada (se copia y se escribe $m$).
 \item \emph{Equivalencia.} Para cada $I$, la unión está contenida en $U$ y $|U|=m$ es finito; luego $\mathrm{cob}(I)\ge m\iff\bigcup_{i\in I}S_i=U$. Así, cada $I$ es testigo en un problema si y solo si lo es en el otro; en particular, una instancia es positiva si y solo si la otra lo es.
 \end{enumerate}
@@ -75,7 +75,7 @@ Sea $|Y|$ la longitud en bits de la instancia $Y$ (no la llamamos $L$ para no co
 \end{enumerate}
 \end{proof}
 
-\subsection{La transformación $\varphi$ y su costo}
+\subsection{La transformación \texorpdfstring{$\varphi$}{phi} y su costo}
 
 Sea $X=(U=[m],S_1,\dots,S_n,k,t)$ una instancia cualquiera de \textsc{CobMax-Dec} (Definición~\ref{def:cobmax}), con cada $S_i$ dado como lista de elementos de $[m]$.
 
@@ -86,7 +86,7 @@ Sea $X=(U=[m],S_1,\dots,S_n,k,t)$ una instancia cualquiera de \textsc{CobMax-Dec
 \end{itemize}
 Ambas son instancias válidas: $N=2\ge2$, $M=1\ge1$ y $1\le k=1<2$. Esto es legítimo: una reducción es \emph{cualquier} función calculable en tiempo polinomial que conserve la respuesta, y los casos que se deciden aquí son los fáciles (comparaciones y una unión); el caso difícil no se decide, se transforma.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
@@ -111,7 +111,7 @@ G & ninguna de las anteriores & se transforma & instancia nueva & Queda $1\le k<
 \item \textbf{mismo cupo y mismo umbral}: $k$ y $t$; sin costos (modo \texttt{k}).
 \end{itemize}
 
-\begin{algorithm}[ht]
+\begin{algorithm}[H]
 \caption{Transformación $\varphi$, definida para toda instancia (casos T1--T4 y caso general G)}\label{alg:phi}
 \textbf{Forma/Tipo/Nombre:} E: enteros $n$, $m$; listas $S_1..S_n$ de enteros en $[m]$; enteros $k$, $t$. S: una instancia de \textsc{Sel-Dec}, $(N,M,a[1..M],w[1..N][1..M],k',t')$. Locales: arreglo de banderas $\mathit{visto}[1..m]$, entero $u$.
 \begin{algorithmic}[1]
@@ -152,7 +152,7 @@ G & ninguna de las anteriores & se transforma & instancia nueva & Queda $1\le k<
 \end{algorithmic}
 \end{algorithm}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}clcc@{}}
@@ -405,7 +405,7 @@ Las Proposiciones~\ref{prop:refuerzo} y~\ref{prop:refuerzo-json} prueban la dure
 \begin{corolario}[demostrado por nosotros]\label{cor:opt}
 (a) La versión de optimización de la Parte 2 (modo \texttt{k}, con datos racionales) es NP-difícil. Como no es un problema de decisión, aquí ``NP-difícil'' se entiende con reducciones de Turing polinomiales (se permite llamar al algoritmo de optimización y procesar su respuesta), no con la reducción $\le_p$ entre problemas de decisión del Corolario~\ref{cor:npc}. La reducción es esta: si un algoritmo polinomial entregara un óptimo $S^\ast$, \textsc{Sel-Dec} se decidiría en tiempo polinomial calculando $f(S^\ast)$ de forma exacta (como en la Proposición~\ref{prop:np}) y comparándolo con $t$, pues la instancia es positiva si y solo si $f(S^\ast)\ge t$; por el Corolario~\ref{cor:npc}, entonces P$=$NP.
 (b) Los modos \texttt{costo} y \texttt{ambos} también son NP-difíciles: toda instancia del modo \texttt{k} es una instancia del modo \texttt{costo} con $c_i=1$ y $L=k$ (pues $\sum_{i\in S}1\le k\iff|S|\le k$) y del modo \texttt{ambos} con $c_i=0$, $L=0$ (la restricción de costo $0\le0$ se cumple siempre).
-(c) \textsc{Sel-Dec} es NP-difícil \emph{en sentido fuerte}. En las instancias producidas por $\varphi$ todos los números son pequeños: en el caso G, $a_j=1$, $w_{ij}\in\{0,1\}$, $1\le k<n$ y $1\le t\le m$ (esta última cota la garantiza el caso T3; sin él, $t$ no estaría acotado); en los casos triviales, $Y_0$ y $N_0$ solo contienen números en $\{0,1,2\}$. Luego el mayor número de $\varphi(X)$ es a lo sumo $\max(n,m,2)\le|X|+2$, polinomial en la longitud de $X$. Si existiera un algoritmo para \textsc{Sel-Dec} de tiempo polinomial en la longitud de la instancia y en el valor de su mayor número (pseudo-polinomial), aplicarlo a $\varphi(X)$ decidiría \textsc{CobMax-Dec} en tiempo polinomial en $|X|$, y entonces P$=$NP. Por tanto no existe un algoritmo pseudo-polinomial para la Parte 2 (ni de decisión ni, por (a), de optimización) salvo que P$=$NP. El argumento anterior es nuestro; el nombre y la definición de dureza fuerte son de Garey y Johnson \cite{gj1979} (\VER{} para la página exacta).
+(c) \textsc{Sel-Dec} es NP-difícil \emph{en sentido fuerte}. En las instancias producidas por $\varphi$ todos los números son pequeños: en el caso G, $a_j=1$, $w_{ij}\in\{0,1\}$, $1\le k<n$ y $1\le t\le m$ (esta última cota la garantiza el caso T3; sin él, $t$ no estaría acotado); en los casos triviales, $Y_0$ y $N_0$ solo contienen números en $\{0,1,2\}$. Luego el mayor número de $\varphi(X)$ es a lo sumo $\max(n,m,2)\le|X|+2$, polinomial en la longitud de $X$. Si existiera un algoritmo para \textsc{Sel-Dec} de tiempo polinomial en la longitud de la instancia y en el valor de su mayor número (pseudo-polinomial), aplicarlo a $\varphi(X)$ decidiría \textsc{CobMax-Dec} en tiempo polinomial en $|X|$, y entonces P$=$NP. Por tanto no existe un algoritmo pseudo-polinomial para la Parte 2 (ni de decisión ni, por (a), de optimización) salvo que P$=$NP. El argumento anterior es nuestro; el nombre y la definición de dureza fuerte son de Garey y Johnson \cite[sec.~4.2]{gj1979}.
 \end{corolario}
 
 \paragraph{Conclusión.}

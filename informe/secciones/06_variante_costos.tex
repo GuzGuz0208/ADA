@@ -17,9 +17,9 @@
 % ------------------------------------------------------------
 \subsection{Qué se cita y qué se demuestra}\label{sec:va-cita}
 
-\paragraph{El resultado de Khuller, Moss y Naor.} Su problema es la cobertura máxima con presupuesto: un universo de elementos con pesos $p_j\ge0$, una familia de conjuntos con costos y un presupuesto $L$. Se eligen conjuntos de costo total $\le L$ que maximicen el peso total de los elementos \emph{cubiertos}, es decir, una función de cobertura con pesos aditivos sobre los elementos. Para ese problema prueban las garantías (i) y (ii). La atribución está en el enunciado \cite{enunciado}. La confirmamos en una fuente secundaria, Tang et al.\ \cite{tang2021}, de la que leímos solo el resumen y fragmentos de su introducción \VER. Según esa fuente, (1) el ``voraz modificado'' para una restricción de mochila y la constante $0.357$ se deben a Wolsey \cite{wolsey1982}; (2) Khuller et al.\ enuncian además el factor $1-1/\sqrt e\approx0.393$, cuya prueba tiene un vacío; y (3) Tang et al.\ demuestran $0.405$. No consultamos el texto original de \cite{kmn1999} ni el de \cite{wolsey1982} \VER.
+\paragraph{El resultado de Khuller, Moss y Naor.} Su problema es la cobertura máxima con presupuesto: un universo de elementos con pesos $p_j\ge0$, una familia de conjuntos con costos y un presupuesto $L$. Se eligen conjuntos de costo total $\le L$ que maximicen el peso total de los elementos \emph{cubiertos}, es decir, una función de cobertura con pesos aditivos sobre los elementos. Para ese problema prueban las garantías (i) y (ii). La atribución está en el enunciado \cite{enunciado}. La confirmamos en Tang et al.\ \cite[secs.~1 y 2]{tang2021}. Según ellos, (1) el ``voraz modificado'' para una restricción de mochila y la constante $0.357$ se deben a Wolsey \cite{wolsey1982}; (2) Khuller et al.\ enuncian además el factor $1-1/\sqrt e\approx0.393$, cuya prueba tiene un vacío; y (3) Tang et al.\ demuestran $0.405$. A Khuller et al.\ y a Wolsey los citamos a través de esta fuente: no consultamos sus textos originales.
 
-\paragraph{Por qué no basta con citarlo.} Nuestra $f$ es una cobertura \emph{probabilística} (D-02): el objetivo $j$ queda cubierto con probabilidad $1-\prod_{i\in S}(1-w_{ij})$, no con certeza. La instancia no viene dada como una cobertura con pesos, así que trasladar la garantía de \cite{kmn1999} sin más sería extrapolarla (la Observación~\ref{obs:va-representacion} precisa qué relación hay). Lo que sí sabemos es que $f$ es monótona, submodular y cumple $f(\emptyset)=0$ (Lema~\ref{lem:submodular}). Por eso \textbf{escribimos la prueba} de la garantía para toda función con esas tres propiedades. La prueba sigue el método de \cite{kmn1999}: seguir la secuencia del voraz por razón hasta el primer elemento que no cabe. Nosotros la adaptamos a funciones submodulares, a costos $0$ y a la regla de saltar los candidatos que no caben (D-29). En resumen: \textbf{el método es de Khuller, Moss y Naor; el enunciado para nuestra $f$ y la prueba escrita aquí son nuestros}, en el sentido de que la redactamos y comprobamos nosotros, no de que sea un resultado nuevo: el voraz modificado para funciones submodulares con mochila se atribuye a Wolsey \cite{wolsey1982}, con una constante mejor, $0.357$, según \cite{tang2021} \VER. En la literatura posterior hay otros resultados análogos para funciones submodulares, por ejemplo el mejor de dos voraces de Leskovec et al.\ \cite{leskovec2007} \VER. No los usamos.
+\paragraph{Por qué no basta con citarlo.} Nuestra $f$ es una cobertura \emph{probabilística} (D-02): el objetivo $j$ queda cubierto con probabilidad $1-\prod_{i\in S}(1-w_{ij})$, no con certeza. La instancia no viene dada como una cobertura con pesos, así que trasladar la garantía de \cite{kmn1999} sin más sería extrapolarla (la Observación~\ref{obs:va-representacion} precisa qué relación hay). Lo que sí sabemos es que $f$ es monótona, submodular y cumple $f(\emptyset)=0$ (Lema~\ref{lem:submodular}). Por eso \textbf{escribimos la prueba} de la garantía para toda función con esas tres propiedades. La prueba sigue el método de \cite{kmn1999}: seguir la secuencia del voraz por razón hasta el primer elemento que no cabe. Nosotros la adaptamos a funciones submodulares, a costos $0$ y a la regla de saltar los candidatos que no caben (D-29). En resumen: \textbf{el método es de Khuller, Moss y Naor; el enunciado para nuestra $f$ y la prueba escrita aquí son nuestros}, en el sentido de que la redactamos y comprobamos nosotros, no de que sea un resultado nuevo: el voraz modificado para funciones submodulares con mochila se atribuye a Wolsey \cite{wolsey1982}, con una constante mejor, $0.357$, según \cite{tang2021}. Además, Leskovec et al.\ \cite[Teorema 3]{leskovec2007} ya enuncian que el mejor entre el voraz por razón y el voraz por ganancia alcanza $\frac12(1-\frac1e)$ para toda función monótona y submodular con valor $0$ en el vacío (es la cota de nuestro Corolario~\ref{cor:va-dos}), y atribuyen el caso de cobertura a \cite{kmn1999}. Nuestra prueba no se apoya en la suya.
 
 \begin{observacion}[relación exacta con la cobertura con pesos; demostrado por nosotros]\label{obs:va-representacion}
 Vista solo como función de conjunto, $f$ \emph{sí} coincide con una cobertura con pesos, pero sobre $M\cdot2^N$ elementos. Para cada objetivo $j$ y cada $Y\subseteq V$ se crea un elemento $(j,Y)$ de peso $p_{j,Y}=a_j\prod_{i\in Y}w_{ij}\prod_{i\in V\setminus Y}(1-w_{ij})\ge0$, que el candidato $i$ cubre si y solo si $i\in Y$. El peso no cubierto por $S$ en el objetivo $j$ es $\sum_{Y\cap S=\emptyset}p_{j,Y}=a_j\prod_{i\in S}(1-w_{ij})\cdot\prod_{i\in V\setminus S}\bigl(w_{ij}+(1-w_{ij})\bigr)=a_j\prod_{i\in S}(1-w_{ij})$, y como $\sum_Yp_{j,Y}=a_j$, el peso cubierto total es $f(S)$. Por eso no es extraño que la misma constante valga. No nos apoyamos en esta vía por tres razones: la instancia de cobertura es de tamaño exponencial; habría que comprobar en el texto original que su prueba no depende del número de elementos ni excluye los costos $0$, y no lo hemos consultado; y la prueba directa siguiente vale para \emph{toda} $f$ monótona y submodular.
@@ -27,10 +27,10 @@ Vista solo como función de conjunto, $f$ \emph{sí} coincide con una cobertura 
 
 \begin{definicion}[modo \texttt{costo}: problema y notación]\label{def:va}
 Sea $C\subseteq V$ el conjunto de candidatos de la ronda (en una ejecución aislada, $C=V$), $c_i\in\Nat$ los costos y $L\in\Nat$ el presupuesto. Para $Y\subseteq V$ escribimos $c(Y)=\sum_{i\in Y}c_i$. Un conjunto $S\subseteq C$ es \emph{factible} si $c(S)\le L$, y $\OPT=\max\{f(S):S\subseteq C,\ c(S)\le L\}$. El máximo existe porque hay finitos conjuntos y $\emptyset$ es factible. Sean $C'=\{i\in C:c_i\le L\}$ y, para $S\subseteq C'$, $\Delta(i\mid S)=f(S\cup\{i\})-f(S)$,
-\[
-F(S)=\{i\in C'\setminus S:\ \Delta(i\mid S)>0\}\ \ \text{(útiles)},\qquad
-F_L(S)=\{i\in F(S):\ c(S)+c_i\le L\}\ \ \text{(útiles que caben)}.
-\]
+\begin{align*}
+F(S)&=\{i\in C'\setminus S:\ \Delta(i\mid S)>0\}&&\text{(útiles)},\\
+F_L(S)&=\{i\in F(S):\ c(S)+c_i\le L\}&&\text{(útiles que caben)}.
+\end{align*}
 \end{definicion}
 
 \begin{definicion}[regla de elección del voraz por razón]\label{def:va-regla}
@@ -45,7 +45,7 @@ y comparamos prioridades en orden lexicográfico. Primero van los nodos de costo
 % ------------------------------------------------------------
 \subsection{El voraz por razón corregido}\label{sec:va-alg}
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{VorazRazón} (corregido: solo candidatos útiles; primero los de costo $0$)}\label{alg:va-razon}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N,M,k_{\max}$; E: entero $L$; E: arreglo real $a[1..M]$; E: matriz real $w[1..N][1..M]$; E: arreglo entero $c[1..N]$; E: arreglo booleano $cand[1..N]$; S: conjunto $S$; S: real $f$; S: entero $costo$.
 \begin{algorithmic}[1]
@@ -101,11 +101,11 @@ Por lazo invariante \cite[§2.3]{notas}. \emph{Invariante}, antes de cada evalua
 \end{proof}
 
 \begin{observacion}[saltar frente a descartar]\label{obs:va-descartar}
-En la formulación que describe la fuente secundaria \cite{tang2021} para el voraz modificado, se toma, entre los elementos que quedan, el de mayor razón; si cabe se agrega y si no cabe se \emph{descarta} para siempre. El Algoritmo~\ref{alg:va-razon} elige el de mayor prioridad entre los que \emph{caben}. Ambas producen la misma secuencia de elementos útiles agregados, para un mismo orden de prioridad. Como $c\ge0$, $costo=c(S)$ nunca baja, así que un elemento que no cabe en un momento no cabe en ningún momento posterior: descartarlo o saltarlo da lo mismo. Además, mientras $S$ no cambia, la formulación con descarte recorre los elementos de mayor a menor prioridad y agrega el primero que cabe, que es justamente el máximo entre los que caben. La regla para los costos $0$ es una precisión nuestra: no comprobamos cómo los trata \cite{kmn1999} \VER.
+En la formulación que describe la fuente secundaria \cite{tang2021} para el voraz modificado, se toma, entre los elementos que quedan, el de mayor razón; si cabe se agrega y si no cabe se \emph{descarta} para siempre. El Algoritmo~\ref{alg:va-razon} elige el de mayor prioridad entre los que \emph{caben}. Ambas producen la misma secuencia de elementos útiles agregados, para un mismo orden de prioridad. Como $c\ge0$, $costo=c(S)$ nunca baja, así que un elemento que no cabe en un momento no cabe en ningún momento posterior: descartarlo o saltarlo da lo mismo. Además, mientras $S$ no cambia, la formulación con descarte recorre los elementos de mayor a menor prioridad y agrega el primero que cabe, que es justamente el máximo entre los que caben. La regla para los costos $0$ es una precisión nuestra: no comprobamos cómo los trata \cite{kmn1999}.
 \end{observacion}
 
 % ------------------------------------------------------------
-\subsection{Garantía $\frac12(1-\frac1e)$ del mejor de dos}\label{sec:va-garantia}
+\subsection{Garantía \texorpdfstring{$\frac12(1-\frac1e)$}{(1/2)(1-1/e)} del mejor de dos}\label{sec:va-garantia}
 
 La prueba compara la salida del algoritmo con una \emph{corrida de referencia} que nunca se ejecuta: el mismo voraz, pero sin la prueba de ``cabe''.
 
@@ -211,7 +211,7 @@ Lo mismo vale para el mejor de los tres candidatos que calcula \cod{select.py::s
 \noindent Consecuencia de diseño: en el modo \texttt{costo} el nodo individual es redundante, porque el voraz por ganancia ya lo domina, pero es inofensivo. Su costo es $\Theta(NM)$.
 
 \begin{observacion}[¿es $\frac12(1-\frac1e)$ la mejor constante?]\label{obs:va-constante}
-La prueba escrita por nosotros da $\frac12(1-\frac1e)\approx0.316$, que es la constante que pide el enunciado. No es la mejor conocida: según Tang et al.\ \cite{tang2021}, Wolsey \cite{wolsey1982} ya daba $0.357$ para el voraz modificado, el factor $1-1/\sqrt e\approx0.393$ enunciado por Khuller et al.\ tenía un vacío en su prueba, y ellos demuestran $0.405$. No lo hemos comprobado \VER{} y no lo usamos: en este informe la garantía a priori del modo \texttt{costo} es $\frac12(1-\frac1e)$. Qué se puede calcular en cada ejecución: $\OPT$ no, pero el Teorema~\ref{teo:va-garantia}(a) da una cota superior calculable del óptimo, $\OPT\le\bigl(f(S^{\mathrm r})+f(\{e^\ast\})\bigr)/(1-\frac1e)$, que se obtiene con los dos valores que el programa ya calcula; la desigualdad (a) misma solo se puede comprobar contra el exacto.
+La prueba escrita por nosotros da $\frac12(1-\frac1e)\approx0.316$, que es la constante que pide el enunciado. No es la mejor conocida: según Tang et al.\ \cite{tang2021}, Wolsey \cite{wolsey1982} ya daba $0.357$ para el voraz modificado, el factor $1-1/\sqrt e\approx0.393$ enunciado por Khuller et al.\ tenía un vacío en su prueba, y ellos demuestran $0.405$ \cite[Teorema 2.1]{tang2021}. No rehicimos esas pruebas y no las usamos: en este informe la garantía a priori del modo \texttt{costo} es $\frac12(1-\frac1e)$. Qué se puede calcular en cada ejecución: $\OPT$ no, pero el Teorema~\ref{teo:va-garantia}(a) da una cota superior calculable del óptimo, $\OPT\le\bigl(f(S^{\mathrm r})+f(\{e^\ast\})\bigr)/(1-\frac1e)$, que se obtiene con los dos valores que el programa ya calcula; la desigualdad (a) misma solo se puede comprobar contra el exacto.
 % VERIFIER: prueba de propiedad en instancias aleatorias (N<=12, costos en {0..4} con algunos >L):
 %   f(S_razon_corr) + f(singleton) >= (1-1/e) OPT - 1e-9  y  max(...) >= 0.5(1-1/e) OPT - 1e-9;
 %   y G_l (prefijo de la corrida de referencia) contenido en S_razon_corr.
@@ -271,9 +271,9 @@ En el JSON ($M=N$): $T_{\text{peor}}=\Theta(\min(N,L+1)\,N^2)$. El mejor de tres
 \noindent\textbf{No hay factor pseudo-polinomial en $L$}: $\min(N,L+1)\le N$, así que el costo es polinomial en $N$ y $M$ sea cual sea $L$. Esto contrasta con el reparto, cuyo costo es lineal en el valor de $B$ (Sección~\ref{sec:costoP1}).
 
 % ------------------------------------------------------------
-\subsection{La versión con enumeración parcial ($1-\frac1e$) y por qué no la elegimos}\label{sec:va-enum}
+\subsection{La versión con enumeración parcial (\texorpdfstring{$1-\frac1e$}{1-1/e}) y por qué no la elegimos}\label{sec:va-enum}
 
-\paragraph{Esquema.} Para la cobertura con presupuesto, Khuller et al.\ \cite{kmn1999} dan un algoritmo con garantía $1-\frac1e$. Sviridenko \cite{sviridenko2004} extiende la garantía a funciones monótonas y submodulares con una restricción de mochila. Comprobamos los datos de la publicación en su registro bibliográfico, no su texto \VER. Según las fuentes secundarias, el algoritmo es: (1) evaluar todo conjunto factible de a lo sumo $2$ elementos; (2) para cada conjunto factible $Y$ de $3$ elementos, completarlo con el voraz por razón sobre $C'\setminus Y$, partiendo de $S=Y$ y con el presupuesto que queda; (3) devolver el mejor de todos. El tamaño $3$ de la enumeración lo tomamos de esas fuentes \VER. \textbf{No demostramos esta garantía}: solo la citamos, y no la usamos en ningún resultado.
+\paragraph{Esquema.} Para la cobertura con presupuesto, Khuller et al.\ \cite{kmn1999} dan un algoritmo con garantía $1-\frac1e$. Sviridenko \cite{sviridenko2004} extiende la garantía a funciones monótonas y submodulares con una restricción de mochila. Lo citamos a través de Kulik, Schwartz y Shachnai \cite{kss2021}, que describen su algoritmo (enumerar los subconjuntos de a lo sumo $3$ elementos y extender cada uno con el voraz) y su costo, $O(n^5)$ llamadas al oráculo. Escrito en nuestra notación: (1) evaluar todo conjunto factible de a lo sumo $2$ elementos; (2) para cada conjunto factible $Y$ de $3$ elementos, completarlo con el voraz por razón sobre $C'\setminus Y$, partiendo de $S=Y$ y con el presupuesto que queda; (3) devolver el mejor de todos. \textbf{No demostramos esta garantía}: solo la citamos, y no la usamos en ningún resultado.
 
 \paragraph{Costeo.} Sea $\mathcal Y_3$ la familia de los tríos factibles (las \emph{semillas}) y, para $Y\in\mathcal Y_3$, sea $I_Y$ el número de iteraciones (pasos) del voraz que lo completa, implementado como en el código: cada paso calcula las $N$ ganancias con $M$ productos cada una.
 \begin{center}
@@ -306,7 +306,7 @@ $T_{\text{enum}}\in O(N^5M)$ siempre. Si todo $c_i\ge1$, $T_{\text{enum}}\in O\b
 \end{enumerate}
 % VERIFIER: conteo puro: para N=15, 455 semillas, 455*12 = 5460 = 4*C(15,4) pasos, y con M=15, 1 228 500 productos.
 \end{proof}
-\noindent Contado en evaluaciones de ganancia marginal, cada una de costo $\tau=\Theta(M)$, son $N\sum_YI_Y\in O(N^5)$. Esto concuerda con el orden $O(n^5)$ de evaluaciones de $f$ que la fuente secundaria atribuye a este algoritmo \VER. \emph{Ojo:} no es $\Theta(N^3\cdot N\cdot M)$. A los $\Theta(N^3)$ tríos hay que multiplicarlos por el número de pasos de cada compleción (hasta $N-3$ en el testigo) \emph{y} por las $N$ evaluaciones de cada paso.
+\noindent Contado en evaluaciones de ganancia marginal, cada una de costo $\tau=\Theta(M)$, son $N\sum_YI_Y\in O(N^5)$. Esto concuerda con el orden $O(n^5)$ de evaluaciones de $f$ que da \cite{kss2021} para este algoritmo. \emph{Ojo:} no es $\Theta(N^3\cdot N\cdot M)$. A los $\Theta(N^3)$ tríos hay que multiplicarlos por el número de pasos de cada compleción (hasta $N-3$ en el testigo) \emph{y} por las $N$ evaluaciones de cada paso.
 
 \paragraph{Por qué no la elegimos.} (1) \emph{Costo}: en el mismo testigo, el mejor de dos cuesta $\Theta(N^2M)$ y la enumeración $\Theta(N^5M)$, un factor $\Theta(N^3)$ mayor ($\binom{15}{3}=455$ compleciones con $N=15$). (2) El enunciado acepta cualquiera de las dos versiones, siempre que se cite bien y se derive su $T(n)$. (3) La garantía $1-\frac1e$ tampoco cubriría el modo \texttt{ambos}, que es el del caso base (D-03). (4) En cada ejecución ya tenemos una cota a posteriori del óptimo (Proposición~\ref{prop:posteriori}). Queda como extensión posible, que no implementamos.
 
@@ -343,20 +343,20 @@ Sea $O$ un óptimo. Por (H3) y (H1), $f(O)\le\sum_{o\in O}f(\{o\})$ (suma telesc
 \end{proof}
 \noindent Esta cota es trivial: no usa los voraces, y para $k\ge4$ es peor que la del modo \texttt{costo}. No la presentamos como garantía útil. Sirve para decir con exactitud qué falta: \textbf{no existe una constante $\alpha>0$ con $f\ge\alpha\OPT$ para todo $k$} en el modo \texttt{ambos} con este algoritmo. La advertencia R-01 queda así demostrada y no solo declarada. Es un hecho sobre \emph{este} algoritmo y no sobre el problema.
 
-\paragraph{Qué evidencia sí hay en el modo \texttt{ambos}.} (1) La \textbf{cota a posteriori} de la Proposición~\ref{prop:posteriori} vale en los tres modos: no usa que $S$ venga del voraz (Observación~\ref{obs:cert-limites}). Cada ejecución reporta una razón certificada $\rho\le f(S)/\OPT$. En la familia anterior el certificado no puede ocultar el problema, porque $\rho\le f(S)/\OPT=\frac{4k+1}{4k^2}$. (2) La \textbf{razón medida contra la fuerza bruta} en familias aleatorias: el mínimo observado en el modo \texttt{ambos} fue $0.8148$ (Sección~\ref{sec:cota}; repetido después de corregir H5 con el mismo resultado), y en el caso de la profesora la razón es $1.0000$ (Sección~\ref{sec:caso}). Son mediciones y no garantías. Existen algoritmos con garantía constante para un número fijo de restricciones lineales (Kulik, Shachnai y Tamir \cite{kst2009}, $(1-\varepsilon)(1-\frac1e)$ \VER), pero no los implementamos.
+\paragraph{Qué evidencia sí hay en el modo \texttt{ambos}.} (1) La \textbf{cota a posteriori} de la Proposición~\ref{prop:posteriori} vale en los tres modos: no usa que $S$ venga del voraz (Observación~\ref{obs:cert-limites}). Cada ejecución reporta una razón certificada $\rho\le f(S)/\OPT$. En la familia anterior el certificado no puede ocultar el problema, porque $\rho\le f(S)/\OPT=\frac{4k+1}{4k^2}$. (2) La \textbf{razón medida contra la fuerza bruta} en familias aleatorias: el mínimo observado en el modo \texttt{ambos} fue $0.8148$ (Sección~\ref{sec:cota}; repetido después de corregir H5 con el mismo resultado), y en el caso de la profesora la razón es $1.0000$ (Sección~\ref{sec:caso}). Son mediciones y no garantías. Existen algoritmos con garantía constante para un número fijo de restricciones lineales (Kulik, Shachnai y Tamir \cite{kst2009}), pero no los implementamos.
 
 % ------------------------------------------------------------
 \subsection{Resumen de la variante (a)}\label{sec:va-resumen}
 \begin{center}
 \small
-\begin{tabular}{@{}p{6.6cm}p{2.6cm}p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.8cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
 \toprule
 Resultado & Estado & Dónde\\
 \midrule
 Mejor de \{razón corregido, nodo individual\} $\ge\frac12(1-\frac1e)\OPT$ para $f$ monótona y submodular, modo \texttt{costo} & prueba escrita por nosotros (método de \cite{kmn1999}) & Teorema~\ref{teo:va-garantia}\\
 Mejor de \{ganancia, razón\} y mejor de tres: la misma cota & demostrado por nosotros & Corolario~\ref{cor:va-dos}\\
-Garantías (i) y (ii) para cobertura con presupuesto & citado \cite{kmn1999} \VER & Sección~\ref{sec:va-cita}\\
-$1-\frac1e$ con enumeración parcial, $f$ submodular & citado \cite{sviridenko2004} \VER & Sección~\ref{sec:va-enum}\\
+Garantías (i) y (ii) para cobertura con presupuesto & citado \cite{kmn1999}, vía \cite{tang2021} & Sección~\ref{sec:va-cita}\\
+$1-\frac1e$ con enumeración parcial, $f$ submodular & citado \cite{sviridenko2004}, vía \cite{kss2021} & Sección~\ref{sec:va-enum}\\
 $T_{\text{peor}}=\Theta(\min(N,L+1)NM)$ ($c\ge1$) & demostrado por nosotros & Proposición~\ref{prop:va-costo}\\
 Enumeración parcial: $\Theta(N^5M)$ en el testigo & demostrado por nosotros & Proposición~\ref{prop:va-enum}\\
 Modo \texttt{ambos}: sin garantía constante; solo $1/k$ & demostrado por nosotros & Contraejemplo~\ref{ce:va-ambos}, Proposición~\ref{prop:va-unok}\\

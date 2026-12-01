@@ -16,7 +16,7 @@ junto a cada tabla. Salvo que se diga otra cosa, las cifras reales se muestran c
 % ------------------------------------------------------------
 \subsection{Resultado por ronda}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -43,7 +43,7 @@ Ronda & Selección $S_t$ & $f(S_t)$ & $\sum_{i\in S_t} c_i$ & Reparto $x$ & Tope
 
 \paragraph{Selección (Parte 2), heurística elegida: \cod{voraz_ganancia}.} Origen: \texttt{traza.md}, sección «Ronda 1 / Selección», con seis decimales como allí. La última columna da el mejor competidor en ese paso, es decir, el segundo mayor de las ganancias marginales de los candidatos factibles (columna «ganancias de los candidatos factibles» de \texttt{traza.md}).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}c l r c r l@{}}
@@ -64,7 +64,7 @@ Las otras dos heurísticas del modo \texttt{ambos} dieron (\cod{resultado.json},
 
 \paragraph{Reparto (Parte 1), unidad a unidad.} Participantes N09, N11, N13, N14, N15; tope de cada uno $18$. Origen: \texttt{traza.md}, sección «Reparto (Parte 1), unidad a unidad».
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}c l c r r@{}}
@@ -90,9 +90,10 @@ El reparto final es N09$=7$, N11$=5$, N13$=5$, N14$=7$, N15$=6$ con utilidad $88
 
 El código comprueba explícitamente, por ronda, las once condiciones y la coherencia numérica de la Tabla~\ref{tab:verif}, y al final la restricción global del presupuesto total por nodo. Cada fila es un cálculo sobre los datos de la ronda (\cod{rounds.py::verificar_ronda}), no una afirmación genérica: si una falla, la ejecución termina con código~3 (D-25). Las cuatro primeras filas del bloque inferior (tipo entero del reparto, nodos distintos, índices válidos y coherencia con la traza) se añadieron para la entrega final, y la fila $x_i\ge0$ entero comprueba ahora las dos cosas (signo y tipo entero). Origen: \cod{resultado.json}, campo \cod{rondas[].verificacion_restricciones} y \cod{verificacion_global}; la columna «valor» corresponde a la ronda 1.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}l l r r c@{}}
 \toprule
 Restricción & Significado & Valor & Límite & Cumple\\
@@ -129,7 +130,7 @@ En la fila de tope por nodo, «valor» es el máximo de $x_i-\text{tope}_i$ entr
 \paragraph{Comparación con el exacto (referencia de validación, no parte del algoritmo).} Origen: \cod{resultado.json}, \cod{rondas[].comparacion_exacto}.
 \begin{itemize}[leftmargin=*]
 \item \emph{Modo \texttt{ambos} (el de la ejecución).} La fuerza bruta evalúa $3\,893$ subconjuntos factibles de los $4\,944$ posibles de tamaño $\le5$ (las dos cifras cuentan el vacío, como en la Sección~\ref{sec:p2}). El óptimo es $S^\ast=\{$N09, N11, N13, N14, N15$\}$ con $f^\ast=145.5795$, el mismo conjunto del voraz: \textbf{razón voraz/óptimo $=1.0000$}. En las tres rondas el reparto del voraz coincide con el de la programación dinámica: $88.5640$, $88.5640$ y $85.6108$ (diferencia absoluta $1.4211\times10^{-14}$, \cod{reparto_optimo}$=$\texttt{true}).
-\item \emph{Modo \texttt{k} (solo cupo, sin costo).} Cifras de \cod{tests/test_caso_profesora.py} (reproducibles con \texttt{--modo k}; no forman parte de los archivos de \texttt{results/} porque la corrida entregada es en modo \texttt{ambos}): el óptimo con $|S|\le5$ es $S^\ast=\{$N09, N11, N12, N13, N15$\}$ con $f^\ast=145.9072$, explorando $4\,944$ subconjuntos, y el voraz ($f=145.5795$) logra la razón $0.99775$ ($=145.5795/145.9072$). La garantía teórica en este modo es $1-(1-1/5)^5=2101/3125=0.67232\ge1-1/e\approx0.6321$ (Teorema~\ref{teo:nwf}); la razón observada la supera con holgura.
+\item \emph{Modo \texttt{k} (solo cupo, sin costo).} Cifras de \cod{tests/test_caso_profesora.py} (reproducibles con \texttt{-{}-modo k}; no forman parte de los archivos de \texttt{results/} porque la corrida entregada es en modo \texttt{ambos}): el óptimo con $|S|\le5$ es $S^\ast=\{$N09, N11, N12, N13, N15$\}$ con $f^\ast=145.9072$, explorando $4\,944$ subconjuntos, y el voraz ($f=145.5795$) logra la razón $0.99775$ ($=145.5795/145.9072$). La garantía teórica en este modo es $1-(1-1/5)^5=2101/3125=0.67232\ge1-1/e\approx0.6321$ (Teorema~\ref{teo:nwf}); la razón observada la supera con holgura.
 \end{itemize}
 Una razón de $1.0000$ en un único caso \textbf{no es una garantía}: es una medición. Las garantías a priori dependen del modo: $1-(1-\frac1k)^k$ en el modo \texttt{k} (Teorema~\ref{teo:nwf}); $\frac12(1-\frac1e)$ en el modo \texttt{costo} (Teorema~\ref{teo:va-garantia}); y en el modo \texttt{ambos}, el de esta ejecución, ninguna constante (Contraejemplo~\ref{ce:va-ambos}), solo $f\ge\OPT/k$ (Proposición~\ref{prop:va-unok}).
 
@@ -138,7 +139,7 @@ Una razón de $1.0000$ en un único caso \textbf{no es una garantía}: es una me
 
 Medición con \cod{time.perf_counter} (D-11); se reporta la mediana. Protocolo tal como lo ejecuta \cod{cli.py}: la carga del JSON (\texttt{carga\_json}) se mide $5$ veces \emph{sin} calentamiento; luego se ejecuta \emph{una vez} el cálculo completo como calentamiento, sin medir, y después $5$ veces midiendo cada fase; \cod{referencia_exacta} se mide una sola vez. \cod{pipeline_total} es la llamada completa a \cod{rounds.ejecutar}, que incluye la comprobación de $f$ incremental frente a $f$ directa, la cual no tiene fase propia: por eso las medianas de las fases no suman el total. Origen: \texttt{tiempo.csv} (columna \texttt{mediana\_s}, en segundos, convertida a milisegundos con cuatro decimales).
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}l r@{\hspace{2em}}l r@{}}

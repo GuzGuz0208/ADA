@@ -1,5 +1,5 @@
 % ============================================================
-% Manual técnico de la solución base — ADA 2026-B — Subproyecto 2 (Grupo 2)
+% Manual técnico — ADA 2026-B — Subproyecto 2 (Grupo 2)
 % Compilar con pdfLaTeX en letX/Overleaf (un solo archivo, sin shell-escape).
 % Fuente de contenido: manual/MANUAL_TECNICO.md y README.md (Sección 10).
 % ============================================================
@@ -76,20 +76,22 @@
 \begin{document}
 
 % ---------------- Portada ----------------
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 {\large Universidad de Caldas\\ Facultad de Inteligencia Artificial e Ingenierías\\[0.3cm]}
 {\large Análisis y Diseño de Algoritmos — 2026-B\\[2cm]}
 {\LARGE\bfseries Proyecto semestral\\[0.3cm]
 Subproyecto 2 — Reparto de presupuesto y selección de participantes\\[0.6cm]}
-{\Large Manual técnico de la solución base\\[2cm]}
+{\Large Manual técnico\\[2cm]}
 {\large \textbf{Integrante:} Juan Esteban Guzmán Henao\\[0.3cm]
 \textbf{Profesora:} Luz Enith Guerrero\\[0.3cm]
 \textbf{Grupo:} 2\\[0.3cm]
 \textbf{Repositorio:} \url{https://github.com/GuzGuz0208/ADA}\\[0.3cm]
-\textbf{Versión:} paquete 0.1.0; primera entrega: etiqueta \cod{v0.1-primera-entrega}\\[2cm]}
-{\large Manizales. Primera entrega: 6 de noviembre de 2026. Manual actualizado: 1 de diciembre de 2026}
+\textbf{Versión:} entrega final (paquete 0.1.0)\\[2cm]}
+{\large Manizales, diciembre de 2026}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \newpage
@@ -294,7 +296,7 @@ La ganancia marginal de dar la unidad $(x+1)$ al nodo $i$ es $g_i(x)=a_i\ln\frac
 
 \paragraph{Invariante.} Tras $j$ pasos, las $j$ unidades tomadas son las $j$ mayores ganancias marginales del multiconjunto; por eso el resultado es óptimo (teorema de optimalidad del informe, Sección~3.1, por intercambio y concavidad).
 
-\paragraph{Costo.} Mejor caso $\Theta(N)$ ($B=0$) y peor caso $\Theta(N+B(1+\log N))$ (topes $r_i>B$). El peor caso es $\Theta$ y no solo $O$ porque \cod{heappop} y \cod{heapreplace} de CPython siempre bajan hasta una hoja (informe, Sección~3.4). La utilidad final se recalcula directamente, $\sum a_i\ln(1+x_i)$, y no se acumula.
+\paragraph{Costo.} Mejor caso $\Theta(1+N)$ ($r\equiv0$) y peor caso $\Theta(N+B(1+\log N))$ (topes $r_i>B$). El peor caso es $\Theta$ y no solo $O$ porque \cod{heappop} y \cod{heapreplace} de CPython siempre bajan hasta una hoja (informe, Sección~3.4). La utilidad final se recalcula directamente, $\sum a_i\ln(1+x_i)$, y no se acumula.
 
 \begin{algorithm}[ht]
 \caption{Reparto voraz con montículo (Parte 1)}\label{alg:reparto}
@@ -330,7 +332,7 @@ La ganancia marginal de dar la unidad $(x+1)$ al nodo $i$ es $g_i(x)=a_i\ln\frac
 
 \paragraph{Selección (programa lineal).} Para cualquier $S$ (factible o no) y $f$ monótona y submodular, $f(S^\ast)\le f(S)+P(S)$, con $P(S)=\max\{\sum_e\Delta(e\mid S)z_e:\ \sum z_e\le k,\ \sum c_e z_e\le L,\ 0\le z\le 1\}$. Se resuelve con \cod{scipy.optimize.linprog} (HiGHS). La razón certificada es $\rho=f(S)/(f(S)+P(S))$: es una \textbf{cota inferior} de la razón real $f(S)/\mathrm{OPT}$, no la razón. Vale con cupo y costo a la vez. Demostrado por nosotros (informe, Sección~3.6).
 
-\textbf{Límite numérico.} La demostración habla del valor exacto $P(S)$; el código usa el que devuelve HiGHS, calculado en punto flotante y óptimo solo hasta la tolerancia del solver. El valor de esa tolerancia no se cotejó con la versión instalada (marcado \textbf{[VERIFICAR]} en el informe). Por tanto la cota y $\rho$ valen hasta esa tolerancia y \textbf{no} son un certificado en aritmética exacta. El informe describe cómo independizarse del solver con multiplicadores $\mu,\nu$; no está implementado.
+\textbf{Límite numérico.} La demostración habla del valor exacto $P(S)$; el código usa el que devuelve HiGHS, calculado en punto flotante y óptimo solo hasta la tolerancia del solver. Por defecto vale $10^{-7}$ (documentación de SciPy 1.18.1). Por tanto la cota y $\rho$ valen hasta esa tolerancia y \textbf{no} son un certificado en aritmética exacta. El informe describe cómo independizarse del solver con multiplicadores $\mu,\nu$; no está implementado.
 
 \subsection{Casos de complejidad: mejor, peor y promedio}\label{sec:casos-manual}
 
@@ -338,21 +340,21 @@ Resumen de la Sección~3.4 del informe, donde están las demostraciones. Las afi
 
 {\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{1.8cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.6cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\begin{longtable}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{2.1cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.4cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
 \toprule
 Algoritmo & $T_{\text{mejor}}$ & $T_{\text{peor}}$ & $T_{\text{prom}}$ & $S(n)$ & Testigo (mejor / peor)\\
 \midrule
 \endhead
-Reparto \cod{asignar} & $\Theta(N)$ & $\Theta(N+B(1+\log N))$ & $=T_{\text{peor}}$ (A, $r_i>B$) & $\Theta(N+J)$ & $B=0$ / $r_i>B$\\
-Reparto en ronda (sobre $S$) & $\Theta(1+|S|)$ & $\Theta(k+B(1+\log k))$ & $=T_{\text{peor}}$ si $R_i>T_rB$ & $\Theta(k+B)$ & ídem, con $N\leftarrow|S|\le k$\\
+Reparto \cod{asignar} & $\Theta(1+N)$ & $\Theta(N+B(1+\log N))$ & $=T_{\text{peor}}$ (A, $r_i>B$) & $\Theta(N+J)$ & $r\equiv0$ / $r_i>B$\\
+Reparto en ronda ($S\ne\emptyset$, $m=\min(B,|S|)$) & $\Theta(|S|+m(1+\log|S|))$ & $\Theta(k+B(1+\log k))$ & $=T_{\text{peor}}$ (A, topes $>B$) & $\Theta(k+B)$ & topes $\equiv1$ / $|S|=k$, topes $>B$\\
 DP del reparto & $\Theta(N(B+1))$ & $\Theta(N(B+1)^2)$ & invariante en $a$ & $\Theta(N(B+1))$ & $r\equiv0$ / $r_i\ge B$\\
-Voraz, \cod{k}/\cod{ambos} & $\Theta(NM)$ & $\Theta(kNM)$ & $\Theta(kNM)$ (G) & $\Theta(NM)+\Theta(N+M+kN)$ & estrella o $c_i>L$ / $w_{ij}<1$, $L\ge\sum c$\\
-Voraz, \cod{costo} & $\Theta(NM)$ & $\Theta(\min(N,L+1)NM)$; $\Theta(N^2M)$ si hay $c_i=0$ & $\Theta(\min(N,L+1)NM)$ (G, $L\ge7$) & $\Theta(NM)+\Theta(N^2)$ & $c_i>L$ / $c\equiv1$, $w_{ij}<1$\\
+Voraz, \cod{k}/\cod{ambos} & $\Theta(NM)$ & $\Theta(kNM)$ & $\Theta(kNM)$ (G) & $\Theta(NM)+\Theta(N+M+kN)$ & estrella o $c_i>L$ / $w\equiv\frac12$, $L\ge\sum c$\\
+Voraz, \cod{costo} & $\Theta(NM)$ & $\Theta(\min(N,L+1)NM)$; $\Theta(N^2M)$ si hay $c_i=0$ & $\Theta(\min(N,L+1)NM)$ (G, $L\ge7$) & $\Theta(NM)+\Theta(N^2)$ & $c_i>L$ / $c\equiv1$, $w\equiv\frac12$\\
 Fuerza bruta, \cod{k} & invariante & $\Theta(N+M\sum_{r\le k}\binom Nr)$ & invariante & $\Theta(N+kM)$ & cualquiera\\
 Fuerza bruta, \cod{costo}/\cod{ambos} & $\Theta(N+M)$ & $\Theta(N+M\,V_{\max})$ & entre las cotas de G (sin fórmula cerrada) & $\Theta(N+k_{\max}M)$ & $c_i>L$ / $L\ge\sum c$\\
 Certificado del reparto & $\Theta(|S|)$ & $\Theta(|S|)$ & $\Theta(|S|)$ & $\Theta(|S|)$ & cualquiera\\
-Certificado de la selección & $\Theta(NM)+C_{\text{PL}}$ & $\Theta(NM)+C_{\text{PL}}$ & --- & $\Theta(N+M)+$PL & $C_{\text{PL}}$ no acotado \textbf{[VERIFICAR]}\\
-Solución completa (\cod{k}/\cod{ambos}, $M=N$, sin certificados) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Omega(T_rkN^2)\cap O(T_r(kN^2+B\log k))$ (G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & $B=0$, $c_i>L$ / $w_{ij}<1$, $R_i>T_rB$\\
+Certificado de la selección & $\Theta(NM)+C_{\text{PL}}$ & $\Theta(NM)+C_{\text{PL}}$ & --- & $\Theta(N+M)+$PL & $C_{\text{PL}}$ no acotado\\
+Solución completa (\cod{k}/\cod{ambos}, $M=N$, sin certificados) & $\Theta(N^2+|E|+T_rN^2)$ & $\Theta(N^2+|E|+T_r(kN^2+B(1+\log k)))$ & $\Theta(T_rkN^2)$ (G, $N\ge T_rk$) & $\Theta(N^2+T_r(kN+B))$ & $c_i>L$ (\cod{ambos}) o pesos $1$ y $R\equiv1$ (\cod{k}) / $w_{ij}<1$, $R_i>T_rB$\\
 \bottomrule
 \end{longtable}
 }
@@ -435,7 +437,7 @@ python -m ada_g2 run --input <json> --out <carpeta> [--modo ambos|k|costo]
 \end{lstlisting}
 Variante (a): \cod{--modo costo}. Variante (b): \cod{--q} y \cod{--politica}. Variante (c): subcomando \cod{relacionados} (Sección~\ref{sec:uso-variantes}).
 \item \textbf{Leer la salida} en consola (resumen por ronda y veredicto) y los archivos en \cod{<carpeta>/caso_<nombre del json>/}.
-\item \textbf{Revisar el código de salida} (\texttt{echo \$?} en Bash o \texttt{echo \%ERRORLEVEL\%} en cmd): 0, 2 o 3 (Sección~\ref{sec:codigos}).
+\item \textbf{Revisar el código de salida} (\texttt{echo \$?} en Bash o \texttt{echo \char37 ERRORLEVEL\char37} en cmd): 0, 2 o 3 (Sección~\ref{sec:codigos}).
 \item \textbf{(Opcional) verificar la cota} con el subcomando \cod{ajustada}:
 \begin{lstlisting}
 python -m ada_g2 ajustada [--k 2 3 5]
@@ -548,9 +550,9 @@ Cada elemento de \cod{rondas[]} contiene:
 
 \paragraph{\texttt{traza.csv}.} Una fila por evento. Columnas \cod{ronda, fase, heuristica_o_restriccion, paso, nodo, valor, detalle}. Tipos de evento (\cod{fase}):
 
-\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{\texttt{fase}} & \textbf{\texttt{heuristica\_o\_restriccion}} & \textbf{\texttt{paso}, \texttt{nodo}, \texttt{valor}} & \textbf{\texttt{detalle}}\\
+\textbf{\texttt{fase}} & \textbf{\cod{heuristica_o_restriccion}} & \textbf{\texttt{paso}, \texttt{nodo}, \texttt{valor}} & \textbf{\texttt{detalle}}\\
 \midrule
 \cod{seleccion} & nombre de la heurística (\cod{voraz_ganancia}, \cod{voraz_razon}, \cod{singleton}) & paso y nodo elegido; valor = ganancia marginal & \cod{costo_acum=...;f_acum=...;puntaje=...}\\
 \cod{seleccion_candidato} & la heurística & paso y nodo candidato; valor = su ganancia en ese paso & vacío\\
@@ -605,7 +607,7 @@ python -m ada_g2 relacionados --input <json> --out <carpeta>
 
 Resultado ejecutado el 1 de diciembre de 2026 con \cod{.venv/Scripts/python.exe -m pytest -q} (Python 3.12.10, Windows 11; salida real): \textbf{729 passed} en 48.60 s. Ninguna prueba está marcada como fallo esperado. La auditoría independiente de la variante (c) halló tres defectos, ya corregidos y con prueba de regresión: AUD-01 (el voraz real agregaba una unidad de ganancia nula por redondeo; ahora usa la tolerancia $10^{-12}$), AUD-02 (el informe contaba $\Theta(N+m)$ donde el programa recorre los $N(N-1)/2$ pares de la matriz; se aclaró en el texto) y AUD-03 (\texttt{-{}-out} que es un archivo o \texttt{-{}-input} que es un directorio terminaban con traceback; ahora dan código 2). H5 también está corregido (Sección~\ref{sec:limites}, apartado (e)). Conviene usar el Python del entorno virtual: con otro intérprete sin \cod{ada_g2} instalado la recolección falla.
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{9.4cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{9.0cm}@{}}
 \toprule
 \textbf{Archivo} & \textbf{Pruebas} & \textbf{Qué prueba}\\
 \midrule
@@ -664,7 +666,7 @@ Se separan cinco cosas que conviene no mezclar.
 \item \textbf{Fuerza bruta de referencia solo con $N\le 20$} (\cod{comparar_exacto}, \cod{max_n = 20}) y con un tope de $3\,000\,000$ de visitas (\cod{ExactoDemasiadoGrande}). Con $N$ mayor, \cod{comparacion_exacto} es \cod{null} y el tiempo de referencia exacta no se mide.
 \item \textbf{DP del reparto omitida si $|S|B^2>5\cdot 10^{7}$} (D-24); entonces \cod{reparto_dp_utilidad}, \cod{reparto_dif_abs} y \cod{reparto_optimo} son \cod{null}. El certificado de dualidad sigue disponible.
 \item \textbf{Tolerancias numéricas:} $10^{-9}$ en la brecha de dualidad y en la coherencia de $f$ incremental frente a directa; $10^{-12}$ como mejora mínima en la fuerza bruta. \textbf{El certificado del programa lineal vale hasta la tolerancia de HiGHS} (valor no cotejado, Sección~\ref{sec:certificados-manual}): no es un certificado en aritmética exacta.
-\item \textbf{Reparto pseudo-polinomial en $B$}: $O(N+B\log N)$ es lineal en el valor de $B$, no en sus bits. Con $B$ enorme y sin topes activos ni fallas es costoso (informe, Sección~1.3); el caso continuo con \emph{water-filling} está esbozado en el informe, no implementado.
+\item \textbf{Reparto pseudo-polinomial en $B$}: $O(N+B\log N)$ es lineal en el valor de $B$, no en sus bits. Con $B$ enorme y sin topes activos ni fallas es costoso (informe, Sección~1.3); el caso continuo con \emph{water-filling} está demostrado en el informe (Sección~3.1), no implementado.
 \item \textbf{Punto flotante:} la positividad de las ganancias en el modelo G se usa en doble precisión (irrelevante a los tamaños del proyecto; el informe lo señala).
 \item \textbf{Ids repetidos:} un id repetido en \cod{nodos} genera errores en cascada de ``arista a nodo inexistente'' que pueden ocultar otros mensajes (mejora pendiente en \cod{io.py}).
 \item \textbf{Sistema:} solo probado en Windows 11.
@@ -675,11 +677,11 @@ Se separan cinco cosas que conviene no mezclar.
 \item \textbf{Reparto exacto} (Parte 1): el voraz con montículo y topes es óptimo (teorema de optimalidad, informe Sección~3.1) y cuesta $O(N+B\log N)$. Además, cada ejecución comprueba el óptimo por dualidad (Sección~\ref{sec:certificados-manual}; informe Sección~3.6), hasta la tolerancia indicada en (b).
 \item \textbf{Fuerza bruta exacta} (referencia de la Parte 2): visita cada subconjunto factible exactamente una vez y devuelve un óptimo (teorema de correctitud, informe Sección~3.3); $T_{\text{fb}}\in\Theta(M\cdot V)$, exponencial en $k$.
 \item \textbf{Voraz de selección, modo \cod{k}:} $f(S)\ge[1-(1-1/k)^k]\,\mathrm{OPT}\ge(1-1/e)\,\mathrm{OPT}$ (Nemhauser, Wolsey y Fisher 1978, \textbf{citado}; la prueba estándar y su extensión a la parada temprana y a los candidatos de la ronda las escribimos nosotros, informe Sección~3.5). La cota es ajustada para este voraz (instancia D-15: 3/4, 19/27, 2101/3125).
-\item \textbf{Voraz de selección, modo \cod{costo}:} el mejor de \{voraz por razón corregido, mejor nodo individual\} cumple $f\ge\tfrac12(1-1/e)\,\mathrm{OPT}\approx0.316\,\mathrm{OPT}$ para toda $f$ monótona, submodular y con $f(\emptyset)=0$, que incluye la nuestra (informe Sección~6, \cod{teo:va-garantia}; el mismo resultado vale para el mejor de tres que ejecuta el código, \cod{cor:va-dos}). \textbf{Demostrado por nosotros} con el método de Khuller, Moss y Naor 1999; sus garantías originales son \textbf{citadas} (no se consultó el texto original, \textbf{[VERIFICAR]}).
+\item \textbf{Voraz de selección, modo \cod{costo}:} el mejor de \{voraz por razón corregido, mejor nodo individual\} cumple $f\ge\tfrac12(1-1/e)\,\mathrm{OPT}\approx0.316\,\mathrm{OPT}$ para toda $f$ monótona, submodular y con $f(\emptyset)=0$, que incluye la nuestra (informe Sección~6, \cod{teo:va-garantia}; el mismo resultado vale para el mejor de tres que ejecuta el código, \cod{cor:va-dos}). \textbf{Demostrado por nosotros} con el método de Khuller, Moss y Naor 1999; sus garantías originales son \textbf{citadas} a través de Tang et al.\ (2021).
 \item \textbf{Variante (a):} $T(n)$ del modo \cod{costo} $=\Theta(I\cdot N\cdot M)$ con $I\le\min(N,L+1)$ si todo $c_i\ge1$ (\cod{prop:va-costo}).
 \item \textbf{Variante (b), rondas:} costo total $O(T(Nk\tau+N+B\log k))$ (\cod{prop:vb-costo}); $\sum_tx_{i,t}\le R_i$ con cualquier política (\cod{prop:vb-invariante}); optimalidad de la política \cod{uniforme} para una selección fija bajo condiciones que cumple el caso de la profesora (\cod{teo:vb-uniforme}); ninguna política domina a la otra (contraejemplos); umbral $q^\ast=2-\log_23$ en una instancia (\cod{prop:vb-umbral}).
-\item \textbf{Variante (c), nodos relacionados:} caso aditivo, voraz exacto (\cod{vc:teo-aditivo}); competencia, NP-dificultad (\cod{vc:prop-np}, con la dureza de \textsc{Clique} \textbf{citada}, Karp 1972, \textbf{[VERIFICAR]}), fallo de los dos voraces naturales (\cod{vc:ce-comp}) y garantía $\rho=1-\gamma(B-1)/B$ para la heurística $H$ (\cod{vc:teo-heur}).
-\item \textbf{NP-dureza de la Parte 2} (reducción desde Cobertura Máxima, total y con las dos direcciones; informe Sección~2). La dureza de Cobertura de Conjuntos es citada (Karp 1972; la forma exacta con la que Karp la enuncia está marcada \textbf{[VERIFICAR]}).
+\item \textbf{Variante (c), nodos relacionados:} caso aditivo, voraz exacto (\cod{vc:teo-aditivo}); competencia, NP-dificultad (\cod{vc:prop-np}, con la dureza de \textsc{Clique} \textbf{citada}, Karp 1972, p.~94), fallo de los dos voraces naturales (\cod{vc:ce-comp}) y garantía $\rho=1-\gamma(B-1)/B$ para la heurística $H$ (\cod{vc:teo-heur}).
+\item \textbf{NP-dureza de la Parte 2} (reducción desde Cobertura Máxima, total y con las dos direcciones; informe Sección~2). La dureza de Cobertura de Conjuntos es citada (Karp 1972, p.~94).
 \end{itemize}
 
 \paragraph{(d) Lo que NO tiene garantía.}
@@ -715,16 +717,16 @@ El arnés \cod{experimentos/} (no modifica \cod{ada_g2}) mide el tiempo real de 
 
 Resumen de las Secciones~6, 7 y 8 del informe (\cod{informe/secciones/}); las demostraciones están allí. Cómo se ejecuta cada variante: Sección~\ref{sec:uso-variantes}. ``Demostrado por nosotros'' significa prueba completa en el informe; ``citado'', tomado de la bibliografía.
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
 \toprule
 \textbf{Variante} & \textbf{Qué hace} & \textbf{Demostrado por nosotros} & \textbf{Citado o no demostrado}\\
 \midrule
 \endhead
-(a) costos, \cod{--modo costo} & cobertura máxima con presupuesto: $\sum c_i\le L$, sin cupo; mejor de tres heurísticas & voraz por razón corregido (H5) y su correctitud; garantía $\tfrac12(1-1/e)\,\mathrm{OPT}$ para nuestra $f$; $T(n)=\Theta(I\,N\,M)$ con $I\le\min(N,L+1)$; en modo \cod{ambos}, sin garantía constante & garantías originales de Khuller, Moss y Naor 1999 y $1-1/e$ con enumeración parcial (Sviridenko 2004), citadas con \textbf{[VERIFICAR]}; la enumeración parcial no está implementada\\
+(a) costos, \cod{--modo costo} & cobertura máxima con presupuesto: $\sum c_i\le L$, sin cupo; mejor de tres heurísticas & voraz por razón corregido (H5) y su correctitud; garantía $\tfrac12(1-1/e)\,\mathrm{OPT}$ para nuestra $f$; $T(n)=\Theta(I\,N\,M)$ con $I\le\min(N,L+1)$; en modo \cod{ambos}, sin garantía constante & garantías originales de Khuller, Moss y Naor 1999 y $1-1/e$ con enumeración parcial (Sviridenko 2004), citadas a través de otras fuentes; la enumeración parcial no está implementada\\
 \addlinespace
 (b) rondas con fallas, \cod{--q} y \cod{--politica} & $T$ rondas; cada nodo falla con probabilidad $q$; presupuesto total por nodo; políticas \cod{concentrado} y \cod{uniforme} & costo total $O(T(Nk\tau+N+B\log k))$; $\sum_tx_{i,t}\le R_i$; \cod{uniforme} óptima para $S$ fija bajo condiciones; ninguna política domina; umbral $q^\ast=2-\log_23$ en una instancia & qué política conviene en promedio: pregunta abierta; ninguna domina según E6 (\cod{results/experimentos/}, informe Sección~7)\\
 \addlinespace
-(c) nodos relacionados, \cod{relacionados} & el presupuesto de un nodo afecta a sus vecinos; modelos \cod{aditiva} y \cod{competencia} & aditiva: separable, voraz exacto; competencia: no separable, los voraces fallan, NP-difícil, garantía $\rho=1-\gamma(B-1)/B$ de $H$; costo de $H$ & NP-completitud de \textsc{Clique} (Karp 1972, \textbf{[VERIFICAR]}); $\rho$ ajustada para $H$: no demostrado\\
+(c) nodos relacionados, \cod{relacionados} & el presupuesto de un nodo afecta a sus vecinos; modelos \cod{aditiva} y \cod{competencia} & aditiva: separable, voraz exacto; competencia: no separable, los voraces fallan, NP-difícil, garantía $\rho=1-\gamma(B-1)/B$ de $H$; costo de $H$ & NP-completitud de \textsc{Clique} (Karp 1972, citada); $\rho$ ajustada para $H$: no demostrado\\
 \bottomrule
 \end{longtable}
 
@@ -737,7 +739,7 @@ Evidencia por código: \cod{tests/test_variante_a.py} (16 pruebas), \cod{tests/t
 \item \textbf{Curso:} Análisis y Diseño de Algoritmos 2026-B. \textbf{Profesora:} Luz Enith Guerrero. \textbf{Universidad de Caldas.}
 \item \textbf{Subproyecto 2 (Grupo 2):} Reparto de presupuesto y selección de participantes.
 \item \textbf{Integrante:} Juan Esteban Guzmán Henao (trabajo individual).
-\item \textbf{Repositorio:} \url{https://github.com/GuzGuz0208/ADA}, rama \texttt{main}, etiqueta \cod{v0.1-primera-entrega}.
+\item \textbf{Repositorio:} \url{https://github.com/GuzGuz0208/ADA}, rama \texttt{main} (primera entrega: etiqueta \cod{v0.1-primera-entrega}).
 \item \textbf{Informe:} \cod{informe/main.tex} (y \cod{informe/INFORME.md}). \textbf{Resultados:} \cod{results/caso_entrada_G2_red_15_nodos/}.
 \end{itemize}
 

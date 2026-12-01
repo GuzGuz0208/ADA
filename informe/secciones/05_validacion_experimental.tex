@@ -25,7 +25,7 @@ El enunciado pide medir el tiempo real para tamaños de entrada crecientes, graf
 % ------------------------------------------------------------
 \subsection{Resumen de los barridos de tiempo}\label{sec:exp-resumen}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -57,7 +57,7 @@ Constantes ajustadas (\cod{RESUMEN.md}): E1a, $c_1=6.4165\cdot10^{-7}$ s por nod
 
 \paragraph{Qué se contrasta.} La Proposición~\ref{prop:casos-reparto}(b): en el peor caso, con topes holgados ($r_i>B$), $T_{\text{asignar}}\in\Theta(N+B(1+\log N))$. \textbf{Instancias.} Topes mayores que $B$ (el caso en que cada paso del ciclo hace una operación \cod{heapreplace} sobre un montículo de $N$ elementos). E1a: $B=2000$ y $N=100,200,\dots,102\,400$ (11 tamaños, cada uno el doble del anterior); E1c: $B=20\,000$ con los mismos $N$; E1b: $N=1000$ y $B=1000,2000,\dots,256\,000$ (9 tamaños).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r r@{}}
@@ -80,7 +80,7 @@ $N$ & E1a: mediana (ms) & E1a: cociente & E1c: mediana (ms) & E1c: cociente\\
 \caption{E1a ($B=2000$) y E1c ($B=20\,000$): mediana en milisegundos y cociente tiempo/modelo ajustado. Origen: \cod{E1a_seed20261105_v0.1.0.csv}, \cod{E1c_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}).}\label{tab:exp-e1ac}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r@{\hspace{2.5em}}r r r@{}}
@@ -97,29 +97,29 @@ $B$ & mediana (ms) & cociente & $B$ & mediana (ms) & cociente\\
 \caption{E1b ($N=1000$, $B$ creciente). Origen: \cod{E1b_seed20261105_v0.1.0.csv}.}\label{tab:exp-e1b}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E1b_seed20261105_v0.1.0.png}
 \caption{E1b: reparto con $B$ creciente. Paneles: escala lineal, log-log y cociente tiempo/modelo (ideal: constante $=1$). Archivo: \cod{results/experimentos/E1b_seed20261105_v0.1.0.png}.}\label{fig:exp-e1b}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E1a_seed20261105_v0.1.0.png}
 \caption{E1a: reparto con $N$ creciente y $B=2000$. Archivo: \cod{results/experimentos/E1a_seed20261105_v0.1.0.png}.}\label{fig:exp-e1a}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E1c_seed20261105_v0.1.0.png}
 \caption{E1c: reparto con $N$ creciente y $B=20\,000$. Archivo: \cod{results/experimentos/E1c_seed20261105_v0.1.0.png}.}\label{fig:exp-e1c}
 \end{figure}
 
-\paragraph{Resultado.} \textbf{[M]} Con $B$ creciente (E1b) el tiempo es lineal en $B$: pendiente medida $0.977$ frente a $0.987$ del modelo, cociente entre $0.915$ y $1.105$ (máx/mín $1.21$) y R$^2=0.99852$. Con $N$ creciente (E1a y E1c) el crecimiento coincide con el del modelo solo en parte: en E1a el cociente tiempo$/T(n)$ con $T(n)=N+B(1+\log_2N)$ sin ajustar sube de $0.155$ a $0.512$ $\mu$s por unidad, la pendiente de la mitad superior es $0.812$ frente a $0.451$ del modelo y el error relativo máximo es $25.8\,\%$; con $B=20\,000$ (E1c) el efecto se atenúa sin desaparecer (pendiente de la mitad superior $0.424$ frente a $0.162$, error máximo $14.1\,\%$). El tiempo crece algo más rápido que el modelo ajustado de dos constantes.
+\paragraph{Resultado.} \textbf{[M]} Con $B$ creciente (E1b) el tiempo es lineal en $B$: pendiente medida $0.977$ frente a $0.987$ del modelo, cociente entre $0.915$ y $1.105$ (máx/mín $1.21$) y R$^2=0.99852$. Con $N$ creciente (E1a y E1c) el crecimiento coincide con el del modelo solo en parte: en E1a el cociente tiempo$/T(n)$ con $T(n)=N+B(1+\log_2N)$ sin ajustar sube de $0.155$ a $0.512$ $\mu$s por unidad, la pendiente de la mitad superior es $0.812$ frente a $0.451$ del modelo y el error relativo máximo es $25.8$\,\%; con $B=20\,000$ (E1c) el efecto se atenúa sin desaparecer (pendiente de la mitad superior $0.424$ frente a $0.162$, error máximo $14.1$\,\%). El tiempo crece algo más rápido que el modelo ajustado de dos constantes.
 
 \paragraph{Diagnóstico (medición separada, \cod{experimentos/diagnostico.py}).}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r@{}}
@@ -142,12 +142,12 @@ $N$ & $B=0$ total (ns/nodo) & ciclo sin traza (ns/iter.) & ciclo con traza (ns/i
 \item \textbf{[M] El costo por iteración del ciclo crece más rápido que $\log N$.} Con traza, el ciclo pasa de $1129$ ns por iteración ($N=100$) a $3913$ ns ($N=102\,400$), un factor $3.5$, mientras que $1+\log_2N$ crece un factor $2.3$ (de $7.6$ a $17.6$); sin traza, de $628$ a $2681$ ns (factor $4.3$).
 \item \textbf{[H] Causa de lo anterior: jerarquía de memoria.} Con $N$ grande el montículo (una lista de tuplas de Python con objetos dispersos) deja de caber en caché y cada descenso falla más; es consistente con que el aumento aparezca entre $N=6400$ y $N=102\,400$, pero no se comprobó con contadores de hardware.
 \item \textbf{[M] Descartado como causa principal:} que la parte lineal tenga un costo por nodo creciente; con $B=0$ el costo por nodo es plano ($892$, $669$, $623$, $604$, $599$, $640$ ns).
-\item \textbf{[M] Inconcluso:} el recolector de basura. Desactivarlo cambió el tiempo entre $-39\,\%$ y $+15\,\%$ sin signo consistente: el ruido de la medición es mayor que su efecto.
+\item \textbf{[M] Inconcluso:} el recolector de basura. Desactivarlo cambió el tiempo entre $-39$\,\% y $+15$\,\% sin signo consistente: el ruido de la medición es mayor que su efecto.
 \end{enumerate}
 
-\paragraph{E1d: conteo determinista de comparaciones (sin tiempos; \cod{experimentos/conteos.py}).} El $T(n)$ del informe cuenta \emph{operaciones}, y la caché afecta al tiempo de cada operación, no a su número. Por eso se cuentan directamente las comparaciones de claves del montículo (con claves cuyo \cod{\_\_lt\_\_} incrementa un contador, sin tocar \cod{src/}) en \cod{heapify} y en el ciclo de \cod{asignar}, con la versión en C de \cod{heapq} y con la de Python puro (\cod{Lib/heapq.py}). Se midieron $20$ puntos: E1d\_N ($B=2000$, los $11$ valores de $N$ de E1a) y E1d\_B ($N=1000$, los $9$ valores de $B$ de E1b).
+\paragraph{E1d: conteo determinista de comparaciones (sin tiempos; \cod{experimentos/conteos.py}).} El $T(n)$ del informe cuenta \emph{operaciones}, y la caché afecta al tiempo de cada operación, no a su número. Por eso se cuentan directamente las comparaciones de claves del montículo (con claves cuyo \cod{__lt__} incrementa un contador, sin tocar \cod{src/}) en \cod{heapify} y en el ciclo de \cod{asignar}, con la versión en C de \cod{heapq} y con la de Python puro (\cod{Lib/heapq.py}). Se midieron $20$ puntos: E1d\_N ($B=2000$, los $11$ valores de $N$ de E1a) y E1d\_B ($N=1000$, los $9$ valores de $B$ de E1b).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
@@ -171,14 +171,14 @@ $N$ & comps.\ ciclo & $B(1+\log_2N)$ & cociente & comps.\ \cod{heapify} & \cod{h
 \caption{E1d\_N ($B=2000$). Origen: \cod{E1d_N_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}); en los $11$ puntos la cota por operación $2\lfloor\log_2 h\rfloor$ no se superó y C y Python coinciden.}\label{tab:exp-e1d}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E1d_seed20261105_v0.1.0.png}
 \caption{E1d: comparaciones del ciclo y de \cod{heapify} frente a los modelos $B(1+\log_2N)$ y $N$. Archivo: \cod{results/experimentos/E1d_seed20261105_v0.1.0.png}.}\label{fig:exp-e1d}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
-\item \textbf{[M] La instrumentación no altera nada.} El reparto instrumentado es idéntico al original en los $20$ puntos (\cod{x}, utilidad y unidades) y las versiones C y Python hacen exactamente las mismas comparaciones, en \cod{heapify} y en el ciclo, en los $20$ puntos (\cod{todos\_identicos} y \cod{todos\_c\_py} en \cod{E1d\_resumen\_seed20261105\_v0.1.0.csv}).
+\item \textbf{[M] La instrumentación no altera nada.} El reparto instrumentado es idéntico al original en los $20$ puntos (\cod{x}, utilidad y unidades) y las versiones C y Python hacen exactamente las mismas comparaciones, en \cod{heapify} y en el ciclo, en los $20$ puntos (\cod{todos_identicos} y \cod{todos_c_py} en \cod{E1d_resumen_seed20261105_v0.1.0.csv}).
 \item \textbf{[M] Cota por operación del Lema~\ref{lem:heapq}.} Ninguna operación superó $2\lfloor\log_2h\rfloor$ comparaciones ($0$ violaciones en los $20$ puntos), y la cota se alcanzó: máximo $18=2\lfloor\log_2 1000\rfloor$ en E1d\_B con $B\ge128\,000$. Esto es lo que el lema demuestra; aquí se verifica en ejecución, no se vuelve a demostrar.
 \item \textbf{[M] Conteo contra $B(1+\log_2N)$.} En E1d\_B (los $9$ valores de $B$) el cociente comparaciones$/[B(1+\log_2N)]$ es casi constante (máx/mín $1.002$; $c=0.9177$; R$^2=1.000000$; pendiente $0.9999$ frente a $1$). En E1d\_N el cociente sube lentamente de $0.8915$ a $0.9624$ (máx/mín $1.080$; $c=0.9439$; R$^2=0.993757$) y la pendiente log-log del conteo contra el modelo es $1.0951$, no exactamente $1$. \textbf{Explicación [M, aritmética del modelo]:} el modelo lleva un ``$+1$'' por iteración que no es una comparación; con $N=102\,400$ el promedio es $16.98$ comparaciones por iteración frente a $\log_2N=16.64$, y con $N=100$ es $6.81$. Es decir, el modelo $1+\log_2 N$ sobreestima a $N$ pequeño en una constante aditiva; la pendiente $1.095$ viene de ese $+1$, no de que el crecimiento sea peor que $\log N$.
 \item \textbf{[M] \cod{heapify}.} Entre $1.590\,N$ y $1.657\,N$ comparaciones en E1d\_N (pendiente contra $N$: $1.0024$) y $1626$--$1654$ en E1d\_B, constante en $B$ (pendiente $0.0000$): la parte lineal es $\Theta(N)$ y no depende de $B$.
@@ -193,7 +193,7 @@ $N$ & comps.\ ciclo & $B(1+\log_2N)$ & cociente & comps.\ \cod{heapify} & \cod{h
 
 \paragraph{Qué se contrasta.} La Proposición~\ref{prop:casos-voraz}(b) para el modo \texttt{k}: $T_{\text{peor}}=\Theta(kNM)$, con $M=N$ en la instancia del proyecto y, por la nota de fidelidad de la Sección~\ref{sec:costoP2}, exactamente $k\cdot N\cdot M$ multiplicaciones en el producto matriz-vector ($kNM+2kM$ en total, contando las de formar $a\odot R$ y actualizar $R$). \textbf{Instancias.} Matrices de influencias con la distribución del generador (pesos en $[0.1,0.9]$). E2a: $k=10$ y $N=M=100,200,400,800,1600,3200,6400$ (7 tamaños, $64\times$); E2b: $N=M=800$ y $k=5,10,20,40,80,160,320$ (7 tamaños).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r@{\hspace{2.5em}}r r r@{}}
@@ -212,29 +212,29 @@ $N$ & mediana (ms) & cociente & $k$ & mediana (ms) & cociente\\
 \caption{E2a (izquierda: $N$ creciente, $k=10$) y E2b (derecha: $k$ creciente, $N=800$). Origen: \cod{E2a_seed20261105_v0.1.0.csv} y \cod{E2b_seed20261105_v0.1.0.csv}.}\label{tab:exp-e2}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E2a_seed20261105_v0.1.0.png}
 \caption{E2a: voraz en modo \texttt{k}, $N$ creciente, $k=10$, $M=N$. Archivo: \cod{results/experimentos/E2a_seed20261105_v0.1.0.png}.}\label{fig:exp-e2a}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E2b_seed20261105_v0.1.0.png}
 \caption{E2b: voraz en modo \texttt{k}, $k$ creciente, $N=800$. Archivo: \cod{results/experimentos/E2b_seed20261105_v0.1.0.png}.}\label{fig:exp-e2b}
 \end{figure}
 
-\paragraph{Resultado.} \textbf{[M]} En $k$ (E2b) el tiempo es lineal: pendiente medida $0.979$ frente a $1.000$, cociente de $0.911$ a $1.081$ (máx/mín $1.19$), R$^2=0.99697$. En $N$ con $M=N$ (E2a) la pendiente de la mitad superior es $1.710$ (esperada $2$) y el cociente cae de $10.0$ con $N=100$ a $0.79$ con $N=6400$; R$^2=0.90654$ y error relativo máximo $90.0\,\%$ del ajuste de una constante.
+\paragraph{Resultado.} \textbf{[M]} En $k$ (E2b) el tiempo es lineal: pendiente medida $0.979$ frente a $1.000$, cociente de $0.911$ a $1.081$ (máx/mín $1.19$), R$^2=0.99697$. En $N$ con $M=N$ (E2a) la pendiente de la mitad superior es $1.710$ (esperada $2$) y el cociente cae de $10.0$ con $N=100$ a $0.79$ con $N=6400$; R$^2=0.90654$ y error relativo máximo $90.0$\,\% del ajuste de una constante.
 
 \paragraph{Diagnóstico del paso del voraz (rediagnóstico con $31$ rondas intercaladas).} Una primera tabla, de $9$ repeticiones, era internamente inconsistente (con $N=1600$ el paso completo salía menor que el producto) y se descartó. En la medición nueva, las partes del paso (producto \cod{W@(a*R)}, construcción de la lista \cod{evaluados}, y \cod{seleccionar} con $k=1$) se alternan en $31$ rondas por punto; se informan medianas y, entre paréntesis o en la última columna del CSV, mínimos. La fila es ``consistente'' si el producto no excede a \cod{seleccionar} con $k=1$ ($t_{k=1}$): lo es en las $6$ filas.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}r r r r r r r@{}}
 \toprule
-$N$ & $W$ (MB) & producto (ms) & lista \cod{evaluados} (ms) & lista/producto (mediana; mínimos) & $t_{k=1}$ (ms) & producto$/t_{k=1}$\\
+$N$ & $W$ (MB) & prod.\ (ms) & lista (ms) & lista/prod.\ (mediana; mín.) & $t_{k=1}$ (ms) & prod.$/t_{k=1}$\\
 \midrule
 100 & 0.08 & 0.0049 & 0.0261 & 5.33; 5.43 & 0.0605 & 0.08\\
 200 & 0.32 & 0.0099 & 0.0471 & 4.76; 4.74 & 0.0908 & 0.11\\
@@ -244,7 +244,7 @@ $N$ & $W$ (MB) & producto (ms) & lista \cod{evaluados} (ms) & lista/producto (me
 3200 & 81.92 & 4.6263 & 0.9377 & 0.20; 0.23 & 5.9544 & 0.78\\
 \bottomrule
 \end{tabular}
-\caption{Un paso del voraz: producto matriz-vector frente al resto, medianas de $31$ rondas intercaladas. Origen: \cod{DIAG_seed20261105_v0.1.0.csv} (filas \cod{E2_paso}; copiado en \cod{RESUMEN.md}).}\label{tab:exp-diag-e2}
+\caption{Un paso del voraz: producto matriz-vector (``prod.'') frente a la construcción de la lista \cod{evaluados} (``lista''), medianas de $31$ rondas intercaladas. Origen: \cod{DIAG_seed20261105_v0.1.0.csv} (filas \cod{E2_paso}; copiado en \cod{RESUMEN.md}).}\label{tab:exp-diag-e2}
 \end{table}
 
 \begin{itemize}[leftmargin=*]
@@ -255,7 +255,7 @@ $N$ & $W$ (MB) & producto (ms) & lista \cod{evaluados} (ms) & lista/producto (me
 
 \paragraph{E2c y E2d: cada factor de $kNM$ por separado.} Para no mezclar $N$ y $M$ (en E2a crecen juntos) se usan matrices rectangulares $N\times M$ con $k=10$. E2d: $M=50\,000$ y $N=10,20,50,\dots,1600$ ($8$ tamaños, $160\times$; $W$ llega a $640$ MB). E2c: $N=50$ y $M=2000,\dots,1\,000\,000$ ($9$ tamaños, $500\times$; $W$ llega a $400$ MB). Además, en una corrida aparte (fuera del cronómetro) se cuentan las llamadas a \cod{ganancias_todas}: son exactamente $k=10$, igual que los pasos del voraz, en los $17$ tamaños (\cod{conteo_ok=1} en \cod{E2c_seed20261105_v0.1.0.csv} y \cod{E2d_seed20261105_v0.1.0.csv}). Esto verifica en ejecución el conteo $k$ de la Proposición~\ref{prop:casos-voraz}.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r@{\hspace{2.5em}}r r r@{}}
@@ -276,13 +276,13 @@ $M$ (E2c) & mediana (ms) & cociente & $N$ (E2d) & mediana (ms) & cociente\\
 \caption{E2c ($N=50$, $k=10$, $M$ creciente) y E2d ($M=50\,000$, $k=10$, $N$ creciente). Origen: \cod{E2c_seed20261105_v0.1.0.csv} y \cod{E2d_seed20261105_v0.1.0.csv} (copiado en \cod{RESUMEN.md}).}\label{tab:exp-e2cd}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E2d_seed20261105_v0.1.0.png}
 \caption{E2d: voraz con $M=50\,000$ fijo y $N$ creciente. Archivo: \cod{results/experimentos/E2d_seed20261105_v0.1.0.png}.}\label{fig:exp-e2d}
 \end{figure}
 
-\textbf{[M] E2d (factor $N$): coincide con el modelo.} Pendiente $0.960$ (todos) y $1.003$ (mitad superior) frente a $1$; cociente máx/mín $1.29$ en todo el rango y $1.02$ en la mitad superior; R$^2=0.99772$. Solo $N=10$ ($1.226$) y $N=20$ ($1.065$) quedan fuera del $5\,\%$; es compatible con un costo fijo por llamada (el modelo ampliado da $4.8\cdot10^{-4}$ s de constante, R$^2=0.99971$; es diagnóstico, no el $T(n)$ del informe). \textbf{[M] E2c (factor $M$): parcial.} La pendiente es $\approx1$ sobre $500\times$ ($1.010$ todos; $1.092$ mitad superior), pero el costo por unidad no es constante: el cociente va de $1.665$ ($M=2000$, costo fijo) a un mínimo de $0.790$ ($M=10^4$) y sube a $1.19$--$1.30$ con $M\ge2\cdot10^5$ (cociente máx/mín $2.11$; $1.38$ en la mitad superior; R$^2=0.95688$; error relativo máximo $39.95\,\%$). \textbf{[H, no comprobada]} con $M\ge2\cdot10^5$ la matriz ($80$ MB o más) deja de caber en caché y el producto queda limitado por memoria. \textbf{Sin explicar:} por qué el costo por unidad de E2c ($\approx0.47$ ns con $M\ge2\cdot10^5$) es $\approx25\,\%$ mayor que el de E2d ($\approx0.35$ ns) estando ambos fuera de caché.
+\textbf{[M] E2d (factor $N$): coincide con el modelo.} Pendiente $0.960$ (todos) y $1.003$ (mitad superior) frente a $1$; cociente máx/mín $1.29$ en todo el rango y $1.02$ en la mitad superior; R$^2=0.99772$. Solo $N=10$ ($1.226$) y $N=20$ ($1.065$) quedan fuera del $5$\,\%; es compatible con un costo fijo por llamada (el modelo ampliado da $4.8\cdot10^{-4}$ s de constante, R$^2=0.99971$; es diagnóstico, no el $T(n)$ del informe). \textbf{[M] E2c (factor $M$): parcial.} La pendiente es $\approx1$ sobre $500\times$ ($1.010$ todos; $1.092$ mitad superior), pero el costo por unidad no es constante: el cociente va de $1.665$ ($M=2000$, costo fijo) a un mínimo de $0.790$ ($M=10^4$) y sube a $1.19$--$1.30$ con $M\ge2\cdot10^5$ (cociente máx/mín $2.11$; $1.38$ en la mitad superior; R$^2=0.95688$; error relativo máximo $39.95$\,\%). \textbf{[H, no comprobada]} con $M\ge2\cdot10^5$ la matriz ($80$ MB o más) deja de caber en caché y el producto queda limitado por memoria. \textbf{Sin explicar:} por qué el costo por unidad de E2c ($\approx0.47$ ns con $M\ge2\cdot10^5$) es $\approx25$\,\% mayor que el de E2d ($\approx0.35$ ns) estando ambos fuera de caché.
 
 \paragraph{Conclusión de E2.} \textbf{[M]} Los tres factores de $kNM$ se observan por separado con pendiente $\approx1$: $k$ (E2b, $0.979$), $N$ (E2d, $1.003$ en la mitad superior) y $M$ (E2c, $1.010$ todos, $1.092$ mitad superior); y el número de pasos y de llamadas al producto es exactamente $k$. La constante varía entre $\approx0.35$ y $\approx0.47$ ns por unidad según la forma de la matriz (E2c, E2d; \cod{RESUMEN.md}): se confirma la clase de crecimiento, no la constante, y el factor $M$ queda \textbf{parcial} por la variación del cociente ($0.79$--$1.30$). Con $M=N$ (E2a) el producto domina desde $N=1600$ y la pendiente de la mitad superior es $1.710$ (no $2$) en el rango; con $N\le800$ pesa el sobrecosto de Python $\Theta(kN)$ (tabla~\ref{tab:exp-diag-e2}). Esto no contradice el $\Theta(kNM)$ del informe, que es asintótico y supone el producto denso dominante.
 
@@ -291,7 +291,7 @@ $M$ (E2c) & mediana (ms) & cociente & $N$ (E2d) & mediana (ms) & cociente\\
 
 \paragraph{Qué se contrasta.} El Teorema~\ref{teo:tfb}: $T_{\text{fb}}\in\Theta(M\cdot V)$ con $V=\sum_{r\le k}\binom Nr$ (Proposición~\ref{prop:visitas}). \textbf{Instancias.} Modo \texttt{k} (sin poda por costo, donde $V$ es determinista), $M=N$ y $k=\lfloor N/3\rfloor$, con $N=9,12,15,18,21,24$ (6 tamaños, $3\times$ en $N$).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r r r@{}}
@@ -309,7 +309,7 @@ $N$ & $k$ & \cod{visitados} $=V$ & $M\cdot V$ (sin ajustar) & mediana (ms) & coc
 \caption{E3. Origen: \cod{E3_seed20261105_v0.1.0.csv} (columnas \cod{k}, \cod{visitados}, \cod{teorico}, \cod{modelo_T}, \cod{mediana_s}, \cod{cociente_ajuste}); \cod{visitados} y \cod{teorico} son iguales en todas las filas.}\label{tab:exp-e3}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E3_seed20261105_v0.1.0.png}
 \caption{E3: fuerza bruta en modo \texttt{k}, $k=\lfloor N/3\rfloor$. Archivo: \cod{results/experimentos/E3_seed20261105_v0.1.0.png}.}\label{fig:exp-e3}
@@ -320,7 +320,7 @@ $N$ & $k$ & \cod{visitados} $=V$ & $M\cdot V$ (sin ajustar) & mediana (ms) & coc
 
 \paragraph{E3c: $V$ creciente con $M$ grande fijo.} $M=5000$, $N=6,8,\dots,20$ y $k=\lfloor N/3\rfloor$ ($8$ tamaños; $V$ de $22$ a $60\,460$, $2748\times$). \textbf{[M]} Con $M$ grande el cociente tiempo$/(M\cdot V)$ sí se estabiliza: $0.0020$ $\mu$s por unidad para $N\ge10$ ($0.0027$ y $0.0023$ con $N=6$ y $8$); cociente máx/mín $1.41$ en todo el rango y $1.06$ en la mitad superior; pendiente de $\log t$ contra $\log(\text{modelo})$ $0.971$; R$^2=0.99881$; $c=2.0574\cdot10^{-9}$ s por unidad $MV$. Esto confirma que el crecimiento en $V$ es el de $\sum_{r\le k}\binom Nr$ cuando el costo por visita es el de $M$. El modelo ampliado da constante $7.7\cdot10^{-5}$ s y $c'=0$ (R$^2=0.99903$).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r r r@{}}
@@ -340,15 +340,15 @@ $N$ & $k$ & $V$ & mediana (ms) & cociente & $\mu$s por unidad \\
 \caption{E3c ($M=5000$). Origen: \cod{E3c_seed20261105_v0.1.0.csv}; \cod{visitados} y \cod{teorico} coinciden en los $8$ tamaños.}\label{tab:exp-e3c}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E3c_seed20261105_v0.1.0.png}
 \caption{E3c: fuerza bruta con $M=5000$ y $V$ creciente. Archivo: \cod{results/experimentos/E3c_seed20261105_v0.1.0.png}.}\label{fig:exp-e3c}
 \end{figure}
 
-\paragraph{E3b: $M$ creciente con $V$ fijo.} $N=12$, $k=4$ ($V=794$) y $M=100,300,1000,\dots,300\,000$ ($8$ tamaños, $3000\times$). \textbf{[M] No es proporcional a $M$ en todo el rango:} pendiente $0.790$ (todos) y $1.506$ (mitad superior); cociente máx/mín $25.92$; R$^2=0.40539$; error relativo máximo $94.39\,\%$. El tiempo por visita pasa de $3.48$ $\mu$s ($M=100$) a $40.22$ $\mu$s ($M=30\,000$) y a $603.28$ $\mu$s ($M=100\,000$): entre $M=30\,000$ y $10^5$ ($\times3.3$ en $M$) el tiempo se multiplica por $15$. \textbf{[M] Localización:} las tres operaciones de NumPy que \cod{fuerza_bruta} hace por visita (\cod{aw*R}, \cod{W[i]@aR}, \cod{R*(1-W[i])}), medidas aisladas y sin recursión (\cod{DIAG_seed20261105_v0.1.0.csv}, filas \cod{E3b_op}), dan $51.46$ $\mu$s con $M=30\,000$ y $792.67$ $\mu$s con $M=100\,000$ ($\times15.4$): el salto no viene de la recursión del algoritmo. Por tramos sí hay proporcionalidad: $\approx1.7$--$2.1$ ns por elemento con $M=10^4$--$3\cdot10^4$ y $\approx7.6$--$7.9$ ns con $M=10^5$--$3\cdot10^5$, es decir $\approx4\times$ más; con $M\le3000$ domina un costo fijo por visita ($\approx3.5$ $\mu$s). \textbf{[H, causa no comprobada]} NumPy y memoria: desde arreglos de $\approx781$ KB ($M=10^5$) los temporales dejarían de caber en la caché cercana o el asignador devolvería esos bloques al sistema en cada visita; no hay contadores que lo distingan. El modelo ampliado de dos términos tampoco lo describe (R$^2=0.26502$).
+\paragraph{E3b: $M$ creciente con $V$ fijo.} $N=12$, $k=4$ ($V=794$) y $M=100,300,1000,\dots,300\,000$ ($8$ tamaños, $3000\times$). \textbf{[M] No es proporcional a $M$ en todo el rango:} pendiente $0.790$ (todos) y $1.506$ (mitad superior); cociente máx/mín $25.92$; R$^2=0.40539$; error relativo máximo $94.39$\,\%. El tiempo por visita pasa de $3.48$ $\mu$s ($M=100$) a $40.22$ $\mu$s ($M=30\,000$) y a $603.28$ $\mu$s ($M=100\,000$): entre $M=30\,000$ y $10^5$ ($\times3.3$ en $M$) el tiempo se multiplica por $15$. \textbf{[M] Localización:} las tres operaciones de NumPy que \cod{fuerza_bruta} hace por visita (\cod{aw*R}, \cod{W[i]@aR}, \cod{R*(1-W[i])}), medidas aisladas y sin recursión (\cod{DIAG_seed20261105_v0.1.0.csv}, filas \cod{E3b_op}), dan $51.46$ $\mu$s con $M=30\,000$ y $792.67$ $\mu$s con $M=100\,000$ ($\times15.4$): el salto no viene de la recursión del algoritmo. Por tramos sí hay proporcionalidad: $\approx1.7$--$2.1$ ns por elemento con $M=10^4$--$3\cdot10^4$ y $\approx7.6$--$7.9$ ns con $M=10^5$--$3\cdot10^5$, es decir $\approx4\times$ más; con $M\le3000$ domina un costo fijo por visita ($\approx3.5$ $\mu$s). \textbf{[H, causa no comprobada]} NumPy y memoria: desde arreglos de $\approx781$ KB ($M=10^5$) los temporales dejarían de caber en la caché cercana o el asignador devolvería esos bloques al sistema en cada visita; no hay contadores que lo distingan. El modelo ampliado de dos términos tampoco lo describe (R$^2=0.26502$).
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r r r@{}}
@@ -368,7 +368,7 @@ $M$ & array (KB) & mediana (ms) & cociente & visita aislada ($\mu$s) & ns por el
 \caption{E3b ($N=12$, $k=4$, $V=794$). Origen: \cod{E3b_seed20261105_v0.1.0.csv} (medianas y cociente) y \cod{DIAG_seed20261105_v0.1.0.csv}, filas \cod{E3b_op} (columnas aisladas); \cod{visitados} y \cod{teorico} coinciden.}\label{tab:exp-e3b}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E3b_seed20261105_v0.1.0.png}
 \caption{E3b: fuerza bruta con $V=794$ fijo y $M$ creciente. Archivo: \cod{results/experimentos/E3b_seed20261105_v0.1.0.png}.}\label{fig:exp-e3b}
@@ -381,7 +381,7 @@ $M$ & array (KB) & mediana (ms) & cociente & visita aislada ($\mu$s) & ns por el
 
 \paragraph{Qué se contrasta.} El Teorema~\ref{teo:nwf}: en el modo \texttt{k}, $f(S)\ge[1-(1-1/k)^k]\,\mathrm{OPT}\ge(1-1/e)\,\mathrm{OPT}$, con $1-1/e=0.632121$. \textbf{Instancias.} Tres familias sintéticas de 200 instancias pequeñas cada una (600 en total) comparadas con la fuerza bruta, y la instancia ajustada (\cod{generator.instancia_ajustada}) con $k=2,3,4,5$.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \footnotesize
@@ -399,7 +399,7 @@ Todas & 600 & 0.847458 & 1.000000 & 1.000000 & 0 & 0\\
 \caption{Razón voraz/óptimo; ``Bajo cota'' cuenta las instancias con razón menor que $1-(1-1/k)^k$. Origen: \cod{E4_resumen_seed20261105_v0.1.0.csv} y \cod{E4_razones_seed20261105_v0.1.0.csv}.}\label{tab:exp-e4}
 \end{table}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r@{}}
@@ -415,7 +415,7 @@ $k$ & razón voraz/óptimo & cota $1-(1-1/k)^k$ & diferencia\\
 \caption{Instancia ajustada. Origen: \cod{E4_ajustada_seed20261105_v0.1.0.csv}.}\label{tab:exp-e4aj}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E4_razones_seed20261105_v0.1.0.png}
 \caption{E4: razón voraz/óptimo frente a las cotas. Archivo: \cod{results/experimentos/E4_razones_seed20261105_v0.1.0.png}.}\label{fig:exp-e4}
@@ -431,7 +431,7 @@ $k$ & razón voraz/óptimo & cota $1-(1-1/k)^k$ & diferencia\\
 % ------------------------------------------------------------
 \subsection{Qué se confirmó y qué no}\label{sec:exp-balance}
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}>{\raggedright}p{3.2cm}>{\raggedright}p{6.1cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
@@ -457,4 +457,4 @@ Tiempos absolutos & Una máquina, un entorno, tamaños pequeños para CPython & 
 \caption{Balance de la validación experimental. Cada fila cita el resultado del informe que se contrasta y la evidencia de este capítulo; ``Parcial'' significa que el crecimiento observado es compatible con el $T(n)$ pero con una desviación medida cuya explicación, cuando se da, es hipótesis.}\label{tab:exp-balance}
 \end{table}
 
-\paragraph{Límites de esta validación.} Una sola máquina y una sola semilla; tamaños acotados por el tiempo (E3 llega a $N=24$ y E3c a $N=20$ con el tope de visitas de la fuerza bruta); constantes y sobrecostes propios de CPython; los conteos de E1d y de llamadas son deterministas pero se hicieron solo con la semilla y los tamaños indicados. Las explicaciones marcadas \textbf{[H]} (jerarquía de memoria, ancho de banda, NumPy) no se comprobaron con contadores de hardware, y queda sin explicar el factor $\approx1.4$ por comparación en el ciclo del reparto y la diferencia de $\approx25\,\%$ en el costo por unidad entre E2c y E2d.
+\paragraph{Límites de esta validación.} Una sola máquina y una sola semilla; tamaños acotados por el tiempo (E3 llega a $N=24$ y E3c a $N=20$ con el tope de visitas de la fuerza bruta); constantes y sobrecostes propios de CPython; los conteos de E1d y de llamadas son deterministas pero se hicieron solo con la semilla y los tamaños indicados. Las explicaciones marcadas \textbf{[H]} (jerarquía de memoria, ancho de banda, NumPy) no se comprobaron con contadores de hardware, y queda sin explicar el factor $\approx1.4$ por comparación en el ciclo del reparto y la diferencia de $\approx25$\,\% en el costo por unidad entre E2c y E2d.

@@ -796,3 +796,28 @@
 - **Verificación:** ejecutada por el orquestador (no por scribe): `.venv/Scripts/python.exe -m pytest -q` → `729 passed in 48.60s`, sin xfail. Lectura por el orquestador de los guiones 1 y 2, de la tabla de cifras y de la lista "qué no afirmar" de la guía, coherentes con el informe. Resto de la guía: sin lectura línea a línea. Chequeo estático de LaTeX (informe y manual): correcto. Scribe: no ejecutó pytest (por orden). Sin verificar: compilación en letX del informe y del manual.
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0038): `ea5efa1`.
 - **Siguiente paso:** el usuario compila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (subir `informe/` completo con `figuras/`), revisa las citas [VERIFICAR] y decide etiqueta y push (ver `agent/CONTEXT.md`).
+
+### C-0040 · 2026-12-01 15:42 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); maquetación y citas (report-writer, claude-sonnet-5.5, espejos .md en curso) · tarea R10 (correcciones tras la compilación en letX del usuario)
+- **Tipo:** fix (maquetación y citas)
+- **Archivos:**
+  - M `informe/main.tex` — paquete `float` para `[H]`; ajustes de cabeceras y destinos PDF (`pageanchor`, `\texorpdfstring`).
+  - M `informe/referencias.tex` — nueva referencia `kss2021` (Kulik–Schwartz–Shachnai, arXiv:2102.12879); citas comprobadas en la fuente (ver Verificación); guion largo en lugar de `--` donde corresponde.
+  - M `informe/secciones/01_formalizacion.tex`, `02_np_dureza.tex`, `03_optimalidad_y_cota.tex`, `04_caso_profesora.tex` — flotantes `[H]`; versalitas en cursiva; fórmulas con `\texorpdfstring`; barras invertidas literales en `\cod{}`.
+  - M `informe/secciones/05_validacion_experimental.tex` — porcentaje fuera del modo matemático (error "Incompatible glue units", `\,\%` con babel-spanish); tablas y figura E6 en `[H]`; figura E6 de menor altura.
+  - M `informe/secciones/06_variante_costos.tex` — fórmula `def:va` que desbordaba; columnas en raggedright; flotantes `[H]`.
+  - M `informe/secciones/07_variante_rondas.tex` — porcentaje fuera del modo matemático; columnas en raggedright; texto de S_t vacío corregido; flotantes `[H]`.
+  - M `informe/secciones/08_variante_relacionados.tex` — porcentaje fuera del modo matemático; fórmula T_ad y columnas de la tabla resumen que desbordaban; texto de pruebas de K2 y del tercer arranque corregido; flotantes `[H]`.
+  - M `manual/manual_tecnico.tex` — portada ("Manual técnico"), "entrega final", tabla de complejidad, cabeceras solapadas, water-filling demostrado; cuadros 8 y 16 que desbordaban.
+  - M `agent/CHANGELOG.md`, M `agent/CONTEXT.md`, M `agent/TASKS.md`, M `agent/DECISIONS.md`, M `agent/log/auto_changes.log` — registro de este bloque (la traza es del hook, no se edita a mano).
+  - D `informe/informe.pdf`, D `manual/manual_tecnico.pdf` — existen en el árbol de trabajo como borrados (el usuario los movió y los reemplazará al recompilar). NO incluidos en este commit.
+  - Pendientes de edición por report-writer (NO incluidos en este commit): `README.md`, `manual/MANUAL_TECNICO.md`, `informe/INFORME.md`, `guia/GUIA_ESTUDIO.md`, `agent/PREGUNTAS_SUSTENTACION.md`.
+- **Qué y por qué:** el usuario compiló en letX (110 páginas) y entregó el log. Corregidos: 15 errores "Incompatible glue units"; tablas y figuras E6 que se acumulaban al final del PDF (págs. 98–109) por flotantes `[h]`/`[ht]` bloqueados, ahora `[H]`; desbordes (cuadros 8 y 16, fórmulas de 06 y 08, columnas de la tabla resumen de 08); avisos de versalitas, `pageanchor` y marcadores PDF; barras invertidas literales en `\cod{}`. Citas: ninguna marca [VERIFICAR] queda en el informe ni en el manual. Decisión D-49 (origen: usuario): las citas las verifica el agente o se citan a través de otra fuente.
+- **Verificación:**
+  - Chequeo estático de LaTeX (informe y manual): sin errores.
+  - `pytest tests/test_ejemplos_informe.py tests/test_revision_r9.py` → 196 passed (ejecutado por el orquestador, no por scribe).
+  - Fuentes leídas para las citas: Karp 1972 p. 94 (SET COVERING problema 6, CLIQUE problema 3); Tang et al. (resumen, introducción y sección 2); Kulik–Schwartz–Shachnai arXiv:2102.12879 (introducción); Leskovec et al. Teorema 3; resumen de Kulik–Shachnai–Tamir; índice de Garey–Johnson; registro de Khachiyan.
+  - Citadas a través de otras fuentes: Khuller–Moss–Naor 1999, Wolsey y Sviridenko.
+  - Tolerancia HiGHS 1e-7 leída en la documentación de SciPy instalada; umbral de underflow calculado (323).
+  - Sin verificar: recompilación en letX (no hay TeX local; un intento con un compilador portátil fue bloqueado por los permisos y no se insistió).
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0039): `8557b11`.
+- **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/`) y pasa el log; después R10 se cierra.

@@ -7,7 +7,7 @@
 % Los ejemplos son cálculos exactos; cada uno lleva un comentario "VERIFIER".
 % Líneas citadas de rounds.py: versión de C-0024.
 % ============================================================
-\section{Variante (b): $T$ rondas con fallas y políticas de gasto}\label{sec:vb}
+\section{Variante (b): \texorpdfstring{$T$}{T} rondas con fallas y políticas de gasto}\label{sec:vb}
 
 \paragraph{Qué pide el enunciado.} El proceso se repite $T$ rondas. En cada ronda, cada nodo falla de forma independiente con probabilidad $q$ y no puede participar, y el presupuesto de cada nodo es total para las $T$ rondas. Se exige (1) derivar el costo total $O(T\cdot(Nk\tau+N+B\log N))$ y (2) comparar experimentalmente al menos dos políticas de gasto: uniforme frente a concentrado al inicio \cite[§3.4]{enunciado}. Como en la Sección~\ref{sec:casos}, escribimos $T_r$ para el número de rondas (la $T$ del enunciado), porque $T(\cdot)$ denota el tiempo.
 
@@ -29,7 +29,7 @@
 \end{enumerate}
 Se reportan dos métricas (D-08): $F=\sum_tf(S_t)$ y $U=\sum_t\sum_{i\in S_t}u_i(x_{i,t})$. La política no interviene en la selección de una ronda; influye en las siguientes solo a través de \emph{quién se agota}.
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{RondasConFallas}}\label{alg:vb-rondas}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N,M,T_r,k,B,L$; E: arreglo real $a[1..N]$; E: matriz real $w[1..N][1..M]$; E: arreglos enteros $c[1..N]$, $R[1..N]$; E: real $q$; E: $pol\in\{\texttt{concentrado},\texttt{uniforme}\}$; E: $modo\in\{\texttt{k},\texttt{costo},\texttt{ambos}\}$; M: generador aleatorio $rng$ (con semilla); S: conjuntos $S_1,\dots,S_{T_r}$; S: repartos $x_1,\dots,x_{T_r}$; S: reales $F,U$.
 \begin{algorithmic}[1]
@@ -60,7 +60,7 @@ Se reportan dos métricas (D-08): $F=\sum_tf(S_t)$ y $U=\sum_t\sum_{i\in S_t}u_i
 \end{algorithmic}
 \end{algorithm}
 
-\noindent\textbf{Correspondencia con el código} (\cod{src/ada_g2/rounds.py}): líneas 1--2, l.~148; línea 4, l.~153; líneas 5--8, l.~154--156; línea 9, l.~158; líneas 10--11, l.~161--164; línea 12, l.~165; líneas 13--14, l.~182--184 (la utilidad la devuelve \cod{asignar}). Si $S_t=\emptyset$ (por ejemplo, si todos fallan), el Algoritmo~\ref{alg:reparto}, que pide $N\ge1$, no se ejecuta y $x_{\cdot,t}=0$; el código llama a \cod{asignar} con listas vacías, que devuelve el reparto vacío en tiempo $\Theta(1)$. Además, en la l.~179 el código recalcula $f(S_t)$ con \cod{f_directa} como comprobación. El código escribe el tope uniforme como $\min(r,\lceil r/m\rceil)$; el mínimo es redundante (Lema~\ref{lem:vb-techo}(a)). La división $r/m$ se hace en punto flotante. Para $r<2^{53}$ el techo es exacto: si $m\nmid r$, $r/m$ dista al menos $1/m$ del entero más cercano, más que el error absoluto de la división, que es a lo sumo $(r/m)\,2^{-53}<1/m$. \textbf{Dos detalles del sorteo}: con $q=0$ no se sortea nada y la ejecución es determinista, sin importar la semilla; y solo se sortea para nodos no agotados. Esto no cambia la ley del proceso descrita en (i), pero dos políticas con la misma semilla dejan de ver las mismas fallas en cuanto se agota un nodo en una y no en la otra.
+\noindent\textbf{Correspondencia con el código} (\cod{src/ada_g2/rounds.py}): líneas 1--2, l.~148; línea 4, l.~153; líneas 5--8, l.~154--156; línea 9, l.~158; líneas 10--11, l.~161--164; línea 12, l.~165; líneas 13--14, l.~182--184 (la utilidad la devuelve \cod{asignar}). Si $S_t=\emptyset$ (por ejemplo, si todos fallan), $x_{\cdot,t}=0$; el código llama a \cod{asignar} con listas vacías, que devuelve el reparto vacío en tiempo $\Theta(1)$. Además, en la l.~179 el código recalcula $f(S_t)$ con \cod{f_directa} como comprobación. El código escribe el tope uniforme como $\min(r,\lceil r/m\rceil)$; el mínimo es redundante (Lema~\ref{lem:vb-techo}(a)). La división $r/m$ se hace en punto flotante. Para $r<2^{53}$ el techo es exacto: si $m\nmid r$, $r/m$ dista al menos $1/m$ del entero más cercano, más que el error absoluto de la división, que es a lo sumo $(r/m)\,2^{-53}<1/m$. \textbf{Dos detalles del sorteo}: con $q=0$ no se sortea nada y la ejecución es determinista, sin importar la semilla; y solo se sortea para nodos no agotados. Esto no cambia la ley del proceso descrita en (i), pero dos políticas con la misma semilla dejan de ver las mismas fallas en cuanto se agota un nodo en una y no en la otra.
 
 % ------------------------------------------------------------
 \subsection{Costo total}\label{sec:vb-costo}
@@ -180,7 +180,7 @@ Sea $q=0$.
 \text{sujeto a}\ &\sum_{i\in S_t}x_{i,t}\le B\ \ \forall t,\qquad\sum_{t:\,i\in S_t}x_{i,t}\le R_i\ \ \forall i,\qquad x_{i,t}\in\Nat .
 \end{aligned}
 \end{equation}
-Tiene dos familias de restricciones que se cruzan (por ronda y por nodo); el reparto por ronda solo mira la primera. Además, en el proceso real las selecciones dependen de los repartos (quién se agota) y, con $q>0$, hay que decidir sin conocer las fallas futuras. No resolvemos~\eqref{eq:vb-conjunto} en general. Con las $S_t$ fijas, \eqref{eq:vb-conjunto} se puede ver como un flujo en una red bipartita rondas--nodos (capacidad $B$ en cada ronda, $R_i$ en cada nodo, arco $(t,i)$ si $i\in S_t$) con utilidades cóncavas separables, es decir, un problema de flujo de costo convexo; para ese tipo de problema hay algoritmos exactos y soluciones óptimas enteras \VER. No lo demostramos, no lo implementamos y no afirmamos su tiempo. Tampoco resolvería el proceso real, donde las $S_t$ dependen de los repartos y de las fallas. El siguiente resultado da una cota y un caso en que la política \texttt{uniforme} la alcanza.
+Tiene dos familias de restricciones que se cruzan (por ronda y por nodo); el reparto por ronda solo mira la primera. Además, en el proceso real las selecciones dependen de los repartos (quién se agota) y, con $q>0$, hay que decidir sin conocer las fallas futuras. No resolvemos~\eqref{eq:vb-conjunto} en general. Con las $S_t$ fijas, \eqref{eq:vb-conjunto} se puede ver como un flujo en una red bipartita rondas--nodos (capacidad $B$ en cada ronda, $R_i$ en cada nodo, arco $(t,i)$ si $i\in S_t$) con utilidades cóncavas separables, es decir, un problema de flujo con costos convexos. No lo estudiamos por esa vía: no lo demostramos, no lo implementamos y no afirmamos su tiempo. Tampoco resolvería el proceso real, donde las $S_t$ dependen de los repartos y de las fallas. El siguiente resultado da una cota y un caso en que la política \texttt{uniforme} la alcanza.
 
 \begin{lema}[repartir parejo entre rondas es lo mejor para un nodo; demostrado por nosotros]\label{lem:vb-parejo}
 Sea $u$ con $u(0)=0$ y ganancias marginales $g$ positivas y no crecientes, y $R=dT_r+\rho$ con $0\le\rho<T_r$. Para todo $y\in\Nat^{T_r}$ con $\sum_ty_t\le R$,
@@ -273,7 +273,7 @@ Los resultados están en la Sección~\ref{sec:vb-res}. Aquí se fija el diseño 
 
 \paragraph{Métricas.} Por ejecución: $F=\sum_tf(S_t)$ (\cod{Corrida.f_total}) y $U=\sum_t\sum_iu_i(x_{i,t})$ (\cod{Corrida.utilidad_total}). Auxiliares, para explicar: unidades gastadas $\sum_{i,t}x_{i,t}$; presupuesto de ronda sin usar $\sum_t(B-\sum_ix_{i,t})$; nodos agotados al final; número de rondas con $|S_t|<k$; y el indicador \texttt{ok}.
 
-\paragraph{Análisis.} Para cada instancia, $q$ y semilla se forman las diferencias $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$. En el bloque P se reportan la media, el intervalo de confianza del $95\,\%$ (t de Student sobre las semillas) y cuántas diferencias son positivas, nulas ($\le10^{-9}$ en valor absoluto) y negativas. En el bloque G, primero se promedia sobre las semillas dentro de cada instancia, y el intervalo se calcula sobre las $30$ medias, porque las semillas de una misma instancia no son instancias independientes. Las políticas no comparten todo el patrón de fallas (Sección~\ref{sec:vb-modelo}); los pares $(D_F,D_U)$ siguen siendo independientes entre semillas y sus medias estiman sin sesgo las diferencias de valores esperados. Se pierde parte de la reducción de varianza, no la validez.
+\paragraph{Análisis.} Para cada instancia, $q$ y semilla se forman las diferencias $D_F=F_{\mathrm{unif}}-F_{\mathrm{conc}}$ y $D_U=U_{\mathrm{unif}}-U_{\mathrm{conc}}$. En el bloque P se reportan la media, el intervalo de confianza del $95$\,\% (t de Student sobre las semillas) y cuántas diferencias son positivas, nulas ($\le10^{-9}$ en valor absoluto) y negativas. En el bloque G, primero se promedia sobre las semillas dentro de cada instancia, y el intervalo se calcula sobre las $30$ medias, porque las semillas de una misma instancia no son instancias independientes. Las políticas no comparten todo el patrón de fallas (Sección~\ref{sec:vb-modelo}); los pares $(D_F,D_U)$ siguen siendo independientes entre semillas y sus medias estiman sin sesgo las diferencias de valores esperados. Se pierde parte de la reducción de varianza, no la validez.
 \emph{Precisiones añadidas después de medir.} (i) Las $30$ instancias de una celda usan las \emph{mismas} $100$ semillas de falla $s_j$ (\cod{experimentos/politicas.py}). Las $30$ medias son independientes condicionadas a ese conjunto de semillas, y el IC del bloque G se interpreta así: condicional a esas $100$ semillas. (ii) Con $q=0$ no se sortea nada: cada instancia da una sola diferencia exacta, y el IC sobre las $30$ instancias mide solo la variación entre instancias; con $q=0$ no se hizo prueba de hipótesis.
 
 \paragraph{Hipótesis que contrasta.}
@@ -292,12 +292,12 @@ Fuente: \cod{results/experimentos/RESUMEN.md} (sección E6) y los \cod{E6_*_seed
 \paragraph{Comprobaciones exactas: todas cumplidas} (\cod{E6_comprobaciones_seed20261105_v0.1.0.csv}). \textbf{[M]} \cod{ok} es verdadero en las $85\,442$ ejecuciones (ninguna con \cod{ok=False}). Con $q=0$ en el bloque P, $D_F=0$ y $U_{\mathrm{unif}}=136.2\ln7=265.0330$, $U_{\mathrm{conc}}=262.7387$, luego $D_U=2.2943>0$ (Ejemplo~\ref{ej:vb-profesora}). Con \texttt{uniforme} y $q=0$, $S_t$ es constante en las $121$ ejecuciones (ninguna con $S_t$ no constante). La cota de gasto acumulado de la Proposición~\ref{prop:vb-uniforme} no se viola en las $42\,721$ ejecuciones uniformes. La simulación de la Proposición~\ref{prop:vb-umbral} (instancia de \ref{ce:vb-unif}, $2000$ semillas) queda a $|z|\le1.71$ del valor exacto: $\overline{D_U}=0.188246$ frente a $0.196531$ ($q=0.1$), $0.056464$ frente a $0.055817$ ($q=0.3$) y $-0.028805$ frente a $-0.029446$ ($q=0.5$).
 
 \paragraph{Bloque P (instancia de la profesora, $200$ semillas por $q$).}
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}r r r r r r r@{}}
 \toprule
-$q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $+/0/-$ & $p_{\mathrm{Holm}}(D_U)$\\
+$q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95$\,\% & $+/0/-$ & $p_{\mathrm{Holm}}(D_U)$\\
 \midrule
 0 & 0.0000 & --- & 2.2943 & --- & 1/0/0 & ---\\
 0.1 & 0.0000 & 1.000 & 0.7491 & $[0.5587,\,0.9396]$ & 123/0/77 & $2.7\cdot10^{-12}$\\
@@ -310,13 +310,13 @@ $q$ & $\overline{D_F}$ & $p_{\mathrm{Holm}}(D_F)$ & $\overline{D_U}$ & IC $95\,\
 \textbf{[M]} $D_F$ es nula en casi todas las semillas (en $200$, $199$ y $199$ de $200$) y no se rechaza $H_0^F$. $\overline{D_U}>0$ en los cuatro valores de $q$. Con $q=0$ la ventaja de \texttt{uniforme} está demostrada (Ejemplo~\ref{ej:vb-profesora}); con $q=0.1$ se rechaza $H_0^U$ tras Holm. Con $q=0.2$ y $0.3$ el IC sin corregir excluye $0$, pero con Holm $p=0.114$ y no se rechaza. Además, \texttt{uniforme} pierde en $77$, $115$ y $131$ de las $200$ semillas: con $q=0.2$ y $0.3$ pierde en la mayoría.
 
 \paragraph{Bloque G (generador, $N=15$, $k=5$, $B=30$; $30$ instancias por celda, media por instancia).}
-\begin{table}[ht]
+\begin{table}[H]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}l r r l r l r@{}}
 \toprule
-Celda & $q$ & $\overline{D_F}$ & $p_{\mathrm{H}}(D_F)$ & $\overline{D_U}$ & IC $95\,\%$ & $p_{\mathrm{H}}(D_U)$\\
+Celda & $q$ & $\overline{D_F}$ & $p_{\mathrm{H}}(D_F)$ & $\overline{D_U}$ & IC $95$\,\% & $p_{\mathrm{H}}(D_U)$\\
 \midrule
 $T_r{=}3$, dens.\ 1 & 0 & 0.264 & --- & $-3.022$ & $[-7.238,\,1.195]$ & ---\\
  & 0.1 & 0.287 & 0.0028 & $-0.673$ & $[-2.445,\,1.098]$ & 0.443\\
@@ -339,13 +339,13 @@ $T_r{=}6$, dens.\ 0.3 & 0 & 62.08 & --- & $-100.51$ & $[-118.54,\,-82.48]$ & ---
 \caption{E6, bloque G; $p_{\mathrm{H}}$ es el valor $p$ corregido por Holm. Con $q=0$ cada instancia es determinista: el IC es sobre las $30$ instancias y no hay prueba (---). Con $q>0$ el IC es condicional a las $100$ semillas de falla, comunes a las $30$ instancias. Origen: \cod{E6_resumen_seed20261105_v0.1.0.csv}.}\label{tab:vb-G}
 \end{table}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figuras/E6_medias_seed20261105_v0.1.0.png}
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figuras/E6_medias_seed20261105_v0.1.0.png}
 \caption{E6: $\overline F$ y $\overline U$ contra $q$ por política. Archivo: \cod{results/experimentos/E6_medias_seed20261105_v0.1.0.png}.}\label{fig:vb-medias}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figuras/E6_distribucion_DU_seed20261105_v0.1.0.png}
 \caption{E6: distribución de $D_U$ por $q$. Archivo: \cod{results/experimentos/E6_distribucion_DU_seed20261105_v0.1.0.png}.}\label{fig:vb-dist}
@@ -389,7 +389,7 @@ Alcance: la instancia de la profesora y el generador de D-36 con $N=15$, $k=5$, 
 \subsection{Resumen de la variante (b)}\label{sec:vb-resumen}
 \begin{center}
 \small
-\begin{tabular}{@{}p{8.6cm}p{2.6cm}p{3.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
 \toprule
 Resultado & Estado & Dónde\\
 \midrule

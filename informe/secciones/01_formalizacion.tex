@@ -129,7 +129,7 @@ El enunciado pide ``el subconjunto de tamaño $k$''. En el modo \texttt{k} ambas
 % ------------------------------------------------------------
 \subsection{Supuestos de modelado y alcance de la entrega}\label{sec:supuestos}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}p{1.1cm}p{9.2cm}p{4.2cm}@{}}
@@ -139,7 +139,7 @@ ID & Supuesto & Dónde se usa\\
 D-01 & $u_i(x)=a_i\ln(1+x)$, $x\in\Nat$, $a_i=$ \cod{coeficiente_utilidad} & Parte 1, Lema~\ref{lem:concava}\\
 D-02 & $f(S)=\sum_j a_j[1-\prod_{i\in S}(1-w_{ij})]$, $w_{ii}=1$; familia general $N\times M$ & Parte 2, Lema~\ref{lem:submodular}, reducción\\
 D-03 & Base con cupo \textbf{y} costo a la vez ($|S|\le k$, $\sum c_i\le L$); modos \texttt{k} y \texttt{costo} por bandera & Def.~\ref{def:seleccion}\\
-D-04 & Alcance: primera entrega y extras si alcanza (P0$\to$P1$\to$P2) & Toda la entrega\\
+D-04 & Alcance por prioridades (P0$\to$P1$\to$P2): solución base, rigor y variantes; se entregan las tres & Toda la entrega\\
 D-05 & Python $\ge$ 3.10; numpy, scipy, matplotlib; pytest + hypothesis & Implementación\\
 D-06 & Topes por nodo $r_i=R_i-$ gastado en rondas previas & Def.~\ref{def:reparto}\\
 D-07 & $q=0$ en el caso de la profesora; barrido de $q$ como extra & Rondas\\
@@ -157,9 +157,12 @@ D-28 & Si los topes se agotan antes que $B$, el reparto para tras $J=\min(B,\sum
 D-29 & Voraz con costos: en cada paso elige el mejor candidato \emph{que cabe} (salta los que no caben); para si ninguno cabe, si $|S|=k$ o si la mayor ganancia es $\le0$ & Modos \texttt{costo} y \texttt{ambos}\\
 D-36 & Caso promedio bajo un modelo declarado: la distribución del generador (pesos en $[0.1,0.9]$, $a_i\ge5$); toda cifra promedio se etiqueta con ese modelo & Sección~\ref{sec:casos}\\
 D-37 & Voraz en modo \texttt{costo}: $k_{\max}=|\text{candidatos}|$, luego cuesta $\Theta(\min(N,L+1)NM)$ si todo $c_i\ge1$ & Sección~\ref{sec:casos}\\
+D-45 & Variante (c): vecinos $=$ pares con $w_{ij}>0$; $h(x)=\ln(1+x)$ y $\gamma=0.5$ por defecto; se cuenta la utilidad de los participantes (VC-1 a VC-6) & Sección~\ref{sec:vc}\\
+D-46 & Voraz por razón: solo compiten candidatos con ganancia $>0$; primero los de costo $0$ & Sección~\ref{sec:va}\\
+D-47 & Variante (a): mejor entre el voraz por razón y el mejor nodo individual & Sección~\ref{sec:va}\\
 \bottomrule
 \end{tabular}
-\caption{Supuestos de modelado y decisiones que cambian resultados. No se listan las decisiones que solo fijan formato, herramientas, verificación, análisis de costo o entrega (D-09, D-14 a D-20, D-24, D-25, D-30 a D-35 y D-38 en adelante); la validez de los certificados de D-14 se demuestra en la Sección~\ref{sec:cert-validez}.}\label{tab:supuestos}
+\caption{Supuestos de modelado y decisiones que cambian resultados. No se listan las decisiones que solo fijan formato, herramientas, verificación, análisis de costo o entrega (D-09, D-14 a D-20, D-24, D-25, D-30 a D-35, D-38 a D-44 y D-48); la validez de los certificados de D-14 se demuestra en la Sección~\ref{sec:cert-validez}.}\label{tab:supuestos}
 \end{table}
 
 \paragraph{Qué cubre este informe.} Formalización de ambas partes (esta sección); NP-dureza de la Parte~2 (Sección~\ref{sec:np}); optimalidad del voraz de la Parte~1 (Teorema~\ref{teo:optimo}), deducción de $T(n)$ de los dos algoritmos exactos (Secciones~\ref{sec:costoP1} y~\ref{sec:fb}) y cota $1-1/e$ del voraz de la Parte~2 en el modo \texttt{k} (Teorema~\ref{teo:nwf}); validez de los certificados (Sección~\ref{sec:cert-validez}); ejecución del caso de la profesora (Sección~\ref{sec:caso}); validación experimental (Sección~\ref{sec:experimentos}); y las tres variantes obligatorias: costos de participación (Sección~\ref{sec:va}), rondas con fallas (Sección~\ref{sec:vb}) y nodos relacionados (Sección~\ref{sec:vc}).

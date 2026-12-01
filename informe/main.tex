@@ -7,12 +7,16 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+% Versalitas en cursiva (\textsc dentro de teoremas): usar las inclinadas, sin aviso.
+\rmfamily
+\DeclareFontShape{T1}{lmr}{m}{scit}{<->ssub*lmr/m/scsl}{}
 \usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{float}          % [H]: tablas, figuras y algoritmos quedan donde se escriben
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \usepackage{graphicx}
@@ -70,11 +74,11 @@
 \newcommand{\Rea}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\OPT}{\mathrm{OPT}}
-\newcommand{\VER}{\textbf{[VERIFICAR]}}
 
 \begin{document}
 
 % ---------------- Portada ----------------
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 {\large Universidad de Caldas\\ Facultad de Inteligencia Artificial e Ingenierías\\[0.3cm]}
@@ -89,6 +93,7 @@ Subproyecto 2 — Reparto de presupuesto y selección de participantes\\[0.6cm]}
 \textbf{Versión:} entrega final\\[2cm]}
 {\large Manizales, diciembre de 2026}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \newpage
@@ -96,7 +101,7 @@ Subproyecto 2 — Reparto de presupuesto y selección de participantes\\[0.6cm]}
 \section*{Convenciones del documento}
 \addcontentsline{toc}{section}{Convenciones del documento}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Demostrado por nosotros} vs.\ \textbf{citado}: cada resultado indica si la prueba está completa en este informe o si se toma de la bibliografía. Las referencias que no se han podido confirmar con la fuente original llevan \VER.
+\item \textbf{Demostrado por nosotros} vs.\ \textbf{citado}: cada resultado indica si la prueba está completa en este informe o si se toma de la bibliografía. Cuando un resultado se cita a través de otra fuente, porque no se consultó el texto original, se dice cuál.
 \item \textbf{Cifras del caso de la profesora}: todas provienen de la ejecución de \texttt{python -m ada\_g2 run \dots} con la semilla 20261105 y están en \cod{results/caso_entrada_G2_red_15_nodos/}; la Sección~\ref{sec:caso} cita el archivo de origen de cada una. Ninguna se escribió a mano.
 \item El símbolo $\blacksquare$ al final de un párrafo marca el \textbf{fin de una demostración} (equivale a ``q.e.d.'', como en las notas del curso \cite{notas}).
 \item Los supuestos de modelado se identifican como D-xx (registro de decisiones del proyecto, \cod{agent/DECISIONS.md}).

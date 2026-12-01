@@ -2,8 +2,8 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-01 15:12 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0039 (guía de estudio, pruebas de R9, cierre de cifras), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 hash en el reporte del scribe.
-**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0039 (sin push).
+**Última actualización:** 2026-12-01 15:42 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0040 (correcciones de letX: maquetación y citas), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 hash en el reporte del scribe.
+**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0040 (sin push).
 **Hora:** `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC (comprobado 2026-12-01): no usarlo.
 
 ## Qué es
@@ -15,7 +15,7 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
-| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08 (C-0037, C-0038); `prop:refuerzo-json` demostrada; garantías unificadas (k, costo ½(1−1/e), ambos sin constante). Verificación estática ✅. **Compilación en letX sin verificar; PDF desactualizado** | `informe/main.tex`, `informe/secciones/01…08`, `informe/referencias.tex`, `informe/INFORME.md` |
+| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08 (C-0037, C-0038); correcciones de letX (C-0040): `[H]` en flotantes, desbordes, avisos, citas sin [VERIFICAR] (D-49). Verificación estática ✅; 196 pruebas de ejemplos y R9 ✅. **Recompilación en letX sin verificar; PDF desactualizado (se reemplaza al recompilar)** | `informe/main.tex`, `informe/secciones/01…08`, `informe/referencias.tex`, `informe/INFORME.md` |
 | Variantes del informe | ✅ Teoría (a) 06, (b) 07, (c) 08 con correcciones R9. Implementación: H5 ✅ (D-46), variante (c) ✅ (D-45). Pendiente menor: 07:222 solo parcial (sin contraejemplo corto); VC-4 (barrido de γ) no ejecutado | `informe/secciones/06…08`, `src/ada_g2/related*.py`, `src/ada_g2/select.py`, `results/variantes/` |
 | Validación experimental (R5b, R5c) | ✅ Sección 05 con E1d, E2c/E2d, E3b/E3c; duración real 365 s (162 s sin E6 + 203 s E6). Sin explicar: salto de E3b | `informe/secciones/05_validacion_experimental.tex`, `results/experimentos/RESUMEN.md`, `experimentos/` |
 | Políticas de rondas (E6, T21) | ✅ Datos (C-0032): 85 442 ejecuciones, 0 con ok = False. Ninguna política domina; lecturas en 07 corregidas (C-0037). **Política por defecto pendiente (h)** | `experimentos/politicas.py`, `results/experimentos/E6_*`, `informe/secciones/07_variante_rondas.tex` |
@@ -26,9 +26,9 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 | Sincronización de documentación (R11b, R12) | ✅ Cifras de pruebas (729) y duración (365 s) en README, `manual/` e `informe/INFORME.md` (C-0039); lectura de E6 corregida en los espejos | `README.md`, `manual/`, `informe/INFORME.md`, `ui/` |
 | Caso de la profesora | ✅ exit 0, TODO CUMPLE (C-0031). Cifras de la guía §5 de la salida del código | `results/caso_entrada_G2_red_15_nodos/` |
 | Interfaz (D-43) | ✅ Streamlit en `ui/` (C-0019). Sin verificar: doble clic en `Iniciar_interfaz.bat`; carga por uploader; "cuatro archivos" en `ui/README.md` y `ui/envoltura.py` (son cinco) | `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat` |
-| Manual técnico | ✅ Contenido al día (C-0039). Compilación en letX sin verificar | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
+| Manual técnico | ✅ Contenido al día (C-0039); correcciones de letX (C-0040: portada, tabla de complejidad, cabeceras, cuadros 8 y 16). Compilación en letX sin verificar | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
 | Memoria compartida, hooks y modelos | ✅ T00; D-42 parcialmente reemplazada por D-44 (`theorist` y sesión principal en Opus 5.5) | `agent/`, `.claude/`, `agent/hooks/` |
-| Cierre (R10) | 🔄 Faltan: compilación en letX (usuario, al final), PDF, etiqueta final (D-41), push solo si el usuario lo pide | `agent/TASKS.md` R10 |
+| Cierre (R10) | 🔄 Faltan: recompilación en letX del informe y del manual tras C-0040 (usuario), PDF, etiqueta final (D-41), push solo si el usuario lo pide. Espejos .md en curso (report-writer) | `agent/TASKS.md` R10 |
 
 ## Entorno (comprobado en T00 y C-0006 a C-0039)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
@@ -53,10 +53,10 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Experimentos: reparto con B creciente, pendiente 0.977; voraz con k creciente, 0.979; voraz con N, 1.710 en la mitad superior; E4 razón mínima 0.847458 en 600 instancias; E5 diferencia máxima 1.421e-14 en 500 instancias; E3c pendiente 0.971; E2d pendiente 1.003.
 - Análisis por casos: reparto mejor Θ(N), peor Θ(N+B(1+log N)), espacio Θ(N+J). Voraz de selección: modos k/ambos Θ(kNM) peor caso; modo costo Θ(min(N,L+1)·N·M); mejor caso del código Θ(NM).
 - R9 (C-0036): revisión adversarial; ninguna demostración principal cae (16 verificadas, lista en CHANGELOG).
-- Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020 `f4b2c60`; C-0021 `1313f5e`; C-0022 `dded4fd`; C-0023 `03747a6`; C-0024 `473401e`; C-0025 `66c7158`; C-0026 `1ca39e3`; C-0027 `25b4ce0`; C-0028 `7f42e40`; C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 hash en el reporte del scribe.
+- Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020 `f4b2c60`; C-0021 `1313f5e`; C-0022 `dded4fd`; C-0023 `03747a6`; C-0024 `473401e`; C-0025 `66c7158`; C-0026 `1ca39e3`; C-0027 `25b4ce0`; C-0028 `7f42e40`; C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 hash en el reporte del scribe.
 
 ## Siguiente paso inmediato
-**Una acción (usuario):** compilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (pdfLaTeX, 2 pasadas), subiendo `informe/` completo con `figuras/`. Después, el orquestador cierra R10 (etiqueta y PDF) solo si el usuario lo pide.
+**Una acción (usuario):** recompilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (pdfLaTeX, 2 pasadas), subiendo `informe/` completo con `figuras/`, y pasar el log (buscar `Incompatible glue`, `Overfull`, `Float` y `undefined`). Después, el orquestador cierra R10 (etiqueta y PDF) solo si el usuario lo pide.
 **Encargos abiertos:** R10 (cierre, 🔄): solo tras la compilación del usuario.
 
 ## Pendiente del usuario

@@ -24,7 +24,7 @@ El enunciado propone como variante que los nodos formen un grafo $G$ y que el pr
 \item \emph{Heurística}: pseudocódigo, correctitud y $T(n)$ (Sección~\ref{vc:sec-heur}).
 \item \emph{Garantía}: la heurística alcanza al menos la fracción $\rho=1-\gamma\frac{B-1}{B}$ del óptimo (Teorema~\ref{vc:teo-heur}). No es óptima (Contraejemplo~\ref{vc:ce-H}).
 \end{enumerate}
-Todo está \textbf{demostrado por nosotros}, salvo la NP-completitud de \textsc{Clique}, que se cita en la Proposición~\ref{vc:prop-np}. Los números de los ejemplos se dan con su expresión exacta (por ejemplo, $18\ln2$) y con cuatro decimales, que reproduce \cod{tests/test_variante_c.py}; el Contraejemplo~\ref{vc:ce-K2} todavía no tiene prueba automática. Las cifras del caso de la profesora (Observación~\ref{vc:obs-docente}) salen de \cod{results/variantes/}.
+Todo está \textbf{demostrado por nosotros}, salvo la NP-completitud de \textsc{Clique}, que se cita en la Proposición~\ref{vc:prop-np}. Los números de los ejemplos se dan con su expresión exacta (por ejemplo, $18\ln2$) y con cuatro decimales, que reproducen \cod{tests/test_variante_c.py} y \cod{tests/test_revision_r9.py}. Las cifras del caso de la profesora (Observación~\ref{vc:obs-docente}) salen de \cod{results/variantes/}.
 
 \paragraph{Aviso de notación.} En esta sección, $\gamma$ es el parámetro de la variante. No es la constante $\gamma$ del costeo de la Sección~\ref{sec:costoP1} ni la ganancia $\gamma_j$ del Lema~\ref{lem:gnocrece}.
 
@@ -129,7 +129,7 @@ $\tilde u_j(x)=a_j\ln(1+x)+\gamma d_W(j)\ln(1+x)=(a_j+\gamma d_W(j))\ln(1+x)$. C
 
 \paragraph{Algoritmo y costo.} Lo único nuevo es calcular los $d_W(j)$ recorriendo las aristas una vez. La entrada son las $m$ aristas $(u_e,v_e,w_e)$ del JSON y los arreglos booleanos $enS$ y $enW$ de tamaño $N$.
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{RepartoAditivo} (caso aditivo con $h(x)=\ln(1+x)$)}\label{vc:alg-aditivo}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N$, $m$, $B$; E: arreglos enteros $eu[1..m]$, $ev[1..m]$ y real $w[1..m]$ (aristas); E: arreglos booleanos $enS[1..N]$, $enW[1..N]$; E: arreglo real $a[1..N]$; E: arreglo entero $r[1..N]$; E: real $\gamma$; S: arreglo entero $x$ indexado por $S$.
 \begin{algorithmic}[1]
@@ -178,7 +178,10 @@ Línea & Instrucción & Costo por ejecución & Ejecuciones & Subtotal\\
 \end{center}
 Sumando, con $T_{\textsc{Rep}}(n,B)\in O(n+B(1+\log n))$ (Sección~\ref{sec:costoP1} con $N\leftarrow n$):
 \[
-T_{\text{ad}}(N,m,B)=(\kappa_1+\kappa_2)N+\Theta(m)+(\kappa_8+\kappa_9)n+T_{\textsc{Rep}}(n,B)+O(1)\ \in\ \Theta(N+m)+O\bigl(n+B(1+\log n)\bigr).
+\begin{aligned}
+T_{\text{ad}}(N,m,B)&=(\kappa_1+\kappa_2)N+\Theta(m)+(\kappa_8+\kappa_9)n+T_{\textsc{Rep}}(n,B)+O(1)\\
+&\in\ \Theta(N+m)+O\bigl(n+B(1+\log n)\bigr).
+\end{aligned}
 \]
 Como $n\le N$: $T_{\text{ad}}\in O(N+m+B(1+\log n))$. \textbf{Mejor caso} ($B=0$): $\Theta(N+m)$. \textbf{Peor caso} (topes $r_i>B$): $\Theta(N+m+B(1+\log n))$, por la Proposición~\ref{prop:casos-reparto}(b) con $N\leftarrow n$. Es el mismo $T$ de la Parte~1 más el costo $\Theta(N+m)$ de leer el grafo y calcular los grados. En el JSON, $m=\binom N2$, así que ese término es $\Theta(N^2)$; pero leer el grafo de la entrada ya cuesta eso. \textbf{Fidelidad al código}: el algoritmo recibe la lista de aristas; \cod{io.Instancia} conserva solo la matriz $W$, así que \cod{related.py::aristas} construye la lista con los $N(N-1)/2$ pares, $\Theta(N^2)$, una sola vez por ejecución (no en cada ronda). El término $\Theta(N+m)$ describe el algoritmo a partir de esa lista; el costo del programa suma ese preproceso, que no domina cuando $W$ ya se tuvo que leer completa. Además, en cada ronda el programa hace dos cosas que el algoritmo no necesita: \cod{related.py::_ronda} construye \cod{subgrafo} ($\Theta(N+m+n^2)$ de tiempo y $\Theta(N+n^2)$ de espacio), que solo usa el caso de competencia; y \cod{reparto_aditivo} arma la lista \cod{vecinos} y evalúa~\eqref{vc:eq-ad} sin agrupar para verificar ($\Theta(N+m)$ de tiempo y de espacio). Por ronda, el programa cuesta $O(N+m+n^2+B(1+\log n))$; en el JSON $m=\Theta(N^2)$ y $n\le N$, así que el orden no cambia. \textbf{Espacio}: $\Theta(N)$ adicional en el algoritmo (arreglo $d$); $\Theta(N+m+n^2)$ en el programa, por esas comprobaciones.
 
@@ -297,7 +300,7 @@ Este lema dice que, mientras se \emph{agregan} unidades, la ganancia de agregar 
 \textbf{Los dos fallan}, y desde el primer paso: los dos ponen la primera unidad en el nodo 2, y el único óptimo tiene $x^\ast_2=0$. Así que ningún óptimo domina a $x^{(1)}=(0,1,0)$, y el invariante (c) de la demostración del Teorema~\ref{teo:optimo} se rompe en la primera iteración. Este grafo es un camino; el Contraejemplo~\ref{vc:ce-K2} muestra que los dos voraces también fallan en un grafo completo, como el del JSON.
 \end{contraejemplo}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \begin{tabular}{@{}lll@{}}
@@ -316,7 +319,7 @@ $(1,0,1)$ & $9\ln2+9\ln2=18\ln2$ & $12.4766$\\
 \caption{Los $10$ repartos factibles del Contraejemplo~\ref{vc:ce-comp}. Sin competencia ($\gamma=0$) el mejor sería $(1,1,0)$ con $19\ln2=13.1698$; con $\gamma=\frac12$, el único óptimo es $(1,0,1)$. Valores a cuatro decimales, calculados a mano a partir de la columna exacta.}\label{vc:tab-ce}
 \end{table}
 
-\begin{observacion}[por qué falla la prueba de la Parte~1 y qué más cambia]\label{vc:obs-falla}
+\begin{observacion}[por qué falla la prueba de la Parte~1 y qué más cambia]\label{vc:obs-falla}\leavevmode
 \begin{enumerate}[label=(\arabic*),nosep]
 \item El paso (7) de la demostración del Teorema~\ref{teo:optimo} calcula el efecto de un intercambio como $g_p(y_p)-g_q(y_q-1)$. Esa fórmula supone separabilidad. Con competencia, el intercambio vale $D_q+A_p+c[q\in N_p](\dots)$ (Lema~\ref{vc:lem-incr}(c)) e incluye a los vecinos de $p$ y de $q$. El argumento de intercambio ya no compara solo las dos ganancias.
 \item \emph{Mover una unidad no basta.} Desde $x^B=(0,2,0)$ no hay ningún movimiento de una unidad que mejore: agregar es imposible ($\sum x=B$); quitar la unidad del nodo 2 da $10\ln2-10\ln3=-4.0547$; transferirla al nodo 1 o al 3 da $14.25\ln2-10\ln3=-1.1088$. Para llegar a $(1,0,1)$ hay que mover las dos unidades, y mover solo la primera empeora. Así, una búsqueda local de una unidad que arranca en $x^B$ se queda en $x^B$.
@@ -328,7 +331,7 @@ $(1,0,1)$ & $9\ln2+9\ln2=18\ln2$ & $12.4766$\\
 Una arista $\{1,2\}$, $a=(1,\tfrac12)$, $r=(1,1)$, $B=2$, $\gamma=1$ (luego $c=\tfrac12$). $\Uco(1,0)=\ln2=0.6931$, $\Uco(0,1)=0.5\ln2=0.3466$, $\Uco(1,1)=\ln2\cdot\tfrac12+0.5\ln2\cdot\tfrac12=0.75\ln2=0.5199$ y $\Uco(0,0)=0$. El único óptimo es $(1,0)$, con una unidad sin usar. El Algoritmo~\ref{alg:reparto} gasta las dos unidades (ignora la competencia) y obtiene $0.5199$. El Algoritmo~\ref{vc:alg-vc} da la primera al nodo 1; después la clave del nodo 2 es $A_2(1,0)=0.5\ln2\cdot\tfrac12-\tfrac12\ln2=-0.25\ln2=-0.1733<0$, y el nodo 1 ya llegó a su tope, así que para en $(1,0)$, que es óptimo.
 \end{ejemplo}
 
-\begin{proposicion}[el reparto con competencia es NP-difícil; reducción demostrada por nosotros, dureza de \textsc{Clique} citada \cite{karp1972}\,\VER]\label{vc:prop-np}
+\begin{proposicion}[el reparto con competencia es NP-difícil; reducción demostrada por nosotros, dureza de \textsc{Clique} citada, {\cite[p.~94, problema 3]{karp1972}}]\label{vc:prop-np}
 Sea $\gamma\in(0,1]$ un racional fijo. Decidir si existe $x\in\Xf$ con $\Uco(x)\ge t\ln2$, para $t$ racional dado, es NP-difícil, incluso con $a_i=1$ y $r_i=1$ para todo $i$ y $B\le n$; y en esa subfamilia es NP-completo. Por lo tanto, maximizar $\Uco$ es NP-difícil.
 \end{proposicion}
 \begin{proof}
@@ -380,13 +383,13 @@ Para todo $B\ge1$ y $\gamma\in[0,1]$: $2B$ nodos con $a_i=1$ y $r_i=1$; los nodo
 \end{observacion}
 
 % ------------------------------------------------------------
-\subsubsection{Heurística para la competencia: algoritmo, correctitud y $T(n)$}\label{vc:sec-heur}
+\subsubsection{Heurística para la competencia: algoritmo, correctitud y \texorpdfstring{$T(n)$}{T(n)}}\label{vc:sec-heur}
 
 La heurística $H$ combina tres piezas: (i) el voraz por ganancia marginal real con actualización de vecinos (Algoritmo~\ref{vc:alg-vc}); (ii) una búsqueda local de una unidad (Algoritmo~\ref{vc:alg-bl}); (iii) el voraz que ignora la competencia, que aporta la garantía $\rho$. La búsqueda local arranca desde las dos salidas y se devuelve la mejor (Algoritmo~\ref{vc:alg-heur}). El Contraejemplo~\ref{vc:ce-comp} muestra por qué conviene arrancar de las dos: desde $x^B$ la búsqueda no se mueve (Observación~\ref{vc:obs-falla}(2)), y desde $x^A$ sí llega al óptimo (Ejemplo~\ref{vc:ej-heur}).
 
 \paragraph{Montículo indexado.} El voraz necesita cambiar la clave de un nodo que está dentro del montículo. Se usa un montículo binario de máximos con un arreglo $pos[1..n]$ ($pos[i]=0$ si $i$ no está). \textsc{Máx} consulta la raíz en $O(1)$. \textsc{ExtraerMáx} cuesta $O(1+\log n)$. \textsc{CambiarClave} sube el elemento si la clave aumenta, como \textsc{Heap-Increase-Key}, o lo baja con \textsc{Max-Heapify} desde su posición si disminuye; cuesta $O(1+\log n)$ \cite[cap.~6]{clrs}. El orden es: mayor clave y, en empate, menor índice (D-12).
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{VorazCompetencia} (ganancia marginal real con actualización de vecinos)}\label{vc:alg-vc}
 \textbf{Forma/Tipo/Nombre:} E: entero $n$; E: arreglo real $a[1..n]$; E: arreglo entero $r[1..n]$; E: entero $B$; E: real $\gamma$; E: listas de adyacencia $Ady[1..n]$ de $G[S]$ (índices locales); S: arreglo entero $x[1..n]$.
 \begin{algorithmic}[1]
@@ -500,7 +503,7 @@ T_{\textsc{VC}}(n,B,\Delta)\ \in\ O\bigl(n+B\,(\Delta+1)(1+\log n)\bigr).
 \]
 \textbf{Cota inferior}: las líneas 2--3, 10--13 y 17--19 dan $T_{\textsc{VC}}\in\Omega(n+J_c+D)$ siempre. Solo afirmamos $O$ para el peor caso, porque \textsc{CambiarClave} puede costar $O(1)$ si la clave no cambia de nivel. \textbf{Mejor caso}: $\Theta(n)$ (por ejemplo, $r\equiv0$). El factor es el producto $(\Delta+1)(1+\log n)$ y no la suma $\Delta+\log n$, porque cada uno de los a lo sumo $\Delta$ vecinos cambia su clave \emph{dentro} del montículo, y cada cambio cuesta $O(1+\log n)$. \textbf{Alternativa sin montículo}: buscar el máximo recorriendo los $n$ nodos cuesta $O(n)$ por iteración y da $O(n+B(n+\Delta))=O(n(B+1))$, que es mejor cuando el grafo es denso ($\Delta\approx n$, como en el JSON). Elige los mismos nodos con la misma regla de desempate. \textbf{Espacio}: $\Theta(n+m_S)$ (arreglos y listas de adyacencia).
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{BúsquedaLocal} (mover una unidad: agregar, quitar o transferir; mejor mejora)}\label{vc:alg-bl}
 \textbf{Forma/Tipo/Nombre:} E: entero $n$; E: arreglo real $a[1..n]$; E: arreglo entero $r[1..n]$; E: entero $B$; E: real $\gamma$; E: listas $Ady[1..n]$ y matriz booleana $Mady[1..n][1..n]$ de $G[S]$; E: enteros $K_{\max}$; E: real $\varepsilon$; M: arreglo entero $x[1..n]$.
 \begin{algorithmic}[1]
@@ -594,7 +597,7 @@ T_{\textsc{BL}}=\Theta\bigl(n+m_S+R\,n^2\bigr)\ \subseteq\ O\bigl(n+m_S+K_{\max}
 \]
 Es $\Theta$ porque la línea 16 se ejecuta exactamente $Rn^2$ veces en cada caso. \textbf{Mejor caso} con $K_{\max}\ge1$: $x_{\text{ini}}$ ya es un óptimo local, $R=1$ y $T=\Theta(n^2)$ (pues $m_S\le n^2$). \textbf{Espacio}: $\Theta(n^2)$ por la matriz $Mady$.
 
-\begin{algorithm}[h]
+\begin{algorithm}[H]
 \caption{\textsc{HeurísticaCompetencia} $H$}\label{vc:alg-heur}
 \textbf{Forma/Tipo/Nombre:} E: enteros $N$, $m$, $B$, $K_{\max}$; E: aristas $(eu,ev,w)[1..m]$; E: arreglo booleano $enS[1..N]$; E: arreglos $a[1..N]$ (real) y $r[1..N]$ (entero); E: reales $\gamma$, $\varepsilon$; S: arreglo entero $x^H$ indexado por $S$; S: reales $\Uco(x^H)$, $\OPT_0$ y $\mathit{razon}$.
 \begin{algorithmic}[1]
@@ -671,7 +674,7 @@ Sean $z_i=\min(r_i,B)$, $i^\ast$ un nodo con $u_{i^\ast}(z_{i^\ast})$ máximo y 
 \]
 \emph{Prueba.} (1) $x^C\in\Xf$, y $\Uco(x^C)=u_{i^\ast}(z_{i^\ast})$: solo $i^\ast$ tiene presupuesto, así que $s_{i^\ast}(x^C)=0$, y los demás nodos aportan $u_j(0)=0$. (2) Sea $x^A$ la salida del Algoritmo~\ref{alg:reparto}, con $\Usin(x^A)=\OPT_0$ (Teorema~\ref{teo:optimo}). Como $\sum_ix^A_i\le B$, a lo sumo $\min(n,B)$ nodos tienen $x^A_i\ge1$; cada uno cumple $x^A_i\le z_i$ y, como $u_i$ es creciente, $u_i(x^A_i)\le u_i(z_i)\le u_{i^\ast}(z_{i^\ast})$. Sumando, $\OPT_0\le\min(n,B)\,\Uco(x^C)$. (3) La búsqueda local no baja $\Uco$ (Proposición~\ref{vc:prop-bl}); la parte $\rho$ es el Teorema~\ref{vc:teo-heur}(a), y $\OPT_0\ge\OPT_\gamma$ es la Proposición~\ref{vc:prop-cota}. $\blacksquare$
 
-\emph{Costo}: $O(n)$ para elegir $i^\ast$ y una búsqueda local más, $\Theta(n+m_S+Rn^2)$; el orden del Teorema~\ref{vc:teo-heur}(c) no cambia. Mejora la garantía cuando $\gamma$ es grande y $n<B$: en el JSON ($n=5$, $B=30$) con $\gamma=1$ pasaría de $\rho=\frac1{30}$ a $\frac15$. No está en el código ni en las pruebas.
+\emph{Costo}: $O(n)$ para elegir $i^\ast$ y una búsqueda local más, $\Theta(n+m_S+Rn^2)$; el orden del Teorema~\ref{vc:teo-heur}(c) no cambia. Mejora la garantía cuando $\gamma$ es grande y $n<B$: en el JSON ($n=5$, $B=30$) con $\gamma=1$ pasaría de $\rho=\frac1{30}$ a $\frac15$. No está en el código; la cota de $x^C$ se comprobó en instancias aleatorias (\cod{tests/test_revision_r9.py}).
 \end{observacion}
 
 \begin{observacion}[referencias exactas para validar la heurística]\label{vc:obs-enum}
@@ -679,14 +682,14 @@ Sean $z_i=\min(r_i,B)$, $i^\ast$ un nodo con $u_{i^\ast}(z_{i^\ast})$ máximo y 
 \end{observacion}
 
 \begin{observacion}[el caso de la profesora con competencia, $\gamma=0.5$; medido]\label{vc:obs-docente}
-Fuente: \cod{results/variantes/variante_c_competencia_entrada_G2_red_15_nodos/resultado.json}, generado con \texttt{python -m ada\_g2 relacionados} con \texttt{--relacion competencia --gamma 0.5}, modo \texttt{ambos}, política \texttt{concentrado}, $q=0$ y semilla $20261105$. En la ronda 1, $S=\{$N09, N11, N13, N14, N15$\}$, $n=5$, $B=30$ y $G[S]=K_5$. Repartos en ese orden de nodos:
+Fuente: \cod{results/variantes/variante_c_competencia_entrada_G2_red_15_nodos/resultado.json}, generado con \texttt{python -m ada\_g2 relacionados} con \texttt{-{}-relacion competencia -{}-gamma 0.5}, modo \texttt{ambos}, política \texttt{concentrado}, $q=0$ y semilla $20261105$. En la ronda 1, $S=\{$N09, N11, N13, N14, N15$\}$, $n=5$, $B=30$ y $G[S]=K_5$. Repartos en ese orden de nodos:
 \begin{itemize}[nosep]
 \item Parte~1 ($x^A$): $(7,5,5,7,6)$, con $\Usin(x^A)=\OPT_0=88.5640$ y $\Uco(x^A)=53.3567$.
 \item Voraz real ($x^B$): $(6,3,4,6,5)$, con $\Uco(x^B)=54.6281$. Usa $24$ de las $30$ unidades (Observación~\ref{vc:obs-falla}(3)). La búsqueda local no lo mueve; desde $x^A$, seis movimientos de ``quitar'' llevan al mismo reparto. Así, $\Uco(x^H)=54.6281$.
 \item Exacto: la enumeración de los $302\,792$ repartos factibles y la programación dinámica de grafo completo (Observación~\ref{vc:obs-enum}(2)) dan $\OPT_\gamma=54.6281$. La razón real es $1.0$.
 \item Garantía: $\rho=1-0.5\cdot\frac{29}{30}=0.5167$ y $\rho\,\OPT_0=45.7580\le53.3567\le54.6281$. Razón certificada: $54.6281/88.5640=0.6168$.
 \end{itemize}
-Las rondas 2 y 3 tienen la misma selección y el mismo reparto de $H$ ($54.6281$, óptimo también por enumeración); en la ronda 3, $\OPT_0=88.4413$ y la razón certificada es $0.6177$. \textbf{Lectura}: en esta instancia $H$ es exacta y la competencia quita el $38\,\%$ de la utilidad sin competencia ($54.63$ frente a $88.56$). La razón certificada ($0.6168$) queda lejos de la real ($1.0$) porque compara con $\OPT_0$ y no con $\OPT_\gamma$. Es una sola instancia y un solo $\gamma$: no generaliza.
+Las rondas 2 y 3 tienen la misma selección y el mismo reparto de $H$ ($54.6281$, óptimo también por enumeración); en la ronda 3, $\OPT_0=88.4413$ y la razón certificada es $0.6177$. \textbf{Lectura}: en esta instancia $H$ es exacta y la competencia quita el $38$\,\% de la utilidad sin competencia ($54.63$ frente a $88.56$). La razón certificada ($0.6168$) queda lejos de la real ($1.0$) porque compara con $\OPT_0$ y no con $\OPT_\gamma$. Es una sola instancia y un solo $\gamma$: no generaliza.
 \end{observacion}
 
 \begin{observacion}[dónde se usa cada hipótesis del caso de competencia]\label{vc:obs-hip-co}
@@ -700,7 +703,7 @@ Las rondas 2 y 3 tienen la misma selección y el mismo reparto de $H$ ($54.6281$
 % ------------------------------------------------------------
 \subsection{Relación con la Parte 2}\label{vc:sec-p2}
 
-\begin{observacion}[la relación entre nodos actúa sobre el reparto, no sobre la selección]\label{vc:obs-p2}
+\begin{observacion}[la relación entre nodos actúa sobre el reparto, no sobre la selección]\label{vc:obs-p2}\leavevmode
 \begin{enumerate}[label=(\arabic*),nosep]
 \item El enunciado plantea la variante sobre ``el presupuesto asignado a un nodo''. En nuestro modelo la Parte~2 sigue eligiendo $S$ con el mismo criterio $f(S)$ (D-02), y la cadena de D-08 no cambia: la variante solo cambia cómo se reparte $B$ dentro de $S$. El grafo ya se usaba en la Parte~2, pero para otra cosa: los pesos $w_{ij}$ definen la cobertura $f$, y aquí la existencia de aristas define $N(i)$.
 \item Aun así, la utilidad del reparto \emph{sí depende de $S$}. En el caso aditivo con $W=S$, los coeficientes $\tilde a_j=a_j+\gamma d_S(j)$ dependen de cuántos vecinos de $j$ participan. En la competencia, el valor depende de las aristas dentro de $S$. Si se quisiera elegir $S$ pensando en el reparto, habría que maximizar algo como $\OPT_{\text{reparto}}(S)$ sobre los $S$ factibles. Es otro problema, que el enunciado no plantea; no lo analizamos ni afirmamos nada de él.
@@ -712,11 +715,11 @@ Las rondas 2 y 3 tienen la misma selección y el mismo reparto de $H$ ($54.6281$
 % ------------------------------------------------------------
 \subsection{Resumen de la variante}\label{vc:sec-resumen}
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
 \toprule
 Caso & ¿Separable? & ¿Voraz óptimo? & Algoritmo & $T$ & Garantía\\
 \midrule
