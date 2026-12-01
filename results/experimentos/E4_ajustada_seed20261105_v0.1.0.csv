@@ -1,0 +1,5 @@
+experimento,familia,semilla,version,idx,N,M,k,f_voraz,f_optimo,razon,cota,dif_razon_cota,bajo_cota,bajo_1_menos_1_sobre_e
+E4_ajustada,instancia_ajustada,20261105,v0.1.0,2,4,8,2,6.0,8.0,0.75,0.75,0.0,0,0
+E4_ajustada,instancia_ajustada,20261105,v0.1.0,3,6,81,3,57.0,81.0,0.7037037037037037,0.7037037037037036,1.1102230246251565e-16,0,0
+E4_ajustada,instancia_ajustada,20261105,v0.1.0,4,8,1024,4,700.0,1024.0,0.68359375,0.68359375,0.0,0,0
+E4_ajustada,instancia_ajustada,20261105,v0.1.0,5,10,15625,5,10505.0,15625.0,0.67232,0.6723199999999999,1.1102230246251565e-16,0,0

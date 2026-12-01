@@ -443,3 +443,26 @@
   - **Sin verificar:** `pytest` (no se ejecutó por instrucción del orquestador: el experimenter mide tiempos); compilación de LaTeX en letX; `theorist` con Opus 5.5 todavía no invocado con el nuevo modelo.
 - **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0021: `1313f5e`.
 - **Siguiente paso:** cuando terminen R5 (experimenter) y R6 (dos theorist), el orquestador lanza R11 con implementer (Opus 5.5): empezar por `src/ada_g2/select.py` (H5) y `src/ada_g2/certificates.py` (verificación ampliada de S y del reparto entero).
+
+### C-0023 · 2026-12-01 08:27 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R5 = T13 (experimenter, claude-sonnet-5.5, esfuerzo medio)
+- **Tipo:** feat
+- **Archivos:**
+  - A `experimentos/README.md`, `experimentos/__init__.py`, `experimentos/__main__.py`, `experimentos/nucleo.py`, `experimentos/diagnostico.py`, `experimentos/notas_interpretacion.md` — arnés de experimentos. Se reproduce con `.venv/Scripts/python.exe -m experimentos` desde la raíz; opciones `--exp {E1,E1c,E2,E3,E4,E5,D}`, `--semilla`, `--reps`, `--rapido`, `--salida`, `--sin-graficas`, `--solo-resumen`. Fija 1 hilo de BLAS antes de importar numpy (motivo en metadatos y README). Semilla 20261105; mediana de ≥5 repeticiones con `perf_counter`, un calentamiento y solo la llamada al algoritmo.
+  - A `tests/test_experimentos.py` — prueba de humo en modo rápido (4 pruebas, ~2.5 s).
+  - A `results/experimentos/` (21 archivos, añadidos por nombre): CSV y PNG de E1a, E1b, E1c, E2a, E2b, E3 y E4 (razones); CSV de E4 (ajustada, resumen), E5, DIAG y ajustes; `metadatos_seed20261105_v0.1.0.json` (entorno); `RESUMEN.md` (tablas e interpretación; separa medición [M] de hipótesis [H]).
+- **Qué y por qué:** T13 (E1–E3 y E5, ≥5 tamaños, tiempo frente a T(n)) y E4 (razón frente a fuerza bruta). Resultados según el reporte del experimenter y `RESUMEN.md`:
+  - E1b (reparto, B creciente): pendiente 0.977 frente a 0.987 esperada.
+  - E2b (voraz, k creciente): pendiente 0.979 frente a 1.
+  - E2a (voraz, N creciente): pendiente de la mitad superior 1.710 frente a 2. Por debajo de N ≈ 1600 domina un sobrecosto Θ(kN) de Python (medido).
+  - E1a (reparto, N creciente): el cociente tiempo/T(n) sube de 0.155 a 0.512 µs. Medido: el modelo mezcla dos costos unitarios y el ciclo del montículo crece más que log N. Hipótesis de caché sin comprobar [H]. E1c (B = 20000) lo atenúa.
+  - E3 (fuerza bruta): `visitados` = Σ C(N,r) en los 6 tamaños; crecimiento exponencial hasta N = 24 (5.2 s).
+  - E4: 600 instancias; razón mínima 0.847458; 0 casos bajo la cota 1−1/e.
+  - E5: 500 instancias; diferencia máxima con la DP 1.421e-14.
+  - Duración total del barrido: 113.7 s.
+- **Verificación:**
+  - Experimenter: `.venv/Scripts/python.exe -m pytest -q` → `426 passed, 1 xfailed in 28.26s`, ejecutado después de medir y sin otra carga. Lo ejecutó el experimenter; el scribe no lo repitió.
+  - Orquestador: revisó `results/experimentos/RESUMEN.md` y las gráficas de E2a y E3 (legibles; ejes y unidades en español; modelo frente a medición y cociente).
+  - Scribe: solo `git status` y `git diff --stat`; no se ejecutó nada más.
+  - Sin verificar: hipótesis de caché de E1a (sin contadores de hardware); hilos reales de BLAS (sin threadpoolctl); E3 solo hasta N = 24.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit de C-0022: `dded4fd`.
+- **Siguiente paso:** el implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` y quita el xfail de `tests/test_h5_razon.py` (R11 i); después `.venv/Scripts/python.exe -m pytest -q` y el registro en CHANGELOG.
