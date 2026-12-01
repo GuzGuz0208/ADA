@@ -1,5 +1,5 @@
-# Manual técnico — ADA 2026-B · Grupo 2 · Subproyecto 2
-**Reparto de presupuesto y selección de participantes** · Integrante: Juan Esteban Guzmán Henao · Profesora: Luz Enith Guerrero · Universidad de Caldas · Repositorio: https://github.com/GuzGuz0208/ADA · paquete 0.1.0 (primera entrega: etiqueta `v0.1-primera-entrega`)
+# Manual técnico
+**Reparto de presupuesto y selección de participantes** · Integrante: Juan Esteban Guzmán Henao · Profesora: Luz Enith Guerrero · Universidad de Caldas · Repositorio: https://github.com/GuzGuz0208/ADA · versión: entrega final (paquete 0.1.0; primera entrega: etiqueta `v0.1-primera-entrega`)
 
 **Versión PDF de este manual:** `manual/manual_tecnico.pdf` (fuente LaTeX: `manual/manual_tecnico.tex`, se compila con pdfLaTeX en letX; si el PDF es anterior a los `.tex`, manda el `.tex`). Este archivo Markdown es el espejo del mismo contenido.
 
@@ -137,7 +137,7 @@ Al final, una restricción global: `sum_t x_it<=R_i`.
 - **Reparto (dualidad).** Con λ = ganancia de la última unidad asignada (0 si los topes impiden gastar B), la cota UB(λ) = λ·B + Σ_i máx_{0≤x≤r_i} [a_i ln(1+x) − λx] es ≥ al óptimo. El programa exige brecha |UB − utilidad| ≤ 10⁻⁹ (relativa). Si se cumple, el reparto es óptimo salvo esa tolerancia, y no hace falta conocer el óptimo por otro método.
   - *Por qué vale (informe, Sección 3.6):* **dualidad débil** (para todo λ ≥ 0 y todo reparto factible x, U(x) ≤ UB(λ); no necesita concavidad) y **brecha cero** (con la salida del voraz, UB(λ\*) = U(x); sí usa concavidad). Hecho: demostrado por nosotros.
 - **Selección (LP).** Para cualquier S (factible o no) y f monótona y submodular: f(S\*) ≤ f(S) + P(S), con P(S) = máx{Σ Δ(e|S)·z_e : Σ z_e ≤ k, Σ c_e z_e ≤ L, 0 ≤ z ≤ 1}. Se resuelve con `scipy.optimize.linprog` (HiGHS). Razón certificada ρ = f(S)/(f(S)+P(S)); es una **cota inferior** de la razón real f(S)/OPT, no la razón. Vale con cupo y costo a la vez. Demostrado por nosotros (informe, Sección 3.6).
-  - **Límite numérico.** La prueba habla del valor exacto P(S); el código usa el que devuelve HiGHS en punto flotante, óptimo solo hasta la tolerancia del solver. El valor de esa tolerancia no se cotejó con la versión instalada (marcado [VERIFICAR] en el informe). Por tanto la cota y ρ valen hasta esa tolerancia y **no** son un certificado en aritmética exacta. El informe describe cómo independizarse del solver (multiplicadores μ, ν); no está implementado.
+  - **Límite numérico.** La prueba habla del valor exacto P(S); el código usa el que devuelve HiGHS en punto flotante, óptimo solo hasta la tolerancia del solver. Las tolerancias de factibilidad primal y dual valen 1e-7 por defecto (documentación de SciPy 1.18.1, la versión instalada). Por tanto la cota y ρ valen hasta esa tolerancia y **no** son un certificado en aritmética exacta. El informe describe cómo independizarse del solver (multiplicadores μ, ν); no está implementado.
 
 ### 3.6 Casos de complejidad (mejor, peor y promedio)
 
@@ -145,16 +145,16 @@ Resumen de la Sección 3.4 del informe, donde están las demostraciones. Las afi
 
 | Algoritmo | T_mejor | T_peor | T_prom | S(n) | Instancia testigo (mejor / peor) |
 |---|---|---|---|---|---|
-| Reparto `asignar` | Θ(N) | Θ(N + B(1+log N)) | = T_peor (A, r_i > B) | Θ(N + J) | B = 0 / r_i > B |
-| Reparto en ronda (sobre S) | Θ(1 + \|S\|) | Θ(k + B(1+log k)) | = T_peor si R_i > T_r·B | Θ(k + B) | ídem, con N ← \|S\| ≤ k |
+| Reparto `asignar` | Θ(1+N) | Θ(N + B(1+log N)) | = T_peor (A, r_i > B) | Θ(N + J) | r ≡ 0 / r_i > B |
+| Reparto en ronda (sobre S) | Θ(\|S\| + m(1+log\|S\|)), m = min(B, \|S\|) | Θ(k + B(1+log k)) | = T_peor (A, topes > B) | Θ(k + B) | topes ≡ 1 / \|S\| = k, topes > B |
 | DP del reparto | Θ(N(B+1)) | Θ(N(B+1)²) | invariante en a | Θ(N(B+1)) | r ≡ 0 / r_i ≥ B |
-| Voraz, modos `k`/`ambos` | Θ(N·M) | Θ(k·N·M) | Θ(k·N·M) (G) | Θ(N·M) + Θ(N + M + kN) | nodo estrella o c_i > L / w_ij < 1, L ≥ Σc |
-| Voraz, modo `costo` | Θ(N·M) | Θ(min(N, L+1)·N·M); Θ(N²M) si hay c_i = 0 | Θ(min(N, L+1)·N·M) (G, L ≥ 7) | Θ(N·M) + Θ(N²) | c_i > L / c ≡ 1, w_ij < 1 |
+| Voraz, modos `k`/`ambos` | Θ(N·M) | Θ(k·N·M) | Θ(k·N·M) (G) | Θ(N·M) + Θ(N + M + kN) | estrella o c_i > L / w ≡ ½, L ≥ Σc |
+| Voraz, modo `costo` | Θ(N·M) | Θ(min(N, L+1)·N·M); Θ(N²M) si hay c_i = 0 | Θ(min(N, L+1)·N·M) (G, L ≥ 7) | Θ(N·M) + Θ(N²) | c_i > L / c ≡ 1, w ≡ ½ |
 | Fuerza bruta, modo `k` | invariante | Θ(N + M·Σ_{r≤k} C(N, r)) | invariante | Θ(N + kM) | cualquiera |
 | Fuerza bruta, `costo`/`ambos` | Θ(N + M) | Θ(N + M·V_max) | entre las cotas de G (sin fórmula cerrada) | Θ(N + kmax·M) | c_i > L / L ≥ Σc |
 | Certificado del reparto | Θ(\|S\|) | Θ(\|S\|) | Θ(\|S\|) | Θ(\|S\|) | cualquiera |
-| Certificado de la selección | Θ(N·M) + C_PL | Θ(N·M) + C_PL | — | Θ(N + M) + PL | C_PL no acotado [VERIFICAR] |
-| Solución completa (`k`/`ambos`, M = N, sin certificados) | Θ(N² + \|E\| + T_r·N²) | Θ(N² + \|E\| + T_r(kN² + B(1+log k))) | Ω(T_r·k·N²) ∩ O(T_r(kN² + B log k)) (G, N ≥ T_r·k) | Θ(N² + T_r(kN + B)) | B = 0, c_i > L / w_ij < 1, R_i > T_r·B |
+| Certificado de la selección | Θ(N·M) + C_PL | Θ(N·M) + C_PL | — | Θ(N + M) + PL | C_PL no acotado |
+| Solución completa (`k`/`ambos`, M = N, sin certificados) | Θ(N² + \|E\| + T_r·N²) | Θ(N² + \|E\| + T_r(kN² + B(1+log k))) | Θ(T_r·k·N²) (G, N ≥ T_r·k) | Θ(N² + T_r(kN + B)) | c_i > L (`ambos`) o pesos 1 y R ≡ 1 (`k`) / w_ij < 1, R_i > T_r·B |
 
 Una frase por algoritmo:
 - **Reparto**: cuesta Θ(N + Σ_j (1 + log h_j)), donde h_j es el tamaño del montículo. Con topes que se agotan, `heappop` lo encoge: por ejemplo, con r ≡ 1 y B ≥ N el costo es Θ(N log N) aunque B sea enorme.
@@ -348,7 +348,7 @@ Se separan cinco cosas que conviene no mezclar.
 - **Fuerza bruta de referencia solo con N ≤ 20** (`comparar_exacto`, `max_n = 20`) y con un tope de **3·10⁶ visitas** (`exact.py`, `ExactoDemasiadoGrande`). Con N mayor, `comparacion_exacto` es `null` y el tiempo de referencia exacta no se mide.
 - **DP del reparto omitida si |S|·B² > 5·10⁷** (D-24); entonces `reparto_dp_utilidad`, `reparto_dif_abs` y `reparto_optimo` son `null`. El certificado de dualidad sigue disponible.
 - **Tolerancias numéricas:** 10⁻⁹ en la brecha de dualidad y en la coherencia f incremental/directa; 10⁻¹² como mejora mínima en la fuerza bruta. **El certificado del programa lineal vale hasta la tolerancia de HiGHS** (valor no cotejado; ver 3.5): no es un certificado en aritmética exacta.
-- **Reparto pseudo-polinomial en B:** O(N + B log N) es lineal en el valor de B, no en sus bits. Con B enorme y sin topes activos ni fallas es costoso (informe, Sección 1.3); el caso continuo con *water-filling* está esbozado en el informe, no implementado.
+- **Reparto pseudo-polinomial en B:** O(N + B log N) es lineal en el valor de B, no en sus bits. Con B enorme y sin topes activos ni fallas es costoso (informe, Sección 1.3); el caso continuo con *water-filling* está demostrado en el informe (Sección 3.1), no implementado.
 - **Aritmética de punto flotante:** la positividad de las ganancias en el modelo G se usa en doble precisión (irrelevante a los tamaños del proyecto; el informe lo señala).
 - **Ids repetidos:** un id repetido en `nodos` genera errores en cascada de "arista a nodo inexistente" que pueden ocultar otros mensajes (mejora pendiente en `io.py`).
 - **Sistema:** solo probado en Windows 11.
@@ -358,11 +358,11 @@ Demostradas por nosotros en el informe (el manual no repite las pruebas):
 - **Reparto exacto** (Parte 1): el voraz con montículo y topes es óptimo (teorema de optimalidad, informe 3.1) y su costo es O(N + B log N). Además, cada ejecución comprueba el óptimo por dualidad (3.5 de este manual; informe 3.6), hasta la tolerancia indicada en (b).
 - **Fuerza bruta exacta** (referencia de la Parte 2): visita cada subconjunto factible exactamente una vez y devuelve un óptimo (teorema de correctitud, informe 3.3); T_fb ∈ Θ(M·V), exponencial en k.
 - **Voraz de selección, modo `k`:** f(S) ≥ [1 − (1 − 1/k)^k]·OPT ≥ (1 − 1/e)·OPT (Nemhauser–Wolsey–Fisher 1978, **citado**; la prueba estándar y su extensión a la parada temprana y a los candidatos de la ronda están escritas por nosotros, informe 3.5). La cota es ajustada para este voraz (instancia D-15: 3/4, 19/27, 2101/3125).
-- **Voraz de selección, modo `costo`:** el mejor de {voraz por razón corregido, mejor nodo individual} cumple f ≥ ½(1 − 1/e)·OPT ≈ 0.316·OPT para toda f monótona, submodular y con f(∅) = 0, que incluye la nuestra (informe, Sección 6, `teo:va-garantia`; el mismo resultado vale para el mejor de tres que ejecuta el código, `cor:va-dos`). **Demostrado por nosotros** con el método de Khuller–Moss–Naor 1999; sus garantías originales son **citadas** (no se consultó el texto original, `[VERIFICAR]`).
+- **Voraz de selección, modo `costo`:** el mejor de {voraz por razón corregido, mejor nodo individual} cumple f ≥ ½(1 − 1/e)·OPT ≈ 0.316·OPT para toda f monótona, submodular y con f(∅) = 0, que incluye la nuestra (informe, Sección 6, `teo:va-garantia`; el mismo resultado vale para el mejor de tres que ejecuta el código, `cor:va-dos`). **Demostrado por nosotros** con el método de Khuller–Moss–Naor 1999; ese resultado ya se conocía: Leskovec et al. 2007, Teorema 3 (leído), dan la misma cota para el mejor de los dos voraces. Las garantías de Khuller–Moss–Naor y de Wolsey se **citan a través de** Tang et al. 2021 (arXiv:2008.05391); sus originales no se consultaron.
 - **Variante (a), costo:** T(n) del modo `costo` = Θ(I·N·M) con I ≤ min(N, L+1) si todo c_i ≥ 1 (`prop:va-costo`).
 - **Variante (b), rondas:** costo total O(T·(N·k·τ + N + B log k)) (`prop:vb-costo`); Σ_t x_it ≤ R_i con cualquier política (`prop:vb-invariante`); optimalidad de la política `uniforme` para una selección fija bajo condiciones que cumple el caso de la profesora (`teo:vb-uniforme`); ninguna política domina a la otra (contraejemplos); umbral q* = 2 − log₂3 en una instancia (`prop:vb-umbral`).
-- **Variante (c), nodos relacionados:** caso aditivo, voraz exacto (`vc:teo-aditivo`); competencia, NP-dificultad (`vc:prop-np`, con la dureza de Clique **citada**, Karp 1972, `[VERIFICAR]`), fallo de los dos voraces naturales (`vc:ce-comp`) y garantía ρ = 1 − γ(B−1)/B para la heurística H (`vc:teo-heur`).
-- **NP-dureza de la Parte 2** (reducción desde Cobertura Máxima, total y con las dos direcciones; informe, Sección 2). La dureza de Cobertura de Conjuntos es citada (Karp 1972, `[VERIFICAR]` la forma exacta).
+- **Variante (c), nodos relacionados:** caso aditivo, voraz exacto (`vc:teo-aditivo`); competencia, NP-dificultad (`vc:prop-np`, con la dureza de Clique **citada**, Karp 1972, p. 94, problema 3, leído en copia del original), fallo de los dos voraces naturales (`vc:ce-comp`) y garantía ρ = 1 − γ(B−1)/B para la heurística H (`vc:teo-heur`).
+- **NP-dureza de la Parte 2** (reducción desde Cobertura Máxima, total y con las dos direcciones; informe, Sección 2). La dureza de Cobertura de Conjuntos es citada (Karp 1972, p. 94, problema 6, leído en copia del original: subfamilia con ≤ k conjuntos y la misma unión).
 
 ### (d) Lo que NO tiene garantía
 - **Modo `ambos`** (cupo y costo a la vez; el del caso de la profesora): **está demostrado que no hay garantía constante** para el mejor de tres del código (`ce:va-ambos`: una familia cuya razón tiende a 0 con k; `prop:va-unok`: solo f ≥ OPT/k). Es un hecho sobre este algoritmo y no sobre el problema. Lo que sí hay son dos evidencias por ejecución: la razón certificada a posteriori (cota inferior de la razón real, hasta la tolerancia del solver) y la razón contra el exacto cuando N ≤ 20. La razón mínima medida (0.8148) es una medición, no una garantía.
@@ -396,9 +396,9 @@ Resumen de las secciones 6, 7 y 8 de `informe/secciones/` (las demostraciones es
 
 | Variante | Qué hace | Demostrado por nosotros | Citado o no demostrado |
 |---|---|---|---|
-| (a) costos (`--modo costo`) | cobertura máxima con presupuesto: Σ c_i ≤ L, sin cupo; mejor de tres heurísticas | voraz por razón corregido (H5) y su correctitud; garantía ½(1 − 1/e)·OPT para nuestra f; T(n) = Θ(I·N·M), I ≤ min(N, L+1); en modo `ambos`, sin garantía constante | garantías originales de Khuller–Moss–Naor 1999 y 1 − 1/e con enumeración parcial (Sviridenko 2004), citadas con `[VERIFICAR]`; la enumeración parcial no está implementada |
+| (a) costos (`--modo costo`) | cobertura máxima con presupuesto: Σ c_i ≤ L, sin cupo; mejor de tres heurísticas | voraz por razón corregido (H5) y su correctitud; garantía ½(1 − 1/e)·OPT para nuestra f; T(n) = Θ(I·N·M), I ≤ min(N, L+1); en modo `ambos`, sin garantía constante | garantías de Khuller–Moss–Naor 1999 (a través de Tang et al. 2021) y 1 − 1/e con enumeración parcial (Sviridenko 2004, a través de Kulik–Schwartz–Shachnai 2021), citadas; la enumeración parcial no está implementada |
 | (b) rondas con fallas (`--q`, `--politica`) | T rondas; cada nodo falla con prob. q; presupuesto total por nodo; políticas `concentrado` y `uniforme` | costo total O(T·(N·k·τ + N + B log k)); Σ_t x_it ≤ R_i; `uniforme` óptima para S fija bajo condiciones; ninguna política domina; umbral q* = 2 − log₂3 en una instancia | qué política conviene en promedio: pregunta abierta; ninguna domina según E6 (`results/experimentos/`, informe Sección 7) |
-| (c) nodos relacionados (`relacionados`) | el presupuesto de un nodo afecta a sus vecinos; modelos `aditiva` y `competencia` | aditiva: separable, voraz exacto; competencia: no separable, voraces fallan, NP-difícil, garantía ρ = 1 − γ(B−1)/B de H; T de H | NP-completitud de Clique (Karp 1972, `[VERIFICAR]`); ρ ajustada para H: no demostrado |
+| (c) nodos relacionados (`relacionados`) | el presupuesto de un nodo afecta a sus vecinos; modelos `aditiva` y `competencia` | aditiva: separable, voraz exacto; competencia: no separable, voraces fallan, NP-difícil, garantía ρ = 1 − γ(B−1)/B de H; T de H | NP-completitud de Clique (Karp 1972, p. 94, problema 3); ρ ajustada para H: no demostrado |
 
 Evidencia por código: `tests/test_variante_a.py` (16 pruebas), `tests/test_variante_b.py` (17), `tests/test_variante_c.py` (74), `tests/test_auditoria_variante_c.py` (84) y `tests/test_revision_r9.py` (92). El texto de las tres variantes pasó una revisión adversarial independiente el 2026-12-01 y sus hallazgos están corregidos.
 

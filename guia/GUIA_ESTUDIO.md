@@ -4,7 +4,7 @@
 > **Peso:** la sustentación vale el 45 % de la nota (tabla de criterios de los dos documentos del enunciado).
 > **Fuentes de esta guía:** `informe/secciones/01` a `08` (manda el LaTeX), `results/`, `src/ada_g2/`, `tests/`, `README.md`, `agent/PREGUNTAS_SUSTENTACION.md`, `agent/STYLE_PROFESORA.md`. Esta guía **no añade resultados**: si algo no está en esas fuentes, no está aquí.
 > **Etiquetas:** cada resultado lleva su etiqueta LaTeX (`teo:equiv`, `prop:visitas`...) para buscarla en `informe/informe.pdf` o en los `.tex`. Los números del PDF pueden cambiar al recompilar; las etiquetas no.
-> **Convenciones:** **[D]** = demostrado por nosotros (prueba completa en el informe). **[C]** = citado de la bibliografía. **[VERIFICAR]** = cita que no se cotejó con la fuente original: se dice así, en voz alta, y nunca como hecho comprobado. **[M]** = medido. **[H]** = hipótesis no comprobada.
+> **Convenciones:** **[D]** = demostrado por nosotros (prueba completa en el informe). **[C]** = citado de la bibliografía. Toda cita se dice con lo que se leyó: "leído en copia del original" o "a través de otra fuente". **[M]** = medido. **[H]** = hipótesis no comprobada.
 
 ---
 
@@ -102,7 +102,7 @@ $$\Delta(i\mid S)=\sum_j a_j\,w_{ij}\,R_j(S),\qquad R_j(S)=\prod_{l\in S}(1-w_{l
 
 ## 2. GUION 1 (de memoria): NP-dureza por reducción desde Cobertura Máxima
 
-**Qué se demuestra:** la versión de decisión de la Parte 2 en el modo `k` es NP-completa (`cor:npc`). Todo es **[D]** salvo la NP-completitud de Cobertura de Conjuntos, que es **[C]** (Karp 1972, forma exacta del enunciado **[VERIFICAR]**).
+**Qué se demuestra:** la versión de decisión de la Parte 2 en el modo `k` es NP-completa (`cor:npc`). Todo es **[D]** salvo la NP-completitud de Cobertura de Conjuntos, que es **[C]** (Karp 1972, p. 94, leído en copia del original: *Set Covering* es el problema 6 y *Clique* el 3).
 
 **Regla de oro de la dirección:** se reduce **desde** el problema conocido difícil **hacia** el nuestro: CobMax-Dec $\le_p$ Sel-Dec. Si alguien pudiera resolver el nuestro rápido, resolvería CobMax rápido.
 
@@ -114,7 +114,7 @@ $$\Delta(i\mid S)=\sum_j a_j\,w_{ij}\,R_j(S),\qquad R_j(S)=\prod_{l\in S}(1-w_{l
 
 ### Paso 2. El origen es NP-difícil (`lem:cobmax`)
 
-1. Cobertura de Conjuntos (¿cubren $U$ a lo sumo $k$ conjuntos?) es NP-completo: uno de los 21 problemas de Karp **[C]**; el enunciado lo usa como conocido. La forma exacta en que Karp lo enuncia no se cotejó **[VERIFICAR]**.
+1. Cobertura de Conjuntos (¿cubren $U$ a lo sumo $k$ conjuntos?) es NP-completo: uno de los 21 problemas de Karp **[C]**; el enunciado lo usa como conocido. Karp (p. 94, leído en copia del original) lo enuncia como: subfamilia con $\le k$ conjuntos y la misma unión.
 2. Reducción **[D]**: $(U,\{S_i\},k)\mapsto(U,\{S_i\},k,t:=m)$, en tiempo lineal.
 3. Equivalencia: como toda unión está dentro de $U$, $\mathrm{cob}(I)\ge m\iff$ la unión es $U$.
 
@@ -181,7 +181,7 @@ En la instancia de G, para todo $A$: $f(A)=|\bigcup_{i\in A}S_i|$.
 1. CobMax es NP-difícil; $\varphi$ es polinomial, total y conserva la respuesta: CobMax $\le_p$ Sel-Dec. Con `prop:np`: **Sel-Dec es NP-completo**.
 2. `cor:opt`(a): la **optimización** es NP-difícil (en el sentido de reducciones de Turing): si un algoritmo polinomial diera el óptimo $S^\ast$, bastaría comparar $f(S^\ast)$ con $t$.
 3. `cor:opt`(b): los modos `costo` ($c_i=1$, $L=k$) y `ambos` ($c_i=0$, $L=0$) contienen al modo `k`: también NP-difíciles.
-4. `cor:opt`(c): **NP-difícil en sentido fuerte**: en $\varphi(X)$ todos los números son $\le\max(n,m,2)$. No hay algoritmo pseudo-polinomial para la Parte 2 salvo P = NP. El argumento es nuestro; el nombre "dureza fuerte" es de Garey y Johnson **[C]** (página exacta **[VERIFICAR]**).
+4. `cor:opt`(c): **NP-difícil en sentido fuerte**: en $\varphi(X)$ todos los números son $\le\max(n,m,2)$. No hay algoritmo pseudo-polinomial para la Parte 2 salvo P = NP. El argumento es nuestro; el nombre "dureza fuerte" es de Garey y Johnson **[C]** (1979, sec. 4.2).
 
 ### Paso 11. Ejemplo para la pizarra (`ej:reduccion`)
 
@@ -442,7 +442,7 @@ $U=\{1..6\}$, $S_1=\{1,2,3,4\}$, $S_2=\{1,2,5\}$, $S_3=\{3,4,6\}$, $k=2$. Voraz:
 **Selección: cota a posteriori (`prop:posteriori`, [D]).**
 1. Para todo $S$: $\mathrm{OPT}\le f(S)+P(S)$, donde $P(S)$ es el valor de un programa lineal con las ganancias $\Delta_e$ (monotonía + submodularidad + relajar el indicador de $T\setminus S$).
 2. La razón certificada $\rho=f(S)/(f(S)+P(S))$ cumple $f(S)\ge\rho\cdot\mathrm{OPT}$. No usa cómo se obtuvo $S$: **vale también en el modo `ambos`**.
-3. Límites: es una **cota inferior** de la razón real, no la razón; $P(S)$ lo calcula HiGHS en punto flotante, así que vale hasta la tolerancia del solver (no es un certificado en aritmética exacta). El costo del PL no lo acotamos (**[VERIFICAR]** para el símplex).
+3. Límites: es una **cota inferior** de la razón real, no la razón; $P(S)$ lo calcula HiGHS en punto flotante, así que vale hasta la tolerancia del solver (no es un certificado en aritmética exacta). El costo del PL no lo acotamos (HiGHS elige entre símplex dual y punto interior; que la PL sea polinomial en general, Khachiyan 1979, no acota ese método). La tolerancia del solver es $10^{-7}$ (documentación de SciPy 1.18.1).
 
 ---
 
@@ -451,7 +451,7 @@ $U=\{1..6\}$, $S_1=\{1,2,3,4\}$, $S_2=\{1,2,5\}$, $S_3=\{3,4,6\}$, $k=2$. Voraz:
 ### 6(a) Costos de participación: modo `costo` (Sección 6 del informe)
 
 **Qué se cita y qué se demuestra (decirlo así):**
-- **[C]** Khuller, Moss y Naor (1999): garantías (i) $\frac12(1-\frac1e)$ con el mejor de {voraz por razón, mejor nodo individual}, y (ii) $1-\frac1e$ con enumeración parcial, para cobertura máxima con presupuesto. La atribución está en el enunciado y se confirmó solo en una fuente secundaria (Tang et al.) **[VERIFICAR]**. Según esa fuente, el voraz modificado y la constante $0.357$ se deben a Wolsey (1982) **[VERIFICAR]**.
+- **[C]** Khuller, Moss y Naor (1999): garantías (i) $\frac12(1-\frac1e)$ con el mejor de {voraz por razón, mejor nodo individual}, y (ii) $1-\frac1e$ con enumeración parcial, para cobertura máxima con presupuesto. No leímos el original: se cita a través de Tang et al. (2021, arXiv:2008.05391; leídos resumen, introducción y sec. 2), que atribuyen $\frac12(1-\frac1e)$ a Khuller–Moss–Naor y el voraz modificado con la constante $0.357$ a Wolsey (1982); según ellos, la prueba de $1-1/\sqrt e$ de Khuller et al. tenía un vacío y ellos demuestran $0.405$ (Teorema 2.1).
 - **[D]** La prueba de $\frac12(1-\frac1e)$ para **toda** $f$ monótona, submodular y con $f(\emptyset)=0$ (`teo:va-garantia`). "El método es de Khuller, Moss y Naor; el enunciado para nuestra $f$ y la prueba escrita son nuestros", en el sentido de redactada y comprobada por nosotros, **no** de resultado nuevo.
 - **Por qué no basta citar:** nuestra $f$ es cobertura **probabilística**; vista como cobertura con pesos necesitaría $M\cdot2^N$ elementos (`obs:va-representacion`).
 
@@ -472,7 +472,7 @@ Si la corrida cabe entera ($l=p$), el voraz por razón es óptimo.
 
 **$T(n)$ (`prop:va-costo`, [D]):** $\Theta(I\cdot N\cdot M)$ con $I\le\min(N,L+1)$ si todo $c_i\ge1$. Peor caso $\Theta(\min(N,L+1)NM)$; en el JSON $\Theta(\min(N,L+1)N^2)$. **No hay factor pseudo-polinomial en $L$** porque $\min(N,L+1)\le N$.
 
-**Por qué no la enumeración parcial:** cuesta $\Theta(N^5M)$ en el peor caso (`prop:va-enum`, [D]; $\binom N3$ semillas × hasta $N-3$ pasos × $N$ evaluaciones de $\Theta(M)$), frente a $\Theta(N^2M)$ en el mismo testigo; el enunciado acepta cualquiera de las dos; tampoco cubriría el modo `ambos`. Su garantía $1-1/e$ solo se cita (Sviridenko 2004 **[VERIFICAR]**).
+**Por qué no la enumeración parcial:** cuesta $\Theta(N^5M)$ en el peor caso (`prop:va-enum`, [D]; $\binom N3$ semillas × hasta $N-3$ pasos × $N$ evaluaciones de $\Theta(M)$), frente a $\Theta(N^2M)$ en el mismo testigo; el enunciado acepta cualquiera de las dos; tampoco cubriría el modo `ambos`. Su garantía $1-1/e$ solo se cita (Sviridenko 2004, a través de Kulik, Schwartz y Shachnai, arXiv:2102.12879: enumeración de subconjuntos de $\le3$ elementos y $O(n^5)$ llamadas al oráculo).
 
 **Por qué falla en `ambos` (`obs:va-ambos`, `ce:va-ambos`, [D]):** el cupo puede cortar antes de recorrer $G_l$, y entonces `lem:va-prefijo` falla. La familia: $k\ge2$, $L=k(k+1)$, sin aristas; un nodo $X$ con $a=2k+\frac12$, $c=L$; $k$ baratos con $a=2$, $c=1$; $k$ buenos con $a=2k$, $c=k+1$. Voraz por ganancia: $\{X\}$. Voraz por razón: los $k$ baratos, $f=2k$. Mejor nodo: $X$. Óptimo: los $k$ buenos, $2k^2$. Razón $\frac{4k+1}{4k^2}\to0$; con $k=4$, $8.5/32=0.2656$. **Lo único a priori es $f\ge\mathrm{OPT}/k$** (`prop:va-unok`, trivial). Es un hecho sobre **este algoritmo**, no sobre el problema.
 
@@ -490,7 +490,7 @@ Si la corrida cabe entera ($l=p$), el voraz por razón es óptimo.
 - **Ninguna política domina** (contraejemplos **[D]**): `ce:vb-unif` (gana `uniforme` en $F$ y $U$), `ce:vb-tension` (las métricas tiran en sentidos opuestos), `ce:vb-conc` (gana `concentrado` en $F$ y $U$).
 - `prop:vb-umbral` **[D]**: en la instancia de `ce:vb-unif`, `uniforme` gana en $U$ esperada si y solo si $q<q^\ast=2-\log_23\approx0.415$. **Solo en esa instancia.**
 - `cor:vb-rotacion` **[D]**: con $q=0$ y las hipótesis del teorema, si `concentrado` gana en $U$, **tiene que haber cambiado de participantes** en alguna ronda (contrarrecíproco de `teo:vb-uniforme`(c)).
-- **No resuelto:** el reparto óptimo conjunto de las $T$ rondas (`eq:vb-conjunto`). Con $S_t$ fijas se puede ver como un flujo de costo convexo **[VERIFICAR]**; no se demuestra, no se implementa y no se afirma su tiempo.
+- **No resuelto:** el reparto óptimo conjunto de las $T$ rondas (`eq:vb-conjunto`). Con $S_t$ fijas se puede ver como un flujo en una red bipartita rondas–nodos con utilidades cóncavas separables; el informe no lo estudia por esa vía: no se demuestra, no se implementa y no se afirma su tiempo.
 
 **E6: qué se midió y qué no** (`results/experimentos/E6_resumen_seed20261105_v0.1.0.csv`, `E6_medias_seed20261105_v0.1.0.csv`, `E6_comprobaciones_seed20261105_v0.1.0.csv`; Sección 7 del informe):
 - Diseño fijado antes de medir: dos políticas, $q\in\{0,0.1,0.2,0.3\}$, modo `ambos`. Bloque P: instancia de la profesora, 200 semillas. Bloque G: generador, $N=15$, $k=5$, $B=30$, $T_r\in\{3,6\}$, densidad $\{1,0.3\}$, 30 instancias por celda, 100 semillas. Holm sobre seis pruebas por celda.
@@ -509,7 +509,7 @@ Si la corrida cabe entera ($l=p$), el voraz por razón es óptimo.
 **Caso de competencia:** $U=\sum_iu_i(x_i)\bigl(1-\frac\gamma B\sum_{j\in N_S(i)}x_j\bigr)$.
 - **No separable** (`vc:prop-nosep`, [D]): la diferencia cruzada vale $-\frac\gamma B(a_p+a_q)\ln2<0$ en cada arista.
 - **Los dos voraces fallan** (`vc:ce-comp`, [D]): camino $1-2-3$, $a=(9,10,9)$, $B=2$, $\gamma=\frac12$. Óptimo único $(1,0,1)$, $18\ln2=12.4766$. Voraz de la Parte 1: $(1,1,0)$, $9.8773$. Voraz real: $(0,2,0)$, $10.9861$. Los dos ponen la primera unidad en el nodo 2. **También en grafo completo** (`vc:ce-K2`): $K_2$, $a=(10,9)$, $r=(1,5)$, $B=5$, $\gamma=1$: voraces $(1,4)$ con $12.9742$; óptimo $(0,5)$ con $9\ln6=16.1258$. Ojo: este último **todavía no tiene prueba automática** (lo dice la propia sección).
-- **NP-difícil desde Clique** (`vc:prop-np`; reducción [D], dureza de Clique [C] **[VERIFICAR]**): con $r=1$, un reparto es un conjunto $X$ y $U=\ln2\,(|X|-\frac{2\gamma}Be(X))$. Se toma el **complemento** de $F$ (un clique de $F$ es independiente en el complemento, $e(X)=0$), $a=r=1$, $B=t=k$. Si $U\ge k\ln2$ con $|X|\le k$: $k\le|X|-\frac{2\gamma}ke(X)\le|X|\le k$, todo igualdad, y $\gamma>0$ fuerza $e(X)=0$. Como $B\le n$, ni siquiera hay algoritmo pseudo-polinomial salvo P = NP.
+- **NP-difícil desde Clique** (`vc:prop-np`; reducción [D], dureza de Clique [C]: Karp 1972, p. 94, problema 3, leído en copia del original): con $r=1$, un reparto es un conjunto $X$ y $U=\ln2\,(|X|-\frac{2\gamma}Be(X))$. Se toma el **complemento** de $F$ (un clique de $F$ es independiente en el complemento, $e(X)=0$), $a=r=1$, $B=t=k$. Si $U\ge k\ln2$ con $|X|\le k$: $k\le|X|-\frac{2\gamma}ke(X)\le|X|\le k$, todo igualdad, y $\gamma>0$ fuerza $e(X)=0$. Como $B\le n$, ni siquiera hay algoritmo pseudo-polinomial salvo P = NP.
 - **Garantía (`vc:prop-cota`, `vc:teo-garantia`, [D]):** $\rho\,U^0(x)\le U^{\text{co}}(x)\le U^0(x)$ con $\rho=1-\gamma\frac{B-1}B$, porque el factor de competencia está en $[\rho,1]$ cuando $x_i\ge1$ (los vecinos tienen a lo sumo $B-1$ unidades). Luego el voraz que ignora la competencia es una $\rho$-aproximación, y $\mathrm{OPT}_0$ (sin competencia) es una **cota superior calculable**. Es **ajustada para ese voraz** (`vc:obs-ajustada`).
 - **Heurística $H$ (`vc:alg-heur`, `vc:teo-heur`, [D]):** voraz real con montículo indexado + búsqueda local de una unidad (agregar, quitar, transferir) desde las dos salidas; devuelve la mejor. Garantía $\rho$ (hereda la del voraz de la Parte 1). Costo $O(N+m+n^2+B(\Delta+1)(1+\log n)+K_{\max}n^2)$; con $K_{\max}=B$, $O(N+m+(B+1)n^2)$.
 - **No se sabe:** si $\rho$ es ajustada para $H$ (con $\gamma=1$, $B=3$ la peor razón está entre $1/3$ y $20/27$, `vc:ce-H`); ninguna razón para el voraz real solo. Un tercer arranque "todo a un nodo" daría $\max\{\rho,1/\min(n,B)\}$ (`vc:obs-tercer`, [D], **no implementado**).
@@ -668,7 +668,7 @@ Si $f(\emptyset)=c>0$, la cota vale para $f$: $f(S_k)\ge\beta_k\mathrm{OPT}+(1-\
 ### Variante (a)
 
 **P9. "¿Por qué vale $\frac12(1-\frac1e)$ si el algoritmo salta nodos que no caben? ¿Es suya la prueba? ¿Por qué no vale en `ambos`?"**
-Saltar no estropea la cota porque la salida contiene el prefijo $G_l$ (`lem:va-prefijo`) y $f$ es monótona; el primer elemento que no cabe tiene costo $\le L$ y lo cubre el mejor nodo individual (`teo:va-garantia`, pasos 6 y 7). La prueba está escrita por nosotros con el método de Khuller et al.; el voraz modificado y una constante mejor (0.357) se atribuyen a Wolsey (1982) según Tang et al. **[VERIFICAR]**. En `ambos` el cupo corta antes de recorrer $G_l$; `ce:va-ambos` da razón $\to0$.
+Saltar no estropea la cota porque la salida contiene el prefijo $G_l$ (`lem:va-prefijo`) y $f$ es monótona; el primer elemento que no cabe tiene costo $\le L$ y lo cubre el mejor nodo individual (`teo:va-garantia`, pasos 6 y 7). La prueba está escrita por nosotros con el método de Khuller et al.; el voraz modificado y una constante mejor (0.357) se atribuyen a Wolsey (1982) según Tang et al. (no leímos el original de Wolsey). Además, Leskovec et al. (2007, Teorema 3, leído) ya enuncian que el mejor entre voraz por razón y voraz por ganancia da $\frac12(1-\frac1e)$ para toda $f$ monótona y submodular: es la cota de `cor:va-dos`. Si preguntan "¿es suyo?": la prueba la escribimos nosotros, el resultado ya se conocía. En `ambos` el cupo corta antes de recorrer $G_l$; `ce:va-ambos` da razón $\to0$.
 
 **P10. "¿Por qué no implementaron la enumeración parcial con $1-1/e$?"**
 Cuesta $\Theta(N^5M)$ en el peor caso (`prop:va-enum`) frente a $\Theta(\min(N,L+1)NM)$; el enunciado pide implementar una de las dos y derivar su $T(n)$; tampoco cubriría el modo `ambos`; y ya hay una cota a posteriori por ejecución.
@@ -679,7 +679,7 @@ Cuesta $\Theta(N^5M)$ en el peor caso (`prop:va-enum`) frente a $\Theta(\min(N,L
 Ninguno. `teo:vb-uniforme` compara solo planes con la **misma** selección $S$. Con $T_r=6$, $k=5$, $R_i\le24$ sus hipótesis se cumplen ($\sum\lceil R_i/6\rceil\le20\le30$), y $D_U<0$ obliga, por `cor:vb-rotacion`, a que `concentrado` rote participantes. `uniforme` gasta exactamente $\sum_SR_i$ (87.50) y `concentrado` 176.93 (`E6_medias_seed20261105_v0.1.0.csv`). **Ya está en el texto** (`obs:vb-hipotesis`, `cor:vb-rotacion`, párrafo "Mecanismo").
 
 **P12. "Con las selecciones fijas, ¿el problema conjunto de las $T$ rondas es NP-difícil?"**
-El texto dice que, con $S_t$ fijas, se puede ver como un flujo de costo convexo en una red bipartita rondas–nodos, "para ese tipo de problema hay algoritmos exactos" **[VERIFICAR]**; no se demuestra, no se implementa y no se afirma su tiempo. Lo difícil del proceso real es que la selección depende del reparto y, con $q>0$, de fallas desconocidas.
+El informe dice que, con $S_t$ fijas, se puede ver como un flujo en una red bipartita rondas–nodos (capacidad $B$ por ronda, $R_i$ por nodo) con utilidades cóncavas separables, es decir, un flujo con costos convexos. **No lo estudia por esa vía**: no afirma que existan algoritmos, no lo demuestra, no lo implementa y no afirma su tiempo. Lo difícil del proceso real es que la selección depende del reparto y, con $q>0$, de fallas desconocidas.
 
 **P13. "¿Las fallas abaratan el algoritmo?"**
 No necesariamente: $I_t$ y $J_t$ pueden subir o bajar (si falla el mejor nodo, otro recibe más unidades). Las cotas de `prop:vb-costo` valen para toda realización porque solo usan $I_t\le2k+1$ y $J_t\le B$. **El texto ya está corregido** (`obs:vb-costo`).
@@ -744,7 +744,7 @@ Porque además está en NP (`prop:np`): el verificador calcula $f(A)$ en raciona
 ### Preguntas añadidas: honestidad
 
 **P31. "¿Qué **no** está demostrado?"**
-Ninguna garantía constante en `ambos` (está demostrado que no la hay para este algoritmo). Que $\frac12(1-\frac1e)$ sea la mejor constante. El reparto óptimo conjunto de las $T$ rondas. Qué política conviene en promedio en general. Si $\rho$ es ajustada para $H$. Ninguna razón para el voraz real de la competencia. El costo del PL del certificado. El caso promedio con poda por costo (no medido). Las causas de las desviaciones de tiempo marcadas [H]. Y las citas con [VERIFICAR] no se cotejaron con la fuente original.
+Ninguna garantía constante en `ambos` (está demostrado que no la hay para este algoritmo). Que $\frac12(1-\frac1e)$ sea la mejor constante. El reparto óptimo conjunto de las $T$ rondas. Qué política conviene en promedio en general. Si $\rho$ es ajustada para $H$. Ninguna razón para el voraz real de la competencia. El costo del PL del certificado. El caso promedio con poda por costo (no medido). Las causas de las desviaciones de tiempo marcadas [H]. Y los originales de Khuller–Moss–Naor, Wolsey, Sviridenko y Feige no se consultaron.
 
 **P32. "Su razón 1.0000 en el caso de la profesora, ¿prueba algo?"**
 No: es una medición en una instancia. Además el caso se satura (R-02): cualquier conjunto de cinco cubre casi todo ($0.9850$ del máximo), así que discrimina poco. La cota se verifica en familias sintéticas y en la instancia ajustada.
@@ -772,7 +772,7 @@ Ninguno abierto que conozcamos. Los hallados están corregidos y con prueba de r
 5. Cifras de caso promedio fuera de su modelo (A para el reparto, G para la selección; D-36).
 6. Que los tiempos **prueban** $T(n)$; ni que las constantes valen en otra máquina.
 7. Que el reparto es "polinomial" sin añadir "pseudo-polinomial en $B$"; ni que existe un exacto polinomial en $\log B$.
-8. Que Khuller–Moss–Naor, Wolsey, Sviridenko, Feige, Karp (forma exacta), Garey–Johnson (página) o el flujo convexo están verificados en la fuente original: van con [VERIFICAR] o "a nivel de resumen".
+8. Que leímos los originales de Khuller–Moss–Naor, Wolsey, Sviridenko o Feige: no es cierto; se citan a través de otras fuentes o a nivel de resumen.
 9. Que $\frac12(1-\frac1e)$ es la mejor constante, o que la prueba de la variante (a) es un resultado nuevo.
 10. Que la secuencia de $T$ rondas es óptima, o que una política domina; que `uniforme` es óptima en general (solo con la misma $S$); que la capacidad de la ronda decide el signo.
 11. Que $1-1/e$ vale con costos, o para la competencia de la variante (c) ($U^{\text{co}}$ no es monótona).

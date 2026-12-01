@@ -2,8 +2,8 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-01 15:42 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0040 (correcciones de letX: maquetación y citas), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 hash en el reporte del scribe.
-**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0040 (sin push).
+**Última actualización:** 2026-12-01 15:45 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0041 (espejos .md alineados con las citas verificadas), por orden de Claude Code (claude-opus-5-5). Commits: C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 `503eed5`; C-0041 hash en el reporte del scribe.
+**Testigo:** Claude Code (orquestador, claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0041 (sin push). Nadie trabajando: esperando al usuario.
 **Hora:** `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC (comprobado 2026-12-01): no usarlo.
 
 ## Qué es
@@ -28,7 +28,7 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 | Interfaz (D-43) | ✅ Streamlit en `ui/` (C-0019). Sin verificar: doble clic en `Iniciar_interfaz.bat`; carga por uploader; "cuatro archivos" en `ui/README.md` y `ui/envoltura.py` (son cinco) | `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat` |
 | Manual técnico | ✅ Contenido al día (C-0039); correcciones de letX (C-0040: portada, tabla de complejidad, cabeceras, cuadros 8 y 16). Compilación en letX sin verificar | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
 | Memoria compartida, hooks y modelos | ✅ T00; D-42 parcialmente reemplazada por D-44 (`theorist` y sesión principal en Opus 5.5) | `agent/`, `.claude/`, `agent/hooks/` |
-| Cierre (R10) | 🔄 Faltan: recompilación en letX del informe y del manual tras C-0040 (usuario), PDF, etiqueta final (D-41), push solo si el usuario lo pide. Espejos .md en curso (report-writer) | `agent/TASKS.md` R10 |
+| Cierre (R10) | 🔄 Faltan: recompilación en letX del informe y del manual tras C-0040 (usuario), PDF, etiqueta final (D-41), push solo si el usuario lo pide. Espejos .md alineados en C-0041 (sin VERIFICAR; pytest no ejecutado en ese bloque) | `agent/TASKS.md` R10 |
 
 ## Entorno (comprobado en T00 y C-0006 a C-0039)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
@@ -56,8 +56,8 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Commits: C-0001…C-0004 `5054456`; C-0005 `35db17c`; C-0006 `5f98f59`; C-0007 `db0c194`; C-0008 `27b71f4`; C-0009 `4376f41`; C-0010 `730c8fa`; C-0011 `72cca80`; C-0012 `6a25d0f`; C-0013 + C-0014 `586beec`; C-0015 `fec0826`; C-0016 `5beb850`; C-0017 `a3ac204`; C-0018 `0c24517`; C-0019 `01148b6`; C-0020 `f4b2c60`; C-0021 `1313f5e`; C-0022 `dded4fd`; C-0023 `03747a6`; C-0024 `473401e`; C-0025 `66c7158`; C-0026 `1ca39e3`; C-0027 `25b4ce0`; C-0028 `7f42e40`; C-0029 `c331808`; C-0030 `099e1db`; C-0031 `bea50d1`; C-0032 `3f5aabb`; C-0033 `b9aeae4`; C-0034 `f569b91`; C-0035 `72306d3`; C-0036 `73274e5`; C-0037 `36a9a47`; C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 hash en el reporte del scribe.
 
 ## Siguiente paso inmediato
-**Una acción (usuario):** recompilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (pdfLaTeX, 2 pasadas), subiendo `informe/` completo con `figuras/`, y pasar el log (buscar `Incompatible glue`, `Overfull`, `Float` y `undefined`). Después, el orquestador cierra R10 (etiqueta y PDF) solo si el usuario lo pide.
-**Encargos abiertos:** R10 (cierre, 🔄): solo tras la compilación del usuario.
+**Una acción (usuario):** recompilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (pdfLaTeX, 2 pasadas), subiendo `informe/` completo con `figuras/`, y pasar el log (buscar `Incompatible glue`, `Overfull`, `Float` y `undefined`). Después, el orquestador cierra R10 (etiqueta y PDF) solo si el usuario lo pide. Fijar la fecha exacta de entrega (Q-07).
+**Encargos abiertos:** R10 (cierre, 🔄): solo tras la compilación del usuario. Ningún agente en curso.
 
 ## Pendiente del usuario
 - **(1)** Compilar en letX `informe/main.tex` y `manual/manual_tecnico.tex` (solo al final; decisión del 2026-12-01).

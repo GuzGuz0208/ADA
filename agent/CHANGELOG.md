@@ -821,3 +821,21 @@
   - Sin verificar: recompilación en letX (no hay TeX local; un intento con un compilador portátil fue bloqueado por los permisos y no se insistió).
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0039): `8557b11`.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/`) y pasa el log; después R10 se cierra.
+
+### C-0041 · 2026-12-01 15:45 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5); alineación de espejos (report-writer, claude-sonnet-5.5) · tarea R10 (espejos .md tras las citas verificadas de C-0040)
+- **Tipo:** docs
+- **Archivos:**
+  - M `README.md` — espejo alineado con el LaTeX de C-0040 (4 líneas).
+  - M `manual/MANUAL_TECNICO.md` — título "Manual técnico", tabla de complejidad corregida, citas como en el informe.
+  - M `informe/INFORME.md` — D-45 a D-47 (corrección del orquestador: VC-1 a VC-6 ya están registrados como D-45, no "deben registrarse"); citas como en el informe.
+  - M `guia/GUIA_ESTUDIO.md` — pregunta "¿es suyo?" y citas como en el informe.
+  - M `agent/PREGUNTAS_SUSTENTACION.md` — sin "falta en el texto"; citas como en el informe.
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida).
+  - M `agent/CONTEXT.md` — estado tras C-0041; sin agentes trabajando; espera del usuario (recompilación en letX, fecha de entrega).
+  - M `agent/TASKS.md` — R10 🔄 con nota de C-0041.
+  - M `agent/log/auto_changes.log` — traza del hook (no se edita a mano).
+  - No incluidos: D `informe/informe.pdf` y D `manual/manual_tecnico.pdf` (borrados en el árbol de trabajo; el usuario los reemplazará al recompilar).
+- **Qué y por qué:** los cinco Markdown espejo quedan con las mismas citas que el LaTeX de C-0040: Karp 1972 p. 94; Garey–Johnson sec. 4.2; Khuller–Moss–Naor 1999 y Wolsey vía Tang et al.; Sviridenko vía Kulik–Schwartz–Shachnai; Leskovec et al. Teorema 3. Sin marcas [VERIFICAR] en ningún espejo.
+- **Verificación:** `grep -c VERIFICAR` sobre los cinco archivos → 0 en todos. Revisión por muestreo del orquestador, no línea a línea. Sin verificar: pytest (no ejecutado, por orden del orquestador); compilación en letX.
+- **Commit:** hash en el reporte del scribe. Commit anterior (C-0040): `503eed5`.
+- **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (2 pasadas, con `informe/figuras/`) y pasa el log; después se cierra R10 y se fija la fecha de entrega (Q-07).
