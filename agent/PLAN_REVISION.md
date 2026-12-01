@@ -84,3 +84,7 @@ Pertenencia a NP: cada término a_j(1 − Π(1 − w_ij)) ocupa O((|A|+1)ℓ) bi
 
 ## 7. Reglas que siguen vigentes
 No inventar enunciado; citas no verificadas con `\VER` / `[VERIFICAR]`; todo número sale de código ejecutado; no cambiar la lógica de `src/ada_g2/` para correr otro caso; sin `git push` salvo pedido; sin garantía teórica para cupo + costo (R-01).
+
+## 8. Correcciones posteriores al plan
+
+**H5 sube de gravedad Baja a ALTA (2026-12-01, C-0028).** El plan lo calificó Baja por error. Comprobado por el orquestador con el código actual: N=15, L=12, modo `costo`, el mejor-de-tres da f = 4 frente a OPT = 14; la cota ½(1−1/e)·14 ≈ 4.4248 se incumple. El caso docente no se afecta (costos de 2 a 7), pero el esquema admite costo 0. La corrección es la regla de D-46 (voraz por razón corregido) y la garantía de D-47, ambas en `informe/secciones/06_variante_costos.tex`. La tabla de hallazgos de arriba no se edita.

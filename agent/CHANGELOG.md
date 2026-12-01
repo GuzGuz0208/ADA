@@ -564,3 +564,25 @@
 - **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0026, docs): `1ca39e3`.
 - **Trabajo en curso, SIN REVISAR (no entra en C-0027):** sin commitear en el árbol, de otros agentes: `experimenter` (R5c) `experimentos/conteos.py` (?), `experimentos/diagnostico.py` (M), `experimentos/nucleo.py` (M), `results/experimentos/` (M: `DIAG_seed20261105_v0.1.0.csv`, `RESUMEN.md`, `ajustes_seed20261105_v0.1.0.csv`, `metadatos_seed20261105_v0.1.0.json`; ?: `E1d_*`, `E2c_*`, `E2d_*`, `E3b_*`, `E3c_*`, con sus PNG); `theorist` (variantes a y b) `informe/secciones/06_variante_costos.tex` (?) y `07_variante_rondas.tex` (?); `implementer` (variante c) `src/ada_g2/related.py` y `tests/test_variante_c.py`, cuando aparezcan. Nada verificado; no revisar el commit de C-0027 como aceptación de estos archivos.
 - **Siguiente paso:** implementer (Opus 5.5) crea `src/ada_g2/related.py` y el subcomando `relacionados` con `tests/test_variante_c.py`; después verifier revisa las demostraciones de 08.
+
+### C-0028 · 2026-12-01 08:54 · claude-haiku-5.5 (scribe, por orden de Claude Code claude-opus-5-5) · tarea T20, T21 (variantes a y b, teoría); R6; R11 (i)
+- **Tipo:** docs
+- **Archivos:**
+  - A `informe/secciones/06_variante_costos.tex` — sección `sec:va` (variante a, costos de participación): `alg:va-razon` (voraz por razón corregido, D-46); `teo:va-garantia` (½(1−1/e) demostrada para nuestra f en modo `costo`, con costos 0 y nodos con c > L tratados); `prop:va-costo` (T(n)); `prop:va-enum` (enumeración parcial, Θ(N⁵M), descrita y no elegida); `ce:va-ambos` (familia con razón → 0 en modo `ambos`); `prop:va-unok` (cota trivial OPT/k)
+  - A `informe/secciones/07_variante_rondas.tex` — sección `sec:vb` (variante b, rondas con fallas): `prop:vb-costo`; invariantes de las políticas; `teo:vb-uniforme` (uniforme óptima en utilidad de reparto bajo hipótesis; con q = 0, U = 136.2·ln 7 ≈ 265.033 frente a 262.7387 de concentrado, misma F); contraejemplos de que ninguna política domina; `prop:vb-umbral`; especificación de E6
+  - M `agent/DECISIONS.md` — D-46 (regla corregida del voraz por razón; precisa D-29) y D-47 (versión de Khuller et al. elegida: mejor entre voraz por razón y mejor nodo individual); R-01 con la actualización de C-0028
+  - M `agent/PLAN_REVISION.md` — §8 "Correcciones posteriores al plan": H5 sube de gravedad Baja a ALTA (tabla de hallazgos sin editar)
+  - M `agent/TASKS.md` — T20 🔄 (teoría ✅; implementación de H5 🔄); T21 🔄 (teoría ✅; E6 ⬜); R6 y R11 (i) con la nota de H5
+  - M `agent/CONTEXT.md` — estado por producto, testigo, siguiente paso y bloqueos
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida)
+  - M `agent/log/auto_changes.log` — traza cruda del hook
+- **Qué y por qué:** teoría de las variantes (a) y (b) del informe (T20, T21, R6). Hallazgo H5 (voraz por razón con costos 0 en modo `costo`): el mejor-de-tres da f = 4 frente a OPT = 14 con N=15, L=12, cota 4.4248; incumple la garantía. El caso docente no se afecta. Sube de Baja a Alta. `main.tex` aún no incluye 06–08. El código todavía tiene el defecto H5 hasta que el implementer corrija `src/ada_g2/select.py`.
+- **Verificación:**
+  - Orquestador (2026-12-01, script propio contra el código real, fuera del repo): H5 con N=15 (viola) y con la regla corregida (f = 14); `ce:va-ambos` k = 2..6 (4.5/8, 6.5/18, 8.5/32, 10.5/50, 12.5/72); garantía con la regla corregida, 0 violaciones en 2825 instancias aleatorias (N ≤ 8, con costos 0); caso docente con `--politica uniforme`: 6 unidades a cada nodo en cada ronda, U = 265.0330, F = 436.7386, ok; los tres contraejemplos de 07 coinciden.
+  - Orquestador: leídas completas las demostraciones de `lem:va-prefijo`, `lem:va-paso` y `teo:va-garantia`: correctas.
+  - Sin verificar: resto de demostraciones de 06 y 07 (revisión R9); `prop:vb-umbral`; citas `\VER` (Khuller–Moss–Naor 1999 original, Sviridenko 2004, Tang et al.); compilación en letX; razones mínimas de `costo` y `ambos` tras corregir H5.
+  - Pytest: no ejecutado (orden del orquestador; sin cambios de código en este commit).
+  - Scribe: solo `git status --short`, `git diff --stat`, lectura de agent/ y la hora con `zoneinfo`. (`TZ=America/Bogota date` en Git Bash devolvió UTC; no usado.)
+- **Pendiente anotado por theorist sobre `informe/secciones/03_optimalidad_y_cota.tex` (no tocado aquí):** en "Solución completa", J_t(1+log|S_t|) debe ser Σ_j(1+log h_{t,j}) (con topes que se agotan, solo O); en `ambos`, I_t ≤ 2k+1. Lo corrige el orquestador.
+- **Commit:** pendiente (hash en el reporte del scribe). Commit anterior (C-0027, docs): `25b4ce0`.
+- **Siguiente paso:** implementer (Opus 5.5) corrige H5 en `src/ada_g2/select.py` según D-46, quita el xfail de `tests/test_h5_razon.py` y ejecuta `.venv/Scripts/python.exe -m pytest -q`.

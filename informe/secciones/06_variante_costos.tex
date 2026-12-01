@@ -1,0 +1,365 @@
+% ============================================================
+% Sección 6 — Variante (a): costos de participación distintos (cobertura con presupuesto).
+%   - Voraz por razón CORREGIDO (hallazgo H5): pseudocódigo, invariante, costeo línea a línea.
+%   - Garantía 1/2(1-1/e) del mejor de {razón, mejor nodo individual}, DEMOSTRADA por nosotros
+%     para f monótona, submodular y f(vacío)=0 (método de Khuller, Moss y Naor 1999).
+%   - Enumeración parcial (1-1/e): descrita y costeada; no implementada.
+%   - Modo ambos: sin garantía; familia de contraejemplos.
+% Los ejemplos numéricos de esta sección son cálculos exactos a mano; cada uno lleva un
+% comentario "VERIFIER" con lo que el verifier debe comprobar por código.
+% ============================================================
+\section{Variante (a): costos de participación distintos}\label{sec:va}
+
+\paragraph{Qué pide el enunciado.} En esta variante cada nodo tiene un costo de participación $c_i$ y, en lugar del cupo $k$, hay un presupuesto de participación $L$ por ronda. Es la \emph{cobertura máxima con presupuesto} (\emph{budgeted maximum coverage}). El enunciado \cite[§3.4]{enunciado} advierte que el voraz simple ya no garantiza $1-1/e$. Exige implementar y citar correctamente una de dos versiones de Khuller, Moss y Naor \cite{kmn1999}: (i) el mejor entre el voraz por razón utilidad/costo y el mejor nodo individual, con garantía $\frac12(1-\frac1e)$, o (ii) la versión con enumeración parcial, con garantía $1-\frac1e$. Además pide derivar la función de eficiencia de la versión elegida. En nuestro código esta variante es el modo \texttt{costo}: la Definición~\ref{def:seleccion} con la única restricción $\sum_{i\in S}c_i\le L$.
+
+\paragraph{Qué hacemos, en orden.} (1) Fijamos con precisión el voraz por razón y corregimos un defecto con costos $0$ (hallazgo H5): Algoritmo~\ref{alg:va-razon}. (2) Elegimos la versión (i). (3) \textbf{Demostramos} su garantía $\frac12(1-\frac1e)$ para cualquier $f$ monótona y submodular con $f(\emptyset)=0$, que es el caso de nuestra $f$ (Teorema~\ref{teo:va-garantia}). (4) Deducimos su $T(n)$ (Proposición~\ref{prop:va-costo}). (5) Describimos la versión (ii), su costo y por qué no la elegimos. (6) Explicamos por qué en el modo \texttt{ambos} no hay garantía constante y damos una familia de contraejemplos. El problema sigue siendo NP-difícil en el modo \texttt{costo} (Corolario~\ref{cor:opt}(b)), así que no se busca un exacto polinomial.
+
+% ------------------------------------------------------------
+\subsection{Qué se cita y qué se demuestra}\label{sec:va-cita}
+
+\paragraph{El resultado de Khuller, Moss y Naor.} Su problema es la cobertura máxima con presupuesto: un universo de elementos con pesos $p_j\ge0$, una familia de conjuntos con costos y un presupuesto $L$. Se eligen conjuntos de costo total $\le L$ que maximicen el peso total de los elementos \emph{cubiertos}, es decir, una función de cobertura con pesos aditivos sobre los elementos. Para ese problema prueban las garantías (i) y (ii). La atribución está en el enunciado \cite{enunciado}. La confirmamos en una fuente secundaria (Tang, Tang, Lim, Han, Li y Yuan, arXiv:2008.05391), que además menciona un segundo factor, $1-1/\sqrt e$, que Khuller et al.\ enuncian para el voraz modificado, y señala un vacío en su prueba. No consultamos el texto original de \cite{kmn1999} \VER.
+
+\paragraph{Por qué no basta con citarlo.} Nuestra $f$ es una cobertura \emph{probabilística} (D-02): el objetivo $j$ queda cubierto con probabilidad $1-\prod_{i\in S}(1-w_{ij})$, no con certeza. La instancia no viene dada como una cobertura con pesos, así que trasladar la garantía de \cite{kmn1999} sin más sería extrapolarla (la Observación~\ref{obs:va-representacion} precisa qué relación hay). Lo que sí sabemos es que $f$ es monótona, submodular y cumple $f(\emptyset)=0$ (Lema~\ref{lem:submodular}). Por eso \textbf{demostramos} la garantía para toda función con esas tres propiedades. La prueba sigue el método de \cite{kmn1999}: seguir la secuencia del voraz por razón hasta el primer elemento que no cabe. Nosotros la adaptamos a funciones submodulares, a costos $0$ y a la regla de saltar los candidatos que no caben (D-29). En resumen: \textbf{el método es de Khuller, Moss y Naor; el enunciado para nuestra $f$ y su prueba son nuestros.} En la literatura posterior hay resultados análogos para funciones submodulares, por ejemplo el mejor de dos voraces de Leskovec et al.\ (KDD 2007) \VER. No los usamos.
+
+\begin{observacion}[relación exacta con la cobertura con pesos; demostrado por nosotros]\label{obs:va-representacion}
+Vista solo como función de conjunto, $f$ \emph{sí} coincide con una cobertura con pesos, pero sobre $M\cdot2^N$ elementos. Para cada objetivo $j$ y cada $Y\subseteq V$ se crea un elemento $(j,Y)$ de peso $p_{j,Y}=a_j\prod_{i\in Y}w_{ij}\prod_{i\in V\setminus Y}(1-w_{ij})\ge0$, que el candidato $i$ cubre si y solo si $i\in Y$. El peso no cubierto por $S$ en el objetivo $j$ es $\sum_{Y\cap S=\emptyset}p_{j,Y}=a_j\prod_{i\in S}(1-w_{ij})\cdot\prod_{i\in V\setminus S}\bigl(w_{ij}+(1-w_{ij})\bigr)=a_j\prod_{i\in S}(1-w_{ij})$, y como $\sum_Yp_{j,Y}=a_j$, el peso cubierto total es $f(S)$. Por eso no es extraño que la misma constante valga. No nos apoyamos en esta vía por tres razones: la instancia de cobertura es de tamaño exponencial; habría que comprobar en el texto original que su prueba no depende del número de elementos ni excluye los costos $0$, y no lo hemos consultado; y la prueba directa siguiente vale para \emph{toda} $f$ monótona y submodular.
+\end{observacion}
+
+\begin{definicion}[modo \texttt{costo}: problema y notación]\label{def:va}
+Sea $C\subseteq V$ el conjunto de candidatos de la ronda (en una ejecución aislada, $C=V$), $c_i\in\Nat$ los costos y $L\in\Nat$ el presupuesto. Para $Y\subseteq V$ escribimos $c(Y)=\sum_{i\in Y}c_i$. Un conjunto $S\subseteq C$ es \emph{factible} si $c(S)\le L$, y $\OPT=\max\{f(S):S\subseteq C,\ c(S)\le L\}$. El máximo existe porque hay finitos conjuntos y $\emptyset$ es factible. Sean $C'=\{i\in C:c_i\le L\}$ y, para $S\subseteq C'$, $\Delta(i\mid S)=f(S\cup\{i\})-f(S)$,
+\[
+F(S)=\{i\in C'\setminus S:\ \Delta(i\mid S)>0\}\ \ \text{(útiles)},\qquad
+F_L(S)=\{i\in F(S):\ c(S)+c_i\le L\}\ \ \text{(útiles que caben)}.
+\]
+\end{definicion}
+
+\begin{definicion}[regla de elección del voraz por razón]\label{def:va-regla}
+Para $S$ fijo y $i\in F(S)$ definimos la \emph{prioridad}
+\[
+\pi_S(i)=\begin{cases}\bigl(1,\ \Delta(i\mid S),\ -i\bigr)&\text{si }c_i=0,\\[2pt]
+\bigl(0,\ \Delta(i\mid S)/c_i,\ -i\bigr)&\text{si }c_i>0,\end{cases}
+\]
+y comparamos prioridades en orden lexicográfico. Primero van los nodos de costo $0$ (razón $+\infty$) y, entre ellos, el de mayor ganancia. Si no hay ninguno, va el de mayor razón ganancia/costo. Los empates se resuelven por menor índice (D-12). Como la tercera componente distingue nodos distintos, el orden es total y estricto: todo $X\subseteq F(S)$ no vacío tiene un único máximo, que denotamos $\max_{\pi_S}X$.
+\end{definicion}
+
+% ------------------------------------------------------------
+\subsection{El voraz por razón corregido}\label{sec:va-alg}
+
+\begin{algorithm}[h]
+\caption{\textsc{VorazRazón} (corregido: solo candidatos útiles; primero los de costo $0$)}\label{alg:va-razon}
+\textbf{Forma/Tipo/Nombre:} E: enteros $N,M,k_{\max}$; E: entero $L$; E: arreglo real $a[1..M]$; E: matriz real $w[1..N][1..M]$; E: arreglo entero $c[1..N]$; E: arreglo booleano $cand[1..N]$; S: conjunto $S$; S: real $f$; S: entero $costo$.
+\begin{algorithmic}[1]
+\Require $N,M\ge1$; $a_j\ge0$; $w_{ij}\in[0,1]$; $c_i\in\Nat$; $L\in\Nat$; $k_{\max}\in\Nat$ (en el modo \texttt{costo}, $k_{\max}=|C|$ con $C=\{i:cand[i]\}$).
+\Ensure $S\subseteq C$, $|S|\le k_{\max}$, $costo=c(S)\le L$, $f=f(S)$; al salir, $|S|=k_{\max}$ o $F_L(S)=\emptyset$; y cada elemento agregado fue $\max_{\pi_S}F_L(S)$ para el $S$ de ese momento.
+\For{$j=1$ \textbf{hasta} $M$}
+  \State $R[j]\gets1$
+\EndFor
+\State $S\gets\emptyset$;\ $enS[1..N]\gets$ falso;\ $f\gets0$;\ $costo\gets0$;\ $seguir\gets$ verdadero
+\While{$seguir$ \textbf{y} $|S|<k_{\max}$}
+  \State $mejor\gets0$;\ $cl^\ast\gets-1$;\ $p^\ast\gets0$;\ $g^\ast\gets0$
+  \For{$i=1$ \textbf{hasta} $N$}
+    \If{$cand[i]$ \textbf{y no} $enS[i]$ \textbf{y} $costo+c[i]\le L$}
+      \State $d\gets0$
+      \For{$j=1$ \textbf{hasta} $M$}
+        \State $d\gets d+a[j]\cdot w[i][j]\cdot R[j]$
+      \EndFor
+      \If{$d>0$} \Comment{solo candidatos útiles}
+        \State \textbf{si} $c[i]=0$ \textbf{entonces} $(cl,p)\gets(1,d)$ \textbf{si no} $(cl,p)\gets(0,\,d/c[i])$
+        \If{$cl>cl^\ast$ \textbf{o} ($cl=cl^\ast$ \textbf{y} $p>p^\ast$)} \Comment{``$>$'' estricto: menor índice}
+          \State $mejor\gets i$;\ $cl^\ast\gets cl$;\ $p^\ast\gets p$;\ $g^\ast\gets d$
+        \EndIf
+      \EndIf
+    \EndIf
+  \EndFor
+  \If{$mejor=0$}
+    \State $seguir\gets$ falso \Comment{$F_L(S)=\emptyset$: nadie útil cabe}
+  \EndIf
+  \If{$seguir$}
+    \State $S\gets S\cup\{mejor\}$;\ $enS[mejor]\gets$ verdadero;\ $f\gets f+g^\ast$;\ $costo\gets costo+c[mejor]$
+    \For{$j=1$ \textbf{hasta} $M$}
+      \State $R[j]\gets R[j]\cdot(1-w[mejor][j])$
+    \EndFor
+  \EndIf
+\EndWhile
+\State \Return $(S,f,costo)$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Qué cambia respecto a la regla anterior (hallazgo H5).} La versión anterior de \cod{select.py::voraz} con criterio de razón daba puntaje $+\infty$ a \emph{todo} candidato de costo $0$ que cabe, aunque su ganancia fuera $0$. Ese nodo ganaba el \texttt{argmax} y, como su ganancia era $\le0$, el ciclo terminaba aunque quedaran candidatos útiles. El Algoritmo~\ref{alg:va-razon} solo compara candidatos con $d>0$ (línea 11). Por eso, cuando no elige a nadie, no queda ningún candidato útil que quepa, y no antes. Las líneas 12--14 implementan la prioridad $\pi_S$ de la Definición~\ref{def:va-regla}: la clase $cl$ separa costo $0$ de costo positivo, $p$ es la ganancia o la razón, y la comparación estricta, recorriendo $i$ en orden creciente, deja el menor índice entre empatados. El criterio por ganancia (\cod{voraz} con criterio de ganancia) no cambia: ya se detenía solo cuando la mayor ganancia factible era $\le0$, lo que equivale a $F_L(S)=\emptyset$.
+
+\begin{proposicion}[correctitud del Algoritmo~\ref{alg:va-razon}; demostrado por nosotros]\label{prop:va-correcto}
+Bajo su precondición, el Algoritmo~\ref{alg:va-razon} termina tras a lo sumo $|C|+1$ iteraciones del ciclo de la línea 4 y cumple su poscondición.
+\end{proposicion}
+\begin{proof}
+Por lazo invariante \cite[§2.3]{notas}. \emph{Invariante}, antes de cada evaluación de la línea 4: (I1) $S\subseteq C$, $enS$ es el indicador de $S$ y $|S|\le k_{\max}$; (I2) $costo=c(S)\le L$; (I3) $f=f(S)$ y $R[j]=\prod_{l\in S}(1-w_{lj})$ para todo $j$; (I4) si $seguir$ es falso, $F_L(S)=\emptyset$.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Inicialización.} $S=\emptyset$, $costo=0\le L$, $f=0=f(\emptyset)$, $R\equiv1$ (producto vacío) y $seguir$ es verdadero.
+\item \emph{Mantenimiento, búsqueda.} En la iteración, la línea 7 deja pasar exactamente los $i\in C\setminus S$ con $c(S)+c_i\le L$. Un $i$ con $c_i>L$ nunca pasa, porque $c(S)\ge0$; luego los que pasan están en $C'$. Para ellos, las líneas 8--10 calculan $d=\sum_ja_jw_{ij}R_j=\Delta(i\mid S)$, por (I3) y la fórmula~\eqref{eq:delta} (válida porque $i\notin S$). La línea 11 se queda con los de $F_L(S)$. Las líneas 12--14 guardan el máximo de $\pi_S$ entre ellos: a igual clase gana la $p$ mayor, y a igual $(cl,p)$ el primero visitado, que es el de menor índice. Luego, al terminar el ciclo de la línea 6, $mejor=0$ si y solo si $F_L(S)=\emptyset$, y en otro caso $mejor=\max_{\pi_S}F_L(S)$ y $g^\ast=\Delta(mejor\mid S)$.
+\item \emph{Mantenimiento, actualización.} Si $mejor=0$, la línea 16 pone $seguir$ en falso con $F_L(S)=\emptyset$: vale (I4) y $S$ no cambia. Si no, la línea 18 agrega $mejor$. (I1) se mantiene porque el ciclo entró con $|S|<k_{\max}$. (I2) se mantiene porque $mejor$ pasó la línea 7. Para (I3), $f+g^\ast=f(S\cup\{mejor\})$, y las líneas 19--20 multiplican cada $R_j$ por $1-w_{mejor,j}$.
+\item \emph{Terminación.} Cada iteración agrega un elemento nuevo de $C$ o pone $seguir$ en falso. Hay a lo sumo $|C|$ de las primeras y una de la segunda. Al salir, o $|S|=k_{\max}$, o $seguir$ es falso y, por (I4), $F_L(S)=\emptyset$. Con (I1)--(I3) y la elección de (2) se obtiene la poscondición.
+\end{enumerate}
+\end{proof}
+
+\begin{observacion}[saltar frente a descartar]\label{obs:va-descartar}
+En la formulación que describe la fuente secundaria (arXiv:2008.05391) para el voraz modificado de \cite{kmn1999}, se toma, entre los elementos que quedan, el de mayor razón; si cabe se agrega y si no cabe se \emph{descarta} para siempre. El Algoritmo~\ref{alg:va-razon} elige el de mayor prioridad entre los que \emph{caben}. Ambas producen la misma secuencia de elementos útiles agregados, para un mismo orden de prioridad. Como $c\ge0$, $costo=c(S)$ nunca baja, así que un elemento que no cabe en un momento no cabe en ningún momento posterior: descartarlo o saltarlo da lo mismo. Además, mientras $S$ no cambia, la formulación con descarte recorre los elementos de mayor a menor prioridad y agrega el primero que cabe, que es justamente el máximo entre los que caben. La regla para los costos $0$ es una precisión nuestra: no comprobamos cómo los trata \cite{kmn1999} \VER.
+\end{observacion}
+
+% ------------------------------------------------------------
+\subsection{Garantía $\frac12(1-\frac1e)$ del mejor de dos}\label{sec:va-garantia}
+
+La prueba compara la salida del algoritmo con una \emph{corrida de referencia} que nunca se ejecuta: el mismo voraz, pero sin la prueba de ``cabe''.
+
+\begin{definicion}[corrida de referencia]\label{def:va-referencia}
+Sea $G_0=\emptyset$ y, mientras $F(G_{i-1})\ne\emptyset$, sean $g_i=\max_{\pi_{G_{i-1}}}F(G_{i-1})$ y $G_i=G_{i-1}\cup\{g_i\}$. La corrida termina en algún $G_p$ con $F(G_p)=\emptyset$, porque cada paso agrega un elemento nuevo de $C'$ ($p\le|C'|$). Como $c\ge0$, $c(G_0)\le c(G_1)\le\dots\le c(G_p)$. Sea $l$ el mayor índice con $c(G_l)\le L$; existe porque $c(G_0)=0\le L$. Si $l<p$, entonces $c(G_{l+1})>L$: $g_{l+1}$ es el \textbf{primer elemento que no cabe}.
+\end{definicion}
+
+\begin{lema}[el prefijo que cabe está en la salida; demostrado por nosotros]\label{lem:va-prefijo}
+Sea $S^{\mathrm r}$ la salida del Algoritmo~\ref{alg:va-razon} sobre $C$, en el modo \texttt{costo} ($k_{\max}=|C|$). Entonces sus primeros $l$ elementos agregados son $g_1,\dots,g_l$, en ese orden; en particular $G_l\subseteq S^{\mathrm r}$. Si además $l=p$, entonces $S^{\mathrm r}=G_p$.
+\end{lema}
+\begin{proof}
+Por inducción sobre $i=1,\dots,l$: suponemos que tras $i-1$ elementos agregados el algoritmo tiene $S=G_{i-1}$ y probamos que el siguiente es $g_i$.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{El ciclo no se detiene.} $|S|=i-1<l\le|C'|\le|C|=k_{\max}$. Además $g_i\in F(G_{i-1})$ y $c(G_{i-1})+c_{g_i}=c(G_i)\le L$ (porque $i\le l$), así que $g_i\in F_L(G_{i-1})\neq\emptyset$.
+\item \emph{El algoritmo elige $g_i$.} Por la Proposición~\ref{prop:va-correcto}, elige $\max_{\pi}F_L(G_{i-1})$. Como $F_L\subseteq F$, $g_i$ es el máximo de $F$ y $g_i\in F_L$, también es el máximo de $F_L$ (el orden es total y estricto).
+\item Si $l=p$, tras $p$ pasos $S=G_p$ y $F_L(G_p)\subseteq F(G_p)=\emptyset$: el algoritmo se detiene con $S^{\mathrm r}=G_p$.
+\end{enumerate}
+Como $f$ es monótona, de $G_l\subseteq S^{\mathrm r}$ se sigue $f(S^{\mathrm r})\ge f(G_l)$. \textbf{Saltar los que no caben no estropea la cota}: el conjunto final contiene el prefijo $G_l$, que es el que entra en la cuenta.
+\end{proof}
+
+\begin{lema}[desigualdad por pasos; demostrado por nosotros]\label{lem:va-paso}
+Sea $f$ con (H1) $f(\emptyset)=0$, (H2) monótona y (H3) submodular, y sean $c\ge0$. Para todo $1\le i\le p$:
+\[
+f(G_i)-f(G_{i-1})\ \ge\ \frac{c_{g_i}}{L}\,\bigl(\OPT-f(G_{i-1})\bigr)\qquad\text{si }c_{g_i}>0,
+\]
+y $f(G_i)-f(G_{i-1})>0$ si $c_{g_i}=0$. Si $c_{g_i}>0$, entonces $L\ge c_{g_i}>0$, porque $g_i\in C'$, y el cociente está bien definido.
+\end{lema}
+\begin{proof}
+Si $c_{g_i}=0$, la afirmación es $\Delta(g_i\mid G_{i-1})>0$, que vale porque $g_i\in F(G_{i-1})$. Supongamos $c_{g_i}>0$ y sea $O$ un conjunto factible con $f(O)=\OPT$.
+\begin{enumerate}[label=(\arabic*)]
+\item $O\subseteq C'$: para $o\in O$, $c_o\le c(O)\le L$ porque $c\ge0$.
+\item Por (H2) y (H3), con la suma telescópica del paso (2) del Teorema~\ref{teo:nwf}:
+$\OPT=f(O)\le f(O\cup G_{i-1})\le f(G_{i-1})+\sum_{o\in O\setminus G_{i-1}}\Delta(o\mid G_{i-1})$.
+\item Sea $\rho=\Delta(g_i\mid G_{i-1})/c_{g_i}>0$. Para cada $o\in O\setminus G_{i-1}$ vale $\Delta(o\mid G_{i-1})\le\rho\,c_o$. En efecto: si $\Delta(o\mid G_{i-1})=0$, se cumple porque $\rho c_o\ge0$ (y $\Delta\ge0$ por (H2)). Si $\Delta(o\mid G_{i-1})>0$, entonces $o\in F(G_{i-1})$, por (1). Si $c_o$ fuera $0$, la prioridad de $o$ tendría primera componente $1$ y la de $g_i$, primera componente $0$: $o$ superaría a $g_i$, lo que contradice que $g_i$ es el máximo. Luego $c_o>0$, ambas prioridades tienen primera componente $0$ y la maximalidad de $g_i$ da $\Delta(o\mid G_{i-1})/c_o\le\rho$.
+\item Sumando y usando $c\ge0$ y la factibilidad de $O$: $\sum_{o\in O\setminus G_{i-1}}\Delta(o\mid G_{i-1})\le\rho\,c(O\setminus G_{i-1})\le\rho\,c(O)\le\rho L$.
+\item De (2) y (4): $\OPT-f(G_{i-1})\le\rho L=L\,\Delta(g_i\mid G_{i-1})/c_{g_i}$. Al multiplicar por $c_{g_i}/L>0$ se obtiene la desigualdad.
+\end{enumerate}
+\end{proof}
+
+\begin{teorema}[garantía del mejor de dos en el modo \texttt{costo}; demostrado por nosotros con el método de \cite{kmn1999}]\label{teo:va-garantia}
+Sea $f:2^V\to\Rea$ con (H1) $f(\emptyset)=0$, (H2) monótona y (H3) submodular; sean (C1) $c_i\ge0$ y $L\ge0$, y (C2) la única restricción es $c(S)\le L$ (modo \texttt{costo}). (Las hipótesis de costo se llaman C1 y C2 para no confundirlas con la (H4) del Teorema~\ref{teo:nwf} ni con el hallazgo H5.) Sean $S^{\mathrm r}$ la salida del Algoritmo~\ref{alg:va-razon} sobre $C$ y $e^\ast$ un nodo de $C'$ con $f(\{e^\ast\})=\max_{i\in C'}f(\{i\})$, el \emph{mejor nodo individual factible} (si $C'=\emptyset$, el único conjunto factible es $\emptyset$, $\OPT=0$ y no hay nada que probar). Entonces $S^{\mathrm r}$ y $\{e^\ast\}$ son factibles y
+\begin{enumerate}[label=(\alph*),nosep]
+\item $f(S^{\mathrm r})+f(\{e^\ast\})\ \ge\ \bigl(1-\frac1e\bigr)\OPT$;
+\item $\max\{f(S^{\mathrm r}),\,f(\{e^\ast\})\}\ \ge\ \frac12\bigl(1-\frac1e\bigr)\OPT\approx0.316\,\OPT$;
+\item si la corrida de referencia cabe entera ($l=p$), $f(S^{\mathrm r})=\OPT$.
+\end{enumerate}
+Por el Lema~\ref{lem:submodular}, nuestra $f$ cumple (H1)--(H3) con $a_j\ge0$ y $w_{ij}\in[0,1]$, y el programa valida $c_i\in\Nat$.
+\end{teorema}
+\begin{proof}
+$S^{\mathrm r}$ es factible por la Proposición~\ref{prop:va-correcto}, y $\{e^\ast\}$ lo es porque $c_{e^\ast}\le L$. Además $\OPT\ge f(\emptyset)=0$ por (H1) y (H2).
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Caso $l=p$.} Por el Lema~\ref{lem:va-prefijo}, $S^{\mathrm r}=G_p$. Como $F(G_p)=\emptyset$ y $\Delta\ge0$ por (H2), todo $o\in C'\setminus G_p$ tiene $\Delta(o\mid G_p)=0$. Un óptimo $O$ está contenido en $C'$, así que, como en el paso (2) del Lema~\ref{lem:va-paso}, $\OPT\le f(G_p)+\sum_{o\in O\setminus G_p}\Delta(o\mid G_p)=f(G_p)$. Como $G_p$ es factible, $f(S^{\mathrm r})=\OPT$. Esto prueba (c), y (a) y (b) se siguen porque $f(\{e^\ast\})\ge0$.
+\item \emph{Caso $l<p$.} Existe $g_{l+1}$, con $c(G_{l+1})>L\ge c(G_l)$. Luego $c_{g_{l+1}}>0$, y como $g_{l+1}\in C'$, $0<c_{g_{l+1}}\le L$.
+\item Sea $\delta_i=\OPT-f(G_i)$. Para $1\le i\le l+1$, el Lema~\ref{lem:va-paso} da $\delta_i\le\bigl(1-\frac{c_{g_i}}{L}\bigr)\delta_{i-1}$. Si $c_{g_i}>0$ es una reescritura directa del lema. Si $c_{g_i}=0$, el factor es $1$ y la desigualdad dice $f(G_i)\ge f(G_{i-1})$. En el caso $L=0$ todos los $g_i$ tienen costo $0$ y $l=p$ (caso (1)), así que aquí $L>0$. Cada factor está en $[0,1]$, porque $0\le c_{g_i}\le L$.
+\item Encadenando las desigualdades, lo que es válido porque los factores son $\ge0$, y usando $\delta_0=\OPT$ por (H1):
+$\delta_{l+1}\le\prod_{i=1}^{l+1}\bigl(1-\frac{c_{g_i}}{L}\bigr)\OPT$.
+\item Como $1-z\le e^{-z}$ para todo real $z$, el producto es a lo sumo $\exp\bigl(-\sum_{i\le l+1}c_{g_i}/L\bigr)=e^{-c(G_{l+1})/L}<e^{-1}$, porque $c(G_{l+1})>L$. Como $\OPT\ge0$: $\delta_{l+1}\le e^{-1}\OPT$, es decir $f(G_{l+1})\ge(1-\frac1e)\OPT$.
+\item Por (H3), con $\emptyset\subseteq G_l$ y $g_{l+1}\notin G_l$, y por (H1):
+$f(G_{l+1})=f(G_l)+\Delta(g_{l+1}\mid G_l)\le f(G_l)+\Delta(g_{l+1}\mid\emptyset)=f(G_l)+f(\{g_{l+1}\})$.
+\item Por el Lema~\ref{lem:va-prefijo} y (H2), $f(G_l)\le f(S^{\mathrm r})$. Como $g_{l+1}\in C'$, $\{g_{l+1}\}$ es un conjunto unitario factible y $f(\{g_{l+1}\})\le f(\{e^\ast\})$. Con (5) y (6) se obtiene (a).
+\item (b): el máximo de dos números es al menos su promedio, y por (a) ese promedio es $\ge\frac12(1-\frac1e)\OPT$.
+\end{enumerate}
+\end{proof}
+
+\noindent\textbf{En las rondas} el conjunto $C$ es el de los disponibles $A_t$ (Sección~\ref{sec:vb}), y la garantía es respecto al óptimo sobre $A_t$, igual que en la Observación~\ref{obs:parada}.
+
+\begin{observacion}[dónde se usa cada hipótesis y qué pasa si falta]\label{obs:va-hipotesis}
+\textbf{(H1)} $f(\emptyset)=0$: en (4), para $\delta_0=\OPT$; en (6), para $\Delta(g\mid\emptyset)=f(\{g\})$; y para $\OPT\ge0$ en (5). \textbf{(H2)} monotonía: en el paso (2) del Lema~\ref{lem:va-paso} ($f(O)\le f(O\cup G)$) y en su paso (3) ($\Delta\ge0$); en (1) y en (7) del teorema, que es donde se justifica \emph{saltar} a los que no caben. \textbf{(H3)} submodularidad: en el paso (2) del lema y en el paso (6) del teorema. \textbf{(C1)} $c\ge0$: para $O\subseteq C'$ y $c(O\setminus G)\le c(O)$ en el lema; para que $c(G_i)$ no decrezca, lo que da el prefijo que cabe; y para que lo que no cabe no vuelva a caber (Observación~\ref{obs:va-descartar}). \textbf{Nodos con $c_i>L$}: no están en ningún conjunto factible, así que quitarlos no cambia $\OPT$. Hay que quitarlos de la corrida de referencia: si no, $g_{l+1}$ podría tener $c_{g_{l+1}}>L$, $\{g_{l+1}\}$ no sería factible y el paso (7) fallaría; además los factores $1-c/L$ podrían ser negativos y el paso (4) no se podría encadenar. \textbf{Costos $0$}: el paso (3) del lema necesita que, cuando se elige un nodo de costo positivo, ningún nodo de costo $0$ sea útil; lo garantiza la clase de $\pi_S$. \textbf{(C2)} solo presupuesto: en el paso (1) del Lema~\ref{lem:va-prefijo} ($|S|<k_{\max}$ mientras se recorre el prefijo); ver la Sección~\ref{sec:va-ambos}. \textbf{Desempates}: no se usan, porque cualquier orden total sirve.
+\end{observacion}
+
+\begin{contraejemplo}[el voraz por razón solo puede ser arbitrariamente malo]\label{ce:va-razon}
+Es el ejemplo de la hipótesis (H4) del Teorema~\ref{teo:nwf} en la Sección~\ref{sec:cota}, escrito en nuestra familia. $N=M=2$, $W=I_2$ (sin aristas), $a=(2,L)$, $c=(1,L)$, $L\ge3$. Las razones son $2/1=2$ y $L/L=1$: el voraz por razón elige el nodo 1 y después el nodo 2 no cabe ($1+L>L$). Obtiene $f=2$, mientras que $\OPT=f(\{2\})=L$: la razón es $2/L\to0$. El mejor nodo individual es el nodo 2, con $f=L=\OPT$. En la prueba: $l=1$, $g_2$ es el nodo 2 y $f(G_2)=2+L\ge(1-\frac1e)L$, pero casi todo ese valor está en $\{g_{l+1}\}$. Por eso hace falta el segundo candidato.
+% VERIFIER: con L=10: voraz(razon) -> S=[0], f=2; mejor_singleton -> [1], f=10; fuerza bruta (modo costo) -> 10.
+\end{contraejemplo}
+
+\begin{contraejemplo}[el voraz por ganancia solo también puede serlo]\label{ce:va-ganancia}
+$N=M=L+1$, $W=I_{L+1}$, $a=(2,1,\dots,1)$, $c=(L,1,\dots,1)$, $L\ge3$. El voraz por ganancia elige el nodo 1 (ganancia $2$), que agota el presupuesto: $f=2$. El óptimo toma los nodos $2,\dots,L+1$: $\OPT=L$. El voraz por razón (corregido) los elige: sus razones son $1>2/L$.
+% VERIFIER: con L=10 (N=11): voraz(ganancia) f=2; voraz(razon) f=10; fuerza bruta 10.
+\end{contraejemplo}
+
+\begin{contraejemplo}[la regla anterior (H5) rompe la garantía, incluso en el mejor de tres]\label{ce:va-h5}
+\emph{Instancia pequeña} (la del hallazgo H5): $N=M=3$, $W=I_3$ con $w_{12}=w_{21}=1$, $a=(5,4,3)$, $c=(0,0,1)$, $L=10$. Las ganancias iniciales son $9$, $9$ y $3$. La regla anterior elige el nodo 1 (puntaje $+\infty$). Después el nodo 2 tiene ganancia $0$ pero puntaje $+\infty$, gana el \texttt{argmax} y el ciclo termina: $f=9$, frente a $\OPT=f(\{1,3\})=12$. El Algoritmo~\ref{alg:va-razon} elige el nodo 1, descarta el nodo 2 por inútil (línea 11) y elige el nodo 3: $f=12$.
+
+\emph{Instancia que viola la cota}: $N=M=15$, $L=12$, sin más aristas que $w_{23}=w_{32}=1$. El nodo 1 tiene $a_1=2$ y $c_1=12$; los nodos 2 y 3 tienen $a=1$ y $c=0$; los nodos $4,\dots,15$ tienen $a=1$ y $c=1$. Con la regla anterior, el voraz por ganancia elige el nodo 1 (ganancia $2$, empatado con 2 y 3, menor índice), que agota $L$, y luego el nodo 2: $f=4$. El de razón elige el nodo 2 y se detiene en el nodo 3, de ganancia $0$: $f=2$. El mejor nodo individual da $f=2$. El mejor de los tres vale $4$. El óptimo es $\{2,4,5,\dots,15\}$, con costo $12$ y $\OPT=14$, y $4<\frac12(1-\frac1e)\cdot14\approx4.42$. El Algoritmo~\ref{alg:va-razon} elige el nodo 2, descarta el nodo 3 (ganancia $0$) y toma los nodos $4,\dots,15$ (razón $1>2/12$): $f=14=\OPT$. Conclusión: H5 no era un detalle de presentación. Con la regla anterior el Lema~\ref{lem:va-prefijo} falla, porque el algoritmo se detiene antes de recorrer el prefijo que cabe.
+% VERIFIER (indices 0-based en el codigo):
+%  (1) instancia pequena: version anterior voraz(razon) S=[0], f=9; corregida S=[0,2], f=12; optimo 12.
+%  (2) N=15: version anterior seleccionar(modo costo) f=4 (voraz_ganancia S=[0,1]; razon S=[1] f=2; singleton [0] f=2);
+%      corregida: voraz(razon) S=[1,3,4,...,14], f=14; fuerza bruta (kmax=15, L=12) = 14.
+\end{contraejemplo}
+
+\begin{corolario}[el voraz por ganancia sustituye al nodo individual; demostrado por nosotros]\label{cor:va-dos}
+Con las hipótesis del Teorema~\ref{teo:va-garantia}, sea $S^{\mathrm g}$ la salida del voraz por ganancia (\cod{select.py::voraz} con criterio de ganancia) en el modo \texttt{costo}. Entonces $f(S^{\mathrm g})\ge f(\{e^\ast\})$, y por lo tanto
+\[
+\max\{f(S^{\mathrm g}),f(S^{\mathrm r})\}\ \ge\ \tfrac12\bigl(1-\tfrac1e\bigr)\OPT.
+\]
+Lo mismo vale para el mejor de los tres candidatos que calcula \cod{select.py::seleccionar} en el modo \texttt{costo} (ganancia, razón y nodo individual).
+\end{corolario}
+\begin{proof}
+(1) En su primera iteración, el voraz por ganancia tiene $costo=0$, así que los candidatos que caben son exactamente $C'$, y elige el de mayor $\Delta(i\mid\emptyset)=f(\{i\})$, es decir, $e^\ast$, con el mismo desempate. Si $f(\{e^\ast\})>0$ lo agrega, y por (H2) $f(S^{\mathrm g})\ge f(\{e^\ast\})$. Si $f(\{e^\ast\})=0$, la desigualdad es trivial.
+(2) Entonces $\max\{f(S^{\mathrm g}),f(S^{\mathrm r})\}\ge\max\{f(\{e^\ast\}),f(S^{\mathrm r})\}$, y se aplica el Teorema~\ref{teo:va-garantia}(b).
+(3) \emph{Añadir candidatos al ``mejor de'' nunca empeora la garantía}: si $\max_{X\in\mathcal A}f(X)\ge\alpha\OPT$ y $\mathcal A\subseteq\mathcal A'$ con todos los conjuntos de $\mathcal A'$ factibles, entonces $\max_{X\in\mathcal A'}f(X)\ge\alpha\OPT$, y el devuelto sigue siendo factible. En el código, \cod{seleccionar} cambia de candidato solo si mejora en más de $10^{-12}$ (D-23), así que el valor devuelto es al menos el máximo menos $10^{-12}$.
+\end{proof}
+\noindent Consecuencia de diseño: en el modo \texttt{costo} el nodo individual es redundante, porque el voraz por ganancia ya lo domina, pero es inofensivo. Su costo es $\Theta(NM)$.
+
+\begin{observacion}[¿es $\frac12(1-\frac1e)$ la mejor constante?]\label{obs:va-constante}
+Demostramos $\frac12(1-\frac1e)\approx0.316$, que es la constante que pide el enunciado. La fuente secundaria citada arriba (arXiv:2008.05391) reporta que el factor $1-1/\sqrt e\approx0.393$ enunciado para el voraz modificado tenía un vacío en su prueba, y demuestra un factor mayor que $0.405$ para la versión estándar (razón y mejor nodo individual). No lo hemos comprobado \VER{} y no lo usamos: en este informe la garantía a priori del modo \texttt{costo} es $\frac12(1-\frac1e)$. El Teorema~\ref{teo:va-garantia}(a) es algo más fuerte que (b) y se puede comprobar en cada ejecución.
+% VERIFIER: prueba de propiedad en instancias aleatorias (N<=12, costos en {0..4} con algunos >L):
+%   f(S_razon_corr) + f(singleton) >= (1-1/e) OPT - 1e-9  y  max(...) >= 0.5(1-1/e) OPT - 1e-9;
+%   y G_l (prefijo de la corrida de referencia) contenido en S_razon_corr.
+\end{observacion}
+
+% ------------------------------------------------------------
+\subsection{Función de eficiencia de la versión elegida}\label{sec:va-costo}
+
+\paragraph{Tamaño de la entrada.} En el modo \texttt{costo} el cupo $k$ no interviene ($k_{\max}=|C|$). Crecen $N$ (candidatos), $M$ (objetivos; $\tau=\Theta(M)$ por evaluación) y $L$ (presupuesto de participación). El tamaño es $(N,M,L)$, y en el JSON, donde $M=N$, es $(N,L)$.
+
+\paragraph{Costeo línea a línea del Algoritmo~\ref{alg:va-razon}.} Sean $I$ el número de iteraciones del ciclo de la línea 4, $P$ el número de veces que se ejecuta la línea 8 (candidatos que pasan la línea 7, sumados sobre todas las iteraciones), $P'\le P$ el de los que además tienen $d>0$, y $p=|S|$ al salir. Cada iteración agrega un elemento o pone $seguir$ en falso, así que $p\le I\le p+1$: $I=p+1$ si el ciclo termina por $mejor=0$, e $I=p$ si termina por $|S|=k_{\max}$.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Línea & Instrucción & Costo por ejecución & Ejecuciones\\
+\midrule
+1--2 & inicializar $R$ & $c_1$, $c_2$ & $M+1$, $M$\\
+3 & inicializar $S$, $enS$, $f$, $costo$ & $\le c_3(1+N)$ & $1$\\
+4 & \texttt{mientras} (cabeza) & $c_4$ & $I+1$\\
+5 & reiniciar $mejor$ & $c_5$ & $I$\\
+6--7 & \texttt{para} $i$ (cabeza), \texttt{si} cabe & $c_6$, $c_7$ & $I(N+1)$, $IN$\\
+8 & $d\gets0$ & $c_8$ & $P$\\
+9--10 & \texttt{para} $j$ (cabeza), acumular $d$ & $c_9$, $c_{10}$ & $P(M+1)$, $PM$\\
+11 & \texttt{si} $d>0$ & $c_{11}$ & $P$\\
+12--14 & clase y razón, comparar, actualizar & $\le c_{12}$ & $\le P'\le P$\\
+15--16 & \texttt{si} $mejor=0$; $seguir\gets$ falso & $c_{15}$, $c_{16}$ & $I$, $I-p\le1$\\
+17--18 & \texttt{si} $seguir$; agregar & $c_{17}$, $c_{18}$ & $I$, $p$\\
+19--20 & actualizar $R$ & $c_{19}$, $c_{20}$ & $p(M+1)$, $pM$\\
+21 & devolver & $c_{21}$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sumando, de la sumatoria más interna (líneas 9--10, $\Theta(PM)$) a la más externa (líneas 4--7, $\Theta(IN)$):
+\begin{equation}\label{eq:va-t}
+T_{\mathrm r}=\Theta\bigl(N+M+I\cdot N+P\cdot M+p\cdot M\bigr)\ \subseteq\ O(N+M+I\cdot N\cdot M),
+\end{equation}
+porque $P\le IN$ y $p\le I$. El \textbf{código} evalúa en cada iteración las ganancias de \emph{todos} los nodos con el producto $W(a\odot R)$, de costo $\Theta(NM)$ (Proposición~\ref{prop:casos-voraz}). Por eso su costo es $\Theta(N+M+I\cdot NM)$, sin importar cuántos candidatos quepan.
+
+\begin{proposicion}[$T(n)$ del mejor de dos en el modo \texttt{costo}; demostrado por nosotros]\label{prop:va-costo}
+Sea $T_{\text{md}}$ el costo del voraz por razón corregido más el mejor nodo individual, implementados como en el código, con al menos un candidato ($C\ne\emptyset$, luego $k_{\max}\ge1$). Entonces $T_{\text{md}}=\Theta(I\cdot N\cdot M)$ con $1\le I$, y:
+\begin{enumerate}[label=(\alph*),nosep]
+\item si todo $c_i\ge1$, $I\le\min(N,L+1)$; si hay $z$ candidatos de costo $0$, $I\le\min(N,z+L+1)$;
+\item $T_{\text{mejor}}=\Theta(NM)$. Testigo: $c_i>L$ para todo $i$ ($I=1$, $S^{\mathrm r}=\emptyset$);
+\item $T_{\text{peor}}=\Theta(\min(N,L+1)\cdot N\cdot M)$ si todo $c_i\ge1$ y $L\ge1$. Testigo: todos los nodos candidatos, $c\equiv1$, $a>0$ y $w_{ij}<1$ fuera de la diagonal (con $w_{ii}=1$). Si se permiten costos $0$, $T_{\text{peor}}=\Theta(N^2M)$, con testigo $c\equiv0$.
+\end{enumerate}
+En el JSON ($M=N$): $T_{\text{peor}}=\Theta(\min(N,L+1)\,N^2)$. El mejor de tres del código suma el voraz por ganancia, que tiene las mismas cotas, así que tiene las mismas clases (Proposición~\ref{prop:casos-voraz}(b)). Espacio: $\Theta(N+M)$ auxiliar, más la entrada $\Theta(NM)$; la traza del código añade $O(N)$ por paso.
+\end{proposicion}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Fórmula.} Por~\eqref{eq:va-t} en su versión del código, el voraz cuesta $\Theta(N+M+I\cdot NM)$, y el mejor nodo individual cuesta $\Theta(NM)$ (una llamada a \cod{ganancias_todas}, Proposición~\ref{prop:casos-voraz}). Como $N+M\le2NM$ e $I\ge1$ (la línea 4 se cumple la primera vez si $k_{\max}\ge1$), el total es $\Theta(I\cdot NM)$.
+\item \emph{Cota de $I$} (a). Cada elemento de costo $\ge1$ consume al menos una unidad de $L$, así que $p\le L+z$ y, si todo $c_i\ge1$, $p\le L$. También $p\le|C|\le N$. Si el ciclo termina por $|S|=k_{\max}=|C|$, entonces $I=p\le N$. Si termina por $mejor=0$, entonces $I=p+1$ y $p<|C|$, así que $I\le\min(N,L+z+1)$.
+\item \emph{Mejor caso} (b). Con $c_i>L$ para todo $i$, ningún candidato pasa la línea 7: $I=1$, $p=0$, y el costo es $\Theta(NM)$, que es también la cota inferior por (1).
+\item \emph{Peor caso} (c). Con $w_{ii}=1$ y $w_{li}<1$ para $l\ne i$, para $i\notin S$ se tiene $\Delta(i\mid S)\ge a_iw_{ii}\prod_{l\in S}(1-w_{li})>0$: todo candidato es útil, y con $c\equiv1$ cabe mientras $costo\le L-1$. Si $L\ge N$, se eligen todos: $I=p=N$. Si $1\le L<N$, se eligen $L$ y en la iteración $L+1$ no cabe nadie: $I=L+1$. En ambos casos $I=\min(N,L+1)$, que alcanza la cota de (a), y el costo es $\Theta(\min(N,L+1)NM)$. Con $c\equiv0$ todos caben siempre y $I=N$. El pseudocódigo da la misma clase en este testigo: $P=\sum_{t=1}^{\min(N,L)}(N-t+1)\ge\frac12\min(N,L)\,N$, porque $t-1<N$.
+\end{enumerate}
+\end{proof}
+\noindent\textbf{No hay factor pseudo-polinomial en $L$}: $\min(N,L+1)\le N$, así que el costo es polinomial en $N$ y $M$ sea cual sea $L$. Esto contrasta con el reparto, cuyo costo es lineal en el valor de $B$ (Sección~\ref{sec:costoP1}).
+
+% ------------------------------------------------------------
+\subsection{La versión con enumeración parcial ($1-\frac1e$) y por qué no la elegimos}\label{sec:va-enum}
+
+\paragraph{Esquema.} Para la cobertura con presupuesto, Khuller et al.\ \cite{kmn1999} dan un algoritmo con garantía $1-\frac1e$. Sviridenko (Oper.\ Res.\ Lett.\ 32(1):41--43, 2004) extiende la garantía a funciones monótonas y submodulares con una restricción de mochila. Comprobamos los datos de la publicación en su registro bibliográfico, no su texto \VER. Según las fuentes secundarias, el algoritmo es: (1) evaluar todo conjunto factible de a lo sumo $2$ elementos; (2) para cada conjunto factible $Y$ de $3$ elementos, completarlo con el voraz por razón sobre $C'\setminus Y$, partiendo de $S=Y$ y con el presupuesto que queda; (3) devolver el mejor de todos. El tamaño $3$ de la enumeración lo tomamos de esas fuentes \VER. \textbf{No demostramos esta garantía}: solo la citamos, y no la usamos en ningún resultado.
+
+\paragraph{Costeo.} Sea $\mathcal Y_3$ la familia de los tríos factibles (las \emph{semillas}) y, para $Y\in\mathcal Y_3$, sea $I_Y$ el número de iteraciones (pasos) del voraz que lo completa, implementado como en el código: cada paso calcula las $N$ ganancias con $M$ productos cada una.
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.2cm}p{4.0cm}p{4.4cm}@{}}
+\toprule
+Operación & Ejecuciones & Costo por ejecución\\
+\midrule
+(e1) evaluar $f(Y)$ con $|Y|\le2$ & $\le\binom N0+\binom N1+\binom N2$ & $O(M)$\\
+(e2) generar un trío y ver si cabe & $\binom N3$ & $O(1)$\\
+(e3) preparar $R$ y $f(Y)$ de una semilla & $|\mathcal Y_3|\le\binom N3$ & $O(N+M)$\\
+(e4) paso de una compleción: $N$ ganancias, elegir, actualizar $R$ & $\sum_{Y\in\mathcal Y_3}I_Y$ & $\Theta(NM)+\Theta(N)+\Theta(M)=\Theta(NM)$\\
+(e5) comparar con el mejor & $|\mathcal Y_3|$ & $O(1)$, más copiar $S$, $O(N)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sumando (el término dominante es semillas $\times$ pasos $\times\,N\times M$):
+\begin{equation}\label{eq:va-enum}
+T_{\text{enum}}=O\bigl(N^2M+N^3(N+M)\bigr)+\Theta\Bigl(NM\sum_{Y\in\mathcal Y_3}I_Y\Bigr).
+\end{equation}
+
+\begin{proposicion}[costo de la enumeración parcial tal como la describimos; demostrado por nosotros]\label{prop:va-enum}
+$T_{\text{enum}}\in O(N^5M)$ siempre. Si todo $c_i\ge1$, $T_{\text{enum}}\in O\bigl(N^3\cdot\min(N,L+1)\cdot NM\bigr)$. El peor caso es $\Theta(N^5M)$, y $\Theta(N^6)$ en el JSON ($M=N$). Testigo: $N\ge6$, todos los nodos candidatos, $c\equiv1$, $L\ge N$, $a>0$, $w_{ii}=1$ y $w_{ij}<1$ fuera de la diagonal; en él, la línea (e4) hace exactamente $\binom N3(N-3)\cdot NM=4\binom N4NM$ productos $w_{ij}\cdot(a_jR_j)$.
+\end{proposicion}
+\begin{proof}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Pasos por semilla.} Cada paso agrega uno de los a lo sumo $N-3$ nodos que faltan, o es el último. El voraz se detiene además cuando $|S|=k_{\max}=|C|\le N$, sin un paso extra. Luego $I_Y\le N-3$ si se agregan todos, y en general $I_Y\le N-2\le N$. Si todo $c_i\ge1$, cada nodo agregado consume al menos una unidad de las $L-c(Y)\le L-3$ que quedan, así que $I_Y\le(L-3)+1\le L+1$.
+\item \emph{Cota superior.} Con $|\mathcal Y_3|\le\binom N3\le N^3/6$, la suma $\sum_YI_Y$ es a lo sumo $\frac{N^3}6N$ en general y $\frac{N^3}6\min(N,L+1)$ si $c\ge1$. Sustituyendo en~\eqref{eq:va-enum}, $\Theta(NM\sum I_Y)$ es $O(N^5M)$, y $O(N^3\min(N,L+1)NM)$ si $c\ge1$. El primer sumando, $O(N^2M+N^4+N^3M)$, queda absorbido: $N^4\le N^4M$ y los tres son $O(N^4M)$, que es $O(N^3\min(N,L+1)NM)$ porque $\min(N,L+1)\ge1$.
+\item \emph{Cota inferior, en el testigo.} Como $c(V)=N\le L$, todo trío es factible: $|\mathcal Y_3|=\binom N3$. Por el argumento de la Proposición~\ref{prop:va-costo}(c), todo nodo fuera de $S$ es útil, y todos caben. Cada compleción agrega los $N-3$ nodos restantes y sale por $|S|=k_{\max}$: $I_Y=N-3$. La línea (e4) hace entonces $\binom N3(N-3)$ pasos de $NM$ productos, y $\binom N3(N-3)=\frac{N(N-1)(N-2)(N-3)}{6}=4\binom N4$. Para $N\ge6$, $N-1\ge\frac56N$, $N-2\ge\frac23N$ y $N-3\ge\frac12N$, de modo que el total es al menos $\frac{5}{108}N^4\cdot NM$. Con (2), $\Theta(N^5M)$.
+\end{enumerate}
+% VERIFIER: conteo puro: para N=15, 455 semillas, 455*12 = 5460 = 4*C(15,4) pasos, y con M=15, 1 228 500 productos.
+\end{proof}
+\noindent Contado en evaluaciones de ganancia marginal, cada una de costo $\tau=\Theta(M)$, son $N\sum_YI_Y\in O(N^5)$. Esto concuerda con el orden $O(n^5)$ de evaluaciones de $f$ que la fuente secundaria atribuye a este algoritmo \VER. \emph{Ojo:} no es $\Theta(N^3\cdot N\cdot M)$. A los $\Theta(N^3)$ tríos hay que multiplicarlos por el número de pasos de cada compleción (hasta $N-3$ en el testigo) \emph{y} por las $N$ evaluaciones de cada paso.
+
+\paragraph{Por qué no la elegimos.} (1) \emph{Costo}: en el mismo testigo, el mejor de dos cuesta $\Theta(N^2M)$ y la enumeración $\Theta(N^5M)$, un factor $\Theta(N^3)$ mayor ($\binom{15}{3}=455$ compleciones con $N=15$). (2) El enunciado acepta cualquiera de las dos versiones, siempre que se cite bien y se derive su $T(n)$. (3) La garantía $1-\frac1e$ tampoco cubriría el modo \texttt{ambos}, que es el del caso base (D-03). (4) En cada ejecución ya tenemos una cota a posteriori del óptimo (Proposición~\ref{prop:posteriori}). Queda como extensión posible, que no implementamos.
+
+% ------------------------------------------------------------
+\subsection{Modo \texttt{ambos} (cupo y costo a la vez): sin garantía constante}\label{sec:va-ambos}
+
+En esta subsección $\OPT=\max\{f(S):S\subseteq C,\ |S|\le k,\ c(S)\le L\}$. El \emph{mejor de tres} es exactamente lo que ejecuta \cod{select.py::seleccionar} en el modo \texttt{ambos}: \cod{limites} fija $k_{\max}=k$ y $L_{\max}=L$ para los tres candidatos. El voraz por ganancia y el voraz por razón exigen \emph{ambas} cosas en cada paso ($|S|<k$ y $costo+c_i\le L$) y saltan a los que no caben; \cod{mejor_singleton} toma el mejor nodo con $c_i\le L$; y se devuelve el de mayor $f$.
+
+\begin{observacion}[por qué la prueba no se extiende]\label{obs:va-ambos}
+Con $|S|\le k$ además de $c(S)\le L$, el voraz puede quedarse sin cupos antes de quedarse sin presupuesto. Si $k<l$, se detiene en $G_k$ y el Lema~\ref{lem:va-prefijo} falla, porque $G_l\not\subseteq S^{\mathrm r}$. Lo único que queda es $\delta_k\le\prod_{i\le k}(1-c_{g_i}/L)\OPT$, y como $c(G_k)$ puede ser mucho menor que $L$, ese producto no tiene por qué ser $\le1/e$. El nodo individual no compensa: con cupo $k$ el óptimo puede repartirse en $k$ nodos de valor parecido, de modo que el mejor de ellos solo aporta $\approx\OPT/k$. El contraejemplo siguiente muestra que esto no es un defecto de la prueba, sino del algoritmo: \textbf{el mejor de tres del código no tiene garantía constante en el modo \texttt{ambos}} (R-01).
+\end{observacion}
+
+\begin{contraejemplo}[familia en la que el mejor de tres tiende a $0$ en el modo \texttt{ambos}]\label{ce:va-ambos}
+Sea $k\ge2$, $L=k(k+1)$, $W=I$ (sin aristas, así que $f(S)=\sum_{i\in S}a_i$ y las ganancias no cambian entre pasos) y $N=M=2k+1$ nodos de tres tipos, numerados en este orden: un nodo $X$ con $a_X=2k+\frac12$ y $c_X=L$; $k$ nodos ``baratos'' con $a=2$ y $c=1$ (razón $2$); y $k$ nodos ``buenos'' con $a=2k$ y $c=k+1$ (razón $\frac{2k}{k+1}<2$). Todos son candidatos, todos los costos son positivos (la regla corregida y la anterior coinciden) y $k<N$.
+\begin{itemize}[nosep]
+\item \emph{Voraz por ganancia.} Paso 1: caben todos; la mayor ganancia es la de $X$ ($2k+\frac12>2k\ge4>2$), y lo elige: $costo=L$. Paso 2: todos los demás cuestan al menos $1$, así que ninguno cabe y termina con $S=\{X\}$, $f=2k+\frac12$.
+\item \emph{Voraz por razón.} Razones: $2$ los baratos, $\frac{2k}{k+1}<2$ los buenos y $\frac{2k+1/2}{k(k+1)}<2$ el nodo $X$ (equivale a $2k+\frac12<2k^2+2k$). Los $k$ baratos caben juntos (costo $k\le L$): los elige en los $k$ primeros pasos, llena el cupo y termina con $f=2k$.
+\item \emph{Mejor nodo individual}: $X$ (cabe, $c_X=L$), con $f=2k+\frac12$.
+\item \emph{Óptimo}: $\OPT=2k^2$. Los $k$ buenos son factibles ($k$ nodos, costo $k(k+1)=L$) y valen $2k^2$. Es lo máximo: si $S$ es factible y $X\in S$, entonces $S=\{X\}$, porque cualquier otro nodo excedería $L$, y $f=2k+\frac12\le2k^2$ (con $k\ge2$). Si $X\notin S$, $S$ tiene a lo sumo $k$ nodos de valor a lo sumo $2k$.
+\end{itemize}
+El mejor de tres vale $2k+\frac12$ y su razón es $\frac{4k+1}{4k^2}\to0$. Con $k=4$ ($L=20$, $N=9$): $8.5/32=0.2656<\frac12(1-\frac1e)\approx0.316$. Con $k=5$ ($L=30$, $N=11$): $10.5/50=0.21$. En el modo \texttt{costo}, con la misma instancia y $k=4$, el voraz por razón corregido toma los $4$ baratos y $3$ buenos (costo $19$) y obtiene $f=32=\OPT$, como predice el Teorema~\ref{teo:va-garantia}.
+% VERIFIER: k=4, nodos [X, B1..B4, C1..C4], a=[8.5,2,2,2,2,8,8,8,8], c=[20,1,1,1,1,5,5,5,5], W=I_9, L=20.
+%   modo ambos (k=4): seleccionar -> f=8.5; fuerza bruta (kmax=4, L=20) -> 32; razon 0.265625.
+%   modo costo: seleccionar -> f=32; fuerza bruta (kmax=9, L=20) -> 32.
+%   Familia completa (modo ambos): k=2 (L=6,N=5): 4.5 vs 8; k=3 (L=12,N=7): 6.5 vs 18; k=4 (L=20,N=9): 8.5 vs 32;
+%   k=5 (L=30,N=11): 10.5 vs 50; k=6 (L=42,N=13): 12.5 vs 72. En todos: voraz_ganancia S=[0], voraz_razon S=[1..k] f=2k.
+\end{contraejemplo}
+
+\begin{proposicion}[lo único que se puede asegurar a priori en el modo \texttt{ambos}: $1/k$; demostrado por nosotros]\label{prop:va-unok}
+Con (H1)--(H3), $c\ge0$ y $k\ge1$, el mejor de tres en el modo \texttt{ambos} cumple $f\ge\OPT/k$ (en la máquina, menos $10^{-12}$, por D-23). El $1/k$ es ajustado salvo un factor que tiende a $1$: la familia del Contraejemplo~\ref{ce:va-ambos} da $\frac1k\bigl(1+\frac1{4k}\bigr)$.
+\end{proposicion}
+\begin{proof}
+Sea $O$ un óptimo. Por (H3) y (H1), $f(O)\le\sum_{o\in O}f(\{o\})$ (suma telescópica desde $\emptyset$). Cada $o\in O$ cumple $c_o\le c(O)\le L$, así que $\{o\}$ es un candidato del mejor nodo individual y $f(\{o\})\le f(\{e^\ast\})$. Como $|O|\le k$, $\OPT\le k\,f(\{e^\ast\})$, y el mejor de tres vale al menos $f(\{e^\ast\})$. Por último, $\frac{4k+1}{4k^2}=\frac1k\bigl(1+\frac1{4k}\bigr)$.
+\end{proof}
+\noindent Esta cota es trivial: no usa los voraces, y para $k\ge4$ es peor que la del modo \texttt{costo}. No la presentamos como garantía útil. Sirve para decir con exactitud qué falta: \textbf{no existe una constante $\alpha>0$ con $f\ge\alpha\OPT$ para todo $k$} en el modo \texttt{ambos} con este algoritmo. La advertencia R-01 queda así demostrada y no solo declarada. Es un hecho sobre \emph{este} algoritmo y no sobre el problema.
+
+\paragraph{Qué evidencia sí hay en el modo \texttt{ambos}.} (1) La \textbf{cota a posteriori} de la Proposición~\ref{prop:posteriori} vale en los tres modos: no usa que $S$ venga del voraz (Observación~\ref{obs:cert-limites}). Cada ejecución reporta una razón certificada $\rho\le f(S)/\OPT$. En la familia anterior el certificado no puede ocultar el problema, porque $\rho\le f(S)/\OPT=\frac{4k+1}{4k^2}$. (2) La \textbf{razón medida contra la fuerza bruta} en familias aleatorias: el mínimo observado en el modo \texttt{ambos} fue $0.8148$ (Sección~\ref{sec:cota}; medido antes de corregir H5), y en el caso de la profesora la razón es $1.0000$ (Sección~\ref{sec:caso}). Son mediciones y no garantías. Existen algoritmos con garantía constante para un número fijo de restricciones lineales (Kulik, Shachnai y Tamir, SODA 2009, $(1-\varepsilon)(1-\frac1e)$ \VER), pero no los implementamos.
+
+% ------------------------------------------------------------
+\subsection{Resumen de la variante (a)}\label{sec:va-resumen}
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.6cm}p{2.6cm}p{5.6cm}@{}}
+\toprule
+Resultado & Estado & Dónde\\
+\midrule
+Mejor de \{razón corregido, nodo individual\} $\ge\frac12(1-\frac1e)\OPT$ para $f$ monótona y submodular, modo \texttt{costo} & demostrado por nosotros & Teorema~\ref{teo:va-garantia}\\
+Mejor de \{ganancia, razón\} y mejor de tres: la misma cota & demostrado por nosotros & Corolario~\ref{cor:va-dos}\\
+Garantías (i) y (ii) para cobertura con presupuesto & citado \cite{kmn1999} \VER & Sección~\ref{sec:va-cita}\\
+$1-\frac1e$ con enumeración parcial, $f$ submodular & citado (Sviridenko 2004) \VER & Sección~\ref{sec:va-enum}\\
+$T_{\text{peor}}=\Theta(\min(N,L+1)NM)$ ($c\ge1$) & demostrado por nosotros & Proposición~\ref{prop:va-costo}\\
+Enumeración parcial: $\Theta(N^5M)$ en el testigo & demostrado por nosotros & Proposición~\ref{prop:va-enum}\\
+Modo \texttt{ambos}: sin garantía constante; solo $1/k$ & demostrado por nosotros & Contraejemplo~\ref{ce:va-ambos}, Proposición~\ref{prop:va-unok}\\
+\bottomrule
+\end{tabular}
+\end{center}
