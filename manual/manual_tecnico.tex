@@ -733,6 +733,24 @@ Resumen de las Secciones~6, 7 y 8 del informe (\cod{informe/secciones/}); las de
 Evidencia por código: \cod{tests/test_variante_a.py} (16 pruebas), \cod{tests/test_variante_b.py} (17), \cod{tests/test_variante_c.py} (74), \cod{tests/test_auditoria_variante_c.py} (84) y \cod{tests/test_revision_r9.py} (92). El texto de las tres variantes pasó una revisión adversarial independiente el 2026-12-01 y sus hallazgos están corregidos. El informe y este manual se compilan en letX (D-20).
 
 % =====================================================================
+\subsection{Segunda entrega: formato nuevo y módulo \texttt{segunda.py}}\label{sec:segunda}
+Los datos de la segunda entrega (\cod{data-segunda-entrega/g2/}) usan utilidad en tabla (\texttt{utilidad}[$x$] $=u(x)$) y $f(A)=$ número de elementos distintos en la unión de \texttt{cubre}. Los lee \cod{src/ada_g2/segunda.py} con el subcomando
+\begin{center}\cod{python -m ada_g2 segunda --input <json> --out <carpeta> [--repeticiones 5] [--seed 20261105]}\end{center}
+que escribe \cod{<carpeta>/segunda_<nombre>/} con \texttt{resultado.json}, \texttt{traza.md}, \texttt{tiempo.csv} y \texttt{log.txt}. Códigos de salida: 0 (todo cumple), 2 (entrada inválida), 3 (falló una comprobación).
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Variante & Campos \
+\midrule
+1 costos & \texttt{parametros}: \texttt{presupuesto\_participacion\_W}; nodos: \texttt{id}, \texttt{costo\_participacion} ($\ge0$), \texttt{cubre} \
+2 rondas & \texttt{parametros}: \texttt{numero\_rondas}, \texttt{cupo\_participantes\_por\_ronda\_k}, \texttt{presupuesto\_ruido\_B}; nodos: \texttt{id}, \texttt{presupuesto\_total\_nodo}, \texttt{utilidad}, \texttt{cubre}; \texttt{fallas.por\_ronda} (una lista por ronda) o \texttt{fallas.q} \
+3 grafo & \texttt{parametros}: \texttt{variante} (\texttt{grafo\_aditivo} o \texttt{grafo\_competencia}), \texttt{presupuesto\_ruido\_B}, \texttt{gamma}; \texttt{grafo} (aristas no dirigidas); \texttt{h} en el aditivo; un archivo puede traer los dos bloques \
+\bottomrule
+\end{tabularx}
+
+\medskip
+Funciones y costos: V1 \texttt{voraz\_razon} y \texttt{mejor\_individual}, $O(N^2\tau)$; V2 \texttt{cupos\_por\_ronda}, \texttt{seleccion\_cobertura} y \texttt{reparto\_tabla}, $O(T(Nk\tau+N+B\log N))$; V3 aditivo \texttt{variante\_3\_aditivo}, $O(N+m+B\log N)$; V3 competencia \texttt{voraz\_competencia}, $O(B(N+m))$, y \texttt{busqueda\_local}, $O(B^2N(N+m))$. Las referencias exactas (\texttt{exacto\_v1}, \texttt{dp\_separable}, \texttt{enumerar\_competencia}) solo sirven para comparar. Desempate: mayor valor y luego menor índice. Pruebas: \cod{tests/test_segunda.py}. Tiempos: \cod{python -m experimentos.segunda_tiempos}.
+
 \section{Identificación y enlace}\label{sec:ident}
 
 \begin{itemize}[leftmargin=*]

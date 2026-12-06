@@ -1,0 +1,8 @@
+Archivo: variante_1.json  semilla=20261105
+[V1 costos] W=12
+  voraz por razon:  A=['N01', 'N08', 'N05', 'N02'] f=12 costo=12
+  mejor individual: A=['N05'] f=4 costo=5
+  SALIDA (voraz_razon): A=['N01', 'N08', 'N05', 'N02'] f=12 costo=12
+  optimo (fuerza bruta): A=['N01', 'N02', 'N05', 'N08'] f=12 costo=12  razon=1.0000 (garantia 0.3161)
+  comprobaciones: TODO CUMPLE {'costo<=W': True, 'garantia': True}
+Resultado global: TODO CUMPLE   salida: results/segunda_entrega/segunda_variante_1

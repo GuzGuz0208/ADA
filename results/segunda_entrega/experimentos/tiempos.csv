@@ -1,0 +1,21 @@
+pieza,variable,tamano,mediana_ms
+V1 voraz por razon,N,50,1.2278
+V1 voraz por razon,N,100,5.8255
+V1 voraz por razon,N,200,19.8848
+V1 voraz por razon,N,400,75.7781
+V1 voraz por razon,N,800,273.9764
+V2 rondas (dos politicas),B,5000,9.6598
+V2 rondas (dos politicas),B,10000,20.3304
+V2 rondas (dos politicas),B,20000,39.1748
+V2 rondas (dos politicas),B,40000,80.3917
+V2 rondas (dos politicas),B,80000,157.5650
+V3 aditivo (voraz),B,5000,4.9033
+V3 aditivo (voraz),B,10000,9.2473
+V3 aditivo (voraz),B,20000,19.5220
+V3 aditivo (voraz),B,40000,38.3086
+V3 aditivo (voraz),B,80000,78.1656
+V3 competencia (heuristica H sin exacto),N,10,0.3091
+V3 competencia (heuristica H sin exacto),N,20,1.4640
+V3 competencia (heuristica H sin exacto),N,30,3.1962
+V3 competencia (heuristica H sin exacto),N,40,5.6704
+V3 competencia (heuristica H sin exacto),N,60,12.5126

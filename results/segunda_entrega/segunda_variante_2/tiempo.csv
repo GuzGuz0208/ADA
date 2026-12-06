@@ -1,0 +1,4 @@
+tarea,fase,mediana_ms,min_ms,repeticiones
+v2,seleccion,0.1275,0.0833,5
+v2,reparto,0.0490,0.0303,5
+v2,total,0.3083,0.2134,5

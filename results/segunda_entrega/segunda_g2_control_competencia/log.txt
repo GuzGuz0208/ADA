@@ -1,0 +1,7 @@
+Archivo: g2_control_competencia.json  semilla=20261105
+[V3 competencia] B=2 gamma=1
+  voraz real:  x={'A': 2} U=7
+  heuristica H: x={'B': 2} U=9 (arranque voraz_sin_competencia)
+  optimo (enumeracion): x={'B': 2} U=9  voraz optimo=False  H optima=True
+  comprobaciones: TODO CUMPLE {'factible': True, 'H >= voraz real': True}
+Resultado global: TODO CUMPLE   salida: results/segunda_entrega/segunda_g2_control_competencia

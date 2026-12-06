@@ -1,0 +1,11 @@
+Archivo: variante_3.json  semilla=20261105
+[V3 aditivo] B=8 gamma=1
+  voraz: x={'N02': 1, 'N03': 1, 'N04': 1, 'N05': 2, 'N07': 1, 'N08': 1, 'N09': 1} U=118
+  optimo por DP: U=118  -> voraz optimo: True
+  comprobaciones: TODO CUMPLE {'voraz = optimo (DP)': True, 'agrupada = directa': True, 'tablas concavas': True}
+[V3 competencia] B=2 gamma=1
+  voraz real:  x={'N10': 2} U=16
+  heuristica H: x={'N09': 2} U=18 (arranque voraz_sin_competencia)
+  optimo (enumeracion): x={'N09': 2} U=18  voraz optimo=False  H optima=True
+  comprobaciones: TODO CUMPLE {'factible': True, 'H >= voraz real': True}
+Resultado global: TODO CUMPLE   salida: results/segunda_entrega/segunda_variante_3

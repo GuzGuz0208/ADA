@@ -1,0 +1,5 @@
+tarea,fase,mediana_ms,min_ms,repeticiones
+v1,voraz_razon,0.0589,0.0436,5
+v1,mejor_individual,0.0099,0.0065,5
+v1,referencia_exacta,1.1424,0.8771,5
+v1,total,1.2280,0.9361,5

@@ -402,6 +402,31 @@ Resumen de las secciones 6, 7 y 8 de `informe/secciones/` (las demostraciones es
 
 Evidencia por código: `tests/test_variante_a.py` (16 pruebas), `tests/test_variante_b.py` (17), `tests/test_variante_c.py` (74), `tests/test_auditoria_variante_c.py` (84) y `tests/test_revision_r9.py` (92). El texto de las tres variantes pasó una revisión adversarial independiente el 2026-12-01 y sus hallazgos están corregidos.
 
+## 8b. Segunda entrega: formato nuevo y módulo `segunda.py`
+
+**Formato de entrada** (`data-segunda-entrega/g2/`, LEEME de la profesora):
+
+| Variante | Campos de `parametros` | Campos por nodo | Otros bloques |
+|---|---|---|---|
+| 1 costos | `variante: costos_participacion`, `presupuesto_participacion_W` | `id`, `costo_participacion` (> 0), `cubre` | — |
+| 2 rondas | `variante: rondas_con_fallas`, `numero_rondas`, `cupo_participantes_por_ronda_k`, `presupuesto_ruido_B` | `id`, `presupuesto_total_nodo`, `utilidad` (tabla), `cubre` | `fallas.por_ronda` (una lista por ronda) o `fallas.q` (probabilidad, con `--seed`) |
+| 3 grafo | `variante: grafo_aditivo` o `grafo_competencia`, `presupuesto_ruido_B`, `gamma` | `id`, `presupuesto_total_nodo`, `utilidad` | `grafo` (aristas `u`–`v`, no dirigido); `h` (tabla) en el aditivo |
+
+Un archivo puede traer los bloques `aditivo` y `competencia` a la vez. Validaciones (salida 2): ids repetidos, campos faltantes, costos ≤ 0, `presupuesto_total_nodo` mayor que el último índice de `utilidad`, número de listas de fallas distinto de T, arista con nodo desconocido.
+
+**Comando:** `python -m ada_g2 segunda --input <json> --out <carpeta> [--repeticiones 5] [--seed 20261105]`. Escribe `<carpeta>/segunda_<nombre>/` con `resultado.json` (todas las cifras), `traza.md` (cada elección de cada algoritmo), `tiempo.csv` (mediana por fase) y `log.txt` (lo mismo que se ve en consola).
+
+**Módulo `src/ada_g2/segunda.py`** (el encabezado tiene un mapa con las funciones que se cambian con más frecuencia):
+
+| Parte | Funciones | T(n) |
+|---|---|---|
+| V1 | `voraz_razon`, `mejor_individual`, `variante_1`, `exacto_v1` (referencia) | O(N²τ); referencia O(2^N·N·τ), solo con N ≤ 20 |
+| V2 | `cupos_por_ronda`, `seleccion_cobertura`, `reparto_tabla`, `variante_2`, `variante_2_comparar` | O(T(Nkτ + N + B log N)) |
+| V3 aditivo | `variante_3_aditivo` (usa `reparto_tabla`), `dp_separable` (referencia) | O(N + m + B log N); referencia O(N·B·r) |
+| V3 competencia | `voraz_competencia`, `busqueda_local`, `variante_3_competencia`, `enumerar_competencia` (referencia) | voraz O(B(N + m)); H O(B²N(N + m)) |
+
+Desempate en todo el módulo: mayor valor y, si empatan, menor índice (`_mejor`). Pruebas: `tests/test_segunda.py`. Tiempos: `python -m experimentos.segunda_tiempos`.
+
 ---
 
 ## 9. Identificación y enlace

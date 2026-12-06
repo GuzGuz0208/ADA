@@ -1,0 +1,88 @@
+{
+  "v1": {
+    "variante": 1,
+    "W": 12,
+    "voraz_razon": {
+      "A": [
+        "N01",
+        "N08",
+        "N05",
+        "N02"
+      ],
+      "f": 12,
+      "costo": 12
+    },
+    "mejor_individual": {
+      "A": [
+        "N05"
+      ],
+      "f": 4,
+      "costo": 5
+    },
+    "salida": {
+      "origen": "voraz_razon",
+      "A": [
+        "N01",
+        "N08",
+        "N05",
+        "N02"
+      ],
+      "f": 12,
+      "costo": 12
+    },
+    "garantia": "f(salida) >= (1/2)(1-1/e) OPT = 0.3161 OPT (Khuller, Moss y Naor 1999)",
+    "traza_voraz": [
+      {
+        "paso": 1,
+        "nodo": "N01",
+        "razon": 1.5,
+        "delta": 3,
+        "candidatos": 10,
+        "costo_acum": 2,
+        "f": 3
+      },
+      {
+        "paso": 2,
+        "nodo": "N08",
+        "razon": 1.5,
+        "delta": 3,
+        "candidatos": 8,
+        "costo_acum": 4,
+        "f": 6
+      },
+      {
+        "paso": 3,
+        "nodo": "N05",
+        "razon": 0.8,
+        "delta": 4,
+        "candidatos": 7,
+        "costo_acum": 9,
+        "f": 10
+      },
+      {
+        "paso": 4,
+        "nodo": "N02",
+        "razon": 0.666667,
+        "delta": 2,
+        "candidatos": 1,
+        "costo_acum": 12,
+        "f": 12
+      }
+    ],
+    "optimo_fuerza_bruta": {
+      "A": [
+        "N01",
+        "N02",
+        "N05",
+        "N08"
+      ],
+      "f": 12,
+      "costo": 12
+    },
+    "razon_salida_sobre_optimo": 1.0,
+    "cumple": {
+      "costo<=W": true,
+      "garantia": true
+    }
+  }
+}

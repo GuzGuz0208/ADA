@@ -291,3 +291,32 @@ Las tres variantes están teorizadas en el informe (secciones 6, 7 y 8 de `infor
 ### 12.4 Estado de las variantes
 
 Evidencia por código: `tests/test_variante_a.py` (16 pruebas), `tests/test_variante_b.py` (17), `tests/test_variante_c.py` (74), `tests/test_auditoria_variante_c.py` (84) y `tests/test_revision_r9.py` (92). El texto de las tres variantes pasó una revisión adversarial independiente el 2026-12-01 y sus hallazgos están corregidos.
+
+## 13. Segunda entrega: variantes con el formato de datos de la profesora
+
+La profesora entregó datos de prueba en `data-segunda-entrega/g2/` con un formato distinto al de la primera entrega: la utilidad de cada nodo es una **tabla** (`utilidad[x]` = u(x)) y f(A) es el **número de elementos distintos** en la unión de `cubre`. Ese formato lo lee el módulo `src/ada_g2/segunda.py`, con el subcomando `segunda`. La solución de la primera entrega (`run`) no cambia.
+
+**Un comando por archivo** (cada uno escribe `results/segunda_entrega/segunda_<nombre>/` con `resultado.json`, `traza.md`, `tiempo.csv` y `log.txt`):
+
+```
+python -m ada_g2 segunda --input data-segunda-entrega/g2/variante_1.json --out results/segunda_entrega
+python -m ada_g2 segunda --input data-segunda-entrega/g2/variante_2.json --out results/segunda_entrega
+python -m ada_g2 segunda --input data-segunda-entrega/g2/variante_3.json --out results/segunda_entrega
+python -m ada_g2 segunda --input casos_control/g2_control_competencia.json --out results/segunda_entrega
+```
+
+El programa reconoce la variante por `parametros.variante` (o por los campos presentes). Un archivo con los bloques `aditivo` y `competencia` corre los dos. Código de salida: 0 = todo cumple, 2 = entrada inválida, 3 = falló alguna comprobación.
+
+| Archivo | Qué hace | Resultado (salida del código) |
+|---|---|---|
+| `variante_1.json` | Mejor entre el voraz por razón cobertura/costo y el mejor nodo individual (Khuller, Moss y Naor 1999, garantía ½(1 − 1/e)) | A = {N01, N08, N05, N02}, f = 12, costo 12 = W; óptimo por fuerza bruta f = 12 |
+| `variante_2.json` | T = 3 rondas, fallas fijadas, cupo uniforme (⌊B/T⌋) frente a concentrado (∝ T − t + 1); lo no gastado pasa a la siguiente ronda | uniforme U = 344; concentrado U = 326 |
+| `variante_3.json` (aditivo) | Voraz de la Parte 1 sobre la tabla agrupada u_j + γ·grado(j)·h | U = 118, igual al óptimo por programación dinámica |
+| `variante_3.json` (competencia) | Voraz real frente a la heurística H (búsqueda local desde dos arranques) | voraz {N10: 2}, U = 16; H {N09: 2}, U = 18 = óptimo por enumeración |
+| `g2_control_competencia.json` | Control de la guía: dos nodos, γ = 1, B = 2, u_A = (0, 6, 7), u_B = (0, 5, 9) | voraz (2, 0), U = 7; H (0, 2), U = 9 = óptimo |
+
+Supuesto propio (S2-1): en las dos políticas, la última ronda recibe además el residuo del redondeo, para que los cupos sumen B exactamente. Ejemplo: con B = 15 y T = 3, los cupos son 5, 5, 5 (uniforme) y 7, 5, 3 (concentrado).
+
+**Medición de tiempos** (cinco tamaños por pieza; `python -m experimentos.segunda_tiempos`, unos 8 s): `results/segunda_entrega/experimentos/RESUMEN.md`. Pendientes log-log medidas: V1 1,93 (esperada 2, O(N²τ)); V2 1,00 (esperada 1 en B); V3 aditivo 1,00 (esperada 1 en B); V3 heurística 2,06 (esperada 2 en N con B fijo, O(B²N(N + m))).
+
+**Pruebas:** `tests/test_segunda.py` (control de la guía, datos de la profesora, garantía de Khuller frente a fuerza bruta, voraz aditivo = programación dinámica, cupos que suman B).

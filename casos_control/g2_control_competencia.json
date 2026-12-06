@@ -1,0 +1,11 @@
+{
+  "caso": "g2_control_competencia",
+  "competencia": {
+    "parametros": {"variante": "grafo_competencia", "numero_nodos": 2, "presupuesto_ruido_B": 2, "gamma": 1},
+    "grafo": [{"u": "A", "v": "B"}],
+    "nodos": [
+      {"id": "A", "presupuesto_total_nodo": 2, "utilidad": [0, 6, 7]},
+      {"id": "B", "presupuesto_total_nodo": 2, "utilidad": [0, 5, 9]}
+    ]
+  }
+}

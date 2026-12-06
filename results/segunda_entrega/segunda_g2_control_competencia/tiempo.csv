@@ -1,0 +1,6 @@
+tarea,fase,mediana_ms,min_ms,repeticiones
+competencia,voraz_sin_competencia,0.0044,0.0037,5
+competencia,voraz_real,0.0083,0.0080,5
+competencia,busqueda_local,0.0262,0.0251,5
+competencia,referencia_exacta,0.0170,0.0160,5
+competencia,total,0.1013,0.0866,5

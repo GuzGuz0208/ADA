@@ -145,6 +145,26 @@ def cmd_relacionados(args) -> int:
     return 0 if cor.ok else 3
 
 
+def cmd_segunda(args) -> int:
+    """Segunda entrega: corre la(s) variante(s) de un JSON con el formato de data-segunda-entrega/g2.
+
+    0 = todo cumple; 2 = entrada invalida; 3 = alguna comprobacion fallo. Codigo en ``segunda.py``.
+    """
+    from .segunda import EntradaInvalida as EntradaSegunda
+    from .segunda import ejecutar_archivo
+
+    if (cod := _salida_invalida(args.out)) is not None:
+        return cod
+    try:
+        ok, destino, log = ejecutar_archivo(args.input, args.out, args.repeticiones, args.seed)
+    except (EntradaSegunda, OSError, KeyError, ValueError, json.JSONDecodeError) as ex:
+        print(f"ERROR: entrada invalida: {ex!r}", file=sys.stderr)
+        return 2
+    for linea in log:
+        print(linea)
+    return 0 if ok else 3
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="ada_g2", description="ADA 2026-B Grupo 2")
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -182,5 +202,11 @@ def main(argv=None) -> int:
     rl.add_argument("--q", type=float, default=0.0, help="prob. de falla por nodo y ronda (D-07: 0)")
     rl.add_argument("--politica", choices=POLITICAS, default="concentrado")
     rl.set_defaults(fn=cmd_relacionados)
+    sg = sp.add_parser("segunda", help="segunda entrega: variantes 1, 2 y 3 con el formato de data-segunda-entrega")
+    sg.add_argument("--input", required=True)
+    sg.add_argument("--out", required=True)
+    sg.add_argument("--repeticiones", type=int, default=5)
+    sg.add_argument("--seed", type=int, default=SEMILLA_POR_DEFECTO, help="solo si las fallas son con probabilidad q")
+    sg.set_defaults(fn=cmd_segunda)
     args = ap.parse_args(argv)
     return args.fn(args)

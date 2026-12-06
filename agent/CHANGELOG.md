@@ -853,3 +853,24 @@
 - **Verificación:** `pytest -q` → 729 passed in 59.49 s (ejecutado por el orquestador, no por scribe; no se volvió a ejecutar en este bloque). Sin verificar: compilación del manual (no recompilado); log de la compilación del informe (no recibido).
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0041): `75eef81`. Sin `push` (lo hace el orquestador, autorizado por D-51).
 - **Siguiente paso:** explicar `ui/` al usuario y preguntarle qué cambiar (`agent/CONTEXT.md`, "Siguiente paso inmediato").
+
+### C-0043 · 2026-12-06 16:26 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea S2 (segunda entrega, ver `agent/TASKS.md` Fase 5)
+- **Tipo:** feat
+- **Archivos:**
+  - A `src/ada_g2/segunda.py` — V1 voraz por razón (regla de D-46) + mejor individual (Khuller–Moss–Naor); V2 rondas con las políticas de la guía (uniforme, concentrado, arrastre); V3 aditivo (voraz sobre tabla agrupada, comparado con DP) y competencia (voraz + heurística H, comparada con enumeración).
+  - M `src/ada_g2/cli.py` — subcomando `segunda` (cmd_segunda); `run` y `relacionados` sin cambios.
+  - A `tests/test_segunda.py` — 11 pruebas.
+  - A `experimentos/segunda_tiempos.py` — medición de tiempos de la segunda entrega.
+  - A `results/segunda_entrega/experimentos/tiempos.csv` y `RESUMEN.md` — pendientes reportadas: V1 1.930 (esp. 2), V2 1.004 (1), V3 aditivo 1.004 (1), V3 H 2.059 (2).
+  - A `results/segunda_entrega/segunda_variante_1/`, `segunda_variante_2/`, `segunda_variante_3/`, `segunda_g2_control_competencia/` — resultado.json, traza.md, tiempo.csv, log.txt por caso.
+  - A `casos_control/g2_control_competencia.json` — control de la guía.
+  - A `data-segunda-entrega/LEEME.md`, `data-segunda-entrega/g2/variante_1.json`, `variante_2.json`, `variante_3.json` — datos de la profesora (se versionan porque las pruebas los usan).
+  - A `guia/GUIA_SUSTENTACION_SEGUNDA.md` — guía de sustentación (comandos, variantes en llano, mapa del código, cambios probables, preguntas, checklist).
+  - A `informe/secciones/09_segunda_entrega.tex`; M `informe/main.tex` (`\input` de la 09).
+  - M `manual/manual_tecnico.tex` (subsección `sec:segunda`); M `manual/MANUAL_TECNICO.md` (sección 8b); M `README.md` (sección 13).
+  - M `agent/CHANGELOG.md`, `agent/CONTEXT.md`, `agent/TASKS.md`, `agent/DECISIONS.md`; M `agent/log/auto_changes.log` (traza del hook, no se edita a mano).
+  - A `project-docs/Guia_Segunda_Entrega_ADAG_2026B_Resumen.pdf` — guía de la profesora para la segunda entrega (solo lectura). Estaba en la raíz sin seguimiento; se movió por orden del coordinador (`mv`, no estaba versionado).
+- **Qué y por qué:** la profesora entregó la guía de la segunda entrega y datos con formato nuevo (utilidad en tabla, f = |unión de cubre|, costo_participación, fallas fijadas). La primera entrega los rechazaba (salida 2). Se añade un módulo aparte y el subcomando `segunda`, sin tocar la lógica de la primera entrega (D-52). Supuestos nuestros: D-53 (residuo del redondeo en la última ronda de V2) y D-54 (costo de la heurística H). Cifras (salida del código, según el orquestador): V1 A = {N01, N08, N05, N02}, f = 12, costo 12 = óptimo por fuerza bruta; V2 uniforme 344, concentrado 326 (cupos 5, 5, 5 y 7, 5, 3); V3 aditivo U = 118 = DP; competencia: voraz {N10:2} U = 16, H {N09:2} U = 18 = óptimo; control de la guía: voraz (2,0) U = 7, H (0,2) U = 9 = óptimo. Caso base sin cambios: Σf 436.7386, Σu 262.7387, TODO CUMPLE.
+- **Verificación:** `.venv/Scripts/python.exe -m pytest -q` → `740 passed in 45.19s` (ejecutado por el orquestador, no por el scribe). Sin verificar por el scribe: contenido de la guía de sustentación y de `09_segunda_entrega.tex`; compilación en letX de `informe/main.tex` y `manual/manual_tecnico.tex`; `tiempos.csv` y `RESUMEN.md` no releídos.
+- **Commit:** hash en el reporte del scribe. Commit anterior (C-0042): `c7fc3fe`. Sin push.
+- **Siguiente paso:** el usuario compila `informe/main.tex` en letX (2 pasadas, con `informe/figuras/`) antes de la entrega, y revisa `guia/GUIA_SUSTENTACION_SEGUNDA.md` (`agent/CONTEXT.md`).

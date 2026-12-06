@@ -1,0 +1,168 @@
+{
+  "aditivo": {
+    "modelo": "aditivo",
+    "B": 8,
+    "gamma": 1,
+    "grado": {
+      "N01": 2,
+      "N02": 3,
+      "N03": 3,
+      "N04": 3,
+      "N05": 4,
+      "N06": 3,
+      "N07": 3,
+      "N08": 3,
+      "N09": 3,
+      "N10": 1
+    },
+    "x": {
+      "N01": 0,
+      "N02": 1,
+      "N03": 1,
+      "N04": 1,
+      "N05": 2,
+      "N06": 0,
+      "N07": 1,
+      "N08": 1,
+      "N09": 1,
+      "N10": 0
+    },
+    "utilidad": 118.0,
+    "utilidad_formula_directa": 118,
+    "gastado": 8,
+    "optimo_dp": {
+      "x": {
+        "N01": 0,
+        "N02": 1,
+        "N03": 1,
+        "N04": 1,
+        "N05": 2,
+        "N06": 0,
+        "N07": 1,
+        "N08": 1,
+        "N09": 1,
+        "N10": 0
+      },
+      "utilidad": 118.0
+    },
+    "pasos": [
+      {
+        "unidad": 1,
+        "nodo": "N05",
+        "ganancia": 20
+      },
+      {
+        "unidad": 2,
+        "nodo": "N03",
+        "ganancia": 16
+      },
+      {
+        "unidad": 3,
+        "nodo": "N07",
+        "ganancia": 15
+      },
+      {
+        "unidad": 4,
+        "nodo": "N02",
+        "ganancia": 14
+      },
+      {
+        "unidad": 5,
+        "nodo": "N08",
+        "ganancia": 14
+      },
+      {
+        "unidad": 6,
+        "nodo": "N04",
+        "ganancia": 13
+      },
+      {
+        "unidad": 7,
+        "nodo": "N05",
+        "ganancia": 13
+      },
+      {
+        "unidad": 8,
+        "nodo": "N09",
+        "ganancia": 13
+      }
+    ],
+    "cumple": {
+      "voraz = optimo (DP)": true,
+      "agrupada = directa": true,
+      "tablas concavas": true
+    }
+  },
+  "competencia": {
+    "modelo": "competencia",
+    "B": 2,
+    "gamma": 1,
+    "voraz_sin_competencia": {
+      "x": {
+        "N09": 1,
+        "N10": 1
+      },
+      "utilidad": 11.5
+    },
+    "voraz_real": {
+      "x": {
+        "N10": 2
+      },
+      "utilidad": 16.0,
+      "pasos": [
+        {
+          "unidad": 1,
+          "nodo": "N10",
+          "ganancia": 12.0
+        },
+        {
+          "unidad": 2,
+          "nodo": "N10",
+          "ganancia": 4.0
+        }
+      ]
+    },
+    "busqueda_desde_sin_competencia": {
+      "x": {
+        "N09": 2
+      },
+      "utilidad": 18.0,
+      "movimientos": [
+        {
+          "mov": 1,
+          "tipo": "pasar",
+          "de": "N10",
+          "a": "N09",
+          "ganancia": 6.5,
+          "utilidad": 18.0
+        }
+      ]
+    },
+    "busqueda_desde_voraz_real": {
+      "x": {
+        "N10": 2
+      },
+      "utilidad": 16.0,
+      "movimientos": []
+    },
+    "heuristica_H": {
+      "x": {
+        "N09": 2
+      },
+      "utilidad": 18.0,
+      "arranque": "voraz_sin_competencia"
+    },
+    "optimo_enumeracion": {
+      "x": {
+        "N09": 2
+      },
+      "utilidad": 18.0
+    },
+    "voraz_es_optimo": false,
+    "heuristica_es_optima": true,
+    "cumple": {
+      "factible": true,
+      "H >= voraz real": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+\section{Segunda entrega: las tres variantes con los datos de la profesora}\label{sec:se}
+% ============================================================
+% Sección 9 — Segunda entrega (guía de requisitos, G2 · Red).
+%   Formato nuevo de datos (data-segunda-entrega/g2): utilidad en tabla y f = |unión de cubre|.
+%   Código: src/ada_g2/segunda.py, subcomando `segunda`. Cifras: results/segunda_entrega/.
+% ============================================================
+
+Para la segunda entrega la profesora entregó datos en un formato distinto al del caso base \cite{enunciado}. La utilidad de ruido de cada nodo es una \emph{tabla} $u_i(0),u_i(1),\dots,u_i(r_i)$, con $u_i(0)=0$, y la utilidad conjunta es $f(A)=\bigl|\bigcup_{i\in A}\mathit{cubre}_i\bigr|$, el número de elementos distintos cubiertos. Esta $f$ es un caso particular de la cobertura de la Sección~\ref{sec:va}: pesos $a_j=1$ y $w_{ij}\in\{0,1\}$. Por eso las demostraciones de las Secciones~\ref{sec:va}, \ref{sec:vb} y~\ref{sec:vc} siguen valiendo. El reparto de la Parte~1 con tablas es exacto si cada tabla es cóncava, es decir, si sus ganancias $g_i(x)=u_i(x+1)-u_i(x)$ no crecen: el teorema de optimalidad de la Parte~1 usa solo esa propiedad. El programa comprueba la concavidad de cada tabla y lo informa en \cod{resultado.json}.
+
+El módulo \cod{src/ada_g2/segunda.py} implementa las tres piezas y se ejecuta con
+\begin{center}\cod{python -m ada_g2 segunda --input <archivo.json> --out results/segunda_entrega}\end{center}
+La solución de la primera entrega (\cod{python -m ada_g2 run}) no cambia. Todas las cifras de esta sección salen de \cod{results/segunda_entrega/} (semilla 20261105) y las comprueba \cod{tests/test_segunda.py}.
+
+\subsection{Pieza 1: costos de participación distintos}\label{sec:se-v1}
+\textbf{Tamaño de la entrada:} $N$ nodos, cada uno con su costo $c_i$ y su lista \emph{cubre} de tamaño a lo sumo $\tau$, y el presupuesto $W$.
+\textbf{Algoritmo:} el mejor entre el voraz por razón (Algoritmo~\ref{alg:va-razon}, con $f$ de cardinalidad) y el mejor nodo individual que cabe.
+\textbf{$T(n)$:} el voraz hace a lo sumo $N$ pasos; en cada uno recalcula la ganancia de hasta $N$ nodos y cada ganancia es una diferencia de conjuntos de costo $O(\tau)$. El mejor individual cuesta $O(N\tau)$. En total, $T(N,\tau)=O(N^2\tau)$.
+\textbf{Garantía:} $f(\text{salida})\ge\frac12\bigl(1-\frac1e\bigr)\mathrm{OPT}\approx0.316\,\mathrm{OPT}$ \cite{kmn1999} (Teorema~\ref{teo:va-garantia}).
+\textbf{Resultado} (\cod{data-segunda-entrega/g2/variante_1.json}, $W=12$): el voraz elige, en este orden, N01, N08, N05 y N02, con $f=12$ y costo $12$. El mejor nodo individual es N05, con $f=4$. La salida es la del voraz. La fuerza bruta sobre los $2^{10}$ subconjuntos da el mismo óptimo, $f=12$, así que en este caso la razón es $1$.
+
+\subsection{Pieza 2: \texorpdfstring{$T$}{T} rondas con fallas}\label{sec:se-v2}
+\textbf{Tamaño de la entrada:} $N$ nodos, $T$ rondas, cupo $k$, presupuesto $B$ y listas \emph{cubre} de tamaño a lo sumo $\tau$.
+\textbf{Algoritmo, en cada ronda $t$:} (1) se quitan los nodos que fallan (fijados en el archivo o, si se da $q$, sorteados con semilla fija) y los que ya agotaron su tope total $r_i$; (2) se eligen hasta $k$ nodos con el voraz de cobertura; (3) se reparte el cupo de la ronda \emph{solo} entre los elegidos, con el voraz de montículo; (4) lo no gastado pasa a la ronda siguiente.
+\textbf{Políticas (las de la guía):} \emph{uniforme}, con cupo base $\lfloor B/T\rfloor$, y \emph{concentrado al inicio}, con cupo base $\bigl\lfloor B(T-t+1)/\frac{T(T+1)}{2}\bigr\rfloor$. Supuesto nuestro (S2-1): la última ronda recibe además el residuo del redondeo, para que los cupos base sumen exactamente $B$. Estas dos políticas no son las \texttt{uniforme} y \texttt{concentrado} de la Sección~\ref{sec:vb}, que siguen disponibles en \cod{run}.
+\textbf{$T(n)$:} por ronda, la selección cuesta $O(Nk\tau)$ ($k$ pasos, $N$ candidatos, una diferencia de conjuntos por candidato); armar el montículo cuesta $O(N)$ y repartir a lo sumo $B$ unidades cuesta $O(B\log N)$. Con $T$ rondas, $T(n)=O\bigl(T(Nk\tau+N+B\log N)\bigr)$, la cota de la guía.
+\textbf{Resultado} (\cod{variante_2.json}, $T=3$, $k=4$, $B=15$): cupos base $5,5,5$ (uniforme) y $7,5,3$ (concentrado). En la ronda~1 fallan N09 y N10 y se eligen N01 a N04, que solo pueden recibir una unidad cada uno: se gastan $4$ unidades de las $5$ o $7$ del cupo, y la diferencia pasa a la ronda~2. Utilidad total: uniforme $344$, concentrado $326$. La uniforme gana aquí porque guarda presupuesto para la ronda~3, cuando vuelve N10, el nodo de mayor utilidad. Esto coincide con lo que dice la Sección~\ref{sec:vb}: ninguna política domina a la otra.
+
+\subsection{Pieza 3: nodos unidos por un grafo}\label{sec:se-v3}
+\textbf{Tamaño de la entrada:} $N$ nodos, $m$ aristas, presupuesto $B$ y topes $r_i$.
+
+\paragraph{Caso aditivo.} $U(x)=\sum_i\bigl[u_i(x_i)+\gamma\sum_{j\in N(i)}h(x_j)\bigr]$. Si se agrupan los términos por nodo, $U(x)=\sum_j\bigl[u_j(x_j)+\gamma\,d(j)\,h(x_j)\bigr]$, donde $d(j)$ es el grado de $j$. Cada sumando depende de un solo nodo y es cóncavo si $u_j$ y $h$ lo son y $\gamma\ge0$, porque una suma de cóncavas con coeficientes no negativos es cóncava. Entonces el voraz de la Parte~1 aplicado a las tablas agrupadas es óptimo (Teorema~\ref{vc:teo-aditivo}). \textbf{$T(n)$:} calcular los grados cuesta $O(N+m)$ y el voraz $O(N+B\log N)$. \textbf{Resultado} (\cod{variante_3.json}, $B=8$, $\gamma=1$): $U=118$, igual al óptimo que da la programación dinámica \cod{dp\_separable}.
+
+\paragraph{Caso de competencia.} $U(x)=\sum_i u_i(x_i)\bigl(1-\frac{\gamma}{B}\sum_{j\in N(i)}x_j\bigr)$. No es separable, y el voraz por ganancia total puede fallar. \textbf{Control de la guía} (\cod{casos_control/g2_control_competencia.json}: dos nodos unidos, $\gamma=1$, $B=2$, $u_A=(0,6,7)$, $u_B=(0,5,9)$): el voraz da $(2,0)$ con $U=7$; el óptimo es $(0,2)$ con $U=9$. La heurística $H$ de la Sección~\ref{vc:sec-heur} hace una búsqueda local (agregar, quitar o pasar una unidad) desde dos arranques: el voraz sin competencia, que da $(1,1)$ con $U=5.5$, y el voraz real. Desde $(1,1)$, pasar una unidad de A a B da $(0,2)$ con $U=9$: \emph{la heurística llega a 9}. Con \cod{variante_3.json} ($B=2$, $\gamma=1$), el voraz da $\{N10:2\}$ con $U=16$, y $H$ da $\{N09:2\}$ con $U=18$, igual al óptimo por enumeración.
+\textbf{$T(n)$ de la implementación:} voraz real $O(B(N+m))$. En la búsqueda local, solo los nodos con $x_p>0$, que son a lo sumo $B$, pueden ceder una unidad. Por eso cada pasada examina $O(N+B+BN)=O(BN)$ movimientos y evalúa cada uno en $O(N+m)$. Con a lo sumo $B$ pasadas, el total es $O(B^2N(N+m))$.
+
+\subsection{Medición contra la teoría}\label{sec:se-med}
+Cada pieza se midió en cinco tamaños, haciendo crecer una sola variable y dejando fijas las demás: mediana de 7 repeticiones, más una de calentamiento, con semilla 20261105 (\cod{python -m experimentos.segunda_tiempos}; datos en \cod{results/segunda_entrega/experimentos/}). La pendiente de $\log t$ frente a $\log n$ debe acercarse al exponente que predice $T(n)$.
+\begin{table}[htbp]\centering
+\caption{Pendiente log-log medida frente a la esperada (segunda entrega).}\label{tab:se-med}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Pieza & Variable (tamaños) & Medida & Esperada \\
+\midrule
+V1 voraz por razón & $N$ (50 a 800) & 1.930 & 2 \\
+V2 rondas, dos políticas & $B$ (5\,000 a 80\,000) & 1.004 & 1 \\
+V3 aditivo, voraz & $B$ (5\,000 a 80\,000) & 1.004 & 1 \\
+V3 heurística $H$ & $N$ (10 a 60, $B=6$) & 2.059 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+En V2 y en el aditivo, el factor $\log N$ es constante porque $N$ está fijo; por eso la pendiente esperada en $B$ es $1$. En una primera medición, con tamaños de pocos milisegundos, las pendientes salieron menores ($0.4$ a $0.6$). La causa eran los costos fijos: la selección, armar el montículo y, en el aditivo, construir las tablas agrupadas dentro del cronómetro. Con tamaños mayores, y con las tablas construidas fuera del cronómetro, el término dominante se ve con claridad.
