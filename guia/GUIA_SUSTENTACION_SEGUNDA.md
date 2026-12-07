@@ -22,7 +22,7 @@ python -m ada_g2 segunda --input RUTA\AL\ARCHIVO.json --out results\sustentacion
 ```
 
 - Si el archivo trae el **formato nuevo** (`cubre`, tabla `utilidad`, `costo_participacion`, `fallas`), usa **`segunda`**.
-- Si trae el **formato de la primera entrega** (`coeficiente_utilidad`, `pesos`, matriz `w`), usa **`run`**:
+- Si trae el **formato de la primera entrega** (`coeficiente_utilidad` en cada nodo y `grafo` con `peso_influencia`), usa **`run`**:
   `python -m ada_g2 run --input RUTA\AL\ARCHIVO.json --out results\sustentacion`
 - Si no sabes cuál es: prueba `segunda`. Si responde "falta el campo…", prueba `run`.
 
@@ -186,7 +186,9 @@ T(n) de H en mi código: voraz O(B·(N + m)); búsqueda local O(B²·N·(N + m))
 
 ---
 
-## 5. Cambios que pueden pedir mañana (ensayados en la cabeza; cada uno es de 1 a 5 líneas)
+## 5. Cambios que pueden pedir mañana (cada uno es de 1 a 5 líneas)
+
+> Versión ampliada, con cambios **ensayados de verdad** y sus resultados: [preparacion_sustentacion/02_guia_de_cambios.md](../preparacion_sustentacion/02_guia_de_cambios.md).
 
 Después de cualquier cambio: correr el caso (`python -m ada_g2 segunda --input … --out …`) y, si hay tiempo, `python -m pytest -q tests/test_segunda.py`. Ojo: algunas pruebas fijan cifras (344, 326, 7, 9), así que **es normal** que fallen si el cambio altera el resultado. Dilo así en la sustentación.
 

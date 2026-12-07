@@ -2,21 +2,21 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-06 16:26 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0043 (segunda entrega), por orden de Claude Code (claude-opus-5-5). Commits recientes: C-0038 `ea5efa1`; C-0039 `8557b11`; C-0040 `503eed5`; C-0041 `75eef81`; C-0042 `c7fc3fe`; C-0043 hash en el reporte del scribe. Detalle: `git log --oneline`.
-**Testigo:** Claude Code (claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0043 (commit local, sin push). Nadie trabajando: esperando al usuario.
+**Última actualización:** 2026-12-06 21:51 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0044, por orden de Claude Code (claude-opus-5-5). Commits recientes: C-0042 `c7fc3fe`; C-0043 `6e96ae2`; C-0044 hash en el reporte del scribe. Detalle: `git log --oneline`.
+**Testigo:** Claude Code (claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0044 (commit local, sin push). Nadie trabajando: esperando al usuario.
 **Hora:** `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC: no usarlo.
 
 ## Qué es
 Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subproyecto 2 "Reparto de presupuesto y selección de participantes"**: Parte 1 reparto óptimo (voraz por ganancia marginal, exacto, O(N+B log N)); Parte 2 selección de k nodos (NP-difícil por reducción desde Cobertura Máxima; voraz con garantía 1−(1−1/k)^k, ≥ 1−1/e). **Proyecto individual: Juan Esteban Guzmán Henao.** Repo: `C:\Users\danna\OneDrive\Documentos\ADA`, rama `main`, remoto `origin` = https://github.com/GuzGuz0208/ADA.git (sin push sin pedido, salvo D-51 ya usado).
 **Guía de estudio de referencia (D-48): `guia/GUIA_ESTUDIO.md`.** La del Claude Doc (D-16) queda desactualizada hasta que el usuario la sincronice.
 **Primera entrega (2026-11-06): COMPLETA Y EVALUADA.** Etiqueta `v0.1-primera-entrega` → `5beb850` (D-41). Detalle en `agent/SPEC.md` §1 y §8.
-**Segunda entrega (G2, datos y guía nuevos de la profesora): código, pruebas y documentos listos en C-0043; falta compilar y revisar.** Entrega antes de las 8 a. m. del 2026-12-07; sustentación 2026-12-07 a las 8 a. m. (datos del orquestador). Guía de la profesora: `project-docs/Guia_Segunda_Entrega_ADAG_2026B_Resumen.pdf` (solo lectura).
+**Segunda entrega (G2, datos y guía nuevos de la profesora): código, pruebas, interfaz y preparación de la sustentación listos (C-0043, C-0044); falta compilar y revisar.** Según el monitor (D-55, sin confirmar): entrega antes de las 8 a. m. del 2026-12-07; sustentación 2026-12-07 a las 8 a. m. D-50 dice entrega final 2026-12-08 a medianoche. Guía de la profesora: `project-docs/Guia_Segunda_Entrega_ADAG_2026B_Resumen.pdf` (solo lectura).
 **Fase 4 (revisión y entrega final): `agent/PLAN_REVISION.md`.** Entrega final: martes 2026-12-08 a medianoche (D-50). Confirmar si la sustentación del 12-07 es la misma que la entrega final (Q-07).
 
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
-| **Segunda entrega (S2, C-0043)** | ✅ Código y pruebas: `segunda.py` (V1 voraz por razón + mejor individual; V2 rondas con políticas de la guía; V3 aditivo y competencia con heurística H), subcomando `segunda`, 11 pruebas. `pytest` **740 passed** (orquestador, 45.19 s). 🔄 Informe (sección 09) y manual (8b) sin compilar; guía de sustentación sin revisar | `src/ada_g2/segunda.py`, `src/ada_g2/cli.py`, `tests/test_segunda.py`, `results/segunda_entrega/`, `casos_control/`, `data-segunda-entrega/`, `guia/GUIA_SUSTENTACION_SEGUNDA.md`, `informe/secciones/09_segunda_entrega.tex` |
+| **Segunda entrega (S2, C-0043, C-0044)** | ✅ Código y pruebas: `segunda.py` (V1–V3), subcomando `segunda`, 11 pruebas. ✅ Interfaz de la segunda entrega (C-0044, verificada en navegador con variante_1: TODO CUMPLE; uploader sin probar). ✅ `preparacion_sustentacion/` (cambios probables ensayados en copia). `pytest` **744 passed** (orquestador, 60.61 s). 🔄 Informe (sección 09, cuadro de supuestos) y manual (8b) sin compilar; guía de sustentación revisada solo en campos | `src/ada_g2/segunda.py`, `src/ada_g2/cli.py`, `tests/test_segunda.py`, `ui/app.py`, `ui/envoltura_segunda.py`, `tests/test_ui_segunda.py`, `preparacion_sustentacion/`, `results/segunda_entrega/`, `casos_control/`, `data-segunda-entrega/`, `guia/GUIA_SUSTENTACION_SEGUNDA.md`, `informe/secciones/09_segunda_entrega.tex` |
 | Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08; correcciones de letX (C-0040). PDF recompilado por el usuario en letX (C-0042): 113 págs., 0 [VERIFICAR], 0 “??”; log no recibido. `main.tex` añade `\input` de la 09 (C-0043, sin compilar) | `informe/main.tex`, `informe/secciones/01…09`, `informe/referencias.tex`, `informe/INFORME.md` |
 | Variantes del informe | ✅ Teoría (a) 06, (b) 07, (c) 08 con R9. Implementación: H5 ✅ (D-46), variante (c) ✅ (D-45). Pendiente menor: 07:222 solo parcial; VC-4 (barrido de γ) no ejecutado | `informe/secciones/06…08`, `src/ada_g2/related*.py`, `src/ada_g2/select.py`, `results/variantes/` |
 | Validación experimental (R5b, R5c) | ✅ Sección 05 con E1d, E2c/E2d, E3b/E3c; duración real 365 s. Sin explicar: salto de E3b | `informe/secciones/05_validacion_experimental.tex`, `results/experimentos/RESUMEN.md`, `experimentos/` |
@@ -34,7 +34,7 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 
 ## Entorno (comprobado en T00 y C-0006 a C-0043)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
-- Pruebas: `.venv/Scripts/python.exe -m pytest -q` → `740 passed in 45.19s` (C-0043, orquestador). **Con `py` del sistema la recolección falla**: usar el venv. **No correr pytest mientras se miden tiempos** (`python -m experimentos`).
+- Pruebas: `.venv/Scripts/python.exe -m pytest -q` → `744 passed in 60.61s` (C-0044, orquestador). **Con `py` del sistema la recolección falla**: usar el venv. **No correr pytest mientras se miden tiempos** (`python -m experimentos`).
 - Experimentos: `.venv/Scripts/python.exe -m experimentos` desde la raíz; semilla 20261105; duración total 365 s (E6 incluido). Tiempos de la segunda entrega: `experimentos/segunda_tiempos.py`.
 - Segunda entrega: subcomando `segunda`; comandos y mapa del código en `guia/GUIA_SUSTENTACION_SEGUNDA.md` (no inventar la sintaxis: leer la guía).
 - Interfaz (opcional): `Iniciar_interfaz.bat`, o `.venv/Scripts/python.exe -m streamlit run ui/app.py`.
@@ -58,15 +58,18 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Commits: detalle en `agent/CHANGELOG.md` (C-0001 a C-0042 con hash) y `git log --oneline`.
 
 ## Siguiente paso inmediato
-**Acción 1 (usuario, antes de las 8 a. m. del 2026-12-07):** compilar `informe/main.tex` en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/` y `informe/secciones/09_segunda_entrega.tex`) y pasar el log al agente. Si falla, indicar el error y el archivo.
-Después (no bloquean la entrega): revisar `guia/GUIA_SUSTENTACION_SEGUNDA.md`; confirmar que 09 usa el T de D-54; compilar `manual/manual_tecnico.tex`; pie del cuadro de supuestos (`informe/secciones/01_formalizacion.tex`, ~línea 165) con D-49 a D-54.
+**Acción 1 (usuario, antes de las 8 a. m. del 2026-12-07 según el monitor, D-55):** compilar `informe/main.tex` en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/` y `informe/secciones/09_segunda_entrega.tex`) y pasar el log al agente. Si falla, indicar el error y el archivo.
+Después (no bloquean la entrega): compilar `manual/manual_tecnico.tex`; probar una vez la carga de un JSON por el uploader (`.venv/Scripts/python.exe -m streamlit run ui/app.py`); revisar `preparacion_sustentacion/00_LEEME.md`; confirmar que 09 usa el T de D-54.
+Push y etiqueta: solo si el usuario los pide.
 **Encargos abiertos:** S2 y R10 (🔄, `agent/TASKS.md`). Ningún agente en curso.
 Restricción: no se puede compilar LaTeX localmente; lo hace el usuario en letX.
 
 ## Pendiente del usuario
 - **(1)** Compilar en letX el informe (con la 09) y el manual (antes del 7 dic 8 a. m.).
-- **(2)** Revisar la guía de sustentación de la segunda entrega.
-- **(3)** Probar el doble clic de `Iniciar_interfaz.bat` y la carga de archivo por el uploader (sin prisa; interfaz pospuesta).
+- **(2)** Revisar la guía de sustentación de la segunda entrega y `preparacion_sustentacion/`.
+- **(3)** Probar el doble clic de `Iniciar_interfaz.bat`, `correr_caso.bat` y la carga de archivo por el uploader.
+- **(8)** Confirmar fechas del monitor (D-55: entrega y sustentación 12-07 8 a. m.) frente a D-50 (12-08 medianoche).
+- **(9)** Commit de C-0044 usa Co-Authored-By Haiku 5.5 (línea del sistema). Si se quiere Opus 5.5, decirlo.
 - **(4)** Confirmar la política por defecto de las rondas (h): recomendación `concentrado` (E6: con T=6 gana en U).
 - **(5)** Confirmar fechas: sustentación 2026-12-07 8 a. m. y si coincide con la entrega final (D-50, 2026-12-08); Q-07.
 - **(6)** Revisar las citas (R-04) y los `\VER` de la variante.
@@ -77,6 +80,8 @@ Restricción: no se puede compilar LaTeX localmente; lo hace el usuario en letX.
 
 ## Bloqueos
 - Ninguno duro.
+- **Sin verificar (interfaz segunda, C-0044):** carga por uploader; doble clic de `correr_caso.bat` y `correr_todo.bat` (el orquestador dice que `correr_caso.bat` se probó con ambos formatos).
+- **Artefactos locales, no versionados:** `.playwright-mcp/`, `results/sustentacion/`.
 - **Sin verificar (segunda entrega, C-0043):** compilación en letX de la 09 y de la 8b; contenido de la guía de sustentación (no leído por el scribe); `tiempos.csv` y `RESUMEN.md` no releídos; si 09 usa el T de D-54 (§8 usa Θ(n²)).
 - **Parcial R9:** 07:222 (sin contraejemplo corto). Discrepancia de 08:260 explicada en el texto.
 - **Sin verificar / no probado (primera entrega):** `related.py` línea a línea; citas `\VER` de la variante; compilación en letX de C-0020 a C-0042 (sin log de la compilación de C-0042); instancias aleatorias N>9; hipótesis de caché de E1a; hilos reales de BLAS; salto de E3b sin explicar; doble clic de `Iniciar_interfaz.bat`; carga por uploader.

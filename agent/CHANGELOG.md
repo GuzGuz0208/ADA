@@ -874,3 +874,22 @@
 - **Verificación:** `.venv/Scripts/python.exe -m pytest -q` → `740 passed in 45.19s` (ejecutado por el orquestador, no por el scribe). Sin verificar por el scribe: contenido de la guía de sustentación y de `09_segunda_entrega.tex`; compilación en letX de `informe/main.tex` y `manual/manual_tecnico.tex`; `tiempos.csv` y `RESUMEN.md` no releídos.
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0042): `c7fc3fe`. Sin push.
 - **Siguiente paso:** el usuario compila `informe/main.tex` en letX (2 pasadas, con `informe/figuras/`) antes de la entrega, y revisa `guia/GUIA_SUSTENTACION_SEGUNDA.md` (`agent/CONTEXT.md`).
+
+### C-0044 · 2026-12-06 21:51 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea S2 (interfaz de la segunda entrega y preparación de la sustentación)
+- **Tipo:** feat
+- **Archivos:**
+  - A `ui/envoltura_segunda.py` — `es_formato_segunda` (detecta el formato de la segunda entrega) y `ejecutar_segunda` (corre `ada_g2 segunda` y lee sus cuatro archivos de salida).
+  - M `ui/app.py` — vista de la segunda entrega: resumen por variante con explicaciones en llano, log, traza, tiempos y descargas; selector de casos de la segunda entrega en la barra lateral.
+  - A `tests/test_ui_segunda.py` — 4 pruebas de la vista de la segunda entrega.
+  - A `preparacion_sustentacion/00_LEEME.md`, `01_que_cambio_entre_entregas.md`, `02_guia_de_cambios.md`, `03_guia_interfaz.md`, `04_cumplimiento.md` — guía de la preparación para la sustentación. `02` recoge los cambios probables ensayados en una copia del código en el scratchpad (sin arrastre: uniforme 325, concentrado 272; política todo_al_inicio: 250; grafo dirigido: aditivo 87; desempate por mayor índice y V1 solo voraz sin cambio de cifras).
+  - A `preparacion_sustentacion/correr_caso.bat` — prueba `segunda` y, si devuelve código 2, usa `run`; probado con ambos formatos (según el orquestador).
+  - A `preparacion_sustentacion/correr_todo.bat` — escribe en `results\verificacion`; no sobrescribe los resultados entregados.
+  - M `informe/secciones/01_formalizacion.tex` — filas D-52 y D-53 en el cuadro de supuestos; pie con "D-48 a D-51 y D-54"; mención de la sección 9 en "Qué cubre este informe".
+  - M `informe/INFORME.md` — espejo de la sección 9.
+  - M `guia/GUIA_SUSTENTACION_SEGUNDA.md` — campos correctos del formato de la primera entrega (`coeficiente_utilidad`, grafo con `peso_influencia`) y enlace a la guía de cambios.
+  - M `agent/log/auto_changes.log` (traza del hook, no se edita a mano); M `agent/CHANGELOG.md`, `agent/CONTEXT.md`, `agent/TASKS.md`, `agent/DECISIONS.md` (esta entrada, estado y D-55).
+- **Qué y por qué:** el usuario autorizó tocar la interfaz, que la sección de la segunda entrega quedara visible y tener una carpeta de preparación para la sustentación. La vista nueva no altera `src/ada_g2/`. `preparacion_sustentacion/` documenta lo que cambió entre entregas y cómo se ensayaron los cambios probables, en una copia del código y no en el código entregado.
+- **Artefactos locales, NO versionados (no se añaden al commit):** `.playwright-mcp/` (capturas y YAML de la prueba en navegador) y `results/sustentacion/` (salida de prueba de `correr_caso.bat`).
+- **Verificación:** `.venv/Scripts/python.exe -m pytest -q` → `744 passed in 60.61s` (ejecutado por el orquestador, no por el scribe). Verificación en navegador real (Playwright) con `variante_1`: TODO CUMPLE (orquestador). Sin verificar: carga de archivo por el uploader; doble clic de `correr_caso.bat` y `correr_todo.bat`; compilación en letX de `informe/secciones/01_formalizacion.tex` e `informe/INFORME.md` (pendiente del usuario).
+- **Commit:** hash en el reporte del scribe. Commit anterior (C-0043): `6e96ae2`. Sin push.
+- **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX y prueba una vez la carga de un JSON por el uploader de `ui/app.py` (`streamlit run ui/app.py`).

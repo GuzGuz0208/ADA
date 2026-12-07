@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import streamlit as st  # noqa: E402
 
 import envoltura as env  # noqa: E402
+import envoltura_segunda as env2  # noqa: E402
 
 st.set_page_config(page_title="ADA-G2: reparto y selección", layout="wide")
 
@@ -38,9 +39,19 @@ def _tabla(filas, alto: int = 320):
 
 
 def _lanzar(contenido: bytes, nombre: str, o: dict) -> None:
-    """Ejecuta la envoltura y guarda la ejecucion en la sesion."""
+    """Ejecuta la envoltura y guarda la ejecucion en la sesion.
+
+    Si el JSON tiene el formato de la segunda entrega, usa ``ada_g2 segunda`` (envoltura_segunda);
+    si no, ``ada_g2 run`` como siempre.
+    """
     with st.spinner("Ejecutando..."):
-        st.session_state["ej"] = env.ejecutar_caso(contenido, nombre, **o)
+        if env2.es_formato_segunda(contenido):
+            st.session_state["ej"] = None
+            st.session_state["ej2"] = env2.ejecutar_segunda(contenido, nombre, seed=o["seed"],
+                                                            repeticiones=o["repeticiones"])
+        else:
+            st.session_state["ej2"] = None
+            st.session_state["ej"] = env.ejecutar_caso(contenido, nombre, **o)
     st.session_state["origen"] = nombre
 
 
@@ -65,6 +76,13 @@ def barra_lateral() -> None:
             _lanzar(env.EJEMPLO.read_bytes(), env.EJEMPLO.name, o)
         else:
             sb.error("No se encontró project-docs/entrada_G2_red_15_nodos.json")
+    if env2.EJEMPLOS:
+        sb.header("Segunda entrega")
+        elegido = sb.selectbox("Datos de la profesora y control", env2.EJEMPLOS, format_func=lambda p: p.name)
+        if sb.button("Ejecutar este caso de la segunda entrega"):
+            _lanzar(elegido.read_bytes(), elegido.name, o)
+        sb.caption("En la segunda entrega solo se usan la semilla y las repeticiones; modo, política y q "
+                   "son de la primera entrega.")
 
 
 def pestana_resumen(ej) -> None:
@@ -184,9 +202,99 @@ def resultados(ej) -> None:
         st.download_button("traza.csv", ej.traza_csv_texto, f"{n}_traza.csv", "text/csv")
 
 
+EXPLICA = {
+    "v1": "Variante 1, costos distintos: se entrega el mejor entre el voraz por razón (elementos nuevos / costo) "
+          "y el mejor nodo individual. Garantía: al menos 0.316 del óptimo (Khuller, Moss y Naor 1999).",
+    "v2": "Variante 2, rondas con fallas: en cada ronda se quitan los que fallan, se eligen hasta k por cobertura "
+          "y el cupo de la ronda se reparte entre ellos; lo no gastado pasa a la siguiente. Se comparan dos "
+          "políticas de cupo: uniforme (B/T) y concentrado al inicio (proporcional a T-t+1).",
+    "aditivo": "Variante 3, caso aditivo: la utilidad se agrupa por nodo (u_j + gamma·grado·h), queda separable y "
+               "cóncava, y el voraz de la Parte 1 es óptimo (se compara con programación dinámica).",
+    "competencia": "Variante 3, caso competencia: lo que reciben los vecinos te quita utilidad; el voraz puede "
+                   "fallar. La heurística H hace búsqueda local desde dos arranques y se compara con el óptimo.",
+}
+
+
+def _si_no(v) -> str:
+    return "sí" if v else "no"
+
+
+def resultados_segunda(ej) -> None:
+    """Muestra lo que escribió ``ada_g2 segunda``: nada se calcula aquí."""
+    if ej.codigo == 0:
+        st.success("TODO CUMPLE: todas las comprobaciones del programa pasaron")
+    elif ej.codigo == 3:
+        st.error("FALLO: alguna comprobación no se cumple (ver 'cumple' en cada variante)")
+    tabs = st.tabs(["Resumen", "Log", "Traza", "Tiempos", "Descargas"])
+    with tabs[0]:
+        for tipo, r in ej.resultado.items():
+            st.subheader({"v1": "Variante 1: costos", "v2": "Variante 2: rondas", "aditivo": "Variante 3: aditivo",
+                          "competencia": "Variante 3: competencia"}.get(tipo, tipo))
+            st.caption(EXPLICA.get(tipo, ""))
+            if tipo == "v1":
+                _tabla([{"solución": k.replace("_", " "), "nodos": _txt(r[k]["A"]), "f": r[k]["f"],
+                         "costo": r[k]["costo"]}
+                        for k in ("voraz_razon", "mejor_individual", "salida", "optimo_fuerza_bruta") if k in r])
+            elif tipo == "v2":
+                c = r["comparacion"]
+                a, b = st.columns(2)
+                a.metric("Uniforme: utilidad total", f"{c['uniforme']:g}")
+                b.metric("Concentrado: utilidad total", f"{c['concentrado']:g}")
+                st.markdown(f"**Mejor política:** {c['mejor']}")
+                for p, pr in r["politicas"].items():
+                    st.markdown(f"Política **{p}**")
+                    _tabla([{"ronda": ro["ronda"], "fallan": _txt(ro["fallan"]), "elegidos": _txt(ro["S"]),
+                             "f": ro["f"], "cupo": ro["cupo"], "gastado": ro["gastado"],
+                             "pasa a la siguiente": ro["pasa_a_siguiente"], "reparto": _txt(ro["x"]),
+                             "utilidad": ro["utilidad"]} for ro in pr["rondas"]])
+            elif tipo == "aditivo":
+                a, b = st.columns(2)
+                a.metric("Voraz: utilidad", f"{r['utilidad']:g}")
+                b.metric("Óptimo (programación dinámica)", f"{r['optimo_dp']['utilidad']:g}")
+                _tabla([{"nodo": n, "unidades": x, "grado": r["grado"][n]} for n, x in r["x"].items()])
+            else:
+                filas = [("voraz real", r["voraz_real"]), ("heurística H", r["heuristica_H"])]
+                if "optimo_enumeracion" in r:
+                    filas.append(("óptimo (enumeración)", r["optimo_enumeracion"]))
+                _tabla([{"solución": n, "reparto": _txt(v["x"]), "utilidad": v["utilidad"]} for n, v in filas])
+                if "optimo_enumeracion" in r:
+                    st.markdown(f"¿El voraz es óptimo? **{_si_no(r['voraz_es_optimo'])}** · "
+                                f"¿H es óptima? **{_si_no(r['heuristica_es_optima'])}**")
+            st.markdown("Comprobaciones: " + " · ".join(f"{k}: **{_si_no(v)}**" for k, v in r["cumple"].items()))
+            st.divider()
+    with tabs[1]:
+        st.code(ej.log, language="text")
+    with tabs[2]:
+        st.markdown(ej.traza_md)
+    with tabs[3]:
+        _tabla(ej.tiempo, 500)
+    with tabs[4]:
+        n = ej.nombre_caso
+        st.download_button("log.txt", ej.log, f"{n}_log.txt", "text/plain")
+        st.download_button("resultado.json", ej.resultado_texto, f"{n}_resultado.json", "application/json")
+        st.download_button("traza.md", ej.traza_md, f"{n}_traza.md", "text/markdown")
+        st.download_button("tiempo.csv", ej.tiempo_texto, f"{n}_tiempo.csv", "text/csv")
+
+
+def mostrar_segunda(ej) -> None:
+    st.caption(f"Archivo: {st.session_state.get('origen', '')} (formato de la segunda entrega)")
+    if ej.codigo == -1 or ej.error_inesperado:
+        st.error(ej.error_inesperado or "Error inesperado")
+        return
+    if ej.codigo == 2:
+        st.error("Entrada inválida. Mensaje del programa:")
+        st.code(ej.stderr.strip() or ej.stdout.strip() or "(sin mensaje)", language="text")
+        return
+    resultados_segunda(ej)
+
+
 def principal() -> None:
     st.title("ADA-G2: reparto de presupuesto y selección de participantes")
     barra_lateral()
+    ej2 = st.session_state.get("ej2")
+    if ej2 is not None:
+        mostrar_segunda(ej2)
+        return
     ej = st.session_state.get("ej")
     if ej is None:
         st.info("Cargue un archivo JSON en la barra lateral y pulse Ejecutar, o use el caso de ejemplo. "

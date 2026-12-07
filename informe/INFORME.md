@@ -685,3 +685,16 @@ En la competencia, ronda 1: el reparto de la Parte 1 evaluado con la utilidad de
 - [khachiyan1979] L. G. Khachiyan. A polynomial algorithm in linear programming. *Soviet Mathematics Doklady* 20:191–194, 1979. (Datos comprobados en el registro de Math-Net.Ru; fuera de la bibliografía del enunciado; solo para la observación sobre $C_{\text{PL}}$.)
 - [cpython_heapq] Python Software Foundation. *CPython 3.12*: módulos `Lib/heapq.py` y `Modules/_heapqmodule.c` (https://github.com/python/cpython/tree/3.12; consultado el 6 de noviembre de 2026).
 - [scipy_linprog] The SciPy community. `scipy.optimize.linprog`, documentación de referencia (consultada el 6 de noviembre de 2026).
+
+## 9. Segunda entrega: las tres variantes con los datos de la profesora (espejo de `informe/secciones/09_segunda_entrega.tex`)
+
+Formato nuevo: utilidad en tabla u_i(0..r_i) y f(A) = |∪ cubre_i|. Código: `src/ada_g2/segunda.py`, comando `python -m ada_g2 segunda --input <json> --out results/segunda_entrega`. Cifras en `results/segunda_entrega/` (semilla 20261105).
+
+| Pieza | T(n) | Garantía o contraejemplo | Resultado con los datos |
+|---|---|---|---|
+| V1 costos | O(N²τ) | ½(1 − 1/e) (Khuller, Moss y Naor 1999) | {N01, N08, N05, N02}, f = 12 = óptimo |
+| V2 rondas | O(T(Nkτ + N + B log N)) | ninguna política domina | uniforme 344, concentrado 326 |
+| V3 aditivo | O(N + m + B log N) | el voraz es óptimo (separable y cóncava) | U = 118 = programación dinámica |
+| V3 competencia | voraz O(B(N + m)); H O(B²N(N + m)) | control: voraz 7, óptimo 9, H = 9 | voraz 16, H 18 = óptimo |
+
+Medición (5 tamaños, `python -m experimentos.segunda_tiempos`): pendientes 1.93, 1.00, 1.00 y 2.06 frente a 2, 1, 1 y 2.
