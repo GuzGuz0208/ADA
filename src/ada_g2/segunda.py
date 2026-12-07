@@ -204,7 +204,8 @@ def cupos_por_ronda(B: int, T: int, politica: str) -> list:
     return base
 
 
-def seleccion_cobertura(nodos: list, disponibles: list, k: int) -> tuple:
+def seleccion_cobertura(nodos: list, disponibles: list, k: int,
+                         tablas=None, topes=None, cupo=0) -> tuple:
     """Voraz de la Parte 2 con f = cobertura: hasta k veces, toma el disponible que mas elementos nuevos cubre
     (empate: menor indice); se detiene si nadie aporta. Garantia 1 - (1-1/k)^k >= 1 - 1/e (Nemhauser,
     Wolsey y Fisher 1978). T = O(k N tau).
@@ -220,6 +221,28 @@ def seleccion_cobertura(nodos: list, disponibles: list, k: int) -> tuple:
         libres.remove(i)
         cubiertos.update(nodos[i]["cubre"])
         pasos.append({"nodo": nodos[i]["id"], "delta": delta, "f": len(cubiertos)})
+    # Regla 1
+    if tablas is not None:
+        u_ronda = lambda C: reparto_tabla(tablas, topes, C, cupo)[1]
+        u = u_ronda(S)
+        mejora = True
+        while mejora:
+            mejora = False
+            for sale in list(S):
+                for entra in disponibles:
+                    if entra in S:
+                        continue
+                    S2 = [entra if i == sale else i for i in S]
+                    u2 = u_ronda(S2)
+                    if u2 > u + EPS:
+                        d_u, S, u = u2 - u, S2, u2
+                        cubiertos = set().union(*(nodos[i]["cubre"] for i in S))
+                        pasos.append({"nodo": nodos[entra]["id"], "sale": nodos[sale]["id"],
+                                      "delta": d_u, "f": len(cubiertos), "utilidad": u})
+                        mejora = True
+                        break
+                if mejora:
+                    break
     return S, len(cubiertos), pasos
 
 
@@ -270,8 +293,8 @@ def variante_2(datos: dict, politica: str, crono: Cronometro) -> dict:
     for t in range(T):
         caen = fallas_de_ronda(datos, t, rng)
         disp = [i for i in range(len(nodos)) if i not in caen and rem[i] > 0]   # tope agotado => no participa
-        S, f, psel = crono.medir("seleccion", seleccion_cobertura, nodos, disp, k)
         cupo = base[t] + arrastre
+        S, f, psel = crono.medir("seleccion", seleccion_cobertura, nodos, disp, k, tablas, rem, cupo)
         x, u, gast, prep = crono.medir("reparto", reparto_tabla, tablas, rem, S, cupo)
         for i in S:
             rem[i] -= x[i]
@@ -519,11 +542,17 @@ def enumerar_competencia(tablas, topes, B, gamma, ady):
     """
     n = len(tablas)
     lim = [min(t, B) for t in topes]
-    total = 1
+    # Cuenta exacta de repartos con sum x <= B (DP de conteo, O(N B^2)); si pasa el limite, no se enumera.
+    cuenta = [1] + [0] * B                       # cuenta[b] = repartos de los nodos vistos que suman b
     for l in lim:
-        total *= (l + 1)
-        if total > MAX_REPARTOS * 50:
-            break
+        nueva = [0] * (B + 1)
+        for b, c in enumerate(cuenta):
+            if c:
+                for v in range(min(l, B - b) + 1):
+                    nueva[b + v] += c
+        cuenta = nueva
+        if sum(cuenta) > MAX_REPARTOS:
+            return None
     mejor = (-float("inf"), None)
     contados = 0
 

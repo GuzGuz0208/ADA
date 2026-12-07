@@ -1,0 +1,5394 @@
+{
+  "v2": {
+    "variante": 2,
+    "T": 6,
+    "k": 12,
+    "B": 127,
+    "politicas": {
+      "uniforme": {
+        "politica": "uniforme",
+        "utilidad_total": 4024.0,
+        "cobertura_total": 348,
+        "no_gastado_al_final": 0,
+        "rondas": [
+          {
+            "ronda": 1,
+            "fallan": [
+              "N44",
+              "N45",
+              "N46",
+              "N47",
+              "N48",
+              "N49",
+              "N50"
+            ],
+            "S": [
+              "N30",
+              "N16",
+              "N37",
+              "N26",
+              "N34",
+              "N13",
+              "N23",
+              "N31",
+              "N38",
+              "N43",
+              "N14",
+              "N24"
+            ],
+            "f": 52,
+            "cupo_base": 21,
+            "cupo": 21,
+            "gastado": 21,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N30": 3,
+              "N16": 3,
+              "N37": 2,
+              "N26": 2,
+              "N34": 1,
+              "N13": 2,
+              "N23": 2,
+              "N31": 2,
+              "N38": 1,
+              "N43": 1,
+              "N14": 1,
+              "N24": 1
+            },
+            "utilidad": 681.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N08",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 122
+              },
+              {
+                "nodo": "N13",
+                "sale": "N01",
+                "delta": 97.0,
+                "f": 120,
+                "utilidad": 313.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N13",
+                "delta": 63.0,
+                "f": 120,
+                "utilidad": 376.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N16",
+                "delta": 9.0,
+                "f": 119,
+                "utilidad": 385.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N02",
+                "delta": 73.0,
+                "f": 116,
+                "utilidad": 458.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N13",
+                "delta": 47.0,
+                "f": 117,
+                "utilidad": 505.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 42.0,
+                "f": 114,
+                "utilidad": 547.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N13",
+                "delta": 13.0,
+                "f": 114,
+                "utilidad": 560.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N26",
+                "delta": 3.0,
+                "f": 113,
+                "utilidad": 563.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N04",
+                "delta": 1.0,
+                "f": 113,
+                "utilidad": 564.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 113,
+                "utilidad": 567.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 25.0,
+                "f": 108,
+                "utilidad": 592.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N13",
+                "delta": 8.0,
+                "f": 110,
+                "utilidad": 600.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N05",
+                "delta": 15.0,
+                "f": 105,
+                "utilidad": 615.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N29",
+                "delta": 1.0,
+                "f": 105,
+                "utilidad": 616.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N13",
+                "delta": 4.0,
+                "f": 106,
+                "utilidad": 620.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N06",
+                "delta": 9.0,
+                "f": 106,
+                "utilidad": 629.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N05",
+                "delta": 13.0,
+                "f": 101,
+                "utilidad": 642.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N07",
+                "delta": 7.0,
+                "f": 101,
+                "utilidad": 649.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N05",
+                "delta": 2.0,
+                "f": 94,
+                "utilidad": 651.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 94,
+                "utilidad": 653.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N22",
+                "delta": 3.0,
+                "f": 93,
+                "utilidad": 656.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 86,
+                "utilidad": 657.0
+              },
+              {
+                "nodo": "N31",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 83,
+                "utilidad": 660.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N09",
+                "delta": 3.0,
+                "f": 83,
+                "utilidad": 663.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N29",
+                "delta": 1.0,
+                "f": 83,
+                "utilidad": 664.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 83,
+                "utilidad": 665.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 76,
+                "utilidad": 666.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 667.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 668.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 669.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 70,
+                "utilidad": 670.0
+              },
+              {
+                "nodo": "N43",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 671.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N11",
+                "delta": 3.0,
+                "f": 68,
+                "utilidad": 674.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 675.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 61,
+                "utilidad": 676.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N12",
+                "delta": 3.0,
+                "f": 61,
+                "utilidad": 679.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 61,
+                "utilidad": 680.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 52,
+                "utilidad": 681.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N23",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N26",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N31",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 9,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 10,
+                "nodo": "N43",
+                "ganancia": 34
+              },
+              {
+                "unidad": 11,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 12,
+                "nodo": "N24",
+                "ganancia": 33
+              },
+              {
+                "unidad": 13,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 14,
+                "nodo": "N16",
+                "ganancia": 32
+              },
+              {
+                "unidad": 15,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 18,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 19,
+                "nodo": "N31",
+                "ganancia": 29
+              },
+              {
+                "unidad": 20,
+                "nodo": "N16",
+                "ganancia": 28
+              },
+              {
+                "unidad": 21,
+                "nodo": "N23",
+                "ganancia": 28
+              }
+            ]
+          },
+          {
+            "ronda": 2,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12",
+              "N15",
+              "N16",
+              "N20",
+              "N28",
+              "N42",
+              "N46"
+            ],
+            "S": [
+              "N45",
+              "N26",
+              "N37",
+              "N50",
+              "N30",
+              "N13",
+              "N49",
+              "N23",
+              "N31",
+              "N34",
+              "N43",
+              "N38"
+            ],
+            "f": 53,
+            "cupo_base": 21,
+            "cupo": 21,
+            "gastado": 21,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N45": 3,
+              "N26": 2,
+              "N37": 2,
+              "N50": 2,
+              "N30": 3,
+              "N13": 2,
+              "N49": 1,
+              "N23": 2,
+              "N31": 1,
+              "N34": 1,
+              "N43": 1,
+              "N38": 1
+            },
+            "utilidad": 688.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 9
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 18
+              },
+              {
+                "nodo": "N13",
+                "delta": 8,
+                "f": 26
+              },
+              {
+                "nodo": "N32",
+                "delta": 8,
+                "f": 34
+              },
+              {
+                "nodo": "N39",
+                "delta": 8,
+                "f": 42
+              },
+              {
+                "nodo": "N40",
+                "delta": 7,
+                "f": 49
+              },
+              {
+                "nodo": "N22",
+                "delta": 5,
+                "f": 54
+              },
+              {
+                "nodo": "N33",
+                "delta": 5,
+                "f": 59
+              },
+              {
+                "nodo": "N48",
+                "delta": 5,
+                "f": 64
+              },
+              {
+                "nodo": "N25",
+                "delta": 4,
+                "f": 68
+              },
+              {
+                "nodo": "N35",
+                "delta": 4,
+                "f": 72
+              },
+              {
+                "nodo": "N38",
+                "delta": 4,
+                "f": 76
+              },
+              {
+                "nodo": "N14",
+                "sale": "N17",
+                "delta": 13.0,
+                "f": 74,
+                "utilidad": 603.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N14",
+                "delta": 6.0,
+                "f": 75,
+                "utilidad": 609.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N23",
+                "delta": 6.0,
+                "f": 74,
+                "utilidad": 615.0
+              },
+              {
+                "nodo": "N45",
+                "sale": "N26",
+                "delta": 1.0,
+                "f": 73,
+                "utilidad": 616.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N36",
+                "delta": 2.0,
+                "f": 70,
+                "utilidad": 618.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N14",
+                "delta": 6.0,
+                "f": 70,
+                "utilidad": 624.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N23",
+                "delta": 6.0,
+                "f": 69,
+                "utilidad": 630.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N13",
+                "delta": 2.0,
+                "f": 69,
+                "utilidad": 632.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N30",
+                "delta": 1.0,
+                "f": 67,
+                "utilidad": 633.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N32",
+                "delta": 7.0,
+                "f": 67,
+                "utilidad": 640.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N13",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 641.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N30",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 642.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N39",
+                "delta": 11.0,
+                "f": 67,
+                "utilidad": 653.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N13",
+                "delta": 1.0,
+                "f": 67,
+                "utilidad": 654.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N40",
+                "delta": 5.0,
+                "f": 64,
+                "utilidad": 659.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N22",
+                "delta": 3.0,
+                "f": 62,
+                "utilidad": 662.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N23",
+                "delta": 1.0,
+                "f": 61,
+                "utilidad": 663.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N33",
+                "delta": 7.0,
+                "f": 61,
+                "utilidad": 670.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 60,
+                "utilidad": 672.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N29",
+                "delta": 1.0,
+                "f": 64,
+                "utilidad": 673.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N34",
+                "delta": 1.0,
+                "f": 59,
+                "utilidad": 674.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N48",
+                "delta": 5.0,
+                "f": 55,
+                "utilidad": 679.0
+              },
+              {
+                "nodo": "N31",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 52,
+                "utilidad": 680.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 54,
+                "utilidad": 681.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 57,
+                "utilidad": 682.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N35",
+                "delta": 5.0,
+                "f": 55,
+                "utilidad": 687.0
+              },
+              {
+                "nodo": "N43",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 53,
+                "utilidad": 688.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N23",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 6,
+                "nodo": "N26",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N31",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 9,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 10,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 11,
+                "nodo": "N43",
+                "ganancia": 34
+              },
+              {
+                "unidad": 12,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 13,
+                "nodo": "N45",
+                "ganancia": 33
+              },
+              {
+                "unidad": 14,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 15,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N45",
+                "ganancia": 31
+              },
+              {
+                "unidad": 18,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 19,
+                "nodo": "N45",
+                "ganancia": 30
+              },
+              {
+                "unidad": 20,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 21,
+                "nodo": "N23",
+                "ganancia": 28
+              }
+            ]
+          },
+          {
+            "ronda": 3,
+            "fallan": [
+              "N13",
+              "N14",
+              "N15",
+              "N16",
+              "N17",
+              "N18",
+              "N19",
+              "N20",
+              "N21",
+              "N22",
+              "N23",
+              "N24",
+              "N40"
+            ],
+            "S": [
+              "N29",
+              "N37",
+              "N30",
+              "N50",
+              "N26",
+              "N34",
+              "N45",
+              "N49",
+              "N38",
+              "N43",
+              "N44",
+              "N08"
+            ],
+            "f": 65,
+            "cupo_base": 21,
+            "cupo": 21,
+            "gastado": 21,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N29": 3,
+              "N37": 2,
+              "N30": 3,
+              "N50": 2,
+              "N26": 2,
+              "N34": 1,
+              "N45": 2,
+              "N49": 1,
+              "N38": 1,
+              "N43": 1,
+              "N44": 2,
+              "N08": 1
+            },
+            "utilidad": 677.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N08",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 122
+              },
+              {
+                "nodo": "N25",
+                "sale": "N01",
+                "delta": 104.0,
+                "f": 119,
+                "utilidad": 320.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N25",
+                "delta": 65.0,
+                "f": 119,
+                "utilidad": 385.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N02",
+                "delta": 77.0,
+                "f": 116,
+                "utilidad": 462.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N25",
+                "delta": 9.0,
+                "f": 115,
+                "utilidad": 471.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N30",
+                "delta": 11.0,
+                "f": 116,
+                "utilidad": 482.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N34",
+                "delta": 4.0,
+                "f": 115,
+                "utilidad": 486.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N03",
+                "delta": 44.0,
+                "f": 110,
+                "utilidad": 530.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N25",
+                "delta": 15.0,
+                "f": 111,
+                "utilidad": 545.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N04",
+                "delta": 2.0,
+                "f": 111,
+                "utilidad": 547.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 111,
+                "utilidad": 550.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N03",
+                "delta": 22.0,
+                "f": 106,
+                "utilidad": 572.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N25",
+                "delta": 7.0,
+                "f": 108,
+                "utilidad": 579.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N26",
+                "delta": 2.0,
+                "f": 108,
+                "utilidad": 581.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N34",
+                "delta": 2.0,
+                "f": 107,
+                "utilidad": 583.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 11.0,
+                "f": 102,
+                "utilidad": 594.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N25",
+                "delta": 8.0,
+                "f": 102,
+                "utilidad": 602.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N06",
+                "delta": 2.0,
+                "f": 102,
+                "utilidad": 604.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 102,
+                "utilidad": 613.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 9.0,
+                "f": 97,
+                "utilidad": 622.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N25",
+                "delta": 7.0,
+                "f": 98,
+                "utilidad": 629.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N07",
+                "delta": 9.0,
+                "f": 98,
+                "utilidad": 638.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 4.0,
+                "f": 93,
+                "utilidad": 642.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N25",
+                "delta": 2.0,
+                "f": 91,
+                "utilidad": 644.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N32",
+                "delta": 1.0,
+                "f": 91,
+                "utilidad": 645.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 90,
+                "utilidad": 646.0
+              },
+              {
+                "nodo": "N45",
+                "sale": "N44",
+                "delta": 3.0,
+                "f": 94,
+                "utilidad": 649.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 89,
+                "utilidad": 650.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N25",
+                "delta": 2.0,
+                "f": 87,
+                "utilidad": 652.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N32",
+                "delta": 1.0,
+                "f": 87,
+                "utilidad": 653.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 86,
+                "utilidad": 654.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N44",
+                "delta": 2.0,
+                "f": 89,
+                "utilidad": 656.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N09",
+                "delta": 5.0,
+                "f": 89,
+                "utilidad": 661.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 89,
+                "utilidad": 662.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N08",
+                "delta": 2.0,
+                "f": 81,
+                "utilidad": 664.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 81,
+                "utilidad": 665.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 81,
+                "utilidad": 666.0
+              },
+              {
+                "nodo": "N43",
+                "sale": "N08",
+                "delta": 2.0,
+                "f": 74,
+                "utilidad": 668.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N11",
+                "delta": 3.0,
+                "f": 74,
+                "utilidad": 671.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 74,
+                "utilidad": 672.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 65,
+                "utilidad": 673.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N12",
+                "delta": 3.0,
+                "f": 65,
+                "utilidad": 676.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 65,
+                "utilidad": 677.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N26",
+                "ganancia": 34
+              },
+              {
+                "unidad": 5,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N43",
+                "ganancia": 34
+              },
+              {
+                "unidad": 9,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 10,
+                "nodo": "N45",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 12,
+                "nodo": "N08",
+                "ganancia": 32
+              },
+              {
+                "unidad": 13,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 14,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N45",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 18,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 19,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 20,
+                "nodo": "N44",
+                "ganancia": 29
+              },
+              {
+                "unidad": 21,
+                "nodo": "N29",
+                "ganancia": 28
+              }
+            ]
+          },
+          {
+            "ronda": 4,
+            "fallan": [
+              "N01",
+              "N03",
+              "N05",
+              "N07",
+              "N09",
+              "N11",
+              "N26",
+              "N27",
+              "N28",
+              "N29",
+              "N30",
+              "N31",
+              "N32",
+              "N33"
+            ],
+            "S": [
+              "N16",
+              "N50",
+              "N37",
+              "N49",
+              "N34",
+              "N14",
+              "N24",
+              "N13",
+              "N44",
+              "N40",
+              "N38",
+              "N22"
+            ],
+            "f": 52,
+            "cupo_base": 21,
+            "cupo": 21,
+            "gastado": 21,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N16": 3,
+              "N50": 2,
+              "N37": 3,
+              "N49": 1,
+              "N34": 2,
+              "N14": 1,
+              "N24": 1,
+              "N13": 2,
+              "N44": 2,
+              "N40": 1,
+              "N38": 1,
+              "N22": 2
+            },
+            "utilidad": 672.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N02",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 61
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 70
+              },
+              {
+                "nodo": "N13",
+                "delta": 8,
+                "f": 78
+              },
+              {
+                "nodo": "N39",
+                "delta": 8,
+                "f": 86
+              },
+              {
+                "nodo": "N40",
+                "delta": 8,
+                "f": 94
+              },
+              {
+                "nodo": "N38",
+                "delta": 7,
+                "f": 101
+              },
+              {
+                "nodo": "N22",
+                "delta": 4,
+                "f": 105
+              },
+              {
+                "nodo": "N14",
+                "sale": "N02",
+                "delta": 19.0,
+                "f": 98,
+                "utilidad": 574.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N14",
+                "delta": 30.0,
+                "f": 96,
+                "utilidad": 604.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N04",
+                "delta": 12.0,
+                "f": 89,
+                "utilidad": 616.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 88,
+                "utilidad": 619.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N24",
+                "delta": 3.0,
+                "f": 87,
+                "utilidad": 622.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N34",
+                "delta": 5.0,
+                "f": 89,
+                "utilidad": 627.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N06",
+                "delta": 8.0,
+                "f": 82,
+                "utilidad": 635.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 81,
+                "utilidad": 636.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N37",
+                "delta": 1.0,
+                "f": 82,
+                "utilidad": 637.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N24",
+                "delta": 2.0,
+                "f": 81,
+                "utilidad": 639.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N34",
+                "delta": 5.0,
+                "f": 83,
+                "utilidad": 644.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N10",
+                "delta": 3.0,
+                "f": 76,
+                "utilidad": 647.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 75,
+                "utilidad": 648.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N24",
+                "delta": 2.0,
+                "f": 74,
+                "utilidad": 650.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N34",
+                "delta": 1.0,
+                "f": 75,
+                "utilidad": 651.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N12",
+                "delta": 4.0,
+                "f": 75,
+                "utilidad": 655.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N10",
+                "delta": 3.0,
+                "f": 67,
+                "utilidad": 658.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 65,
+                "utilidad": 660.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N17",
+                "delta": 2.0,
+                "f": 69,
+                "utilidad": 662.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N10",
+                "delta": 3.0,
+                "f": 61,
+                "utilidad": 665.0
+              },
+              {
+                "nodo": "N21",
+                "sale": "N36",
+                "delta": 1.0,
+                "f": 55,
+                "utilidad": 666.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N21",
+                "delta": 2.0,
+                "f": 59,
+                "utilidad": 668.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N39",
+                "delta": 1.0,
+                "f": 63,
+                "utilidad": 669.0
+              },
+              {
+                "nodo": "N21",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 56,
+                "utilidad": 670.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N21",
+                "delta": 1.0,
+                "f": 53,
+                "utilidad": 671.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 52,
+                "utilidad": 672.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 9,
+                "nodo": "N24",
+                "ganancia": 33
+              },
+              {
+                "unidad": 10,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N16",
+                "ganancia": 32
+              },
+              {
+                "unidad": 12,
+                "nodo": "N40",
+                "ganancia": 32
+              },
+              {
+                "unidad": 13,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 14,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N22",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N22",
+                "ganancia": 29
+              },
+              {
+                "unidad": 18,
+                "nodo": "N44",
+                "ganancia": 29
+              },
+              {
+                "unidad": 19,
+                "nodo": "N16",
+                "ganancia": 28
+              },
+              {
+                "unidad": 20,
+                "nodo": "N34",
+                "ganancia": 28
+              },
+              {
+                "unidad": 21,
+                "nodo": "N37",
+                "ganancia": 28
+              }
+            ]
+          },
+          {
+            "ronda": 5,
+            "fallan": [
+              "N13",
+              "N16",
+              "N20",
+              "N24",
+              "N34",
+              "N35",
+              "N36",
+              "N37",
+              "N38",
+              "N39",
+              "N40",
+              "N41",
+              "N42",
+              "N43"
+            ],
+            "S": [
+              "N29",
+              "N47",
+              "N49",
+              "N25",
+              "N22",
+              "N32",
+              "N14",
+              "N30",
+              "N44",
+              "N05",
+              "N21",
+              "N28"
+            ],
+            "f": 69,
+            "cupo_base": 21,
+            "cupo": 21,
+            "gastado": 21,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N29": 3,
+              "N47": 3,
+              "N49": 2,
+              "N25": 2,
+              "N22": 2,
+              "N32": 2,
+              "N14": 2,
+              "N30": 1,
+              "N44": 1,
+              "N05": 1,
+              "N21": 1,
+              "N28": 1
+            },
+            "utilidad": 629.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 121
+              },
+              {
+                "nodo": "N14",
+                "sale": "N01",
+                "delta": 60.0,
+                "f": 118,
+                "utilidad": 283.0
+              },
+              {
+                "nodo": "N19",
+                "sale": "N14",
+                "delta": 41.0,
+                "f": 117,
+                "utilidad": 324.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N19",
+                "delta": 1.0,
+                "f": 117,
+                "utilidad": 325.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N25",
+                "delta": 31.0,
+                "f": 115,
+                "utilidad": 356.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N02",
+                "delta": 56.0,
+                "f": 111,
+                "utilidad": 412.0
+              },
+              {
+                "nodo": "N19",
+                "sale": "N14",
+                "delta": 15.0,
+                "f": 111,
+                "utilidad": 427.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N19",
+                "delta": 8.0,
+                "f": 111,
+                "utilidad": 435.0
+              },
+              {
+                "nodo": "N47",
+                "sale": "N25",
+                "delta": 18.0,
+                "f": 106,
+                "utilidad": 453.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N03",
+                "delta": 41.0,
+                "f": 102,
+                "utilidad": 494.0
+              },
+              {
+                "nodo": "N19",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 102,
+                "utilidad": 497.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N19",
+                "delta": 8.0,
+                "f": 102,
+                "utilidad": 505.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N25",
+                "delta": 4.0,
+                "f": 103,
+                "utilidad": 509.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N04",
+                "delta": 6.0,
+                "f": 103,
+                "utilidad": 515.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N01",
+                "delta": 2.0,
+                "f": 103,
+                "utilidad": 517.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 103,
+                "utilidad": 520.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N03",
+                "delta": 22.0,
+                "f": 99,
+                "utilidad": 542.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 99,
+                "utilidad": 543.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N22",
+                "delta": 3.0,
+                "f": 95,
+                "utilidad": 546.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N05",
+                "delta": 8.0,
+                "f": 91,
+                "utilidad": 554.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 91,
+                "utilidad": 556.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N06",
+                "delta": 3.0,
+                "f": 91,
+                "utilidad": 559.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 91,
+                "utilidad": 568.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N05",
+                "delta": 6.0,
+                "f": 87,
+                "utilidad": 574.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 89,
+                "utilidad": 576.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N07",
+                "delta": 2.0,
+                "f": 89,
+                "utilidad": 578.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 89,
+                "utilidad": 587.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N05",
+                "delta": 5.0,
+                "f": 82,
+                "utilidad": 592.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N09",
+                "delta": 9.0,
+                "f": 82,
+                "utilidad": 601.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N05",
+                "delta": 2.0,
+                "f": 78,
+                "utilidad": 603.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 78,
+                "utilidad": 604.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 71,
+                "utilidad": 605.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N11",
+                "delta": 9.0,
+                "f": 71,
+                "utilidad": 614.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N12",
+                "delta": 7.0,
+                "f": 71,
+                "utilidad": 621.0
+              },
+              {
+                "nodo": "N21",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 66,
+                "utilidad": 622.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N17",
+                "delta": 6.0,
+                "f": 75,
+                "utilidad": 628.0
+              },
+              {
+                "nodo": "N28",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 69,
+                "utilidad": 629.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 3,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 4,
+                "nodo": "N25",
+                "ganancia": 32
+              },
+              {
+                "unidad": 5,
+                "nodo": "N32",
+                "ganancia": 32
+              },
+              {
+                "unidad": 6,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 7,
+                "nodo": "N05",
+                "ganancia": 31
+              },
+              {
+                "unidad": 8,
+                "nodo": "N21",
+                "ganancia": 31
+              },
+              {
+                "unidad": 9,
+                "nodo": "N22",
+                "ganancia": 31
+              },
+              {
+                "unidad": 10,
+                "nodo": "N28",
+                "ganancia": 31
+              },
+              {
+                "unidad": 11,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 12,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 13,
+                "nodo": "N47",
+                "ganancia": 30
+              },
+              {
+                "unidad": 14,
+                "nodo": "N22",
+                "ganancia": 29
+              },
+              {
+                "unidad": 15,
+                "nodo": "N47",
+                "ganancia": 29
+              },
+              {
+                "unidad": 16,
+                "nodo": "N29",
+                "ganancia": 28
+              },
+              {
+                "unidad": 17,
+                "nodo": "N49",
+                "ganancia": 28
+              },
+              {
+                "unidad": 18,
+                "nodo": "N32",
+                "ganancia": 27
+              },
+              {
+                "unidad": 19,
+                "nodo": "N47",
+                "ganancia": 27
+              },
+              {
+                "unidad": 20,
+                "nodo": "N25",
+                "ganancia": 25
+              },
+              {
+                "unidad": 21,
+                "nodo": "N14",
+                "ganancia": 24
+              }
+            ]
+          },
+          {
+            "ronda": 6,
+            "fallan": [
+              "N01",
+              "N02",
+              "N05",
+              "N06",
+              "N09",
+              "N10",
+              "N17",
+              "N18",
+              "N21",
+              "N25",
+              "N30",
+              "N31",
+              "N44",
+              "N45",
+              "N46",
+              "N47"
+            ],
+            "S": [
+              "N16",
+              "N29",
+              "N34",
+              "N24",
+              "N13",
+              "N38",
+              "N14",
+              "N32",
+              "N28",
+              "N49",
+              "N40",
+              "N36"
+            ],
+            "f": 57,
+            "cupo_base": 22,
+            "cupo": 22,
+            "gastado": 22,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N16": 3,
+              "N29": 3,
+              "N34": 3,
+              "N24": 2,
+              "N13": 1,
+              "N38": 1,
+              "N14": 1,
+              "N32": 2,
+              "N28": 1,
+              "N49": 2,
+              "N40": 2,
+              "N36": 1
+            },
+            "utilidad": 677.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N03",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N32",
+                "delta": 9,
+                "f": 61
+              },
+              {
+                "nodo": "N35",
+                "delta": 9,
+                "f": 70
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 79
+              },
+              {
+                "nodo": "N33",
+                "delta": 8,
+                "f": 87
+              },
+              {
+                "nodo": "N49",
+                "delta": 8,
+                "f": 95
+              },
+              {
+                "nodo": "N40",
+                "delta": 7,
+                "f": 102
+              },
+              {
+                "nodo": "N39",
+                "delta": 6,
+                "f": 108
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 13.0,
+                "f": 101,
+                "utilidad": 539.0
+              },
+              {
+                "nodo": "N15",
+                "sale": "N13",
+                "delta": 4.0,
+                "f": 98,
+                "utilidad": 543.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N15",
+                "delta": 29.0,
+                "f": 101,
+                "utilidad": 572.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N04",
+                "delta": 5.0,
+                "f": 101,
+                "utilidad": 577.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 13.0,
+                "f": 94,
+                "utilidad": 590.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N13",
+                "delta": 8.0,
+                "f": 94,
+                "utilidad": 598.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N20",
+                "delta": 9.0,
+                "f": 92,
+                "utilidad": 607.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N07",
+                "delta": 2.0,
+                "f": 92,
+                "utilidad": 609.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 13.0,
+                "f": 85,
+                "utilidad": 622.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N13",
+                "delta": 4.0,
+                "f": 85,
+                "utilidad": 626.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N20",
+                "delta": 1.0,
+                "f": 84,
+                "utilidad": 627.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N24",
+                "delta": 7.0,
+                "f": 84,
+                "utilidad": 634.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N11",
+                "delta": 1.0,
+                "f": 84,
+                "utilidad": 635.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 13.0,
+                "f": 77,
+                "utilidad": 648.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N13",
+                "delta": 2.0,
+                "f": 76,
+                "utilidad": 650.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N12",
+                "delta": 10.0,
+                "f": 68,
+                "utilidad": 660.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N32",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 661.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N35",
+                "delta": 7.0,
+                "f": 67,
+                "utilidad": 668.0
+              },
+              {
+                "nodo": "N28",
+                "sale": "N36",
+                "delta": 1.0,
+                "f": 64,
+                "utilidad": 669.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N28",
+                "delta": 2.0,
+                "f": 65,
+                "utilidad": 671.0
+              },
+              {
+                "nodo": "N15",
+                "sale": "N33",
+                "delta": 2.0,
+                "f": 64,
+                "utilidad": 673.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N15",
+                "delta": 1.0,
+                "f": 60,
+                "utilidad": 674.0
+              },
+              {
+                "nodo": "N28",
+                "sale": "N20",
+                "delta": 2.0,
+                "f": 61,
+                "utilidad": 676.0
+              },
+              {
+                "nodo": "N36",
+                "sale": "N39",
+                "delta": 1.0,
+                "f": 57,
+                "utilidad": 677.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 5,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 7,
+                "nodo": "N24",
+                "ganancia": 33
+              },
+              {
+                "unidad": 8,
+                "nodo": "N16",
+                "ganancia": 32
+              },
+              {
+                "unidad": 9,
+                "nodo": "N32",
+                "ganancia": 32
+              },
+              {
+                "unidad": 10,
+                "nodo": "N40",
+                "ganancia": 32
+              },
+              {
+                "unidad": 11,
+                "nodo": "N28",
+                "ganancia": 31
+              },
+              {
+                "unidad": 12,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 13,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 14,
+                "nodo": "N36",
+                "ganancia": 30
+              },
+              {
+                "unidad": 15,
+                "nodo": "N16",
+                "ganancia": 28
+              },
+              {
+                "unidad": 16,
+                "nodo": "N29",
+                "ganancia": 28
+              },
+              {
+                "unidad": 17,
+                "nodo": "N34",
+                "ganancia": 28
+              },
+              {
+                "unidad": 18,
+                "nodo": "N40",
+                "ganancia": 28
+              },
+              {
+                "unidad": 19,
+                "nodo": "N49",
+                "ganancia": 28
+              },
+              {
+                "unidad": 20,
+                "nodo": "N24",
+                "ganancia": 27
+              },
+              {
+                "unidad": 21,
+                "nodo": "N32",
+                "ganancia": 27
+              },
+              {
+                "unidad": 22,
+                "nodo": "N34",
+                "ganancia": 26
+              }
+            ]
+          }
+        ]
+      },
+      "concentrado": {
+        "politica": "concentrado",
+        "utilidad_total": 3953.0,
+        "cobertura_total": 374,
+        "no_gastado_al_final": 0,
+        "rondas": [
+          {
+            "ronda": 1,
+            "fallan": [
+              "N44",
+              "N45",
+              "N46",
+              "N47",
+              "N48",
+              "N49",
+              "N50"
+            ],
+            "S": [
+              "N29",
+              "N16",
+              "N37",
+              "N30",
+              "N34",
+              "N26",
+              "N40",
+              "N13",
+              "N38",
+              "N23",
+              "N31",
+              "N22"
+            ],
+            "f": 52,
+            "cupo_base": 36,
+            "cupo": 36,
+            "gastado": 36,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N29": 4,
+              "N16": 5,
+              "N37": 4,
+              "N30": 3,
+              "N34": 3,
+              "N26": 3,
+              "N40": 3,
+              "N13": 2,
+              "N38": 3,
+              "N23": 2,
+              "N31": 2,
+              "N22": 2
+            },
+            "utilidad": 1068.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N08",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 122
+              },
+              {
+                "nodo": "N13",
+                "sale": "N01",
+                "delta": 97.0,
+                "f": 120,
+                "utilidad": 313.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N13",
+                "delta": 63.0,
+                "f": 120,
+                "utilidad": 376.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N16",
+                "delta": 9.0,
+                "f": 119,
+                "utilidad": 385.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N02",
+                "delta": 95.0,
+                "f": 116,
+                "utilidad": 480.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N13",
+                "delta": 63.0,
+                "f": 117,
+                "utilidad": 543.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N16",
+                "delta": 8.0,
+                "f": 115,
+                "utilidad": 551.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 92.0,
+                "f": 112,
+                "utilidad": 643.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N13",
+                "delta": 60.0,
+                "f": 113,
+                "utilidad": 703.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N16",
+                "delta": 5.0,
+                "f": 111,
+                "utilidad": 708.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N04",
+                "delta": 13.0,
+                "f": 111,
+                "utilidad": 721.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N01",
+                "delta": 2.0,
+                "f": 111,
+                "utilidad": 723.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 111,
+                "utilidad": 726.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 55.0,
+                "f": 106,
+                "utilidad": 781.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N30",
+                "delta": 3.0,
+                "f": 108,
+                "utilidad": 784.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N13",
+                "delta": 11.0,
+                "f": 108,
+                "utilidad": 795.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N20",
+                "delta": 10.0,
+                "f": 110,
+                "utilidad": 805.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N26",
+                "delta": 20.0,
+                "f": 109,
+                "utilidad": 825.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N05",
+                "delta": 33.0,
+                "f": 104,
+                "utilidad": 858.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N13",
+                "delta": 2.0,
+                "f": 104,
+                "utilidad": 860.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N20",
+                "delta": 15.0,
+                "f": 106,
+                "utilidad": 875.0
+              },
+              {
+                "nodo": "N40",
+                "sale": "N26",
+                "delta": 5.0,
+                "f": 103,
+                "utilidad": 880.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N06",
+                "delta": 3.0,
+                "f": 103,
+                "utilidad": 883.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 103,
+                "utilidad": 892.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N05",
+                "delta": 25.0,
+                "f": 98,
+                "utilidad": 917.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N13",
+                "delta": 13.0,
+                "f": 99,
+                "utilidad": 930.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N07",
+                "delta": 1.0,
+                "f": 99,
+                "utilidad": 931.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N01",
+                "delta": 2.0,
+                "f": 99,
+                "utilidad": 933.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 99,
+                "utilidad": 936.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 99,
+                "utilidad": 945.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N05",
+                "delta": 19.0,
+                "f": 94,
+                "utilidad": 964.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N40",
+                "delta": 1.0,
+                "f": 94,
+                "utilidad": 965.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N13",
+                "delta": 3.0,
+                "f": 93,
+                "utilidad": 968.0
+              },
+              {
+                "nodo": "N40",
+                "sale": "N38",
+                "delta": 3.0,
+                "f": 91,
+                "utilidad": 971.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N08",
+                "delta": 16.0,
+                "f": 86,
+                "utilidad": 987.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N09",
+                "delta": 3.0,
+                "f": 86,
+                "utilidad": 990.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 86,
+                "utilidad": 999.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 86,
+                "utilidad": 1000.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 7.0,
+                "f": 79,
+                "utilidad": 1007.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 79,
+                "utilidad": 1010.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N20",
+                "delta": 2.0,
+                "f": 78,
+                "utilidad": 1012.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N23",
+                "delta": 2.0,
+                "f": 80,
+                "utilidad": 1014.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 80,
+                "utilidad": 1015.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 80,
+                "utilidad": 1016.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 5.0,
+                "f": 73,
+                "utilidad": 1021.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 72,
+                "utilidad": 1024.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N20",
+                "delta": 3.0,
+                "f": 72,
+                "utilidad": 1027.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N11",
+                "delta": 1.0,
+                "f": 72,
+                "utilidad": 1028.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 72,
+                "utilidad": 1037.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 72,
+                "utilidad": 1038.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 5.0,
+                "f": 65,
+                "utilidad": 1043.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 64,
+                "utilidad": 1046.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N20",
+                "delta": 1.0,
+                "f": 65,
+                "utilidad": 1047.0
+              },
+              {
+                "nodo": "N31",
+                "sale": "N25",
+                "delta": 2.0,
+                "f": 62,
+                "utilidad": 1049.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N12",
+                "delta": 2.0,
+                "f": 62,
+                "utilidad": 1051.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 62,
+                "utilidad": 1060.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 62,
+                "utilidad": 1061.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 4.0,
+                "f": 54,
+                "utilidad": 1065.0
+              },
+              {
+                "nodo": "N20",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 53,
+                "utilidad": 1066.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N20",
+                "delta": 2.0,
+                "f": 52,
+                "utilidad": 1068.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N23",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N26",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N31",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 9,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 10,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N16",
+                "ganancia": 32
+              },
+              {
+                "unidad": 12,
+                "nodo": "N40",
+                "ganancia": 32
+              },
+              {
+                "unidad": 13,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 14,
+                "nodo": "N22",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 18,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 19,
+                "nodo": "N22",
+                "ganancia": 29
+              },
+              {
+                "unidad": 20,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 21,
+                "nodo": "N31",
+                "ganancia": 29
+              },
+              {
+                "unidad": 22,
+                "nodo": "N16",
+                "ganancia": 28
+              },
+              {
+                "unidad": 23,
+                "nodo": "N23",
+                "ganancia": 28
+              },
+              {
+                "unidad": 24,
+                "nodo": "N29",
+                "ganancia": 28
+              },
+              {
+                "unidad": 25,
+                "nodo": "N34",
+                "ganancia": 28
+              },
+              {
+                "unidad": 26,
+                "nodo": "N37",
+                "ganancia": 28
+              },
+              {
+                "unidad": 27,
+                "nodo": "N40",
+                "ganancia": 28
+              },
+              {
+                "unidad": 28,
+                "nodo": "N16",
+                "ganancia": 27
+              },
+              {
+                "unidad": 29,
+                "nodo": "N34",
+                "ganancia": 26
+              },
+              {
+                "unidad": 30,
+                "nodo": "N38",
+                "ganancia": 26
+              },
+              {
+                "unidad": 31,
+                "nodo": "N40",
+                "ganancia": 26
+              },
+              {
+                "unidad": 32,
+                "nodo": "N16",
+                "ganancia": 25
+              },
+              {
+                "unidad": 33,
+                "nodo": "N26",
+                "ganancia": 24
+              },
+              {
+                "unidad": 34,
+                "nodo": "N38",
+                "ganancia": 24
+              },
+              {
+                "unidad": 35,
+                "nodo": "N29",
+                "ganancia": 22
+              },
+              {
+                "unidad": 36,
+                "nodo": "N37",
+                "ganancia": 22
+              }
+            ]
+          },
+          {
+            "ronda": 2,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N05",
+              "N06",
+              "N07",
+              "N08",
+              "N09",
+              "N10",
+              "N11",
+              "N12",
+              "N15",
+              "N16",
+              "N20",
+              "N28",
+              "N42",
+              "N46"
+            ],
+            "S": [
+              "N37",
+              "N45",
+              "N26",
+              "N30",
+              "N50",
+              "N29",
+              "N34",
+              "N13",
+              "N23",
+              "N49",
+              "N40",
+              "N44"
+            ],
+            "f": 57,
+            "cupo_base": 30,
+            "cupo": 30,
+            "gastado": 30,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N37": 3,
+              "N45": 3,
+              "N26": 2,
+              "N30": 3,
+              "N50": 2,
+              "N29": 3,
+              "N34": 3,
+              "N13": 2,
+              "N23": 2,
+              "N49": 2,
+              "N40": 3,
+              "N44": 2
+            },
+            "utilidad": 932.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 9
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 18
+              },
+              {
+                "nodo": "N13",
+                "delta": 8,
+                "f": 26
+              },
+              {
+                "nodo": "N32",
+                "delta": 8,
+                "f": 34
+              },
+              {
+                "nodo": "N39",
+                "delta": 8,
+                "f": 42
+              },
+              {
+                "nodo": "N40",
+                "delta": 7,
+                "f": 49
+              },
+              {
+                "nodo": "N22",
+                "delta": 5,
+                "f": 54
+              },
+              {
+                "nodo": "N33",
+                "delta": 5,
+                "f": 59
+              },
+              {
+                "nodo": "N48",
+                "delta": 5,
+                "f": 64
+              },
+              {
+                "nodo": "N25",
+                "delta": 4,
+                "f": 68
+              },
+              {
+                "nodo": "N35",
+                "delta": 4,
+                "f": 72
+              },
+              {
+                "nodo": "N38",
+                "delta": 4,
+                "f": 76
+              },
+              {
+                "nodo": "N14",
+                "sale": "N17",
+                "delta": 23.0,
+                "f": 74,
+                "utilidad": 783.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N14",
+                "delta": 4.0,
+                "f": 75,
+                "utilidad": 787.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N23",
+                "delta": 12.0,
+                "f": 74,
+                "utilidad": 799.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N26",
+                "delta": 1.0,
+                "f": 74,
+                "utilidad": 800.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N29",
+                "delta": 3.0,
+                "f": 74,
+                "utilidad": 803.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N36",
+                "delta": 1.0,
+                "f": 71,
+                "utilidad": 804.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N14",
+                "delta": 4.0,
+                "f": 71,
+                "utilidad": 808.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N23",
+                "delta": 12.0,
+                "f": 70,
+                "utilidad": 820.0
+              },
+              {
+                "nodo": "N45",
+                "sale": "N26",
+                "delta": 1.0,
+                "f": 69,
+                "utilidad": 821.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N13",
+                "delta": 8.0,
+                "f": 67,
+                "utilidad": 829.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N32",
+                "delta": 7.0,
+                "f": 67,
+                "utilidad": 836.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N13",
+                "delta": 6.0,
+                "f": 65,
+                "utilidad": 842.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N29",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 843.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N39",
+                "delta": 11.0,
+                "f": 67,
+                "utilidad": 854.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N13",
+                "delta": 5.0,
+                "f": 65,
+                "utilidad": 859.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N29",
+                "delta": 1.0,
+                "f": 67,
+                "utilidad": 860.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N40",
+                "delta": 5.0,
+                "f": 63,
+                "utilidad": 865.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N22",
+                "delta": 6.0,
+                "f": 61,
+                "utilidad": 871.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N13",
+                "delta": 2.0,
+                "f": 63,
+                "utilidad": 873.0
+              },
+              {
+                "nodo": "N13",
+                "sale": "N33",
+                "delta": 21.0,
+                "f": 63,
+                "utilidad": 894.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N48",
+                "delta": 11.0,
+                "f": 60,
+                "utilidad": 905.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 60,
+                "utilidad": 908.0
+              },
+              {
+                "nodo": "N23",
+                "sale": "N22",
+                "delta": 3.0,
+                "f": 59,
+                "utilidad": 911.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N25",
+                "delta": 3.0,
+                "f": 59,
+                "utilidad": 914.0
+              },
+              {
+                "nodo": "N40",
+                "sale": "N22",
+                "delta": 2.0,
+                "f": 58,
+                "utilidad": 916.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N40",
+                "delta": 1.0,
+                "f": 58,
+                "utilidad": 917.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N35",
+                "delta": 9.0,
+                "f": 58,
+                "utilidad": 926.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 58,
+                "utilidad": 929.0
+              },
+              {
+                "nodo": "N40",
+                "sale": "N22",
+                "delta": 2.0,
+                "f": 57,
+                "utilidad": 931.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 57,
+                "utilidad": 932.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N23",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 6,
+                "nodo": "N26",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 9,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 10,
+                "nodo": "N45",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 12,
+                "nodo": "N40",
+                "ganancia": 32
+              },
+              {
+                "unidad": 13,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 14,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 17,
+                "nodo": "N45",
+                "ganancia": 31
+              },
+              {
+                "unidad": 18,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 19,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 20,
+                "nodo": "N45",
+                "ganancia": 30
+              },
+              {
+                "unidad": 21,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 22,
+                "nodo": "N44",
+                "ganancia": 29
+              },
+              {
+                "unidad": 23,
+                "nodo": "N23",
+                "ganancia": 28
+              },
+              {
+                "unidad": 24,
+                "nodo": "N29",
+                "ganancia": 28
+              },
+              {
+                "unidad": 25,
+                "nodo": "N34",
+                "ganancia": 28
+              },
+              {
+                "unidad": 26,
+                "nodo": "N37",
+                "ganancia": 28
+              },
+              {
+                "unidad": 27,
+                "nodo": "N40",
+                "ganancia": 28
+              },
+              {
+                "unidad": 28,
+                "nodo": "N49",
+                "ganancia": 28
+              },
+              {
+                "unidad": 29,
+                "nodo": "N34",
+                "ganancia": 26
+              },
+              {
+                "unidad": 30,
+                "nodo": "N40",
+                "ganancia": 26
+              }
+            ]
+          },
+          {
+            "ronda": 3,
+            "fallan": [
+              "N13",
+              "N14",
+              "N15",
+              "N16",
+              "N17",
+              "N18",
+              "N19",
+              "N20",
+              "N21",
+              "N22",
+              "N23",
+              "N24",
+              "N40"
+            ],
+            "S": [
+              "N47",
+              "N50",
+              "N30",
+              "N34",
+              "N49",
+              "N37",
+              "N45",
+              "N29",
+              "N44",
+              "N38",
+              "N26",
+              "N31"
+            ],
+            "f": 59,
+            "cupo_base": 24,
+            "cupo": 24,
+            "gastado": 24,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N47": 3,
+              "N50": 2,
+              "N30": 3,
+              "N34": 3,
+              "N49": 2,
+              "N37": 2,
+              "N45": 2,
+              "N29": 2,
+              "N44": 2,
+              "N38": 1,
+              "N26": 1,
+              "N31": 1
+            },
+            "utilidad": 751.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N08",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 122
+              },
+              {
+                "nodo": "N25",
+                "sale": "N01",
+                "delta": 104.0,
+                "f": 119,
+                "utilidad": 320.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N25",
+                "delta": 9.0,
+                "f": 120,
+                "utilidad": 329.0
+              },
+              {
+                "nodo": "N47",
+                "sale": "N38",
+                "delta": 5.0,
+                "f": 121,
+                "utilidad": 334.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N02",
+                "delta": 100.0,
+                "f": 118,
+                "utilidad": 434.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N25",
+                "delta": 11.0,
+                "f": 119,
+                "utilidad": 445.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N03",
+                "delta": 75.0,
+                "f": 115,
+                "utilidad": 520.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N25",
+                "delta": 9.0,
+                "f": 115,
+                "utilidad": 529.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N04",
+                "delta": 12.0,
+                "f": 115,
+                "utilidad": 541.0
+              },
+              {
+                "nodo": "N02",
+                "sale": "N01",
+                "delta": 2.0,
+                "f": 115,
+                "utilidad": 543.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N02",
+                "delta": 3.0,
+                "f": 115,
+                "utilidad": 546.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N03",
+                "delta": 52.0,
+                "f": 111,
+                "utilidad": 598.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N25",
+                "delta": 12.0,
+                "f": 112,
+                "utilidad": 610.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 24.0,
+                "f": 108,
+                "utilidad": 634.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N38",
+                "delta": 4.0,
+                "f": 106,
+                "utilidad": 638.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N25",
+                "delta": 7.0,
+                "f": 105,
+                "utilidad": 645.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N06",
+                "delta": 3.0,
+                "f": 105,
+                "utilidad": 648.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 105,
+                "utilidad": 657.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 12.0,
+                "f": 101,
+                "utilidad": 669.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N38",
+                "delta": 2.0,
+                "f": 100,
+                "utilidad": 671.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N25",
+                "delta": 2.0,
+                "f": 101,
+                "utilidad": 673.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N37",
+                "delta": 1.0,
+                "f": 103,
+                "utilidad": 674.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N07",
+                "delta": 2.0,
+                "f": 103,
+                "utilidad": 676.0
+              },
+              {
+                "nodo": "N37",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 101,
+                "utilidad": 677.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 101,
+                "utilidad": 686.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N05",
+                "delta": 9.0,
+                "f": 93,
+                "utilidad": 695.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 93,
+                "utilidad": 696.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N29",
+                "delta": 2.0,
+                "f": 96,
+                "utilidad": 698.0
+              },
+              {
+                "nodo": "N45",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 98,
+                "utilidad": 699.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N08",
+                "delta": 7.0,
+                "f": 90,
+                "utilidad": 706.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 90,
+                "utilidad": 707.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N29",
+                "delta": 2.0,
+                "f": 93,
+                "utilidad": 709.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N09",
+                "delta": 9.0,
+                "f": 93,
+                "utilidad": 718.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 93,
+                "utilidad": 719.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N08",
+                "delta": 2.0,
+                "f": 85,
+                "utilidad": 721.0
+              },
+              {
+                "nodo": "N29",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 82,
+                "utilidad": 722.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 85,
+                "utilidad": 723.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N32",
+                "delta": 2.0,
+                "f": 85,
+                "utilidad": 725.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 85,
+                "utilidad": 726.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 85,
+                "utilidad": 727.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 728.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N38",
+                "delta": 1.0,
+                "f": 76,
+                "utilidad": 729.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 76,
+                "utilidad": 730.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N26",
+                "delta": 1.0,
+                "f": 75,
+                "utilidad": 731.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N32",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 732.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N11",
+                "delta": 7.0,
+                "f": 77,
+                "utilidad": 739.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 740.0
+              },
+              {
+                "nodo": "N26",
+                "sale": "N08",
+                "delta": 3.0,
+                "f": 67,
+                "utilidad": 743.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N12",
+                "delta": 5.0,
+                "f": 67,
+                "utilidad": 748.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 67,
+                "utilidad": 749.0
+              },
+              {
+                "nodo": "N31",
+                "sale": "N08",
+                "delta": 2.0,
+                "f": 59,
+                "utilidad": 751.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N26",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N31",
+                "ganancia": 34
+              },
+              {
+                "unidad": 5,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N37",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 9,
+                "nodo": "N45",
+                "ganancia": 33
+              },
+              {
+                "unidad": 10,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 12,
+                "nodo": "N29",
+                "ganancia": 31
+              },
+              {
+                "unidad": 13,
+                "nodo": "N37",
+                "ganancia": 31
+              },
+              {
+                "unidad": 14,
+                "nodo": "N45",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N29",
+                "ganancia": 30
+              },
+              {
+                "unidad": 16,
+                "nodo": "N30",
+                "ganancia": 30
+              },
+              {
+                "unidad": 17,
+                "nodo": "N47",
+                "ganancia": 30
+              },
+              {
+                "unidad": 18,
+                "nodo": "N30",
+                "ganancia": 29
+              },
+              {
+                "unidad": 19,
+                "nodo": "N44",
+                "ganancia": 29
+              },
+              {
+                "unidad": 20,
+                "nodo": "N47",
+                "ganancia": 29
+              },
+              {
+                "unidad": 21,
+                "nodo": "N34",
+                "ganancia": 28
+              },
+              {
+                "unidad": 22,
+                "nodo": "N49",
+                "ganancia": 28
+              },
+              {
+                "unidad": 23,
+                "nodo": "N47",
+                "ganancia": 27
+              },
+              {
+                "unidad": 24,
+                "nodo": "N34",
+                "ganancia": 26
+              }
+            ]
+          },
+          {
+            "ronda": 4,
+            "fallan": [
+              "N01",
+              "N03",
+              "N05",
+              "N07",
+              "N09",
+              "N11",
+              "N26",
+              "N27",
+              "N28",
+              "N29",
+              "N30",
+              "N31",
+              "N32",
+              "N33"
+            ],
+            "S": [
+              "N16",
+              "N50",
+              "N49",
+              "N43",
+              "N34",
+              "N14",
+              "N24",
+              "N08",
+              "N13",
+              "N22",
+              "N40",
+              "N38"
+            ],
+            "f": 62,
+            "cupo_base": 18,
+            "cupo": 18,
+            "gastado": 18,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N16": 3,
+              "N50": 2,
+              "N49": 1,
+              "N43": 1,
+              "N34": 1,
+              "N14": 1,
+              "N24": 1,
+              "N08": 1,
+              "N13": 2,
+              "N22": 2,
+              "N40": 2,
+              "N38": 1
+            },
+            "utilidad": 584.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N02",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N08",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 71
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 80
+              },
+              {
+                "nodo": "N13",
+                "delta": 8,
+                "f": 88
+              },
+              {
+                "nodo": "N39",
+                "delta": 8,
+                "f": 96
+              },
+              {
+                "nodo": "N40",
+                "delta": 8,
+                "f": 104
+              },
+              {
+                "nodo": "N38",
+                "delta": 7,
+                "f": 111
+              },
+              {
+                "nodo": "N14",
+                "sale": "N02",
+                "delta": 19.0,
+                "f": 104,
+                "utilidad": 500.0
+              },
+              {
+                "nodo": "N16",
+                "sale": "N14",
+                "delta": 25.0,
+                "f": 104,
+                "utilidad": 525.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N04",
+                "delta": 12.0,
+                "f": 97,
+                "utilidad": 537.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 3.0,
+                "f": 96,
+                "utilidad": 540.0
+              },
+              {
+                "nodo": "N47",
+                "sale": "N22",
+                "delta": 1.0,
+                "f": 96,
+                "utilidad": 541.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N47",
+                "delta": 2.0,
+                "f": 98,
+                "utilidad": 543.0
+              },
+              {
+                "nodo": "N50",
+                "sale": "N49",
+                "delta": 5.0,
+                "f": 98,
+                "utilidad": 548.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N06",
+                "delta": 8.0,
+                "f": 91,
+                "utilidad": 556.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 90,
+                "utilidad": 557.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N22",
+                "delta": 3.0,
+                "f": 92,
+                "utilidad": 560.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 85,
+                "utilidad": 561.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 84,
+                "utilidad": 562.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N10",
+                "delta": 2.0,
+                "f": 84,
+                "utilidad": 564.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 77,
+                "utilidad": 565.0
+              },
+              {
+                "nodo": "N34",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 75,
+                "utilidad": 566.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N12",
+                "delta": 5.0,
+                "f": 75,
+                "utilidad": 571.0
+              },
+              {
+                "nodo": "N43",
+                "sale": "N22",
+                "delta": 1.0,
+                "f": 75,
+                "utilidad": 572.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 66,
+                "utilidad": 573.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N17",
+                "delta": 5.0,
+                "f": 71,
+                "utilidad": 578.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N08",
+                "delta": 1.0,
+                "f": 62,
+                "utilidad": 579.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N36",
+                "delta": 2.0,
+                "f": 69,
+                "utilidad": 581.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N39",
+                "delta": 1.0,
+                "f": 71,
+                "utilidad": 582.0
+              },
+              {
+                "nodo": "N21",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 66,
+                "utilidad": 583.0
+              },
+              {
+                "nodo": "N22",
+                "sale": "N21",
+                "delta": 1.0,
+                "f": 62,
+                "utilidad": 584.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N50",
+                "ganancia": 35
+              },
+              {
+                "unidad": 5,
+                "nodo": "N34",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 7,
+                "nodo": "N43",
+                "ganancia": 34
+              },
+              {
+                "unidad": 8,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 9,
+                "nodo": "N24",
+                "ganancia": 33
+              },
+              {
+                "unidad": 10,
+                "nodo": "N50",
+                "ganancia": 33
+              },
+              {
+                "unidad": 11,
+                "nodo": "N08",
+                "ganancia": 32
+              },
+              {
+                "unidad": 12,
+                "nodo": "N16",
+                "ganancia": 32
+              },
+              {
+                "unidad": 13,
+                "nodo": "N40",
+                "ganancia": 32
+              },
+              {
+                "unidad": 14,
+                "nodo": "N13",
+                "ganancia": 31
+              },
+              {
+                "unidad": 15,
+                "nodo": "N22",
+                "ganancia": 31
+              },
+              {
+                "unidad": 16,
+                "nodo": "N22",
+                "ganancia": 29
+              },
+              {
+                "unidad": 17,
+                "nodo": "N16",
+                "ganancia": 28
+              },
+              {
+                "unidad": 18,
+                "nodo": "N40",
+                "ganancia": 28
+              }
+            ]
+          },
+          {
+            "ronda": 5,
+            "fallan": [
+              "N13",
+              "N16",
+              "N20",
+              "N24",
+              "N34",
+              "N35",
+              "N36",
+              "N37",
+              "N38",
+              "N39",
+              "N40",
+              "N41",
+              "N42",
+              "N43"
+            ],
+            "S": [
+              "N47",
+              "N49",
+              "N25",
+              "N32",
+              "N14",
+              "N30",
+              "N44",
+              "N05",
+              "N21",
+              "N28",
+              "N10",
+              "N17"
+            ],
+            "f": 76,
+            "cupo_base": 12,
+            "cupo": 12,
+            "gastado": 12,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N47": 2,
+              "N49": 1,
+              "N25": 1,
+              "N32": 1,
+              "N14": 1,
+              "N30": 1,
+              "N44": 1,
+              "N05": 1,
+              "N21": 1,
+              "N28": 1,
+              "N10": 1,
+              "N17": 0
+            },
+            "utilidad": 379.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N02",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N03",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N05",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N06",
+                "delta": 10,
+                "f": 62
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 72
+              },
+              {
+                "nodo": "N09",
+                "delta": 10,
+                "f": 82
+              },
+              {
+                "nodo": "N10",
+                "delta": 10,
+                "f": 92
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 102
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 112
+              },
+              {
+                "nodo": "N17",
+                "delta": 9,
+                "f": 121
+              },
+              {
+                "nodo": "N14",
+                "sale": "N01",
+                "delta": 56.0,
+                "f": 118,
+                "utilidad": 268.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 117,
+                "utilidad": 270.0
+              },
+              {
+                "nodo": "N47",
+                "sale": "N25",
+                "delta": 11.0,
+                "f": 114,
+                "utilidad": 281.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N02",
+                "delta": 28.0,
+                "f": 111,
+                "utilidad": 309.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N14",
+                "delta": 4.0,
+                "f": 110,
+                "utilidad": 313.0
+              },
+              {
+                "nodo": "N49",
+                "sale": "N25",
+                "delta": 1.0,
+                "f": 112,
+                "utilidad": 314.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N03",
+                "delta": 16.0,
+                "f": 108,
+                "utilidad": 330.0
+              },
+              {
+                "nodo": "N25",
+                "sale": "N14",
+                "delta": 4.0,
+                "f": 104,
+                "utilidad": 334.0
+              },
+              {
+                "nodo": "N03",
+                "sale": "N04",
+                "delta": 1.0,
+                "f": 104,
+                "utilidad": 335.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N03",
+                "delta": 13.0,
+                "f": 100,
+                "utilidad": 348.0
+              },
+              {
+                "nodo": "N32",
+                "sale": "N14",
+                "delta": 2.0,
+                "f": 102,
+                "utilidad": 350.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N05",
+                "delta": 2.0,
+                "f": 95,
+                "utilidad": 352.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N06",
+                "delta": 7.0,
+                "f": 95,
+                "utilidad": 359.0
+              },
+              {
+                "nodo": "N30",
+                "sale": "N05",
+                "delta": 2.0,
+                "f": 91,
+                "utilidad": 361.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N07",
+                "delta": 6.0,
+                "f": 91,
+                "utilidad": 367.0
+              },
+              {
+                "nodo": "N44",
+                "sale": "N05",
+                "delta": 1.0,
+                "f": 84,
+                "utilidad": 368.0
+              },
+              {
+                "nodo": "N05",
+                "sale": "N09",
+                "delta": 4.0,
+                "f": 84,
+                "utilidad": 372.0
+              },
+              {
+                "nodo": "N21",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 80,
+                "utilidad": 373.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N11",
+                "delta": 3.0,
+                "f": 80,
+                "utilidad": 376.0
+              },
+              {
+                "nodo": "N28",
+                "sale": "N10",
+                "delta": 1.0,
+                "f": 76,
+                "utilidad": 377.0
+              },
+              {
+                "nodo": "N10",
+                "sale": "N12",
+                "delta": 2.0,
+                "f": 76,
+                "utilidad": 379.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 3,
+                "nodo": "N30",
+                "ganancia": 33
+              },
+              {
+                "unidad": 4,
+                "nodo": "N25",
+                "ganancia": 32
+              },
+              {
+                "unidad": 5,
+                "nodo": "N32",
+                "ganancia": 32
+              },
+              {
+                "unidad": 6,
+                "nodo": "N44",
+                "ganancia": 32
+              },
+              {
+                "unidad": 7,
+                "nodo": "N05",
+                "ganancia": 31
+              },
+              {
+                "unidad": 8,
+                "nodo": "N21",
+                "ganancia": 31
+              },
+              {
+                "unidad": 9,
+                "nodo": "N28",
+                "ganancia": 31
+              },
+              {
+                "unidad": 10,
+                "nodo": "N10",
+                "ganancia": 30
+              },
+              {
+                "unidad": 11,
+                "nodo": "N47",
+                "ganancia": 30
+              },
+              {
+                "unidad": 12,
+                "nodo": "N47",
+                "ganancia": 29
+              }
+            ]
+          },
+          {
+            "ronda": 6,
+            "fallan": [
+              "N01",
+              "N02",
+              "N05",
+              "N06",
+              "N09",
+              "N10",
+              "N17",
+              "N18",
+              "N21",
+              "N25",
+              "N30",
+              "N31",
+              "N44",
+              "N45",
+              "N46",
+              "N47"
+            ],
+            "S": [
+              "N13",
+              "N38",
+              "N43",
+              "N14",
+              "N24",
+              "N32",
+              "N35",
+              "N36",
+              "N33",
+              "N49",
+              "N16",
+              "N39"
+            ],
+            "f": 68,
+            "cupo_base": 7,
+            "cupo": 7,
+            "gastado": 7,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N13": 1,
+              "N38": 1,
+              "N43": 1,
+              "N14": 1,
+              "N24": 1,
+              "N32": 0,
+              "N35": 0,
+              "N36": 0,
+              "N33": 0,
+              "N49": 1,
+              "N16": 1,
+              "N39": 0
+            },
+            "utilidad": 239.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N03",
+                "delta": 12,
+                "f": 12
+              },
+              {
+                "nodo": "N04",
+                "delta": 10,
+                "f": 22
+              },
+              {
+                "nodo": "N07",
+                "delta": 10,
+                "f": 32
+              },
+              {
+                "nodo": "N11",
+                "delta": 10,
+                "f": 42
+              },
+              {
+                "nodo": "N12",
+                "delta": 10,
+                "f": 52
+              },
+              {
+                "nodo": "N32",
+                "delta": 9,
+                "f": 61
+              },
+              {
+                "nodo": "N35",
+                "delta": 9,
+                "f": 70
+              },
+              {
+                "nodo": "N36",
+                "delta": 9,
+                "f": 79
+              },
+              {
+                "nodo": "N33",
+                "delta": 8,
+                "f": 87
+              },
+              {
+                "nodo": "N49",
+                "delta": 8,
+                "f": 95
+              },
+              {
+                "nodo": "N16",
+                "delta": 6,
+                "f": 101
+              },
+              {
+                "nodo": "N39",
+                "delta": 6,
+                "f": 107
+              },
+              {
+                "nodo": "N13",
+                "sale": "N03",
+                "delta": 9.0,
+                "f": 100,
+                "utilidad": 223.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N04",
+                "delta": 6.0,
+                "f": 92,
+                "utilidad": 229.0
+              },
+              {
+                "nodo": "N38",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 94,
+                "utilidad": 230.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N07",
+                "delta": 4.0,
+                "f": 85,
+                "utilidad": 234.0
+              },
+              {
+                "nodo": "N43",
+                "sale": "N14",
+                "delta": 1.0,
+                "f": 86,
+                "utilidad": 235.0
+              },
+              {
+                "nodo": "N14",
+                "sale": "N11",
+                "delta": 3.0,
+                "f": 77,
+                "utilidad": 238.0
+              },
+              {
+                "nodo": "N24",
+                "sale": "N12",
+                "delta": 1.0,
+                "f": 68,
+                "utilidad": 239.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N13",
+                "ganancia": 35
+              },
+              {
+                "unidad": 2,
+                "nodo": "N16",
+                "ganancia": 35
+              },
+              {
+                "unidad": 3,
+                "nodo": "N49",
+                "ganancia": 35
+              },
+              {
+                "unidad": 4,
+                "nodo": "N38",
+                "ganancia": 34
+              },
+              {
+                "unidad": 5,
+                "nodo": "N43",
+                "ganancia": 34
+              },
+              {
+                "unidad": 6,
+                "nodo": "N14",
+                "ganancia": 33
+              },
+              {
+                "unidad": 7,
+                "nodo": "N24",
+                "ganancia": 33
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "comparacion": {
+      "uniforme": 4024.0,
+      "concentrado": 3953.0,
+      "mejor": "uniforme"
+    },
+    "complejidad": "O(T (N k tau + N + B log N))",
+    "cumple": {
+      "gasto<=cupo en cada ronda": true,
+      "tablas concavas (reparto exacto)": true
+    }
+  }
+}

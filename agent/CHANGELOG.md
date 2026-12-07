@@ -922,3 +922,6 @@
 - **Verificación:** `git status --short` y `git diff --stat` revisados por el scribe (cuatro archivos M y dos sin seguimiento, fuera de la lista). `pytest` con `.venv`: 744 passed (reportado por el orquestador; no re-ejecutado por el scribe). Sin verificar por el scribe: los PDF (no abiertos ni contados aquí); los enlaces de GitHub del README (solo resuelven tras el push). Dato a revisar: `manual/MANUAL_TECNICO.md` y `manual/manual_tecnico.tex` dicen 729 pruebas (ejecutadas el 1-dic); el README lo explica con la nota de 744.
 - **Commit:** pendiente (lo hace el orquestador; el scribe no hace commit). Commit anterior (C-0045): hash en el reporte del scribe; HEAD actual `4f645b0`.
 - **Siguiente paso:** `git add README.md informe/informe.pdf manual/manual_tecnico.pdf agent/CHANGELOG.md agent/CONTEXT.md agent/TASKS.md agent/DECISIONS.md` (por nombre), commit en español, `git tag v1.0-entrega-final`, `git push origin main v1.0-entrega-final`.
+
+## Regla 1 en rondas con fallas
+- seleccion_cobertura: se cambia un nodo que no fallo por otro que no fallo si sube la utilidad de la ronda. Salida en results/regla1_rondas y results/regla1_rondas_50.
