@@ -1,0 +1,553 @@
+{
+  "v2": {
+    "variante": 2,
+    "T": 3,
+    "k": 4,
+    "B": 15,
+    "politicas": {
+      "uniforme": {
+        "politica": "uniforme",
+        "utilidad_total": 412.0,
+        "cobertura_total": 40,
+        "no_gastado_al_final": 0,
+        "rondas": [
+          {
+            "ronda": 1,
+            "fallan": [
+              "N09",
+              "N10"
+            ],
+            "S": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "cupo_base": 5,
+            "cupo": 5,
+            "gastado": 5,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N05": 2,
+              "N06": 1,
+              "N07": 1,
+              "N08": 1
+            },
+            "utilidad": 124.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 9,
+                "f": 9
+              },
+              {
+                "nodo": "N02",
+                "delta": 8,
+                "f": 17
+              },
+              {
+                "nodo": "N03",
+                "delta": 7,
+                "f": 24
+              },
+              {
+                "nodo": "N04",
+                "delta": 6,
+                "f": 30
+              },
+              {
+                "nodo": "N05",
+                "sale": "N01",
+                "delta": 49.0,
+                "f": 26,
+                "utilidad": 79.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N02",
+                "delta": 1.0,
+                "f": 27,
+                "utilidad": 80.0
+              },
+              {
+                "nodo": "N06",
+                "sale": "N01",
+                "delta": 29.0,
+                "f": 22,
+                "utilidad": 109.0
+              },
+              {
+                "nodo": "N07",
+                "sale": "N03",
+                "delta": 10.0,
+                "f": 18,
+                "utilidad": 119.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N04",
+                "delta": 5.0,
+                "f": 14,
+                "utilidad": 124.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24
+              },
+              {
+                "unidad": 5,
+                "nodo": "N05",
+                "ganancia": 22
+              }
+            ]
+          },
+          {
+            "ronda": 2,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N10"
+            ],
+            "S": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "cupo_base": 5,
+            "cupo": 5,
+            "gastado": 5,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N05": 1,
+              "N06": 2,
+              "N07": 1,
+              "N08": 1
+            },
+            "utilidad": 121.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N05",
+                "delta": 5,
+                "f": 5
+              },
+              {
+                "nodo": "N06",
+                "delta": 4,
+                "f": 9
+              },
+              {
+                "nodo": "N07",
+                "delta": 3,
+                "f": 12
+              },
+              {
+                "nodo": "N08",
+                "delta": 2,
+                "f": 14
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24
+              },
+              {
+                "unidad": 5,
+                "nodo": "N06",
+                "ganancia": 19
+              }
+            ]
+          },
+          {
+            "ronda": 3,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "S": [
+              "N10",
+              "N07",
+              "N08",
+              "N09"
+            ],
+            "f": 12,
+            "cupo_base": 5,
+            "cupo": 5,
+            "gastado": 5,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N10": 3,
+              "N07": 1,
+              "N08": 1,
+              "N09": 0
+            },
+            "utilidad": 167.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N10",
+                "delta": 6,
+                "f": 6
+              },
+              {
+                "nodo": "N07",
+                "delta": 3,
+                "f": 9
+              },
+              {
+                "nodo": "N08",
+                "delta": 2,
+                "f": 11
+              },
+              {
+                "nodo": "N09",
+                "delta": 1,
+                "f": 12
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N10",
+                "ganancia": 50
+              },
+              {
+                "unidad": 2,
+                "nodo": "N10",
+                "ganancia": 40
+              },
+              {
+                "unidad": 3,
+                "nodo": "N10",
+                "ganancia": 28
+              },
+              {
+                "unidad": 4,
+                "nodo": "N07",
+                "ganancia": 25
+              },
+              {
+                "unidad": 5,
+                "nodo": "N08",
+                "ganancia": 24
+              }
+            ]
+          }
+        ]
+      },
+      "concentrado": {
+        "politica": "concentrado",
+        "utilidad_total": 398.0,
+        "cobertura_total": 35,
+        "no_gastado_al_final": 0,
+        "rondas": [
+          {
+            "ronda": 1,
+            "fallan": [
+              "N09",
+              "N10"
+            ],
+            "S": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "cupo_base": 7,
+            "cupo": 7,
+            "gastado": 7,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N05": 2,
+              "N06": 2,
+              "N07": 2,
+              "N08": 1
+            },
+            "utilidad": 161.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N01",
+                "delta": 9,
+                "f": 9
+              },
+              {
+                "nodo": "N02",
+                "delta": 8,
+                "f": 17
+              },
+              {
+                "nodo": "N03",
+                "delta": 7,
+                "f": 24
+              },
+              {
+                "nodo": "N04",
+                "delta": 6,
+                "f": 30
+              },
+              {
+                "nodo": "N05",
+                "sale": "N01",
+                "delta": 55.0,
+                "f": 26,
+                "utilidad": 85.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N02",
+                "delta": 1.0,
+                "f": 27,
+                "utilidad": 86.0
+              },
+              {
+                "nodo": "N06",
+                "sale": "N01",
+                "delta": 44.0,
+                "f": 22,
+                "utilidad": 130.0
+              },
+              {
+                "nodo": "N01",
+                "sale": "N03",
+                "delta": 2.0,
+                "f": 24,
+                "utilidad": 132.0
+              },
+              {
+                "nodo": "N07",
+                "sale": "N01",
+                "delta": 20.0,
+                "f": 18,
+                "utilidad": 152.0
+              },
+              {
+                "nodo": "N08",
+                "sale": "N04",
+                "delta": 9.0,
+                "f": 14,
+                "utilidad": 161.0
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24
+              },
+              {
+                "unidad": 5,
+                "nodo": "N05",
+                "ganancia": 22
+              },
+              {
+                "unidad": 6,
+                "nodo": "N06",
+                "ganancia": 19
+              },
+              {
+                "unidad": 7,
+                "nodo": "N07",
+                "ganancia": 18
+              }
+            ]
+          },
+          {
+            "ronda": 2,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04",
+              "N10"
+            ],
+            "S": [
+              "N05",
+              "N06",
+              "N07",
+              "N08"
+            ],
+            "f": 14,
+            "cupo_base": 5,
+            "cupo": 5,
+            "gastado": 5,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N05": 1,
+              "N06": 1,
+              "N07": 1,
+              "N08": 2
+            },
+            "utilidad": 119.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N05",
+                "delta": 5,
+                "f": 5
+              },
+              {
+                "nodo": "N06",
+                "delta": 4,
+                "f": 9
+              },
+              {
+                "nodo": "N07",
+                "delta": 3,
+                "f": 12
+              },
+              {
+                "nodo": "N08",
+                "delta": 2,
+                "f": 14
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N05",
+                "ganancia": 27
+              },
+              {
+                "unidad": 2,
+                "nodo": "N06",
+                "ganancia": 26
+              },
+              {
+                "unidad": 3,
+                "nodo": "N07",
+                "ganancia": 25
+              },
+              {
+                "unidad": 4,
+                "nodo": "N08",
+                "ganancia": 24
+              },
+              {
+                "unidad": 5,
+                "nodo": "N08",
+                "ganancia": 17
+              }
+            ]
+          },
+          {
+            "ronda": 3,
+            "fallan": [
+              "N01",
+              "N02",
+              "N03",
+              "N04"
+            ],
+            "S": [
+              "N10",
+              "N09"
+            ],
+            "f": 7,
+            "cupo_base": 3,
+            "cupo": 3,
+            "gastado": 3,
+            "pasa_a_siguiente": 0,
+            "x": {
+              "N10": 3,
+              "N09": 0
+            },
+            "utilidad": 118.0,
+            "pasos_seleccion": [
+              {
+                "nodo": "N10",
+                "delta": 6,
+                "f": 6
+              },
+              {
+                "nodo": "N09",
+                "delta": 1,
+                "f": 7
+              }
+            ],
+            "pasos_reparto": [
+              {
+                "unidad": 1,
+                "nodo": "N10",
+                "ganancia": 50
+              },
+              {
+                "unidad": 2,
+                "nodo": "N10",
+                "ganancia": 40
+              },
+              {
+                "unidad": 3,
+                "nodo": "N10",
+                "ganancia": 28
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "comparacion": {
+      "uniforme": 412.0,
+      "concentrado": 398.0,
+      "mejor": "uniforme"
+    },
+    "complejidad": "O(T (N k tau + N + B log N))",
+    "cumple": {
+      "gasto<=cupo en cada ronda": true,
+      "tablas concavas (reparto exacto)": true
+    }
+  }
+}

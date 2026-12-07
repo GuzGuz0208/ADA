@@ -1,0 +1,13 @@
+Archivo: variante_2.json  semilla=20261105
+[V2 rondas] T=3 k=4 B=15
+  politica uniforme: utilidad total=412 cobertura total=40
+    ronda 1: fallan=['N09', 'N10'] S=['N05', 'N06', 'N07', 'N08'] f=14 cupo=5 (base 5) gastado=5 pasa=0 x={'N05': 2, 'N06': 1, 'N07': 1, 'N08': 1} u=124
+    ronda 2: fallan=['N01', 'N02', 'N03', 'N04', 'N10'] S=['N05', 'N06', 'N07', 'N08'] f=14 cupo=5 (base 5) gastado=5 pasa=0 x={'N05': 1, 'N06': 2, 'N07': 1, 'N08': 1} u=121
+    ronda 3: fallan=['N01', 'N02', 'N03', 'N04'] S=['N10', 'N07', 'N08', 'N09'] f=12 cupo=5 (base 5) gastado=5 pasa=0 x={'N10': 3, 'N07': 1, 'N08': 1, 'N09': 0} u=167
+  politica concentrado: utilidad total=398 cobertura total=35
+    ronda 1: fallan=['N09', 'N10'] S=['N05', 'N06', 'N07', 'N08'] f=14 cupo=7 (base 7) gastado=7 pasa=0 x={'N05': 2, 'N06': 2, 'N07': 2, 'N08': 1} u=161
+    ronda 2: fallan=['N01', 'N02', 'N03', 'N04', 'N10'] S=['N05', 'N06', 'N07', 'N08'] f=14 cupo=5 (base 5) gastado=5 pasa=0 x={'N05': 1, 'N06': 1, 'N07': 1, 'N08': 2} u=119
+    ronda 3: fallan=['N01', 'N02', 'N03', 'N04'] S=['N10', 'N09'] f=7 cupo=3 (base 3) gastado=3 pasa=0 x={'N10': 3, 'N09': 0} u=118
+  mejor politica: uniforme
+  comprobaciones: TODO CUMPLE {'gasto<=cupo en cada ronda': True, 'tablas concavas (reparto exacto)': True}
+Resultado global: TODO CUMPLE   salida: results/regla1_rondas/segunda_variante_2
