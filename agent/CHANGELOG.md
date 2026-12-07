@@ -893,3 +893,16 @@
 - **Verificación:** `.venv/Scripts/python.exe -m pytest -q` → `744 passed in 60.61s` (ejecutado por el orquestador, no por el scribe). Verificación en navegador real (Playwright) con `variante_1`: TODO CUMPLE (orquestador). Sin verificar: carga de archivo por el uploader; doble clic de `correr_caso.bat` y `correr_todo.bat`; compilación en letX de `informe/secciones/01_formalizacion.tex` e `informe/INFORME.md` (pendiente del usuario).
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0043): `6e96ae2`. Sin push.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX y prueba una vez la carga de un JSON por el uploader de `ui/app.py` (`streamlit run ui/app.py`).
+
+### C-0045 · 2026-12-06 22:03 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R10 (correcciones de LaTeX del manual e informe)
+- **Tipo:** fix
+- **Archivos:**
+  - M `manual/manual_tecnico.tex` — tabla `tabularx` de `sec:segunda`: las tres filas terminaban en `\` en vez de `\` (causaba "Misplaced \noalign" y error fatal en la línea 749).
+  - M `informe/secciones/01_formalizacion.tex` — cuadro de supuestos de `sec:supuestos`: `[H]` pasa a `[htbp]` para quitar la página 8 en blanco.
+  - M `informe/secciones/09_segunda_entrega.tex` — cuadro de `sec:se-med`: `[htbp]` pasa a `[H]` para que no quede a mitad de frase en §9.4; `\cod{dp\_separable}` pasa a `\cod{dp_separable}`, porque `\cod` lee su argumento literal.
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida).
+  - No incluidos en el commit: `informe/informe.pdf` (M), `manual/manual_tecnico.pdf` (D), `agent/log/auto_changes.log` (M, traza del hook), `.playwright-mcp/` y `results/sustentacion/` (sin seguimiento).
+- **Qué y por qué:** el manual no compilaba en letX por la tabla de `sec:segunda`. El informe tenía una página en blanco por el flotante de supuestos y una tabla cortada a mitad de frase en §9.4. El cambio en `\cod` evita que el guion bajo se interprete en modo matemático o se imprima mal.
+- **Verificación:** `git diff` revisado por el scribe: los cambios coinciden con lo descrito. Sin verificar: compilación de `manual/manual_tecnico.tex` y de `informe/main.tex` (no se compiló LaTeX aquí; lo hace el usuario en letX con dos pasadas). `pytest` no ejecutado (no hay cambios de código).
+- **Commit:** hash en el reporte del scribe. Commit anterior (C-0044): `604a075`. Sin push.
+- **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (2 pasadas) y pasa el log del error o del éxito a `agent/CONTEXT.md`.
