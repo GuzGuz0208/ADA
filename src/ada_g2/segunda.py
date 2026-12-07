@@ -406,6 +406,27 @@ def voraz_competencia(tablas, topes, B, gamma, ady) -> tuple:
             break
         x[-menos_p] += 1
         pasos.append({"unidad": b + 1, "nodo": -menos_p, "ganancia": g})
+    u = utilidad_competencia(tablas, x, B, gamma, ady)
+    mejora = True
+    while mejora:
+        mejora = False
+        for p in range(n):
+            if x[p] == 0:
+                continue
+            for q in sorted(ady[p]):
+                if x[q] >= topes[q]:
+                    continue
+                y = list(x)
+                y[p] -= 1
+                y[q] += 1
+                u2 = utilidad_competencia(tablas, y, B, gamma, ady)
+                if u2 > u + EPS:
+                    pasos.append({"unidad": len(pasos) + 1, "nodo": q, "ganancia": u2 - u})
+                    x, u = y, u2
+                    mejora = True
+                    break
+            if mejora:
+                break
     return x, pasos
 
 
@@ -542,6 +563,7 @@ def enumerar_competencia(tablas, topes, B, gamma, ady):
     """
     n = len(tablas)
     lim = [min(t, B) for t in topes]
+    cuenta = [1] + [0] * B
     # Cuenta exacta de repartos con sum x <= B (DP de conteo, O(N B^2)); si pasa el limite, no se enumera.
     cuenta = [1] + [0] * B                       # cuenta[b] = repartos de los nodos vistos que suman b
     for l in lim:

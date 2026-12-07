@@ -1,0 +1,9 @@
+tarea,fase,mediana_ms,min_ms,repeticiones
+aditivo,voraz_aditivo,0.1301,0.1199,5
+aditivo,referencia_exacta,9.5678,8.0022,5
+aditivo,total,10.1799,8.6304,5
+competencia,voraz_sin_competencia,0.0425,0.0407,5
+competencia,voraz_real,8.4706,7.9478,5
+competencia,busqueda_local,447.9463,429.5346,5
+competencia,referencia_exacta,0.1022,0.0974,5
+competencia,total,456.4755,438.2615,5

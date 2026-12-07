@@ -923,5 +923,10 @@
 - **Commit:** pendiente (lo hace el orquestador; el scribe no hace commit). Commit anterior (C-0045): hash en el reporte del scribe; HEAD actual `4f645b0`.
 - **Siguiente paso:** `git add README.md informe/informe.pdf manual/manual_tecnico.pdf agent/CHANGELOG.md agent/CONTEXT.md agent/TASKS.md agent/DECISIONS.md` (por nombre), commit en español, `git tag v1.0-entrega-final`, `git push origin main v1.0-entrega-final`.
 
+## Conteo exacto de repartos en enumerar_competencia
+- Se cuentan los repartos con programacion dinamica O(N B^2) antes de enumerar; si pasan el limite no se enumera. No cambia resultados.
+
+## Regla 1 en grafo de competencia
+- voraz_competencia: se pasa una unidad de un nodo a un vecino si sube la utilidad total. Salida en results/regla1_grafo_control, results/regla1_grafo_50 y results/regla1_grafo_10.
 ## Regla 1 en rondas con fallas
 - seleccion_cobertura: se cambia un nodo que no fallo por otro que no fallo si sube la utilidad de la ronda. Salida en results/regla1_rondas y results/regla1_rondas_50.
