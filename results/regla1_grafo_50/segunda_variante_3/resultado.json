@@ -1,0 +1,861 @@
+{
+  "aditivo": {
+    "modelo": "aditivo",
+    "B": 63,
+    "gamma": 1,
+    "grado": {
+      "N01": 4,
+      "N02": 8,
+      "N03": 2,
+      "N04": 10,
+      "N05": 7,
+      "N06": 8,
+      "N07": 7,
+      "N08": 7,
+      "N09": 2,
+      "N10": 5,
+      "N11": 6,
+      "N12": 7,
+      "N13": 6,
+      "N14": 7,
+      "N15": 6,
+      "N16": 3,
+      "N17": 5,
+      "N18": 17,
+      "N19": 6,
+      "N20": 4,
+      "N21": 6,
+      "N22": 7,
+      "N23": 4,
+      "N24": 6,
+      "N25": 7,
+      "N26": 8,
+      "N27": 4,
+      "N28": 7,
+      "N29": 6,
+      "N30": 4,
+      "N31": 6,
+      "N32": 10,
+      "N33": 11,
+      "N34": 6,
+      "N35": 4,
+      "N36": 5,
+      "N37": 9,
+      "N38": 6,
+      "N39": 10,
+      "N40": 6,
+      "N41": 8,
+      "N42": 8,
+      "N43": 9,
+      "N44": 8,
+      "N45": 4,
+      "N46": 6,
+      "N47": 6,
+      "N48": 4,
+      "N49": 6,
+      "N50": 4
+    },
+    "x": {
+      "N01": 1,
+      "N02": 2,
+      "N03": 0,
+      "N04": 3,
+      "N05": 2,
+      "N06": 2,
+      "N07": 2,
+      "N08": 2,
+      "N09": 0,
+      "N10": 0,
+      "N11": 2,
+      "N12": 2,
+      "N13": 1,
+      "N14": 1,
+      "N15": 1,
+      "N16": 0,
+      "N17": 1,
+      "N18": 4,
+      "N19": 1,
+      "N20": 0,
+      "N21": 1,
+      "N22": 2,
+      "N23": 0,
+      "N24": 1,
+      "N25": 2,
+      "N26": 1,
+      "N27": 0,
+      "N28": 1,
+      "N29": 1,
+      "N30": 0,
+      "N31": 2,
+      "N32": 2,
+      "N33": 2,
+      "N34": 1,
+      "N35": 0,
+      "N36": 1,
+      "N37": 2,
+      "N38": 1,
+      "N39": 3,
+      "N40": 1,
+      "N41": 2,
+      "N42": 2,
+      "N43": 2,
+      "N44": 2,
+      "N45": 0,
+      "N46": 1,
+      "N47": 2,
+      "N48": 0,
+      "N49": 1,
+      "N50": 0
+    },
+    "utilidad": 5797.0,
+    "utilidad_formula_directa": 5797,
+    "gastado": 63,
+    "optimo_dp": {
+      "x": {
+        "N01": 1,
+        "N02": 2,
+        "N03": 0,
+        "N04": 3,
+        "N05": 2,
+        "N06": 2,
+        "N07": 2,
+        "N08": 2,
+        "N09": 0,
+        "N10": 0,
+        "N11": 2,
+        "N12": 2,
+        "N13": 1,
+        "N14": 1,
+        "N15": 1,
+        "N16": 0,
+        "N17": 1,
+        "N18": 4,
+        "N19": 1,
+        "N20": 0,
+        "N21": 1,
+        "N22": 2,
+        "N23": 0,
+        "N24": 1,
+        "N25": 2,
+        "N26": 1,
+        "N27": 0,
+        "N28": 1,
+        "N29": 1,
+        "N30": 0,
+        "N31": 2,
+        "N32": 2,
+        "N33": 2,
+        "N34": 1,
+        "N35": 0,
+        "N36": 1,
+        "N37": 2,
+        "N38": 1,
+        "N39": 3,
+        "N40": 1,
+        "N41": 2,
+        "N42": 2,
+        "N43": 2,
+        "N44": 2,
+        "N45": 0,
+        "N46": 1,
+        "N47": 2,
+        "N48": 0,
+        "N49": 1,
+        "N50": 0
+      },
+      "utilidad": 5797.0
+    },
+    "pasos": [
+      {
+        "unidad": 1,
+        "nodo": "N18",
+        "ganancia": 184
+      },
+      {
+        "unidad": 2,
+        "nodo": "N18",
+        "ganancia": 148
+      },
+      {
+        "unidad": 3,
+        "nodo": "N04",
+        "ganancia": 125
+      },
+      {
+        "unidad": 4,
+        "nodo": "N39",
+        "ganancia": 125
+      },
+      {
+        "unidad": 5,
+        "nodo": "N33",
+        "ganancia": 122
+      },
+      {
+        "unidad": 6,
+        "nodo": "N32",
+        "ganancia": 120
+      },
+      {
+        "unidad": 7,
+        "nodo": "N43",
+        "ganancia": 115
+      },
+      {
+        "unidad": 8,
+        "nodo": "N37",
+        "ganancia": 107
+      },
+      {
+        "unidad": 9,
+        "nodo": "N02",
+        "ganancia": 106
+      },
+      {
+        "unidad": 10,
+        "nodo": "N18",
+        "ganancia": 106
+      },
+      {
+        "unidad": 11,
+        "nodo": "N41",
+        "ganancia": 106
+      },
+      {
+        "unidad": 12,
+        "nodo": "N39",
+        "ganancia": 104
+      },
+      {
+        "unidad": 13,
+        "nodo": "N06",
+        "ganancia": 102
+      },
+      {
+        "unidad": 14,
+        "nodo": "N44",
+        "ganancia": 102
+      },
+      {
+        "unidad": 15,
+        "nodo": "N26",
+        "ganancia": 100
+      },
+      {
+        "unidad": 16,
+        "nodo": "N05",
+        "ganancia": 98
+      },
+      {
+        "unidad": 17,
+        "nodo": "N07",
+        "ganancia": 98
+      },
+      {
+        "unidad": 18,
+        "nodo": "N22",
+        "ganancia": 98
+      },
+      {
+        "unidad": 19,
+        "nodo": "N08",
+        "ganancia": 97
+      },
+      {
+        "unidad": 20,
+        "nodo": "N25",
+        "ganancia": 96
+      },
+      {
+        "unidad": 21,
+        "nodo": "N12",
+        "ganancia": 95
+      },
+      {
+        "unidad": 22,
+        "nodo": "N33",
+        "ganancia": 95
+      },
+      {
+        "unidad": 23,
+        "nodo": "N04",
+        "ganancia": 94
+      },
+      {
+        "unidad": 24,
+        "nodo": "N42",
+        "ganancia": 93
+      },
+      {
+        "unidad": 25,
+        "nodo": "N43",
+        "ganancia": 93
+      },
+      {
+        "unidad": 26,
+        "nodo": "N32",
+        "ganancia": 92
+      },
+      {
+        "unidad": 27,
+        "nodo": "N19",
+        "ganancia": 89
+      },
+      {
+        "unidad": 28,
+        "nodo": "N02",
+        "ganancia": 88
+      },
+      {
+        "unidad": 29,
+        "nodo": "N31",
+        "ganancia": 88
+      },
+      {
+        "unidad": 30,
+        "nodo": "N18",
+        "ganancia": 87
+      },
+      {
+        "unidad": 31,
+        "nodo": "N11",
+        "ganancia": 86
+      },
+      {
+        "unidad": 32,
+        "nodo": "N14",
+        "ganancia": 86
+      },
+      {
+        "unidad": 33,
+        "nodo": "N28",
+        "ganancia": 86
+      },
+      {
+        "unidad": 34,
+        "nodo": "N37",
+        "ganancia": 86
+      },
+      {
+        "unidad": 35,
+        "nodo": "N13",
+        "ganancia": 85
+      },
+      {
+        "unidad": 36,
+        "nodo": "N29",
+        "ganancia": 85
+      },
+      {
+        "unidad": 37,
+        "nodo": "N34",
+        "ganancia": 85
+      },
+      {
+        "unidad": 38,
+        "nodo": "N41",
+        "ganancia": 84
+      },
+      {
+        "unidad": 39,
+        "nodo": "N46",
+        "ganancia": 84
+      },
+      {
+        "unidad": 40,
+        "nodo": "N47",
+        "ganancia": 84
+      },
+      {
+        "unidad": 41,
+        "nodo": "N06",
+        "ganancia": 83
+      },
+      {
+        "unidad": 42,
+        "nodo": "N22",
+        "ganancia": 83
+      },
+      {
+        "unidad": 43,
+        "nodo": "N44",
+        "ganancia": 83
+      },
+      {
+        "unidad": 44,
+        "nodo": "N08",
+        "ganancia": 82
+      },
+      {
+        "unidad": 45,
+        "nodo": "N21",
+        "ganancia": 82
+      },
+      {
+        "unidad": 46,
+        "nodo": "N40",
+        "ganancia": 82
+      },
+      {
+        "unidad": 47,
+        "nodo": "N07",
+        "ganancia": 80
+      },
+      {
+        "unidad": 48,
+        "nodo": "N12",
+        "ganancia": 80
+      },
+      {
+        "unidad": 49,
+        "nodo": "N17",
+        "ganancia": 80
+      },
+      {
+        "unidad": 50,
+        "nodo": "N24",
+        "ganancia": 80
+      },
+      {
+        "unidad": 51,
+        "nodo": "N49",
+        "ganancia": 78
+      },
+      {
+        "unidad": 52,
+        "nodo": "N38",
+        "ganancia": 77
+      },
+      {
+        "unidad": 53,
+        "nodo": "N25",
+        "ganancia": 75
+      },
+      {
+        "unidad": 54,
+        "nodo": "N31",
+        "ganancia": 75
+      },
+      {
+        "unidad": 55,
+        "nodo": "N36",
+        "ganancia": 75
+      },
+      {
+        "unidad": 56,
+        "nodo": "N42",
+        "ganancia": 75
+      },
+      {
+        "unidad": 57,
+        "nodo": "N39",
+        "ganancia": 74
+      },
+      {
+        "unidad": 58,
+        "nodo": "N04",
+        "ganancia": 73
+      },
+      {
+        "unidad": 59,
+        "nodo": "N11",
+        "ganancia": 73
+      },
+      {
+        "unidad": 60,
+        "nodo": "N15",
+        "ganancia": 72
+      },
+      {
+        "unidad": 61,
+        "nodo": "N47",
+        "ganancia": 71
+      },
+      {
+        "unidad": 62,
+        "nodo": "N01",
+        "ganancia": 70
+      },
+      {
+        "unidad": 63,
+        "nodo": "N05",
+        "ganancia": 70
+      }
+    ],
+    "cumple": {
+      "voraz = optimo (DP)": true,
+      "agrupada = directa": true,
+      "tablas concavas": true
+    }
+  },
+  "competencia": {
+    "modelo": "competencia",
+    "B": 28,
+    "gamma": 1,
+    "voraz_sin_competencia": {
+      "x": {
+        "N01": 1,
+        "N02": 2,
+        "N03": 3,
+        "N05": 1,
+        "N06": 1,
+        "N08": 1,
+        "N11": 1,
+        "N13": 1,
+        "N14": 1,
+        "N15": 2,
+        "N16": 1,
+        "N18": 1,
+        "N19": 1,
+        "N21": 1,
+        "N22": 2,
+        "N26": 2,
+        "N28": 1,
+        "N29": 1,
+        "N35": 2,
+        "N41": 1,
+        "N49": 1
+      },
+      "utilidad": 814.4285714285714
+    },
+    "voraz_real": {
+      "x": {
+        "N01": 1,
+        "N03": 4,
+        "N05": 2,
+        "N09": 2,
+        "N13": 1,
+        "N15": 2,
+        "N16": 1,
+        "N19": 2,
+        "N22": 2,
+        "N26": 2,
+        "N35": 2,
+        "N39": 1,
+        "N41": 3,
+        "N45": 1,
+        "N49": 2
+      },
+      "utilidad": 884.75,
+      "pasos": [
+        {
+          "unidad": 1,
+          "nodo": "N02",
+          "ganancia": 35.0
+        },
+        {
+          "unidad": 2,
+          "nodo": "N15",
+          "ganancia": 35.0
+        },
+        {
+          "unidad": 3,
+          "nodo": "N21",
+          "ganancia": 35.0
+        },
+        {
+          "unidad": 4,
+          "nodo": "N26",
+          "ganancia": 35.0
+        },
+        {
+          "unidad": 5,
+          "nodo": "N49",
+          "ganancia": 35.0
+        },
+        {
+          "unidad": 6,
+          "nodo": "N13",
+          "ganancia": 34.0
+        },
+        {
+          "unidad": 7,
+          "nodo": "N15",
+          "ganancia": 34.0
+        },
+        {
+          "unidad": 8,
+          "nodo": "N26",
+          "ganancia": 34.0
+        },
+        {
+          "unidad": 9,
+          "nodo": "N35",
+          "ganancia": 34.0
+        },
+        {
+          "unidad": 10,
+          "nodo": "N19",
+          "ganancia": 33.0
+        },
+        {
+          "unidad": 11,
+          "nodo": "N02",
+          "ganancia": 32.0
+        },
+        {
+          "unidad": 12,
+          "nodo": "N35",
+          "ganancia": 32.0
+        },
+        {
+          "unidad": 13,
+          "nodo": "N22",
+          "ganancia": 31.535714285714285
+        },
+        {
+          "unidad": 14,
+          "nodo": "N41",
+          "ganancia": 31.535714285714285
+        },
+        {
+          "unidad": 15,
+          "nodo": "N09",
+          "ganancia": 31.0
+        },
+        {
+          "unidad": 16,
+          "nodo": "N19",
+          "ganancia": 31.0
+        },
+        {
+          "unidad": 17,
+          "nodo": "N05",
+          "ganancia": 30.571428571428573
+        },
+        {
+          "unidad": 18,
+          "nodo": "N22",
+          "ganancia": 29.607142857142858
+        },
+        {
+          "unidad": 19,
+          "nodo": "N03",
+          "ganancia": 29.17857142857143
+        },
+        {
+          "unidad": 20,
+          "nodo": "N41",
+          "ganancia": 28.642857142857142
+        },
+        {
+          "unidad": 21,
+          "nodo": "N03",
+          "ganancia": 28.25
+        },
+        {
+          "unidad": 22,
+          "nodo": "N49",
+          "ganancia": 28.0
+        },
+        {
+          "unidad": 23,
+          "nodo": "N41",
+          "ganancia": 27.67857142857143
+        },
+        {
+          "unidad": 24,
+          "nodo": "N01",
+          "ganancia": 27.321428571428573
+        },
+        {
+          "unidad": 25,
+          "nodo": "N03",
+          "ganancia": 27.321428571428573
+        },
+        {
+          "unidad": 26,
+          "nodo": "N16",
+          "ganancia": 27.25
+        },
+        {
+          "unidad": 27,
+          "nodo": "N39",
+          "ganancia": 27.25
+        },
+        {
+          "unidad": 28,
+          "nodo": "N45",
+          "ganancia": 27.25
+        },
+        {
+          "unidad": 29,
+          "nodo": "N03",
+          "ganancia": 4.928571428571445
+        },
+        {
+          "unidad": 30,
+          "nodo": "N10",
+          "ganancia": 0.9642857142857792
+        },
+        {
+          "unidad": 31,
+          "nodo": "N09",
+          "ganancia": 3.0357142857142208
+        },
+        {
+          "unidad": 32,
+          "nodo": "N05",
+          "ganancia": 4.428571428571445
+        }
+      ]
+    },
+    "busqueda_desde_sin_competencia": {
+      "x": {
+        "N01": 1,
+        "N03": 4,
+        "N05": 1,
+        "N09": 2,
+        "N13": 1,
+        "N15": 2,
+        "N16": 1,
+        "N19": 2,
+        "N22": 2,
+        "N26": 2,
+        "N35": 2,
+        "N39": 1,
+        "N41": 4,
+        "N45": 1,
+        "N49": 2
+      },
+      "utilidad": 887.75,
+      "movimientos": [
+        {
+          "mov": 1,
+          "tipo": "pasar",
+          "de": "N18",
+          "a": "N09",
+          "ganancia": 19.428571428571445,
+          "utilidad": 833.8571428571429
+        },
+        {
+          "mov": 2,
+          "tipo": "pasar",
+          "de": "N08",
+          "a": "N49",
+          "ganancia": 12.214285714285666,
+          "utilidad": 846.0714285714286
+        },
+        {
+          "mov": 3,
+          "tipo": "pasar",
+          "de": "N29",
+          "a": "N45",
+          "ganancia": 8.60714285714289,
+          "utilidad": 854.6785714285714
+        },
+        {
+          "mov": 4,
+          "tipo": "pasar",
+          "de": "N14",
+          "a": "N09",
+          "ganancia": 6.75,
+          "utilidad": 861.4285714285714
+        },
+        {
+          "mov": 5,
+          "tipo": "pasar",
+          "de": "N02",
+          "a": "N03",
+          "ganancia": 4.928571428571445,
+          "utilidad": 866.3571428571429
+        },
+        {
+          "mov": 6,
+          "tipo": "pasar",
+          "de": "N06",
+          "a": "N19",
+          "ganancia": 3.6071428571428896,
+          "utilidad": 869.9642857142858
+        },
+        {
+          "mov": 7,
+          "tipo": "pasar",
+          "de": "N28",
+          "a": "N41",
+          "ganancia": 4.214285714285666,
+          "utilidad": 874.1785714285714
+        },
+        {
+          "mov": 8,
+          "tipo": "pasar",
+          "de": "N21",
+          "a": "N41",
+          "ganancia": 7.10714285714289,
+          "utilidad": 881.2857142857143
+        },
+        {
+          "mov": 9,
+          "tipo": "pasar",
+          "de": "N02",
+          "a": "N41",
+          "ganancia": 5.0,
+          "utilidad": 886.2857142857143
+        },
+        {
+          "mov": 10,
+          "tipo": "pasar",
+          "de": "N11",
+          "a": "N39",
+          "ganancia": 1.4642857142856656,
+          "utilidad": 887.75
+        }
+      ]
+    },
+    "busqueda_desde_voraz_real": {
+      "x": {
+        "N01": 1,
+        "N03": 4,
+        "N05": 1,
+        "N09": 2,
+        "N13": 1,
+        "N15": 2,
+        "N16": 1,
+        "N19": 2,
+        "N22": 2,
+        "N26": 2,
+        "N35": 2,
+        "N39": 1,
+        "N41": 4,
+        "N45": 1,
+        "N49": 2
+      },
+      "utilidad": 887.75,
+      "movimientos": [
+        {
+          "mov": 1,
+          "tipo": "pasar",
+          "de": "N05",
+          "a": "N41",
+          "ganancia": 3.0,
+          "utilidad": 887.75
+        }
+      ]
+    },
+    "heuristica_H": {
+      "x": {
+        "N01": 1,
+        "N03": 4,
+        "N05": 1,
+        "N09": 2,
+        "N13": 1,
+        "N15": 2,
+        "N16": 1,
+        "N19": 2,
+        "N22": 2,
+        "N26": 2,
+        "N35": 2,
+        "N39": 1,
+        "N41": 4,
+        "N45": 1,
+        "N49": 2
+      },
+      "utilidad": 887.75,
+      "arranque": "voraz_real"
+    },
+    "cumple": {
+      "factible": true,
+      "H >= voraz real": true
+    }
+  }
+}

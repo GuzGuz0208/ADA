@@ -14,9 +14,19 @@
 | Rama | `main` |
 | Versión del paquete | 0.1.0 (`src/ada_g2/__init__.py`, `pyproject.toml`) |
 | Primera entrega | 2026-11-06, etiqueta `v0.1-primera-entrega` |
-| Entrega final | en preparación; este README describe el estado actual del repositorio |
+| Entrega final | 2026-12-07, etiqueta `v1.0-entrega-final` |
 
-> Pendiente de confirmar por el integrante: que el repositorio sea accesible para la profesora (público o por invitación).
+## Documentos de entrega (leer en el navegador)
+
+| Documento | Enlace |
+|---|---|
+| Informe técnico (PDF) | [informe/informe.pdf](https://github.com/GuzGuz0208/ADA/blob/main/informe/informe.pdf) |
+| Manual técnico (PDF) | [manual/manual_tecnico.pdf](https://github.com/GuzGuz0208/ADA/blob/main/manual/manual_tecnico.pdf) |
+| Fuente LaTeX del informe | [informe/](informe/) |
+| Guía de la sustentación | [guia/](guia/) |
+| Resultados del caso de la profesora | [results/](results/) |
+
+Estado verificado: `pytest -q` pasa con 744 pruebas (el texto del manual cita 729 porque se ejecutó el 1 de diciembre, antes de añadir las pruebas de la segunda entrega).
 
 ## 2. Qué resuelve
 

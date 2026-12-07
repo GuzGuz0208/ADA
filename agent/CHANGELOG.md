@@ -906,3 +906,25 @@
 - **Verificación:** `git diff` revisado por el scribe: los cambios coinciden con lo descrito. Sin verificar: compilación de `manual/manual_tecnico.tex` y de `informe/main.tex` (no se compiló LaTeX aquí; lo hace el usuario en letX con dos pasadas). `pytest` no ejecutado (no hay cambios de código).
 - **Commit:** hash en el reporte del scribe. Commit anterior (C-0044): `604a075`. Sin push.
 - **Siguiente paso:** el usuario recompila `informe/main.tex` y `manual/manual_tecnico.tex` en letX (2 pasadas) y pasa el log del error o del éxito a `agent/CONTEXT.md`.
+
+### C-0046 · 2026-12-07 03:11 · claude-haiku-5.5 (scribe), por orden del orquestador (Claude Code, claude-opus-5-5) · tarea R10 (cierre: PDF de letX y README de entrega)
+- **Tipo:** docs
+- **Archivos:**
+  - M `informe/informe.pdf` — recompilado por el usuario en letX con la sección 09 y las correcciones de C-0045 (binario, 2 557 916 bytes).
+  - M `manual/manual_tecnico.pdf` — recompilado por el usuario en letX con la sección 8b y la tabla corregida de C-0045 (binario, 522 891 bytes).
+  - M `README.md` — fila "Entrega final" = 2026-12-07, etiqueta `v1.0-entrega-final`; nueva sección "Documentos de entrega" con enlaces de GitHub (`blob/main`) a los dos PDF, a `informe/`, `guia/` y `results/`; nota de 744 pruebas. Se quita la línea "Pendiente de confirmar por el integrante: que el repositorio sea accesible para la profesora" (el orquestador no lo indicó; revisar).
+  - M `agent/CHANGELOG.md` — esta entrada (solo añadida).
+  - M `agent/CONTEXT.md` — estado, siguiente paso, pendientes del usuario, bloqueos y testigo.
+  - M `agent/TASKS.md` — R10 y S2 con nota de C-0046.
+  - M `agent/DECISIONS.md` — D-56 (fecha de entrega final en README, pendiente de confirmar; choca con D-50).
+  - No incluidos en el commit: `agent/log/auto_changes.log` (M, traza del hook), `.playwright-mcp/` y `results/sustentacion/` (sin seguimiento, artefactos locales).
+- **Qué y por qué:** el usuario recompiló los dos PDF en letX tras las correcciones de C-0045 y revisó: página 8 ya no en blanco, Tabla 28 en §9.4, `dp_separable` bien, tabla §5.7 del manual bien. El README pasa a reflejar la entrega final y enlaza los documentos. Commit, etiqueta `v1.0-entrega-final` y `push` a origin: pedidos por el usuario; los ejecuta el orquestador, no el scribe.
+- **Verificación:** `git status --short` y `git diff --stat` revisados por el scribe (cuatro archivos M y dos sin seguimiento, fuera de la lista). `pytest` con `.venv`: 744 passed (reportado por el orquestador; no re-ejecutado por el scribe). Sin verificar por el scribe: los PDF (no abiertos ni contados aquí); los enlaces de GitHub del README (solo resuelven tras el push). Dato a revisar: `manual/MANUAL_TECNICO.md` y `manual/manual_tecnico.tex` dicen 729 pruebas (ejecutadas el 1-dic); el README lo explica con la nota de 744.
+- **Commit:** pendiente (lo hace el orquestador; el scribe no hace commit). Commit anterior (C-0045): hash en el reporte del scribe; HEAD actual `4f645b0`.
+- **Siguiente paso:** `git add README.md informe/informe.pdf manual/manual_tecnico.pdf agent/CHANGELOG.md agent/CONTEXT.md agent/TASKS.md agent/DECISIONS.md` (por nombre), commit en español, `git tag v1.0-entrega-final`, `git push origin main v1.0-entrega-final`.
+
+## Conteo exacto de repartos en enumerar_competencia
+- Se cuentan los repartos con programacion dinamica O(N B^2) antes de enumerar; si pasan el limite no se enumera. No cambia resultados.
+
+## Regla 1 en grafo de competencia
+- voraz_competencia: se pasa una unidad de un nodo a un vecino si sube la utilidad total. Salida en results/regla1_grafo_control, results/regla1_grafo_50 y results/regla1_grafo_10.

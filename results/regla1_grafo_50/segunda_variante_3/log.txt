@@ -1,0 +1,10 @@
+Archivo: variante_3.json  semilla=20261105
+[V3 aditivo] B=63 gamma=1
+  voraz: x={'N01': 1, 'N02': 2, 'N04': 3, 'N05': 2, 'N06': 2, 'N07': 2, 'N08': 2, 'N11': 2, 'N12': 2, 'N13': 1, 'N14': 1, 'N15': 1, 'N17': 1, 'N18': 4, 'N19': 1, 'N21': 1, 'N22': 2, 'N24': 1, 'N25': 2, 'N26': 1, 'N28': 1, 'N29': 1, 'N31': 2, 'N32': 2, 'N33': 2, 'N34': 1, 'N36': 1, 'N37': 2, 'N38': 1, 'N39': 3, 'N40': 1, 'N41': 2, 'N42': 2, 'N43': 2, 'N44': 2, 'N46': 1, 'N47': 2, 'N49': 1} U=5797
+  optimo por DP: U=5797  -> voraz optimo: True
+  comprobaciones: TODO CUMPLE {'voraz = optimo (DP)': True, 'agrupada = directa': True, 'tablas concavas': True}
+[V3 competencia] B=28 gamma=1
+  voraz real:  x={'N01': 1, 'N03': 4, 'N05': 2, 'N09': 2, 'N13': 1, 'N15': 2, 'N16': 1, 'N19': 2, 'N22': 2, 'N26': 2, 'N35': 2, 'N39': 1, 'N41': 3, 'N45': 1, 'N49': 2} U=884.75
+  heuristica H: x={'N01': 1, 'N03': 4, 'N05': 1, 'N09': 2, 'N13': 1, 'N15': 2, 'N16': 1, 'N19': 2, 'N22': 2, 'N26': 2, 'N35': 2, 'N39': 1, 'N41': 4, 'N45': 1, 'N49': 2} U=887.75 (arranque voraz_real)
+  comprobaciones: TODO CUMPLE {'factible': True, 'H >= voraz real': True}
+Resultado global: TODO CUMPLE   salida: results/regla1_grafo_50/segunda_variante_3

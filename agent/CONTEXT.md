@@ -2,8 +2,8 @@
 
 > Reescribir en cada checkpoint (no acumular; ≤ ~150 líneas). Historia detallada: `agent/CHANGELOG.md`.
 
-**Última actualización:** 2026-12-06 22:03 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0045, por orden de Claude Code (claude-opus-5-5). Commits recientes: C-0043 `6e96ae2`; C-0044 `604a075`; C-0045 hash en el reporte del scribe. Detalle: `git log --oneline`.
-**Testigo:** Claude Code (claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0045 (commit local con CHANGELOG y tres `.tex`; sin push; `CONTEXT.md` y `TASKS.md` sin commit por lista del orquestador). Nadie trabajando: esperando al usuario.
+**Última actualización:** 2026-12-07 03:11 (America/Bogota) · scribe (claude-haiku-5.5) registrando C-0046, por orden de Claude Code (claude-opus-5-5). Commits recientes: C-0043 `6e96ae2`; C-0044 `604a075`; C-0045 y `4f645b0` (docs de agent). Detalle: `git log --oneline`.
+**Testigo:** Claude Code (claude-opus-5-5) con scribe (claude-haiku-5.5). Último bloque: C-0046 (README y PDF de letX; sin commit). Commit, etiqueta `v1.0-entrega-final` y push: pedidos por el usuario, pendientes de ejecutar por el orquestador.
 **Hora:** `python -c "from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('America/Bogota')).strftime('%Y-%m-%d %H:%M'))"`. En Git Bash, `TZ=America/Bogota date` devuelve UTC: no usarlo.
 
 ## Qué es
@@ -11,13 +11,14 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 **Guía de estudio de referencia (D-48): `guia/GUIA_ESTUDIO.md`.** La del Claude Doc (D-16) queda desactualizada hasta que el usuario la sincronice.
 **Primera entrega (2026-11-06): COMPLETA Y EVALUADA.** Etiqueta `v0.1-primera-entrega` → `5beb850` (D-41). Detalle en `agent/SPEC.md` §1 y §8.
 **Segunda entrega (G2, datos y guía nuevos de la profesora): código, pruebas, interfaz y preparación de la sustentación listos (C-0043, C-0044); falta compilar y revisar.** Según el monitor (D-55, sin confirmar): entrega antes de las 8 a. m. del 2026-12-07; sustentación 2026-12-07 a las 8 a. m. D-50 dice entrega final 2026-12-08 a medianoche. Guía de la profesora: `project-docs/Guia_Segunda_Entrega_ADAG_2026B_Resumen.pdf` (solo lectura).
-**Fase 4 (revisión y entrega final): `agent/PLAN_REVISION.md`.** Entrega final: martes 2026-12-08 a medianoche (D-50). Confirmar si la sustentación del 12-07 es la misma que la entrega final (Q-07).
+**Fase 4 (revisión y entrega final): `agent/PLAN_REVISION.md`.** Entrega final: martes 2026-12-08 a medianoche (D-50); el README (C-0046) dice 2026-12-07 con etiqueta `v1.0-entrega-final` (D-56, sin confirmar). Confirmar la fecha y si la sustentación del 12-07 es la misma que la entrega final (Q-07).
+**Entrega de documentos (C-0046):** `informe/informe.pdf` y `manual/manual_tecnico.pdf` recompilados por el usuario en letX tras C-0045 y revisados (página 8 sin blanco; Tabla 28 en §9.4; `dp_separable`; tabla §5.7 del manual). README con enlaces de GitHub a los PDF (válidos tras el push).
 
 ## Estado por producto
 | Producto | Estado | Dónde |
 |---|---|---|
 | **Segunda entrega (S2, C-0043, C-0044)** | ✅ Código y pruebas: `segunda.py` (V1–V3), subcomando `segunda`, 11 pruebas. ✅ Interfaz de la segunda entrega (C-0044, verificada en navegador con variante_1: TODO CUMPLE; uploader sin probar). ✅ `preparacion_sustentacion/` (cambios probables ensayados en copia). `pytest` **744 passed** (orquestador, 60.61 s). 🔄 Informe (sección 09, cuadro de supuestos) y manual (8b) sin compilar; guía de sustentación revisada solo en campos | `src/ada_g2/segunda.py`, `src/ada_g2/cli.py`, `tests/test_segunda.py`, `ui/app.py`, `ui/envoltura_segunda.py`, `tests/test_ui_segunda.py`, `preparacion_sustentacion/`, `results/segunda_entrega/`, `casos_control/`, `data-segunda-entrega/`, `guia/GUIA_SUSTENTACION_SEGUNDA.md`, `informe/secciones/09_segunda_entrega.tex` |
-| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–08; correcciones de letX (C-0040). PDF recompilado por el usuario en letX (C-0042): 113 págs., 0 [VERIFICAR], 0 “??”; log no recibido. `main.tex` añade `\input` de la 09 (C-0043, sin compilar). C-0045: correcciones de LaTeX (flotantes de 01 y 09, `\\` del manual), sin compilar | `informe/main.tex`, `informe/secciones/01…09`, `informe/referencias.tex`, `informe/INFORME.md` |
+| Informe (formalización, NP-dureza, optimalidad, caso) | ✅ R9 aplicada en 01–09; correcciones de letX (C-0040, C-0045). PDF recompilado por el usuario en letX con la 09 y C-0045, revisado (C-0046; `informe.pdf` anterior: 113 págs., sin log). Sin log de compilación del usuario | `informe/main.tex`, `informe/secciones/01…09`, `informe/referencias.tex`, `informe/INFORME.md` |
 | Variantes del informe | ✅ Teoría (a) 06, (b) 07, (c) 08 con R9. Implementación: H5 ✅ (D-46), variante (c) ✅ (D-45). Pendiente menor: 07:222 solo parcial; VC-4 (barrido de γ) no ejecutado | `informe/secciones/06…08`, `src/ada_g2/related*.py`, `src/ada_g2/select.py`, `results/variantes/` |
 | Validación experimental (R5b, R5c) | ✅ Sección 05 con E1d, E2c/E2d, E3b/E3c; duración real 365 s. Sin explicar: salto de E3b | `informe/secciones/05_validacion_experimental.tex`, `results/experimentos/RESUMEN.md`, `experimentos/` |
 | Políticas de rondas (E6, T21) | ✅ 85 442 ejecuciones, 0 con ok = False. Ninguna política domina. **Política por defecto pendiente (h)** | `experimentos/politicas.py`, `results/experimentos/E6_*`, `informe/secciones/07_variante_rondas.tex` |
@@ -28,9 +29,9 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 | Sincronización de documentación | ✅ Cifras de la primera entrega en README, `manual/`, `informe/INFORME.md`. Sección 13 (README) y 8b (manual) de la segunda: C-0043, sin compilar | `README.md`, `manual/`, `informe/INFORME.md`, `ui/` |
 | Caso de la profesora (G2 primera) | ✅ exit 0, TODO CUMPLE (C-0031). Σf 436.7386, Σu 262.7387 | `results/caso_entrada_G2_red_15_nodos/` |
 | Interfaz (D-43) | ✅ Streamlit en `ui/` (C-0019). Sin verificar: doble clic en `Iniciar_interfaz.bat`; carga por uploader; "cuatro archivos" en `ui/README.md` y `ui/envoltura.py` (son cinco). **Pospuesta por la segunda entrega; no tocada** | `ui/`, `requirements-ui.txt`, `Iniciar_interfaz.bat` |
-| Manual técnico | ✅ Contenido de la primera entrega (C-0040); sección 8b de la segunda (C-0043, sin compilar). PDF anterior a C-0040, desactualizado a propósito | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md` |
+| Manual técnico | ✅ PDF recompilado en letX con la 8b y C-0045 (C-0046, revisado por el usuario). Cifras de pruebas: 729 (manual, 1-dic) frente a 744 (README) | `manual/manual_tecnico.tex`, `manual/MANUAL_TECNICO.md`, `manual/manual_tecnico.pdf` |
 | Memoria compartida, hooks y modelos | ✅ T00; D-42 parcialmente reemplazada por D-44 | `agent/`, `.claude/`, `agent/hooks/` |
-| Cierre (R10) | 🔄 Faltan: compilación en letX del informe (con la 09) y del manual; retoques (a–d); interfaz (e) pospuesta; etiqueta y push solo si se piden (8 dic) | `agent/TASKS.md` R10, S2 |
+| Cierre (R10) | 🔄 PDF de informe y manual listos (C-0046). Falta: commit (lo hace el orquestador), etiqueta `v1.0-entrega-final` y push, pedidos por el usuario. Confirmar fecha de entrega (D-50 frente a D-56) | `agent/TASKS.md` R10, S2 |
 
 ## Entorno (comprobado en T00 y C-0006 a C-0043)
 - Python 3.12.10; git 2.56. `.venv` con `requirements.txt`, `requirements-dev.txt` y `requirements-ui.txt`; `pip install -e .` (ada_g2 0.1.0).
@@ -58,14 +59,13 @@ Proyecto semestral ADA 2026-B (profesora Luz Enith Guerrero). **Grupo 2 · Subpr
 - Commits: detalle en `agent/CHANGELOG.md` (C-0001 a C-0042 con hash) y `git log --oneline`.
 
 ## Siguiente paso inmediato
-**Acción 1 (usuario, antes de las 8 a. m. del 2026-12-07 según el monitor, D-55):** compilar `informe/main.tex` en letX (pdfLaTeX, 2 pasadas, con `informe/figuras/` y `informe/secciones/09_segunda_entrega.tex`) y pasar el log al agente. Si falla, indicar el error y el archivo.
-Después (no bloquean la entrega): compilar `manual/manual_tecnico.tex`; probar una vez la carga de un JSON por el uploader (`.venv/Scripts/python.exe -m streamlit run ui/app.py`); revisar `preparacion_sustentacion/00_LEEME.md`; confirmar que 09 usa el T de D-54.
-Push y etiqueta: solo si el usuario los pide.
+**Acción 1 (orquestador, pedida por el usuario en C-0046):** `git add README.md informe/informe.pdf manual/manual_tecnico.pdf agent/CHANGELOG.md agent/CONTEXT.md agent/TASKS.md agent/DECISIONS.md` (por nombre; sin `.playwright-mcp/` ni `results/sustentacion/`), commit en español, `git tag v1.0-entrega-final`, `git push origin main v1.0-entrega-final`. Antes del push, confirmar la fecha de D-56 (README 12-07) frente a D-50 (12-08); si el usuario mantiene D-50, corregir la fila "Entrega final" del README en el mismo commit.
+Después (no bloquean la entrega): probar una vez la carga de un JSON por el uploader (`.venv/Scripts/python.exe -m streamlit run ui/app.py`); revisar `preparacion_sustentacion/00_LEEME.md`; confirmar que 09 usa el T de D-54; alinear a 729 o 744 las cifras de pruebas del manual.
 **Encargos abiertos:** S2 y R10 (🔄, `agent/TASKS.md`). Ningún agente en curso.
 Restricción: no se puede compilar LaTeX localmente; lo hace el usuario en letX.
 
 ## Pendiente del usuario
-- **(1)** Compilar en letX el informe (con la 09) y el manual (antes del 7 dic 8 a. m.).
+- **(1)** Hecho (C-0046): PDF de informe y manual recompilados en letX y revisados.
 - **(2)** Revisar la guía de sustentación de la segunda entrega y `preparacion_sustentacion/`.
 - **(3)** Probar el doble clic de `Iniciar_interfaz.bat`, `correr_caso.bat` y la carga de archivo por el uploader.
 - **(8)** Confirmar fechas del monitor (D-55: entrega y sustentación 12-07 8 a. m.) frente a D-50 (12-08 medianoche).
@@ -73,13 +73,15 @@ Restricción: no se puede compilar LaTeX localmente; lo hace el usuario en letX.
 - **(4)** Confirmar la política por defecto de las rondas (h): recomendación `concentrado` (E6: con T=6 gana en U).
 - **(5)** Confirmar fechas: sustentación 2026-12-07 8 a. m. y si coincide con la entrega final (D-50, 2026-12-08); Q-07.
 - **(6)** Revisar las citas (R-04) y los `\VER` de la variante.
-- **(7)** Decidir etiqueta de la versión final (D-41) y push (solo si lo pide; D-18).
+- **(7)** Pedido por el usuario (C-0046): commit, etiqueta `v1.0-entrega-final` y push a origin. Confirmar la fecha de entrega (D-56 frente a D-50).
+- **(10)** README (C-0046) quitó la línea "Pendiente de confirmar por el integrante: que el repositorio sea accesible para la profesora". Confirmar si el repo es público (Q-02 dice que sí).
 - **(b)** Q-02: ¿la profesora acepta trabajo individual y sustentación sin pareja?
 - **(c)** Q-01: confirmar con la profesora qué se entrega exactamente.
 - **(e)** R-03: decidir si mover el repo fuera de OneDrive (advertencias CRLF; `.git` en OneDrive).
 
 ## Bloqueos
 - Ninguno duro.
+- **Sin verificar (C-0046):** los PDF no se abrieron en el escriba; los enlaces de GitHub del README solo resuelven tras el push. El commit lo bloquearía el pre-commit solo si faltara CHANGELOG (está añadido).
 - **Sin verificar (interfaz segunda, C-0044):** carga por uploader; doble clic de `correr_caso.bat` y `correr_todo.bat` (el orquestador dice que `correr_caso.bat` se probó con ambos formatos).
 - **Artefactos locales, no versionados:** `.playwright-mcp/`, `results/sustentacion/`.
 - **Sin verificar (segunda entrega, C-0043):** compilación en letX de la 09 y de la 8b; contenido de la guía de sustentación (no leído por el scribe); `tiempos.csv` y `RESUMEN.md` no releídos; si 09 usa el T de D-54 (§8 usa Θ(n²)).
