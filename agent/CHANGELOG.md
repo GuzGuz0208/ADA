@@ -928,3 +928,5 @@
 
 ## Regla 1 en grafo de competencia
 - voraz_competencia: se pasa una unidad de un nodo a un vecino si sube la utilidad total. Salida en results/regla1_grafo_control, results/regla1_grafo_50 y results/regla1_grafo_10.
+## Regla 1 en rondas con fallas
+- seleccion_cobertura: se cambia un nodo que no fallo por otro que no fallo si sube la utilidad de la ronda. Salida en results/regla1_rondas y results/regla1_rondas_50.
